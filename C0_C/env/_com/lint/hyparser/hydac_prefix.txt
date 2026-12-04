@@ -1,0 +1,79 @@
+###################################################
+#
+# prefix_assignment.txt
+# Created on: 06.11.2019
+# Author: Nico Lehmann
+#
+###################################################
+# Prefix-assignment of all possible datatypes
+################################################### Jeden erweiternden Datentyp in eine Zeile im Format: Datentyp,Prefix,Prio(1-spezifischer Blockdatentyp, 8-normaler Datentyp)
+
+#extend#
+TVerInf,Ver,2
+TVerChapCom,Ver,2
+TVerExtInf,VerExt,2
+TPinInfo,PinInfo,2
+TPinOpt,Pin,2
+TAppPinDftVal,Pin,2
+TAppPin,Pin,2
+TCoreInp,Core,2
+TCoreOut,Core,2
+TDb,Db,2
+TDb,DbSync,2
+TEcuSys,Ecu,2
+TCanSigMux,CsrMux,2
+
+################################################### Jeden zu ignorierenden Datentyp in eine Zeile
+
+#ignoreType#
+TRUE
+APDB
+BL_APDB
+IO_ErrorType
+IO_BRBL_CUSTOM_DID
+IO_Crypt_XteaEncipher32
+IO_BRBL_CAN_PARAM
+AVOID_WARRNING
+EEcuSafetySw
+PyObject
+PyMethodDef
+PyModuleDef
+FILE
+TRecDat
+
+################################################### Jede zu ignorierende Datei in eine Zeile
+
+#ignoreFile#
+ItfTypes.h
+CoreCenHw_HyIcuEcu.c
+CoreCenHw_HyMebEcu.c
+CoreCenHw_HyObeEcu.c
+_main_cds_23.c
+_main_cds_35.c
+_main_hymeb.c
+_main_ttc30x.c
+_main_ttc580.c
+_main_ttc77.c
+_main_cds_23.h
+_main_ttc90.c
+
+################################################### Jedes zu ignorierende Verzeichnis mit Pfad oder ohne in eine Zeile
+
+#ignoreDir#
+__doxygen
+_bat
+_debug
+_doc
+_mst
+diagram
+env
+src\__TTC2310
+src\core\api\ecu\cds23_patch
+src\core\api\ecu\cds35_patch
+src\_testmap
+src\_testsuite
+src\library\cds23
+
+################################################### 
+ 
+

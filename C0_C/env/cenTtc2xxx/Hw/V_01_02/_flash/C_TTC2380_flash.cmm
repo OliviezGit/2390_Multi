@@ -1,0 +1,244 @@
+LOCAL &script_path
+&script_path = "../../env/cenTtc2xxx/Hw/#/build/t32"
+
+
+LOCAL &elffile &hexfile
+
+&hexfile="..\..\_debug\cen_hw\TTC2380\@.hex"
+&elffile="..\..\_debug\cen_hw\TTC2380\@.elf"
+
+
+; --------------------------------------------------------------------------------------------------
+
+LOCAL &variant
+&variant="TTC2380"
+
+LOCAL &cpu_variant &cmm_variant &script
+&cpu_variant="TC377TP"
+&cmm_variant="tc37x"
+
+
+next:
+
+&script="&(cmm_variant)"
+&script="&(script).cmm"
+
+IF OS.FIRSTFILE("&(script_path)/&(script)")==""
+(
+    DIALOG.OK "Error: Required CMM file &(script) not found."
+    ENDDO
+)
+
+PRINT "cpu variant -- &(cpu_variant)"
+PRINT "cmm script  -- &(script)"
+
+DO "&(script_path)/&(script)" "PREPAREONLY=1" "CPU=&(cpu_variant)" "DUALPORT=1"
+
+SYStem.Down
+
+PRINT "configuring cores"
+IF ("&variant"=="TTC2380")
+(
+    core.assign 1 2 3
+    ;register /CORE 0
+    ;register /CORE 1
+    ;register /CORE 2
+)
+
+PRINT "selecting core 0"
+core.select 0
+;core.list
+;SYStem
+SYStem.Up
+
+
+LOCAL &program_path
+&program_path=OS.FILE.REALPATH("&(script_path)/program.cmm")
+PRINT "&program_path"
+
+
+
+PRINT "loading SYMBOLS from &(elffile)"
+PRINT "loading CODE from &(hexfile)"
+
+DIALOG.YESNO "Program internal flash memory?"
+LOCAL &progflash
+ENTRY &progflash
+IF &progflash
+(
+    GOSUB  FlashRoutine
+)
+ELSE
+(
+    Data.LOAD.auto &elffile /NoCODE
+)
+
+
+DIALOG.YESNO "reset window configuration?"
+entry &reswin
+if &reswin
+(
+    PRINT "reprogramming menu"
+    MENU.RESet
+    MENU.REPROGRAM "&(script_path)/toolbar_&(cmm_variant).men"
+    MENU.ReProgram "&(script_path)/pxros.men" ; load PXROS menu
+
+    MENU.ReProgram
+    (&+
+        ADD
+        TOOLBAR
+        (
+            SEPARATOR
+            TOOLITEM "Flash"
+            (
+                SYStem.Down
+                SYStem.Up
+    
+                ;alternative: call ttc program script, if their search directory does not exist, popup for file selection would appear
+                ;DO "&program_path"
+
+                ; Enable flash programming
+                FLASH.ReProgram.ALL
+
+                Data.LOAD.auto &elffile /NoCODE
+                Data.LOAD.auto &hexfile /NosYmbol
+
+                ; Finally program flash memory
+                FLASH.ReProgram.off 
+    
+                Symbol.cleanup.DOUBLES
+                ; Reset and Run
+                SYStem.Up
+            )
+        [
+     YYYYYYYYYYYYYYYYB
+       YYYYYYYYYYYYYB
+       YRRRRRYYYYYB
+      YYRRRRRYYYB
+     YYYRRYYYYB
+      YYRRYYYYYB
+       YRRRRYYYYB
+        RRRRYYYYYB
+       YRRYYYYYYB
+      YYRRYYYYYB
+      YYRRYYYYB
+      YYYYYYYB
+     YYYYYYB
+     YYYYYB
+    YYYYB
+        ]
+        )
+    ADD
+    TOOLBAR
+    (
+        SEPARATOR
+        TOOLITEM "Tricore &Attach" 
+        (
+            SYStem.attach
+
+            ; Set the STM0_OCS register to suspend the timer on debug break
+            PER.Set.simple D:0xF00010E8 %Long 0x12000000
+            ; Set the STM1_OCS register to suspend the timer on debug break
+            PER.Set.simple D:0xF00011E8 %Long 0x12000000
+            ; Set the STM2_OCS register to suspend the timer on debug break
+            PER.Set.simple D:0xF00012E8 %Long 0x12000000
+        )
+    [
+          RRR      
+          RRR      
+         RR RR     
+         RR RR     
+        RR   RR    
+        RR   RR    
+       RR     RR   
+       RR     RR   
+      RRRRRRRRRRR  
+      RR       RR  
+     RR         RR 
+     RR         RR 
+    RR           RR
+    RR           RR
+    ]
+    )
+
+    )
+    
+    PRINT "initializing PXROS support"
+    TASK.CONFIG "&(script_path)/pxros.t32" ; load PXROS awareness
+    HELP.FILTER.Add rtospxros    ; add PXROS awareness manual to filtered help
+    
+    TOOLBAR   ON
+    STATUSBAR ON
+    FramePOS -1.1429 0.33333 234. 64.
+    WinPAGE.RESet
+    
+    WinPAGE.Create P000
+    WinCLEAR
+    
+    WinPOS 106.57 10.083 88. 36. 0. 0. W002 ICONIC
+    CD.PEDIT "~~~~/&(script)"
+    
+    WinPOS 0.0 44.167 93. 9. 23. 1. W006
+    WinTABS 13. 0. 0. 0. 0. 0. 0. 0. 0. 42.
+    Break.List
+    
+    WinPOS 0.0 0.0 93. 21. 5. 0. W007
+    Frame /Locals /Caller
+    
+    WinPOS 0.0 28.083 93. 11. 0. 1. W003
+    WinTABS 20. 250.
+    core.list
+    
+    WinPOS 98.0 0.0 56. 23. 0. 0. W005
+    register /CORE 0 /SpotLight
+    
+    WinPOS 159.43 0.0 60. 23. 0. 1. W008
+    WinTABS 10. 13. 5. 5. 11. 11.
+    TASK.ListObj.all
+    
+    WinPOS 98.429 28.167 51. 17. 0. 0. W004
+    system
+    
+    WinPOS 159.57 28.0 60. 27. 0. 1. W009
+    WinTABS 10. 13. 6. 6. 5. 9. 9. 10.
+    TASK.ListTask
+    
+    WinPOS 13.0 9.9167 88. 36. 13. 1. W000
+    WinTABS 10. 25. 25.
+    List
+    
+    WinPAGE.select P000
+
+    Symbol.cleanup.DOUBLES
+    
+    DO "&(script_path)/&(script)" "PREPAREONLY=1" "CPU=&(cpu_variant)" "DUALPORT=1"
+    
+    ENDDO
+)
+
+Symbol.cleanup.DOUBLES
+
+ENDDO
+
+
+FlashRoutine:
+(
+    SYStem.Down
+    SYStem.Up
+
+    ; Enable flash programming
+    FLASH.ReProgram.ALL
+
+    Data.LOAD.auto &elffile /NoCODE
+    Data.LOAD.auto &hexfile /NosYmbol
+
+    ; Finally program flash memory
+    FLASH.ReProgram.off
+    
+    Symbol.cleanup.DOUBLES
+    RETURN
+)
+
+closeChoice:
+DIALOG.END
+ENDDO

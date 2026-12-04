@@ -1,0 +1,1 @@
+_APP_TASK_LIST := apps/Alpha apps/Beta0 apps/Beta1

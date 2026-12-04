@@ -1,0 +1,33 @@
+
+; Enable Onchip Trace
+Trace.METHOD Onchip
+
+; Set Trace clock
+; Trace.CLOCK 300MHz
+CLOCK.ON
+
+; Initialize and Arm Trace on "Go"
+Trace.AutoInit ON
+Trace.AutoArm ON
+
+; Trace task switch of core 0 only
+; (enable trace when writing to "current task variable")
+Break.Set task.config(magic) /Write /TraceEnable
+
+; Enable Timestamps in Onchip Trace
+MCDS.TimeStamp ON
+
+; Trace Core 0 - Default
+MCDS.SOURCE.Set CpuMux0.Core TriCore0
+
+; Do a "Break - Go - Break cycle and check if the "used" value increases
+Trace
+
+; Check if the trace listing contains "write" cycles
+Trace.List
+
+; Analyze task statistics and chart
+Trace.STATistic.TASK /CORE 0
+Trace.Chart.TASK /CORE 0
+
+ENDDO

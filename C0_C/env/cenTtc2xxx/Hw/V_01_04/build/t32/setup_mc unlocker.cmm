@@ -1,0 +1,36 @@
+
+DO "~~~~/setup_mc.cmm" "load_os=0"
+
+LOCAL &unlock_path
+&unlock_path=OS.FILE.REALPATH("~~~~/unlock.cmm")
+PRINT "&unlock_path"
+
+MENU.ReProgram
+(&+
+    ADD
+    TOOLBAR
+    (
+        SEPARATOR
+        TOOLITEM "Unlock CPU"
+        (
+            DO "&unlock_path"
+        )
+    [
+    GGGGGGG
+   GGGGGGGGG
+  GG       GG
+  GG       GG
+  GG
+  GG
+  GG
+ GGGGGGGGGGGGG
+GGGGGGGGGGGGGGG
+GGGGGG   GGGGGG
+GGGGGG   GGGGGG
+GGGGGG   GGGGGG
+GGGGGG   GGGGGG
+GGGGGGGGGGGGGGG
+ GGGGGGGGGGGGG
+    ]
+    )
+)

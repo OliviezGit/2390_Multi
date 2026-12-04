@@ -1,0 +1,78 @@
+
+LOCAL &parameters &directoryname &elffile &dfufile &hexfile &nanfile &codefile &ppd
+ENTRY %LINE &parameters
+
+&elffile=STRing.SCANAndExtract("&parameters","elf=","NaN")
+IF !OS.FILE("&(elffile)")
+(
+    DIALOG.OK "Error: Provided .elf file &(elffile) does not exist"
+    ENDDO
+)
+
+&directoryname=STRing.Replace("&(elffile)", OS.FILE.NAME("&(elffile)"), "", 0)
+
+; symbol-filename without extension
+&nanfile=STRing.Replace(OS.FILE.NAME("&(elffile)"), ".elf", "", 0)
+
+; try to find a matching apdb file
+&apdbfile=OS.FIRSTFILE("&(directoryname)&(nanfile)*apdb.hex")
+
+; try to find at least a hex-file
+&hexfile=OS.FIRSTFILE("&(directoryname)&(nanfile)*.hex")
+&hexfile=STRing.Replace("&(hexfile)", "_apdb", "", 0)
+
+&elffile=OS.FILE.REALPATH("&(elffile)")
+&codefile="&(elffile)"
+
+IF !OS.FILE("&(elffile)")
+(
+    DIALOG.OK "Error: No .ELF File found in directory &(directoryname)"
+    ENDDO
+)
+
+IF OS.FILE("&(directoryname)&(apdbfile)")
+    &codefile="&(directoryname)&(apdbfile)"
+ELSE
+    IF OS.FILE("&(directoryname)&(hexfile)")
+        &codefile="&(directoryname)&(hexfile)"
+
+IF "&codefile"=="&elffile"
+(
+    DIALOG.OK "No matching HEX file found for &(elffile)."
+    ENDDO
+)
+
+PRINT "loading SYMBOLS from &(elffile)"
+PRINT "loading CODE from &(hexfile)"
+
+SYStem.Down
+SYStem.Up
+
+; Enable flash programming
+FLASH.ReProgram.ALL
+
+Data.LOAD.auto &elffile /NoCODE
+Data.LOAD.auto &codefile /NosYmbol
+
+; Finally program flash memory
+FLASH.ReProgram.off
+
+ENDDO
+
+; fetch the symbol-file from the selected directory
+find_elf_in_directory:
+    PRIVATE &elffile
+    ENTRY &directoryname
+    &elffile=OS.FIRSTFILE("&(directoryname)*.elf")
+
+    ; check if the set of files is unique
+    IF OS.NEXTFILE()!=""
+    (
+        DIALOG.OK "Error: Multiple .elf files found in directory &(directoryname)"
+        ENDDO
+    )
+    ELSE
+    (
+        &elffile="&(directoryname)&(elffile)"
+    )
+    RETURN &elffile

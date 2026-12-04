@@ -1,0 +1,265 @@
+<Element>
+  <SerializedElement Type="HD.BC.Datatypes.Settings.BuildSettings.SettingsBuildMatch31, HD.BC.Datatypes, Version=2.2.0.0, Culture=neutral, PublicKeyToken=null">
+    <SettingsBuildMatch31 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <Certification>
+        <CertificationCode>66314832680060b18f7c8eb59639c63f</CertificationCode>
+        <User>buildserver-msc</User>
+        <Timestamp>06.10.2026 15:12:14</Timestamp>
+        <MachineName>DE-SZR-BUILDEB</MachineName>
+        <OperatingSystem>Microsoft Windows NT 10.0.17763.0 (64bit: True)</OperatingSystem>
+        <ProcessorCount>4</ProcessorCount>
+      </Certification>
+      <User>HuesgeT</User>
+      <Comment>R2025b Hotfix</Comment>
+      <VersionBC>2.1.0.2</VersionBC>
+      <FamilyCompiler>
+        <StringItem>
+          <Key>TTC2310</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2310</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2380</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2380</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2385</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2385</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2390</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2390</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2740</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2740</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2785</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2785</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2038</Key>
+          <Parameter />
+        </StringItem>
+        <StringItem>
+          <Key>TTC2038</Key>
+          <Parameter />
+        </StringItem>
+      </FamilyCompiler>
+      <IsDraft>true</IsDraft>
+      <Families>
+        <SettingsFamily>
+          <Name>TTC2310</Name>
+          <LibraryType>PC</LibraryType>
+          <VersionedBuildParameter minVersion="7.3.5.0" maxVersion="" comment="TTC2310PC" makefilePath="env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2310 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2310" compiler="" archiver="" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2310</Name>
+          <LibraryType>HW</LibraryType>
+          <VersionedBuildParameter minVersion="7.3.5.0" maxVersion="" comment="TTC2310HW" makefilePath="env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2310 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2310" compiler="" archiver="&quot;C:\HIGHTEC\toolchains\tricore\v4.9.4.1\bin\tricore-ar&quot; -r" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2380</Name>
+          <LibraryType>PC</LibraryType>
+          <VersionedBuildParameter minVersion="7.5.0.0" maxVersion="" comment="TTC2380PC" makefilePath="env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2380 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2380" compiler="" archiver="" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2380</Name>
+          <LibraryType>HW</LibraryType>
+          <VersionedBuildParameter minVersion="7.5.0.0" maxVersion="" comment="TTC2380HW" makefilePath="env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2380 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2380" compiler="" archiver="&quot;C:\HIGHTEC\toolchains\tricore\v4.9.4.1\bin\tricore-ar&quot; -r" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2385</Name>
+          <LibraryType>PC</LibraryType>
+          <VersionedBuildParameter minVersion="7.5.0.0" maxVersion="" comment="TTC2385PC" makefilePath="env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2385 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2385" compiler="" archiver="" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2385</Name>
+          <LibraryType>HW</LibraryType>
+          <VersionedBuildParameter minVersion="7.5.0.0" maxVersion="" comment="TTC2385HW" makefilePath="env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2385 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2385" compiler="" archiver="&quot;C:\HIGHTEC\toolchains\tricore\v4.9.4.1\bin\tricore-ar&quot; -r" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2390</Name>
+          <LibraryType>PC</LibraryType>
+          <VersionedBuildParameter minVersion="7.3.5.0" maxVersion="" comment="TTC2390PC" makefilePath="env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2390 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2390" compiler="" archiver="" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2390</Name>
+          <LibraryType>HW</LibraryType>
+          <VersionedBuildParameter minVersion="7.3.5.0" maxVersion="" comment="TTC2390HW" makefilePath="env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2390 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2390" compiler="" archiver="&quot;C:\HIGHTEC\toolchains\tricore\v4.9.4.1\bin\tricore-ar&quot; -r" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2740</Name>
+          <LibraryType>PC</LibraryType>
+          <VersionedBuildParameter minVersion="7.8.1.0" maxVersion="" comment="TTC2740PC" makefilePath="env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2740 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2740" compiler="" archiver="" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2740</Name>
+          <LibraryType>HW</LibraryType>
+          <VersionedBuildParameter minVersion="7.8.1.0" maxVersion="" comment="TTC2740HW" makefilePath="env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2740 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2740" compiler="" archiver="&quot;C:\HIGHTEC\toolchains\tricore\v4.9.4.1\bin\tricore-ar&quot; -r" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2785</Name>
+          <LibraryType>PC</LibraryType>
+          <VersionedBuildParameter minVersion="7.8.1.0" maxVersion="" comment="TTC2785PC" makefilePath="env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2785 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2785" compiler="" archiver="" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2785</Name>
+          <LibraryType>HW</LibraryType>
+          <VersionedBuildParameter minVersion="7.8.1.0" maxVersion="" comment="TTC2785HW" makefilePath="env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2785 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2785" compiler="" archiver="&quot;C:\HIGHTEC\toolchains\tricore\v4.9.4.1\bin\tricore-ar&quot; -r" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2038</Name>
+          <LibraryType>PC</LibraryType>
+          <VersionedBuildParameter minVersion="7.4.1.70" maxVersion="" comment="TTC2038PC" makefilePath="env\cenTtc2038\Pc\main_cen_ttc2038_pc.mk ECU_TYPE=TTC2038 -j8" buildLibAllParameter="both ttc  Ttc2038 Ttc2038" compiler="" archiver="" autocode="" libExtension="" objExtension="" familyFolder="" />
+          <VersionedBuildParameter minVersion="7.5.0.0" maxVersion="" comment="TTC2038PC" makefilePath="env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2038 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2038" compiler="" archiver="" autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2038</Name>
+          <LibraryType>HW</LibraryType>
+          <VersionedBuildParameter minVersion="7.4.1.70" maxVersion="" comment="TTC2038HW" makefilePath="env\cenTtc2038\Hw\main_cen_ttc2038_hw.mk ECU_TYPE=TTC2038 -j8" buildLibAllParameter="both ttc  Ttc2038 Ttc2038" compiler="" archiver="&quot;C:\HIGHTEC\toolchains\tricore\v4.9.4.1\bin\tricore-ar&quot; -r " autocode="" libExtension="" objExtension="" familyFolder="" />
+          <VersionedBuildParameter minVersion="7.5.0.0" maxVersion="" comment="TTC2038HW" makefilePath="env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2038 -j8" buildLibAllParameter="both ttc  Ttc2xxx Ttc2038" compiler="" archiver="&quot;C:\HIGHTEC\toolchains\tricore\v4.9.4.1\bin\tricore-ar&quot; -r " autocode="" libExtension="" objExtension="" familyFolder="" />
+        </SettingsFamily>
+      </Families>
+      <CodeCertifiedFamilies>
+        <SettingsFamily>
+          <Name>TTC2310</Name>
+          <LibraryType />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2380</Name>
+          <LibraryType />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2385</Name>
+          <LibraryType />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2390</Name>
+          <LibraryType />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2740</Name>
+          <LibraryType />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2785</Name>
+          <LibraryType />
+        </SettingsFamily>
+        <SettingsFamily>
+          <Name>TTC2038</Name>
+          <LibraryType />
+        </SettingsFamily>
+      </CodeCertifiedFamilies>
+      <TestCertifiedFamilies />
+      <AutoBranchMatchReleaseFromTrunk>false</AutoBranchMatchReleaseFromTrunk>
+      <CertifyCode>true</CertifyCode>
+      <BuildOnlyCore>false</BuildOnlyCore>
+      <No32_HCP_CEN>false</No32_HCP_CEN>
+      <CertifyTest>false</CertifyTest>
+      <CertifyTestRelease>false</CertifyTestRelease>
+      <PostRunCoreTests>false</PostRunCoreTests>
+      <PostRunServiceCommunicationTests>false</PostRunServiceCommunicationTests>
+      <PostRunBlockPackageBlockTests />
+      <AutoBranchMinimalProjectFromTrunk>false</AutoBranchMinimalProjectFromTrunk>
+      <TestsCreateProjectIfFailed>false</TestsCreateProjectIfFailed>
+      <Version>10-00-06-02</Version>
+      <Timestamp>06.10.2026 15:12:14</Timestamp>
+      <RealatedVersions>
+        <VersionEcuVerHcpBiosInfo>10.0.6.2</VersionEcuVerHcpBiosInfo>
+        <VersionBloItfVersionInfo>1.17.0.0</VersionBloItfVersionInfo>
+        <VersionSigItfVersionInfo>1.15.0.0</VersionSigItfVersionInfo>
+      </RealatedVersions>
+      <OutputCopiesCoreFolders />
+      <OutputCopiesFolders />
+      <OutputMinCopiesFolders />
+      <SourceBranch31MATCH>
+        <SvnInfo>
+          <SvnStatus>None</SvnStatus>
+          <CertifiedSVN>false</CertifiedSVN>
+          <CertifySVN>false</CertifySVN>
+          <TagThisSVN>false</TagThisSVN>
+          <UseHeadRevision>true</UseHeadRevision>
+          <Url>https://svn/svn/mscsvn/EmbCore_MATCH/branch/HY_XX_10-00-06-02</Url>
+          <Uuid>73aae0b8-5264-e543-9f52-7ff63b902676</Uuid>
+          <Revision>7282</Revision>
+          <LastChangedRevision>7279</LastChangedRevision>
+          <NodeType>Verzeichnis</NodeType>
+          <LastAuthor>huesget</LastAuthor>
+          <LastChangeDate />
+        </SvnInfo>
+        <TestFolderName />
+      </SourceBranch31MATCH>
+      <CheckMatch31svn>false</CheckMatch31svn>
+      <Match31SVNmd5 />
+      <SourceBranchMatchRelease>
+        <SvnInfo>
+          <SvnStatus>None</SvnStatus>
+          <CertifiedSVN>false</CertifiedSVN>
+          <CertifySVN>false</CertifySVN>
+          <TagThisSVN>false</TagThisSVN>
+          <UseHeadRevision>true</UseHeadRevision>
+          <Url />
+          <Uuid />
+          <Revision>0</Revision>
+          <LastChangedRevision>0</LastChangedRevision>
+          <NodeType />
+          <LastAuthor />
+          <LastChangeDate />
+        </SvnInfo>
+        <TestFolderName />
+      </SourceBranchMatchRelease>
+      <CheckMatchReleasesvn>false</CheckMatchReleasesvn>
+      <MatchReleaseSVNmd5 />
+      <SourceBranchMatchMinimal>
+        <SvnInfo>
+          <SvnStatus>None</SvnStatus>
+          <CertifiedSVN>false</CertifiedSVN>
+          <CertifySVN>false</CertifySVN>
+          <TagThisSVN>false</TagThisSVN>
+          <UseHeadRevision>true</UseHeadRevision>
+          <Url>https://svn/svn/mscsvn/EmbCore_HCP_CEN_MIN/branches/10-00-06-02</Url>
+          <Uuid>e58ebb4b-6e6c-c04a-bf48-db9b504ed224</Uuid>
+          <Revision>1762</Revision>
+          <LastChangedRevision>1758</LastChangedRevision>
+          <NodeType>Verzeichnis</NodeType>
+          <LastAuthor>huesget</LastAuthor>
+          <LastChangeDate />
+        </SvnInfo>
+        <TestFolderName />
+      </SourceBranchMatchMinimal>
+      <CheckMatchMinimal>false</CheckMatchMinimal>
+      <MatchMinimalSVNmd5 />
+      <SourceBranchTests />
+      <UseOwnTestgroups>false</UseOwnTestgroups>
+      <CheckIfNotAllTestsAssigned>true</CheckIfNotAllTestsAssigned>
+      <CheckIfNotAllGroupsHasTests>true</CheckIfNotAllGroupsHasTests>
+      <CheckIfTestsAssignedMultiple>true</CheckIfTestsAssignedMultiple>
+      <Testgroups />
+    </SettingsBuildMatch31>
+  </SerializedElement>
+</Element>

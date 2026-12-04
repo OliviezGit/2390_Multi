@@ -1,0 +1,93 @@
+ADD
+TOOLBAR
+(
+    SEPARATOR
+    TOOLITEM "Tricore In Target &Reset"
+    (
+        SYStem.Up
+        system.o.dualport on
+        ; Set the STM0_OCS register to suspend the timer on debug break
+        PER.Set.simple D:0xF00010E8 %Long 0x12000000
+        ; Set the STM1_OCS register to suspend the timer on debug break
+        PER.Set.simple D:0xF00011E8 %Long 0x12000000
+        ; Set the STM2_OCS register to suspend the timer on debug break
+        PER.Set.simple D:0xF00012E8 %Long 0x12000000
+    )
+[
+RRRRRRRRR
+RR     RRR
+RR       RR
+RR       RR
+RR       RR
+RR     RRR
+RRRRRRRR
+RR RR
+RR  RR
+RR   RR
+RR    RR
+RR     RR
+RR      RR
+RR       RR
+]
+)
+
+ADD
+TOOLBAR
+(
+    SEPARATOR
+    TOOLITEM "Tricore In Target &Reset and Run"
+    (
+        SYStem.Up
+        system.o.dualport on
+        ; Set the STM0_OCS register to suspend the timer on debug break
+        PER.Set.simple D:0xF00010E8 %Long 0x12000000
+        ; Set the STM1_OCS register to suspend the timer on debug break
+        PER.Set.simple D:0xF00011E8 %Long 0x12000000
+        ; Set the STM2_OCS register to suspend the timer on debug break
+        PER.Set.simple D:0xF00012E8 %Long 0x12000000
+        go
+    )
+[
+RRRRRRRRR
+RR     RRR
+RR       RR
+RR       RR
+RR       RR
+RR     RRR   RRR
+RRRRRRRR     R  R
+RR RR        RRR
+RR  RR       R R
+RR   RR      R  R
+RR    RR
+RR     RR
+RR      RR
+RR       RR
+]
+)
+
+ADD
+TOOLBAR
+(
+    SEPARATOR
+    TOOLITEM "Delete All Breakpoints"
+    (
+    	BREAK.DELETE /ALL
+    )
+[
+RRRR   RRRR
+R   R  R   R
+R   R  R   R
+RRRR   R   R
+R   R  R   R
+R   R  R   R
+RRRR   RRRR
+
+ RRR  R    R
+R   R R    R
+R   R R    R
+RRRRR R    R
+R   R R    R
+R   R R    R
+R   R RRRR RRRR
+]
+)

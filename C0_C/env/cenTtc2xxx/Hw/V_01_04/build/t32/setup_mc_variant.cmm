@@ -1,0 +1,267 @@
+
+; --------------------------------------------------------------------------------------------------
+
+LOCAL &parameters &variant &lock_ucbs &use_ui &load_os
+ENTRY %LINE &parameters
+
+&variant=STRing.SCANAndExtract("&parameters","variant=","Ttc2038")
+&lock_ucbs=STRing.SCANAndExtract("&parameters","lock_ucbs=","1")
+&use_ui=STRing.SCANAndExtract("&parameters","use_ui=","1")
+&load_os=STRing.SCANAndExtract("&parameters","load_os=","1")
+
+System.Reset
+
+; --------------------------------------------------------------------------------------------------
+
+LOCAL &cpu_variant &cmm_variant &script
+
+IF ("&variant"=="Ttc2038")||("&variant"=="Ttc2066")
+(
+    &cpu_variant="TC367DP"
+    &cmm_variant="tc36x"
+    GOTO next
+)
+IF ("&variant"=="Ttc2310")||("&variant"=="Ttc2380")||("&variant"=="Ttc2385")||("&variant"=="Vol144")
+(
+    &cpu_variant="TC377TP"
+    &cmm_variant="tc37x"
+    GOTO next
+)
+IF ("&variant"=="Ttc2390")
+(
+    &cpu_variant="TC397XX"
+    &cmm_variant="tc39x"
+    GOTO next
+)
+IF ("&variant"=="Ttc2740")||("&variant"=="Ttc2785")
+(
+    &cpu_variant="TC399XX"
+    &cmm_variant="tc39x"
+    GOTO next
+)
+
+Var.IF (&use_ui==0.)
+    PRINT "Error: Required CMM file &(script) not found."
+ELSE
+    DIALOG.OK "Error: Required CMM file &(script) not found."
+ENDDO
+
+next:
+
+&script="&(cmm_variant).cmm"
+IF OS.FIRSTFILE("~~~~/&(script)")==""
+(
+    Var.IF (&use_ui==0.)
+        PRINT "Error: Required CMM file &(script) not found."
+    ELSE
+        DIALOG.OK "Error: Required CMM file &(script) not found."
+    ENDDO
+)
+
+PRINT "cpu variant -- &(cpu_variant)"
+PRINT "cmm script  -- &(script)"
+DO "~~~~/&(script)" "PREPAREONLY=1" "CPU=&(cpu_variant)" "DUALPORT=1" "UCB_NOP=&(lock_ucbs)"
+
+Var.IF (&use_ui==1.)
+(
+    PRINT "reprogramming menu"
+    MENU.RESet
+    MENU.REPROGRAM "~~~~/toolbar_&(cmm_variant).men"
+    MENU.ReProgram "~~~~/pxros.men" ; load PXROS menu
+
+    LOCAL &program_path
+    &program_path=OS.FILE.REALPATH("~~~~/program.cmm")
+    PRINT "&program_path"
+
+    MENU.ReProgram
+    (&+
+        ADD
+        TOOLBAR
+        (
+            SEPARATOR
+            TOOLITEM "HSM Debug Disable"
+            (
+                DIALOG.YESNO "Do you want to set the HSM Debug Disable flag?"
+                LOCAL &progucb
+                ENTRY &progucb
+                IF &progucb
+                (
+                    PRINT "Setting HSM Debug Disable"
+                    PRIVATE &DMU_SP_PROCONHSM &newValue
+                    &DMU_SP_PROCONHSM=C:0xAF402600
+
+                    &newValue=(Data.Long(&DMU_SP_PROCONHSM)|0x00000001)
+                    DO ~~/demo/tricore/flash/tc3xx-hsm-config.cmm PROGRAM_REGISTER PROCONHSM=&newValue FORCE
+                )
+            )
+        [
+YRYRYRRRYRYYRY
+YRRRYRRYYRRRRY
+YRRRYYRRYRYYRY
+YRYRYRRRYRYYRY
+YYYYYYYYYYYYYY
+YRRYYRRRYRRRY
+YRYRYRYRYRYYY
+YRYRYRRRYRYRY
+YRRYYRYRYRRRY
+YYYYYYYYYYYYY
+YRRYYRRRYRRRY
+YRYRYYRYYRRYY
+YRYRYYRYYYRRY
+YRRYYRRRYRRRY
+YYYYYYYYYYYYY
+        ]
+        )
+
+        ADD
+        TOOLBAR
+        (
+            SEPARATOR
+            TOOLITEM "HSM Debug Enable"
+            (
+                DIALOG.YESNO "Do you want to clear HSM Debug Disable flag?"
+                LOCAL &progucb
+                ENTRY &progucb
+                IF &progucb
+                (
+                    PRINT "Clearing HSM Debug Disable bit"
+
+                    PRIVATE &DMU_SP_PROCONHSM &newValue
+                    &DMU_SP_PROCONHSM=C:0xAF402600
+
+                    &newValue=(Data.Long(&DMU_SP_PROCONHSM)&0xFFFFFFFE)
+                    DO ~~/demo/tricore/flash/tc3xx-hsm-config.cmm PROGRAM_REGISTER PROCONHSM=&newValue FORCE
+                )
+            )
+        [
+YRYRYRRRYRYYRY
+YRRRYRRYYRRRRY
+YRRRYYRRYRYYRY
+YRYRYRRRYRYYRY
+YYYYYYYYYYYYYY
+YRRYYRRRYRRRY
+YRYRYRYRYRYYY
+YRYRYRRRYRYRY
+YRRYYRYRYRRRY
+YYYYYYYYYYYYY
+YRRRYRYYRYYYY
+YRYYYRRYRYYYY
+YRRRYRRYRYYYY
+YRYYYRYRRYYYY
+YRRRYRYYRYYYY
+YYYYYYYYYYYYY
+        ]
+        )
+
+
+        ADD
+        TOOLBAR
+        (
+            SEPARATOR
+            TOOLITEM "Flash"
+            (
+                SYStem.Down
+                SYStem.Up
+
+                DO "&program_path"
+
+                ; Reset and Run
+                SYStem.Up
+
+                ; Set the STM0_OCS register to suspend the timer on debug break
+                PER.Set.simple D:0xF00010E8 %Long 0x12000000
+                ; Set the STM1_OCS register to suspend the timer on debug break
+                PER.Set.simple D:0xF00011E8 %Long 0x12000000
+                IF ("&variant"!="Ttc2038")
+                (
+                    ; Set the STM2_OCS register to suspend the timer on debug break
+                    PER.Set.simple D:0xF00012E8 %Long 0x12000000
+                )
+                IF (("&variant"=="Ttc2390")||("&variant"=="Ttc2740")||("&variant"=="Ttc2785"))
+                (
+                    ; Set the STM3_OCS register to suspend the timer on debug break
+                    PER.Set.simple D:0xF00013E8 %Long 0x12000000
+                    ; Set the STM4_OCS register to suspend the timer on debug break
+                    PER.Set.simple D:0xF00014E8 %Long 0x12000000
+                    ; Set the STM5_OCS register to suspend the timer on debug break
+                    PER.Set.simple D:0xF00015E8 %Long 0x12000000
+                )
+                go
+            )
+        [
+ YYYYYYYYYYYYYYYYB
+   YYYYYYYYYYYYYB
+   YRRRRRYYYYYB
+  YYRRRRRYYYB
+ YYYRRYYYYB
+  YYRRYYYYYB
+   YRRRRYYYYB
+    RRRRYYYYYB
+   YRRYYYYYYB
+  YYRRYYYYYB
+  YYRRYYYYB
+  YYYYYYYB
+ YYYYYYB
+ YYYYYB
+YYYYB
+        ]
+        )
+    )
+)
+
+Var.IF (&load_os==1.)
+(
+    PRINT "initializing PXROS support"
+    TASK.CONFIG "~~~~/pxros.t32" ; load PXROS awareness
+    HELP.FILTER.Add rtospxros    ; add PXROS awareness manual to filtered help
+)
+
+Var.IF (&use_ui==1.)
+(
+    TOOLBAR   ON
+    STATUSBAR ON
+    FramePOS -1.1429 0.33333 234. 64.
+    WinPAGE.RESet
+
+    WinPAGE.Create P000
+    WinCLEAR
+
+    WinPOS 106.57 10.083 88. 36. 0. 0. W002 ICONIC
+    CD.PEDIT "~~~~/&(script)"
+
+    WinPOS 0.0 44.167 93. 9. 23. 1. W006
+    WinTABS 13. 0. 0. 0. 0. 0. 0. 0. 0. 42.
+    Break.List
+
+    WinPOS 0.0 0.0 93. 21. 5. 0. W007
+    Frame /Locals /Caller
+
+    WinPOS 0.0 28.083 93. 11. 0. 1. W003
+    WinTABS 20. 250.
+    core.list
+
+    WinPOS 98.429 28.167 51. 17. 0. 0. W004
+    system
+
+    WinPOS 98.0 0.0 56. 23. 0. 0. W005
+    register /CORE 0 /SpotLight
+
+    Var.IF (&load_os==1.)
+    (
+        WinPOS 159.43 0.0 60. 23. 0. 1. W008
+        WinTABS 10. 13. 5. 5. 11. 11.
+        TASK.ListObj.all
+
+        WinPOS 159.57 28.0 60. 27. 0. 1. W009
+        WinTABS 10. 13. 6. 6. 5. 9. 9. 10.
+        TASK.ListTask
+    )
+
+    WinPOS 13.0 9.9167 88. 36. 13. 1. W000
+    WinTABS 10. 25. 25.
+    List
+
+    WinPAGE.select P000
+)
+
+ENDDO

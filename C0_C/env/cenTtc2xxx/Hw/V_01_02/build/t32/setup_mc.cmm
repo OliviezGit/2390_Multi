@@ -1,0 +1,47 @@
+
+; dialog for setup_mc_variant.cmm
+
+LOCAL &variant &lock_ucbs &load_os
+ENTRY %LINE &parameters
+
+&variant="Ttc2038"
+&lock_ucbs=1.
+&load_os=STRing.SCANAndExtract("&parameters","load_os=","1")
+
+DIALOG
+(
+  HEADER "Select:"
+  POS 1. 0. 30.
+  LINE "UCB handling:"
+  lock_ucbs: CHECKBOX "lock_ucbs"
+  (
+    IF DIALOG.BOOLEAN(lock_ucbs)
+	  &lock_ucbs=1.
+	  ELSE
+	  &lock_ucbs=0.
+  )
+  LINE "Variant selection:"
+  variant.1: CHOOSEBOX "Ttc2038" "&variant=""Ttc2038"""
+  variant.2: CHOOSEBOX "Ttc2066" "&variant=""Ttc2066"""
+  variant.3: CHOOSEBOX "Ttc2310" "&variant=""Ttc2310"""
+  variant.4: CHOOSEBOX "Ttc2380" "&variant=""Ttc2380"""
+  variant.5: CHOOSEBOX "Ttc2385" "&variant=""Ttc2385"""
+  variant.6: CHOOSEBOX "Ttc2390" "&variant=""Ttc2390"""
+  variant.7: CHOOSEBOX "Ttc2740" "&variant=""Ttc2740"""
+  variant.8: CHOOSEBOX "Ttc2785" "&variant=""Ttc2785"""
+  variant.9: CHOOSEBOX "Vol144" "&variant=""Vol144"""
+  LINE ""
+  DEFBUTTON "OK" "CONTinue"
+  CLOSE "GOTO closeChoice"
+)
+DIALOG.Set lock_ucbs
+DIALOG.Set variant.1
+STOP
+DIALOG.END
+
+DO "~~~~/setup_mc_variant.cmm" "variant=&(variant)" "lock_ucbs=&(lock_ucbs)" "load_os=&(load_os)"
+ENDDO
+
+closeChoice:
+DIALOG.END
+ENDDO

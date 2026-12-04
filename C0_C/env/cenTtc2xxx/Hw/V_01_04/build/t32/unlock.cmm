@@ -1,0 +1,70 @@
+
+LOCAL &directoryname &elffile &nanfile &ppd
+
+; first attempt to fetch the elffile from _bld/out
+&ppd=OS.PresentPracticeDirectory()
+&directoryname="&(ppd)\..\..\_bld\out\"
+
+GOSUB find_unlocker_in_directory &directoryname
+ENTRY &elffile
+
+IF "&elffile"=="NaN" ; multiple files have been found but the user has clicked Cancel on select
+(
+    ENDDO
+)
+
+IF !OS.FILE("&(elffile)")
+(
+    IF !OS.DIR("&(directoryname)")
+    (
+        &directoryname="&(ppd)/../../"
+    )
+    WinPOS ,,,,,,,, "No .elf files found in default directory. Please pick unlocker."
+    DIALOG.File.open "&(directoryname)*.elf"
+
+    ENTRY %LINE &elffile
+    IF "&elffile"=="" ;if the user has clicked Cancel
+    (
+        ENDDO
+    )
+)
+
+&directoryname=STRing.Replace("&(elffile)", OS.FILE.NAME("&(elffile)"), "", 0)
+
+; symbol-filename without extension
+&nanfile=STRing.Replace(OS.FILE.NAME("&(elffile)"), ".elf", "", 0)
+
+SYStem.Down
+SYStem.Up
+
+; load selected unlocker elf file
+Data.LOAD.auto &elffile
+
+; execute unlocker
+Go
+
+ENDDO
+
+; fetch the symbol-file from the selected directory
+find_unlocker_in_directory:
+    PRIVATE &elffile
+    ENTRY &directoryname
+    &elffile=OS.FIRSTFILE("&(directoryname)Unlocker*.elf")
+
+    ; check if the set of files is unique
+    IF OS.NEXTFILE()!=""
+    (
+        WinPOS ,,,,,,,, "Multiple .elf files found. Please pick unlocker file."
+        DIALOG.File.open "&(directoryname)*.elf"
+
+        ENTRY %LINE &elffile ;%LINE is recommended since the return value may contain spaces
+        IF "&elffile"=="" ;if the user has clicked Cancel
+        (
+            &elffile="NaN"
+        )
+    )
+    ELSE
+    (
+        &elffile="&(directoryname)&(elffile)"
+    )
+    RETURN &elffile

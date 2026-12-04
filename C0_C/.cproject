@@ -1,0 +1,1366 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?fileVersion 4.0.0?>
+<cproject storage_type_id="org.eclipse.cdt.core.XmlProjectDescriptionStorage">
+  <storageModule moduleId="org.eclipse.cdt.core.settings">
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2310_PC">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062" name="CEN_2xxx_TTC2310_PC" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.1798516401" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.1798516401.1580517444" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2310" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.729548634" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.1365649396" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.45265872" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.330509726" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.859687180" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.879320094" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.633740824" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1449956877" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1593788662" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1601545517" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1409022447" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1563087258" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2310_HW">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935" name="CEN_2xxx_TTC2310_HW" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.651065654" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.651065654.413434941" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2310" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make.exe" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.658779426" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.1933828193" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.741149051" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.2048942922" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.2139880468" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.168994141" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.179303076" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.262900806" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.821567862" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1223732848" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.613496684" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1347269070" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1343766304">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1343766304" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2038_HW">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1343766304" name="CEN_2xxx_TTC2038_HW" optionalBuildProperties="org.eclipse.cdt.docker.launcher.containerbuild.property.dockerdpath=,org.eclipse.cdt.docker.launcher.containerbuild.property.selectedvolumes=,org.eclipse.cdt.docker.launcher.containerbuild.property.volumes=" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1343766304." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.801775050" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.801775050.1263995080" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2038" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make.exe" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.286624993" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.132691557" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.1279723567" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.31354891" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.385453508" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.202342613" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.725111336" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1933699380" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.2028990804" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1154856298" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1906050281" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.272703418" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="src/core/system|system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.2054736770">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.2054736770" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2038_PC">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.2054736770" name="CEN_2xxx_TTC2038_PC" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.2054736770." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.423508499" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.423508499.1405501668" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2038" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.537639027" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.351428118" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.768663121" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1054041974" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.272178365" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1283347905" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.117264201" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1945491941" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1723078112" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1205293760" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.87884683" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.320914837" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2390_HW">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616" name="CEN_2xxx_TTC2390_HW" optionalBuildProperties="org.eclipse.cdt.docker.launcher.containerbuild.property.dockerdpath=,org.eclipse.cdt.docker.launcher.containerbuild.property.selectedvolumes=,org.eclipse.cdt.docker.launcher.containerbuild.property.volumes=" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.8400420" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.8400420.2117260350" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2390" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make.exe" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.1643879003" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.1227010257" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.149512814" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.629920245" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1989353090" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.1273243664" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                  <listOptionValue builtIn="false" value="_MAKE_CORE_COUNT_=6" />
+                </option>
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.226831830" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1789114871" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.incpaths.701785921" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath">
+                  <listOptionValue builtIn="false" value="&quot;C:\Match\Tools\MinGW\include&quot;" />
+                </option>
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.1295944619" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                  <listOptionValue builtIn="false" value="_MAKE_CORE_COUNT_=6" />
+                </option>
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.2018856897" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1750001939" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1716753150" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath">
+                  <listOptionValue builtIn="false" value="&quot;C:\Match\Tools\MinGW\include&quot;" />
+                </option>
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.483779602" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                  <listOptionValue builtIn="false" value="_MAKE_CORE_COUNT_=6" />
+                </option>
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.342339784" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2390_PC">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631" name="CEN_2xxx_TTC2390_PC" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.2088711659" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.2088711659.438088708" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2390" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.387946873" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.1923251038" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.1751657969" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.488496057" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.467895272" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1878022355" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.116336654" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.618506983" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.319238709" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.2067543662" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.270852469" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.363521975" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.982441113">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.982441113" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2385_HW">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.982441113" name="CEN_2xxx_TTC2385_HW" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.982441113." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.108235487" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.108235487.360888000" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2385" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make.exe" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.1839158826" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.50348235" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.1262240824" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1486209952" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.2013255381" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.354416537" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.350351337" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1511345962" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1440073779" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1084090984" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.99867057" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.249714965" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.982441113.170807154">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.982441113.170807154" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2380_HW">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.982441113.170807154" name="CEN_2xxx_TTC2380_HW" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.982441113.170807154." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.1626886509" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.1626886509.1918141478" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2380" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make.exe" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.1136115079" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.1239587650" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.1201440493" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1293708418" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.2137134538" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.2117690862" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.121640679" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1754004758" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.453466775" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.725256670" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.582463292" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.2129949968" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1562823723">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1562823723" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2380_PC">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1562823723" name="CEN_2xxx_TTC2380_PC" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1562823723." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.1580918477" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.1580918477.221657182" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2380" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.705826362" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.1537989594" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.359254838" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1321191599" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.677770250" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1600250244" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1709749414" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.866057159" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1794593110" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.261135790" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.2145768672" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.75936717" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1687338903">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1687338903" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2385_PC">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1687338903" name="CEN_2xxx_TTC2385_PC" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1687338903." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.287280963" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.287280963.1532770476" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2385" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.915572312" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.1226081379" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.281012967" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1559367796" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1228454842" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.83785185" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1657792958" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.561506454" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.2114117374" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.2072254571" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.892357372" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.547410411" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616.497239048">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616.497239048" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2740_HW">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616.497239048" name="CEN_2xxx_TTC2740_HW" optionalBuildProperties="org.eclipse.cdt.docker.launcher.containerbuild.property.dockerdpath=,org.eclipse.cdt.docker.launcher.containerbuild.property.selectedvolumes=,org.eclipse.cdt.docker.launcher.containerbuild.property.volumes=" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616.497239048." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.1447548992" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.1447548992.756320934" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2740" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make.exe" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.1579975368" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.965373225" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.1038478152" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.851651200" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1968174239" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.233723039" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                  <listOptionValue builtIn="false" value="_MAKE_CORE_COUNT_=6" />
+                </option>
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.240700484" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1124593985" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.incpaths.939946203" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath">
+                  <listOptionValue builtIn="false" value="&quot;C:\Match\Tools\MinGW\include&quot;" />
+                </option>
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.1116916756" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                  <listOptionValue builtIn="false" value="_MAKE_CORE_COUNT_=6" />
+                </option>
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1241240179" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1484786745" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1500752256" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath">
+                  <listOptionValue builtIn="false" value="&quot;C:\Match\Tools\MinGW\include&quot;" />
+                </option>
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.1890546393" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                  <listOptionValue builtIn="false" value="_MAKE_CORE_COUNT_=6" />
+                </option>
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.534738493" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631.1115700791">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631.1115700791" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2740_PC">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631.1115700791" name="CEN_2xxx_TTC2740_PC" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631.1115700791." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.669037105" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.669037105.882652451" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2740" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.810675511" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.30613977" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.1166071725" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1310728532" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1346973098" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1050264726" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.312161596" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.419871189" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.2006065190" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1373364005" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1639543283" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.582413442" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616.497239048.1346027029">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616.497239048.1346027029" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2785_HW">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616.497239048.1346027029" name="CEN_2xxx_TTC2785_HW" optionalBuildProperties="org.eclipse.cdt.docker.launcher.containerbuild.property.dockerdpath=,org.eclipse.cdt.docker.launcher.containerbuild.property.selectedvolumes=,org.eclipse.cdt.docker.launcher.containerbuild.property.volumes=" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616.497239048.1346027029." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.1014755275" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.1014755275.2145159668" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Hw\main_cen_ttc2xxx_hw.mk ECU_TYPE=TTC2785" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make.exe" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.1806845691" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.416237052" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.1120404802" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.316779319" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1937047849" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.851198742" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                  <listOptionValue builtIn="false" value="_MAKE_CORE_COUNT_=6" />
+                </option>
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1993440291" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.2128404330" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.incpaths.362361589" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath">
+                  <listOptionValue builtIn="false" value="&quot;C:\Match\Tools\MinGW\include&quot;" />
+                </option>
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.2106831276" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                  <listOptionValue builtIn="false" value="_MAKE_CORE_COUNT_=6" />
+                </option>
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1534480353" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1892034665" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1067334142" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath">
+                  <listOptionValue builtIn="false" value="&quot;C:\Match\Tools\MinGW\include&quot;" />
+                </option>
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.624278555" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                  <listOptionValue builtIn="false" value="_MAKE_CORE_COUNT_=6" />
+                </option>
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1643904342" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+    <cconfiguration id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631.1115700791.1538610858">
+      <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631.1115700791.1538610858" moduleId="org.eclipse.cdt.core.settings" name="CEN_2xxx_TTC2785_PC">
+        <externalSettings>
+          <externalSetting />
+        </externalSettings>
+        <extensions>
+          <extension id="org.eclipse.cdt.core.PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.Cygwin_PE64" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GNU_ELF" point="org.eclipse.cdt.core.BinaryParser" />
+          <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTexasInstrumentErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacIARErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacLintErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="com.hydac.errorparser.HydacTaskingErrorParser" point="org.eclipse.cdt.core.ErrorParser" />
+          <extension id="org.eclipse.cdt.ui.HYDAC Prefix Error Parser" point="org.eclipse.cdt.core.ErrorParser" />
+        </extensions>
+      </storageModule>
+      <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <configuration artifactName="${ProjName}" buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.hydac.errorparser.HydacIARErrorParser;com.hydac.errorparser.HydacLintErrorParser;com.hydac.errorparser.HydacTaskingErrorParser;com.hydac.errorparser.HydacTexasInstrumentErrorParser;org.eclipse.cdt.ui.HYDAC Prefix Error Parser" id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631.1115700791.1538610858" name="CEN_2xxx_TTC2785_PC" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+          <folderInfo id="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631.1115700791.1538610858." name="/" resourcePath="">
+            <toolChain errorParsers="" id="org.eclipse.cdt.build.core.prefbase.toolchain.615427449" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+              <targetPlatform binaryParser="org.eclipse.cdt.core.PE64;org.eclipse.cdt.core.Cygwin_PE64;org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.615427449.1695821279" name="" />
+              <builder arguments="-f env\cenTtc2xxx\Pc\main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2785" autoBuildTarget="all" cleanBuildTarget="clean" command="env\_com\make" enableAutoBuild="false" enableCleanBuild="true" enabledIncrementalBuild="true" errorParsers="org.eclipse.cdt.core.GmakeErrorParser" id="org.eclipse.cdt.build.core.settings.default.builder.690207388" incrementalBuildTarget="all" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                <outputEntries>
+                  <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="" />
+                </outputEntries>
+              </builder>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.libs.1296248764" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs">
+                <option id="org.eclipse.cdt.build.core.settings.holder.libpaths.1046736113" name="Library Paths" superClass="org.eclipse.cdt.build.core.settings.holder.libpaths" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.123557050" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1838353810" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.1607662667" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1811644650" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1699127782" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.74587959" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+              <tool errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.GCCErrorParser" id="org.eclipse.cdt.build.core.settings.holder.1193407288" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1202719691" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" useByScannerDiscovery="false" valueType="includePath" />
+                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.44892270" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType" />
+              </tool>
+            </toolChain>
+          </folderInfo>
+          <sourceEntries>
+            <entry excluding="system" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="" />
+          </sourceEntries>
+        </configuration>
+      </storageModule>
+      <storageModule moduleId="org.eclipse.cdt.core.externalSettings" />
+      <storageModule moduleId="org.eclipse.cdt.core.language.mapping" />
+      <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+      <storageModule moduleId="ilg.gnuarmeclipse.managedbuild.packs" />
+    </cconfiguration>
+  </storageModule>
+  <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+    <project id="31_MATCH.null.313720504" name="31_MATCH" />
+  </storageModule>
+  <storageModule moduleId="refreshScope" versionNumber="2">
+    <configuration configurationName="CEN_5x_TTC50_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_5xx_TTC590_HW" />
+    <configuration configurationName="CDS_05x_TTC90_PC_2012a">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_3x_TTC30XH_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_2x_TTC200_PC" />
+    <configuration configurationName="CEN_03x_TTC32_S_PC" />
+    <configuration configurationName="CEN_5x_TTC60_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_03x_TTC32SH_PC" />
+    <configuration configurationName="CEN_03x_TTC32_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_5xx_TTC580_PC" />
+    <configuration configurationName="CEN _05x_TTC94_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="ALL_LINT">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CDS_5x_TTC90_HW_2012a">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_07x_TTC77_PC" />
+    <configuration configurationName="CEN_5xx_TTC510_HW" />
+    <configuration configurationName="CEN_03x_TTC30XSH_H_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_03x_TTC30XH_HW" />
+    <configuration configurationName="CEN_3x_TTC30XH_PC" />
+    <configuration configurationName="CEN_2xxx_TTC2385_PC" />
+    <configuration configurationName="CEN_5xx_TTC540_PC" />
+    <configuration configurationName="CEN_5x_TTC90_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_5xx_TTC5XX_HW" />
+    <configuration configurationName="CEN_5XX_TTC590_PC" />
+    <configuration configurationName="CEN_5xx_TTC5XX_PC" />
+    <configuration configurationName="CDS_05x_TTC90_HW_2012a" />
+    <configuration configurationName="CEN_5x_TTC90_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_03x_TTC32H_PC" />
+    <configuration configurationName="CEN_03x_TTC30H_HW" />
+    <configuration configurationName="CEN_03x_TTC32_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_07x_TTC71_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_03x_TTC30XH_PC" />
+    <configuration configurationName="CEN_2xxx_TTC2038_HW" />
+    <configuration configurationName="CEN_MEB_P1_HY_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_03x_TTC32SH_HW" />
+    <configuration configurationName="CEN_03x_TTC30SH_H_HW" />
+    <configuration configurationName="CEN_2xxx_TTC2310_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_2xxx_TTC2038_PC" />
+    <configuration configurationName="CEN_03x_TTC30SH_H_PC" />
+    <configuration configurationName="CEN_05x_TTC60_PC" />
+    <configuration configurationName="CEN_2xxx_TTC2385_HW" />
+    <configuration configurationName="CEN_5xx_TTC540_HW" />
+    <configuration configurationName="CEN_03x_TTC30SH_PC" />
+    <configuration configurationName="CEN_2xxx_TTC2380_PC" />
+    <configuration configurationName="CEN_05x_TTC90_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_5XX_TTC590_HW" />
+    <configuration configurationName="CEN_OBE_P2_HY_PC" />
+    <configuration configurationName="CEN_5xx_TTC508_PC" />
+    <configuration configurationName="CEN_MEB_P1_HY_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_05x_TTC50_PC" />
+    <configuration configurationName="CEN_03x_TTC32H_HW" />
+    <configuration configurationName="CEN_03x_TTC30H_PC" />
+    <configuration configurationName="CEN_05x_TTC94_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_7x_TTC77_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CDS_5xx_TTC580_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_ICU_HY_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_2xxx_TTC2390_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE_TTC2XXX_csample" />
+    </configuration>
+    <configuration configurationName="CEN_03x_TTC32S_PC" />
+    <configuration configurationName="CEN_07x_TTC71_PC" />
+    <configuration configurationName="CEN_05x_TTC60_HW" />
+    <configuration configurationName="CEN_5xx_TTC590_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_2xxx_TTC2310_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CDS_5xx_TTC580_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_2xx_TTC200_PC" />
+    <configuration configurationName="CEN_5x_TTC50_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_5xx_TTC508_HW" />
+    <configuration configurationName="CEN_07x_TTC77_HW" />
+    <configuration configurationName="CEN_03x_TTC30SH_HW" />
+    <configuration configurationName="CEN_03x_TTC30XSH__H_HW" />
+    <configuration configurationName="CEN_2xxx_TTC2380_HW" />
+    <configuration configurationName="CEN_05x_TTC90_PC" />
+    <configuration configurationName="CEN_05x_TTC50_HW" />
+    <configuration configurationName="CEN_OBE_P2_HY_HW" />
+    <configuration configurationName="CEN_05x_TTC94_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+    <configuration configurationName="CEN_OBE_HY_HW" />
+    <configuration configurationName="CEN_OBE_HY_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_5x_TTC60_PC" />
+    <configuration configurationName="CEN_ICU_HY_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_5xx_TTC580_HW" />
+    <configuration configurationName="CEN_0x3x_TTC32H_PC" />
+    <configuration configurationName="CEN_2xxx_TTC2390_PC" />
+    <configuration configurationName="CEN_03x_TTC32S_HW">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH_CORE" />
+    </configuration>
+    <configuration configurationName="CEN_5xx_TTC510_PC" />
+    <configuration configurationName="CEN_7x_TTC77_PC">
+      <resource resourceType="PROJECT" workspacePath="/31_MATCH" />
+    </configuration>
+  </storageModule>
+  <storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders" />
+  <storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings" />
+  <storageModule moduleId="org.eclipse.cdt.make.core.buildtargets">
+    <buildTargets>
+      <target name="TTC77_PC" path="" targetID="org.eclipse.cdt.build.MakeTargetBuilder">
+        <buildCommand>env/_com/make.exe</buildCommand>
+        <buildArguments>-f env\cenTtc7xHw\cen_ttc77_hw.mk  ECU_TYPE=TTC77</buildArguments>
+        <buildTarget>TTC77_PC</buildTarget>
+        <stopOnError>true</stopOnError>
+        <useDefaultCommand>false</useDefaultCommand>
+        <runAllBuilders>true</runAllBuilders>
+      </target>
+    </buildTargets>
+  </storageModule>
+  <storageModule moduleId="scannerConfiguration">
+    <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    <profile id="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile">
+      <buildOutputProvider>
+        <openAction enabled="true" filePath="" />
+        <parser enabled="true" />
+      </buildOutputProvider>
+      <scannerInfoProvider id="specsFile">
+        <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+        <parser enabled="true" />
+      </scannerInfoProvider>
+    </profile>
+    <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfile">
+      <buildOutputProvider>
+        <openAction enabled="true" filePath="" />
+        <parser enabled="true" />
+      </buildOutputProvider>
+      <scannerInfoProvider id="specsFile">
+        <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+        <parser enabled="true" />
+      </scannerInfoProvider>
+    </profile>
+    <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileCPP">
+      <buildOutputProvider>
+        <openAction enabled="true" filePath="" />
+        <parser enabled="true" />
+      </buildOutputProvider>
+      <scannerInfoProvider id="specsFile">
+        <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.cpp" command="g++" useDefault="true" />
+        <parser enabled="true" />
+      </scannerInfoProvider>
+    </profile>
+    <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileC">
+      <buildOutputProvider>
+        <openAction enabled="true" filePath="" />
+        <parser enabled="true" />
+      </buildOutputProvider>
+      <scannerInfoProvider id="specsFile">
+        <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.c" command="gcc" useDefault="true" />
+        <parser enabled="true" />
+      </scannerInfoProvider>
+    </profile>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.238893632">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.679198159">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1562823723">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1105245675.897804982">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.2032417755">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1343766304">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1687338903">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1386956148">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.256716534">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.982441113">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1046384149">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1105245675.849130258.1148826544.1319333203">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+      <profile id="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfile">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileCPP">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.cpp" command="g++" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileC">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.c" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.728462273">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+      <profile id="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfile">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileCPP">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.cpp" command="g++" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileC">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.c" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1105245675.2041606170">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.607288062">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1386956148.992499512">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1267449631">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.2054736770">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+      <profile id="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfile">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileCPP">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.cpp" command="g++" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileC">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.c" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.2113324850.851335113">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1105245675.849130258.1148826544">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+      <profile id="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfile">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileCPP">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.cpp" command="g++" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileC">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.c" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.1878202616">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1960828189">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+      <profile id="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfile">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileCPP">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.cpp" command="g++" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileC">
+        <buildOutputProvider>
+          <openAction enabled="true" filePath="" />
+          <parser enabled="true" />
+        </buildOutputProvider>
+        <scannerInfoProvider id="specsFile">
+          <runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.c" command="gcc" useDefault="true" />
+          <parser enabled="true" />
+        </scannerInfoProvider>
+      </profile>
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1105245675">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1105245675.897804982.956558228">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1105245675.897804982.2109325609">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.1075812159.671079820.1744144611.607288062.1287384935.982441113.170807154">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1105245675.849130258.1148826544.1319333203.1490507878">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.546030997.728462273.1156487043">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+    <scannerConfigBuildInfo instanceId="0.1377353232.1105245675.849130258.1148826544.777728078">
+      <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="" />
+    </scannerConfigBuildInfo>
+  </storageModule>
+</cproject>
