@@ -1,4 +1,0 @@
-PASS ecc_degraded_FDS0 DIAG-B4b offline review
-PASS ecc_degraded_FDS1 DIAG-B4b offline review
-PASS DIAG-B8 offline review
-Rapport revue : C:\Match\Projects\BMS_MultiC\Test_Auto\Dataset\Generated\Results\HW-20261204-112039-514173.ecc-review-20261204-112603-700237.json
