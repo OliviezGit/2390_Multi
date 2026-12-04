@@ -84,7 +84,7 @@ if ($Plan) {
     exit 0
 }
 # Ne pas laisser HyTerminat interrompre une session deja ouverte.
-if (Get-Process -Name TTC2038 -ErrorAction SilentlyContinue) { throw 'Arreter la simulation/debug TTC2038 avant Build/Clean.' }
+if (Get-Process -Name TTC2390 -ErrorAction SilentlyContinue) { throw 'Arreter la simulation/debug TTC2390 avant Build/Clean.' }
 Push-Location -LiteralPath $firmwareRoot
 try {
     # Compatibilite CLI : les taches VS Code appellent maintenant Make directement.

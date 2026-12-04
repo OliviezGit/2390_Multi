@@ -1,4 +1,4 @@
-# Developpement MATCH TTC2038 sous VS Code
+# Developpement MATCH TTC2390 sous VS Code
 
 Ouvrir le dossier `BMS_MultiC` dans VS Code. Le firmware est dans `C0_C`; les
 fichiers IDE et les commandes sont sous `.vscode` a la racine.
@@ -97,7 +97,7 @@ sorties de compilation restent definies par les fichiers du firmware.
 ## Choix du profil et compilation
 
 Les taches Build et Clean appellent directement `C0_C/env/_com/make.exe`,
-avec les Makefiles fournisseur TTC2xxx et `ECU_TYPE=TTC2038`, depuis `C0_C`.
+avec les Makefiles fournisseur TTC2xxx et `ECU_TYPE=TTC2390`, depuis `C0_C`.
 Ce parcours suit le PDF HYDAC `vscode_match.pdf`, pages 1, 2 et 6. Le dossier
 ouvert reste la racine BMS_MultiC; `options.cwd` adapte le dossier de travail des taches.
 
@@ -107,7 +107,7 @@ ouvert reste la racine BMS_MultiC; `options.cwd` adapte le dossier de travail de
 - `TTC: Run Simulation` : execution PC sans debogage ni compilation prealable.
 - `TTC: Run CUnit` : depuis le bouton **CUnit** ou **Tasks: Run Task**, enchaine Clean PC, build avec
   `BMS_CUNIT_TESTS`, lancement du simulateur et verification XML des trois phases. Les rapports sont ecrits
-  dans `C0_C/_debug/cen_pc/TTC2038/`. Pour revenir a la simulation standard,
+  dans `C0_C/_debug/cen_pc/TTC2390/`. Pour revenir a la simulation standard,
   utiliser **TTC: Clean PC**, puis **TTC: Build PC Debug** avant de la lancer.
 - `TTC: Verify PC` : execute CUnit avec instrumentation Gcov et genere les
   rapports Gcovr de LIN. Pour PC-lint, lancer **Analyse** ou **TTC: Lint**.
@@ -146,7 +146,7 @@ et des informations de debug :
 
 Les taches Build et Match.ps1 transmettent les valeurs indiquees. En PC, le
 Makefile MATCH fournit `-O0` et `-g` dans les deux profils. En HW, le Makefile
-traduit `COMP_OPT_LEVEL=O0` en `-Og` pour ce TTC2038.
+traduit `COMP_OPT_LEVEL=O0` en `-Og` pour ce TTC2390.
 
 Pour passer en Release, arreter la simulation/debug, cliquer sur le selecteur
 **Match_ttc_2xxxx: PC/HW / Debug** dans la barre d'etat (ou **Ctrl+Alt+B puis M**),
@@ -157,7 +157,7 @@ boutons de l'extension. La cible PC/HW reste celle selectionnee.
 Exemple PC depuis C0_C :
 
 ```powershell
-.\env\_com\make.exe -f env/cenTtc2xxx/Pc/main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2038 -j4 all
+.\env\_com\make.exe -f env/cenTtc2xxx/Pc/main_cen_ttc2xxx_pc.mk ECU_TYPE=TTC2390 -j4 all
 ```
 
 Match.ps1 -Action Build/Clean reste compatible en ligne de commande et appelle

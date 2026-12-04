@@ -1,0 +1,12 @@
+{
+  "classification": "COMPILE_ONLY_DO_NOT_PROGRAM",
+  "builds": {
+    "debug": {
+      "structural_no_overlap": true,
+      "msw_sha256": "264f4d93dbaee3a6e4c73220f0cda193a58dbf2691c1d836766e4c178e9f2e3c"
+    }
+  },
+  "acquisition": "DIRECT_PFLASH_UNQUALIFIED",
+  "revision": 1,
+  "dst_sha256": "d1b1f3a57ebe9295b838af6c0913bf4818bec4ebadc97fe55796df314f1c7659"
+}

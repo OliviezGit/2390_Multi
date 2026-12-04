@@ -88,7 +88,7 @@
       "args": [
         "-f",
         "env/cenTtc2xxx/Pc/main_cen_ttc2xxx_pc.mk",
-        "ECU_TYPE=TTC2038",
+        "ECU_TYPE=TTC2390",
         "RELEASE=NO",
         "-j4",
         "all"
@@ -115,7 +115,7 @@
       "args": [
         "-f",
         "env/cenTtc2xxx/Pc/main_cen_ttc2xxx_pc.mk",
-        "ECU_TYPE=TTC2038",
+        "ECU_TYPE=TTC2390",
         "RELEASE=YES",
         "-j4",
         "all"
@@ -139,7 +139,7 @@
       "args": [
         "-f",
         "env/cenTtc2xxx/Pc/main_cen_ttc2xxx_pc.mk",
-        "ECU_TYPE=TTC2038",
+        "ECU_TYPE=TTC2390",
         "-j4",
         "-f",
         "../.vscode/clean.mk",
@@ -159,7 +159,7 @@
       "args": [
         "-f",
         "env/cenTtc2xxx/Hw/main_cen_ttc2xxx_hw.mk",
-        "ECU_TYPE=TTC2038",
+        "ECU_TYPE=TTC2390",
         "RELEASE=NO",
         "DEBUG_INFO=YES",
         "COMP_OPT_LEVEL=O0",
@@ -185,7 +185,7 @@
       "args": [
         "-f",
         "env/cenTtc2xxx/Hw/main_cen_ttc2xxx_hw.mk",
-        "ECU_TYPE=TTC2038",
+        "ECU_TYPE=TTC2390",
         "RELEASE=YES",
         "DEBUG_INFO=NO",
         "COMP_OPT_LEVEL=O3",
@@ -211,7 +211,7 @@
       "args": [
         "-f",
         "env/cenTtc2xxx/Hw/main_cen_ttc2xxx_hw.mk",
-        "ECU_TYPE=TTC2038",
+        "ECU_TYPE=TTC2390",
         "-j4",
         "-f",
         "../.vscode/clean.mk",
@@ -260,7 +260,7 @@
     {
       "label": "TTC: Run Simulation",
       "type": "process",
-      "command": "${workspaceFolder}/C0_C/_debug/cen_pc/TTC2038/TTC2038.exe",
+      "command": "${workspaceFolder}/C0_C/_debug/cen_pc/TTC2390/TTC2390.exe",
       "options": {
         "cwd": "${workspaceFolder}/C0_C"
       },

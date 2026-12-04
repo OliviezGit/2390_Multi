@@ -1,0 +1,132 @@
+{
+  "nominal_excel": {
+    "status": "PASS",
+    "detail": "FLASH/RAM and CAN UDS/DM1",
+    "can": "PASS"
+  },
+  "nominal_nondefault": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "App01_missing": {
+    "status": "BLOCKED",
+    "detail": "Physical erased-sector/ECC recovery not qualified"
+  },
+  "App01_blank": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "App01_short": {
+    "status": "BLOCKED",
+    "detail": "File truncation is not a physical PFlash read error"
+  },
+  "App01_crc": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "App01_schema": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "App01_compat_id": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "App01_range": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "App02_missing": {
+    "status": "BLOCKED",
+    "detail": "Physical erased-sector/ECC recovery not qualified"
+  },
+  "App02_blank": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "App02_short": {
+    "status": "BLOCKED",
+    "detail": "File truncation is not a physical PFlash read error"
+  },
+  "App02_crc": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "App02_schema": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "App02_compat_id": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "App02_range": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "revision_mismatch": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "pair_mismatch_same_revision": {
+    "status": "PASS",
+    "detail": "Content and observed runtime state only",
+    "can": "NOT_RUN"
+  },
+  "sync_request_error": {
+    "status": "BLOCKED",
+    "detail": "PC-only injection; target fault injection not qualified"
+  },
+  "msw_only_preservation": {
+    "status": "BLOCKED",
+    "detail": "Requires independent MSW update and before/after full FDS evidence"
+  },
+  "dst_only_preservation": {
+    "status": "BLOCKED",
+    "detail": "Requires before/after MSW evidence; addressed MSW bytes checked per case"
+  },
+  "independent_core_reset": {
+    "status": "BLOCKED",
+    "detail": "Requires qualified reset and cross-core supervision"
+  },
+  "interrupted_flash": {
+    "status": "BLOCKED",
+    "detail": "Requires qualified recovery and fault-injection method"
+  },
+  "uds_f182_and_dm1": {
+    "status": "BLOCKED",
+    "detail": "Requires independent UDS/CAN acquisition"
+  },
+  "rejected_import_no_write": {
+    "status": "BLOCKED",
+    "detail": "Requires pre-import RAM snapshot at each core"
+  },
+  "stale_sync_and_counter_wrap": {
+    "status": "BLOCKED",
+    "detail": "Requires qualified synchronization fault injection"
+  },
+  "warm_restart": {
+    "status": "BLOCKED",
+    "detail": "Requires separate reset and repeated evidence"
+  },
+  "active_dtc": {
+    "status": "BLOCKED",
+    "detail": "Requested bits checked; active MATCH DTC and CAN DM1 require independent evidence"
+  },
+  "cyclic_business_execution": {
+    "status": "BLOCKED",
+    "detail": "Requires target execution trace rather than only ready flag"
+  }
+}

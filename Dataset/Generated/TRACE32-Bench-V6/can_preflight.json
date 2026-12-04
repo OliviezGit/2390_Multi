@@ -1,0 +1,386 @@
+[
+  {
+    "direction": "TX",
+    "id": "18DA1AF4",
+    "data": "0322f180cccccccc",
+    "time": 1796078256.6593874
+  },
+  {
+    "direction": "RX",
+    "id": "18FF0001",
+    "data": "f0ffffffffffffff",
+    "time": 1796078256.66216,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "0CF00300",
+    "data": "fafeffffffffffff",
+    "time": 1796078256.6662805,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "00000363",
+    "data": "ffff000037733773",
+    "time": 1796078256.6665099,
+    "extended": false,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FFCD11",
+    "data": "f4fbffffffffffff",
+    "time": 1796078256.6668048,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18DAF41A",
+    "data": "101362f18067d3e7",
+    "time": 1796078256.6720395,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "TX",
+    "id": "18DA1AF4",
+    "data": "300000cccccccccc",
+    "time": 1796078256.672723
+  },
+  {
+    "direction": "RX",
+    "id": "1CEBFF11",
+    "data": "0fb5f7fc04c2f7fc",
+    "time": 1796078256.6761353,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "00000363",
+    "data": "ffff000037733773",
+    "time": 1796078256.676373,
+    "extended": false,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18F00111",
+    "data": "ffff13ffffffffff",
+    "time": 1796078256.6766596,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "0CF00311",
+    "data": "fafeffffffffffff",
+    "time": 1796078256.6769464,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18DAF41A",
+    "data": "2183000000050000",
+    "time": 1796078256.6820664,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "0CF00300",
+    "data": "fafeffffffffffff",
+    "time": 1796078256.6862688,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "0C010311",
+    "data": "fffffcfffffcffc0",
+    "time": 1796078256.6865637,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "00000363",
+    "data": "ffff000037733773",
+    "time": 1796078256.686793,
+    "extended": false,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18D00011",
+    "data": "ffc8ffffffffffff",
+    "time": 1796078256.68708,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FFCD11",
+    "data": "f4fbffffffffffff",
+    "time": 1796078256.6873748,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "0DFF10ED",
+    "data": "7f7dffffffffffff",
+    "time": 1796078256.6876616,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18DAF41A",
+    "data": "22000400000000cc",
+    "time": 1796078256.6920607,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "TX",
+    "id": "18DA1AF4",
+    "data": "0322f181cccccccc",
+    "time": 1796078256.692561
+  },
+  {
+    "direction": "RX",
+    "id": "00000363",
+    "data": "ffff000037733773",
+    "time": 1796078256.6962304,
+    "extended": false,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "00000360",
+    "data": "ffff83",
+    "time": 1796078256.696386,
+    "extended": false,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FF3211",
+    "data": "fbf0ff00ffffff1e",
+    "time": 1796078256.6966727,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "0CF00311",
+    "data": "fafeffffffffffff",
+    "time": 1796078256.6969595,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "14FFBF11",
+    "data": "f5ffffffffffffff",
+    "time": 1796078256.6972544,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "0CF00300",
+    "data": "fafeffffffffffff",
+    "time": 1796078256.706241,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "0C0AFE11",
+    "data": "ffffffff36ffffff",
+    "time": 1796078256.7065277,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "00000363",
+    "data": "ffff000037733773",
+    "time": 1796078256.706757,
+    "extended": false,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FFCD11",
+    "data": "f4fbffffffffffff",
+    "time": 1796078256.707052,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FFCB11",
+    "data": "aaffffffffffffff",
+    "time": 1796078256.7073388,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FF0001",
+    "data": "f0ffffffffffffff",
+    "time": 1796078256.712172,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18DAF41A",
+    "data": "101362f181430101",
+    "time": 1796078256.7124424,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "TX",
+    "id": "18DA1AF4",
+    "data": "300000cccccccccc",
+    "time": 1796078256.7129188
+  },
+  {
+    "direction": "RX",
+    "id": "00000363",
+    "data": "ffff000037733773",
+    "time": 1796078256.7162352,
+    "extended": false,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "0CF00311",
+    "data": "fafeffffffffffff",
+    "time": 1796078256.716522,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FF3511",
+    "data": "e6ffeafffffcffff",
+    "time": 1796078256.7168088,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18DAF41A",
+    "data": "2101010101010101",
+    "time": 1796078256.7220597,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FE4A03",
+    "data": "fffcffffffffffff",
+    "time": 1796078256.7262378,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "0CF00300",
+    "data": "fafeffffffffffff",
+    "time": 1796078256.7265327,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "00000363",
+    "data": "ffff000037733773",
+    "time": 1796078256.726762,
+    "extended": false,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FFCD11",
+    "data": "f4fbffffffffffff",
+    "time": 1796078256.727057,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FED911",
+    "data": "c3ffffffffffffff",
+    "time": 1796078256.7273436,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18FF3311",
+    "data": "3bfffcfff8ffffff",
+    "time": 1796078256.7276304,
+    "extended": true,
+    "error": false,
+    "remote": false
+  },
+  {
+    "direction": "RX",
+    "id": "18DAF41A",
+    "data": "22010101010101cc",
+    "time": 1796078256.7320213,
+    "extended": true,
+    "error": false,
+    "remote": false
+  }
+]

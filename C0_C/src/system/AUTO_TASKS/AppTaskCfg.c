@@ -8,20 +8,51 @@
 **********************************************************************************************************************/
 #include <ItfTaskConfig.h>
 
-APPCFG_TEMPLATE_EXTERNAL_DECLARATION(Alpha)
-APPCFG_TEMPLATE_EXTERNAL_DECLARATION(Beta0)
-APPCFG_TEMPLATE_EXTERNAL_DECLARATION(Beta1)
+APPCFG_TEMPLATE_EXTERNAL_DECLARATION(App01)
+APPCFG_TEMPLATE_EXTERNAL_DECLARATION(App02)
 
 APPCFG_TEMPLATE_LIST_HEADER(0,1)
-        APPCFG_TEMPLATE_TASKCONFIG(Alpha, 0, PRI_HIGH),
+        APPCFG_TEMPLATE_TASKCONFIG(App01, 0, PRI_NORMAL),
         {0},
         {0},
         {0}
 APPCFG_TEMPLATE_LIST_FOOTER(0)
 
-APPCFG_TEMPLATE_LIST_HEADER(1,2)
-        APPCFG_TEMPLATE_TASKCONFIG(Beta0, 1, PRI_NORMAL),
-        APPCFG_TEMPLATE_TASKCONFIG(Beta1, 1, PRI_NORMAL),
+APPCFG_TEMPLATE_LIST_HEADER(1,0)
+
+        {0},
+        {0},
         {0},
         {0}
 APPCFG_TEMPLATE_LIST_FOOTER(1)
+
+APPCFG_TEMPLATE_LIST_HEADER(2,1)
+        APPCFG_TEMPLATE_TASKCONFIG(App02, 2, PRI_NORMAL),
+        {0},
+        {0},
+        {0}
+APPCFG_TEMPLATE_LIST_FOOTER(2)
+
+APPCFG_TEMPLATE_LIST_HEADER(3,0)
+
+        {0},
+        {0},
+        {0},
+        {0}
+APPCFG_TEMPLATE_LIST_FOOTER(3)
+
+APPCFG_TEMPLATE_LIST_HEADER(4,0)
+
+        {0},
+        {0},
+        {0},
+        {0}
+APPCFG_TEMPLATE_LIST_FOOTER(4)
+
+APPCFG_TEMPLATE_LIST_HEADER(5,0)
+
+        {0},
+        {0},
+        {0},
+        {0}
+APPCFG_TEMPLATE_LIST_FOOTER(5)

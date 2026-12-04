@@ -87,7 +87,7 @@ Le profil **Release** transmet `RELEASE=YES` et **Debug** transmet `RELEASE=NO`.
 `RELEASE` commande le mode MATCH utilise par `HyValidate` et `HyEnd`.
 En PC, le Makefile MATCH compile avec `-O0` dans les deux profils. En HW,
 **Debug** transmet `DEBUG_INFO=YES` et `COMP_OPT_LEVEL=O0`, traduit en `-Og`
-par le Makefile TTC2038. **Release** transmet `DEBUG_INFO=NO` et
+par le Makefile TTC2390. **Release** transmet `DEBUG_INFO=NO` et
 `COMP_OPT_LEVEL=O3`.
 Pour basculer : arreter la simulation/debug, ouvrir le selecteur de la barre
 d'etat (ou **Ctrl+Alt+B puis M**), choisir **Release**, puis **Clean** et **Build**.

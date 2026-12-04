@@ -1,0 +1,1652 @@
+[
+  {
+    "name": "nominal_excel",
+    "description": "Valid calibration: nominal_excel; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "nominal_nondefault",
+    "description": "Valid calibration: nominal_nondefault; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_missing",
+    "description": "Local dataset fault: App01_missing; expected App01 MISSING; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_blank",
+    "description": "Local dataset fault: App01_blank; expected App01 MISSING; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_short",
+    "description": "Local dataset fault: App01_short; expected App01 READ_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_crc",
+    "description": "Local dataset fault: App01_crc; expected App01 CRC_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_schema",
+    "description": "Local dataset fault: App01_schema; expected App01 COMPAT_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_compat_id",
+    "description": "Local dataset fault: App01_compat_id; expected App01 COMPAT_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_range",
+    "description": "Local dataset fault: App01_range; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_missing",
+    "description": "Local dataset fault: App02_missing; expected App01 VALID; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_blank",
+    "description": "Local dataset fault: App02_blank; expected App01 VALID; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_short",
+    "description": "Local dataset fault: App02_short; expected App01 VALID; App02 READ_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_crc",
+    "description": "Local dataset fault: App02_crc; expected App01 VALID; App02 CRC_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_schema",
+    "description": "Local dataset fault: App02_schema; expected App01 VALID; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_compat_id",
+    "description": "Local dataset fault: App02_compat_id; expected App01 VALID; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_range",
+    "description": "Local dataset fault: App02_range; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "revision_mismatch",
+    "description": "Two locally valid datasets, differing revisions: revision_mismatch; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/4; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "pair_mismatch_same_revision",
+    "description": "Same revision; different pair identity, last SHA256 byte changed; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "sync_request_error",
+    "description": "Inject synchronization request error in PC profile; expected App01 VALID; App02 VALID; sync INVALID; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_missing_missing",
+    "description": "Combined local faults: App01 missing, App02 missing; expected App01 MISSING; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_missing_blank",
+    "description": "Combined local faults: App01 missing, App02 blank; expected App01 MISSING; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_missing_short",
+    "description": "Combined local faults: App01 missing, App02 short; expected App01 MISSING; App02 READ_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_missing_crc",
+    "description": "Combined local faults: App01 missing, App02 crc; expected App01 MISSING; App02 CRC_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_missing_schema",
+    "description": "Combined local faults: App01 missing, App02 schema; expected App01 MISSING; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_missing_compat_id",
+    "description": "Combined local faults: App01 missing, App02 compat_id; expected App01 MISSING; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_missing_range",
+    "description": "Combined local faults: App01 missing, App02 range; expected App01 MISSING; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_blank_missing",
+    "description": "Combined local faults: App01 blank, App02 missing; expected App01 MISSING; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_blank_blank",
+    "description": "Combined local faults: App01 blank, App02 blank; expected App01 MISSING; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_blank_short",
+    "description": "Combined local faults: App01 blank, App02 short; expected App01 MISSING; App02 READ_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_blank_crc",
+    "description": "Combined local faults: App01 blank, App02 crc; expected App01 MISSING; App02 CRC_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_blank_schema",
+    "description": "Combined local faults: App01 blank, App02 schema; expected App01 MISSING; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_blank_compat_id",
+    "description": "Combined local faults: App01 blank, App02 compat_id; expected App01 MISSING; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_blank_range",
+    "description": "Combined local faults: App01 blank, App02 range; expected App01 MISSING; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_short_missing",
+    "description": "Combined local faults: App01 short, App02 missing; expected App01 READ_ERROR; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_short_blank",
+    "description": "Combined local faults: App01 short, App02 blank; expected App01 READ_ERROR; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_short_short",
+    "description": "Combined local faults: App01 short, App02 short; expected App01 READ_ERROR; App02 READ_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_short_crc",
+    "description": "Combined local faults: App01 short, App02 crc; expected App01 READ_ERROR; App02 CRC_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_short_schema",
+    "description": "Combined local faults: App01 short, App02 schema; expected App01 READ_ERROR; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_short_compat_id",
+    "description": "Combined local faults: App01 short, App02 compat_id; expected App01 READ_ERROR; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_short_range",
+    "description": "Combined local faults: App01 short, App02 range; expected App01 READ_ERROR; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_crc_missing",
+    "description": "Combined local faults: App01 crc, App02 missing; expected App01 CRC_ERROR; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_crc_blank",
+    "description": "Combined local faults: App01 crc, App02 blank; expected App01 CRC_ERROR; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_crc_short",
+    "description": "Combined local faults: App01 crc, App02 short; expected App01 CRC_ERROR; App02 READ_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_crc_crc",
+    "description": "Combined local faults: App01 crc, App02 crc; expected App01 CRC_ERROR; App02 CRC_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_crc_schema",
+    "description": "Combined local faults: App01 crc, App02 schema; expected App01 CRC_ERROR; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_crc_compat_id",
+    "description": "Combined local faults: App01 crc, App02 compat_id; expected App01 CRC_ERROR; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_crc_range",
+    "description": "Combined local faults: App01 crc, App02 range; expected App01 CRC_ERROR; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_schema_missing",
+    "description": "Combined local faults: App01 schema, App02 missing; expected App01 COMPAT_ERROR; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_schema_blank",
+    "description": "Combined local faults: App01 schema, App02 blank; expected App01 COMPAT_ERROR; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_schema_short",
+    "description": "Combined local faults: App01 schema, App02 short; expected App01 COMPAT_ERROR; App02 READ_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_schema_crc",
+    "description": "Combined local faults: App01 schema, App02 crc; expected App01 COMPAT_ERROR; App02 CRC_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_schema_schema",
+    "description": "Combined local faults: App01 schema, App02 schema; expected App01 COMPAT_ERROR; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_schema_compat_id",
+    "description": "Combined local faults: App01 schema, App02 compat_id; expected App01 COMPAT_ERROR; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_schema_range",
+    "description": "Combined local faults: App01 schema, App02 range; expected App01 COMPAT_ERROR; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_compat_id_missing",
+    "description": "Combined local faults: App01 compat_id, App02 missing; expected App01 COMPAT_ERROR; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_compat_id_blank",
+    "description": "Combined local faults: App01 compat_id, App02 blank; expected App01 COMPAT_ERROR; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_compat_id_short",
+    "description": "Combined local faults: App01 compat_id, App02 short; expected App01 COMPAT_ERROR; App02 READ_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_compat_id_crc",
+    "description": "Combined local faults: App01 compat_id, App02 crc; expected App01 COMPAT_ERROR; App02 CRC_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_compat_id_schema",
+    "description": "Combined local faults: App01 compat_id, App02 schema; expected App01 COMPAT_ERROR; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_compat_id_compat_id",
+    "description": "Combined local faults: App01 compat_id, App02 compat_id; expected App01 COMPAT_ERROR; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_compat_id_range",
+    "description": "Combined local faults: App01 compat_id, App02 range; expected App01 COMPAT_ERROR; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_range_missing",
+    "description": "Combined local faults: App01 range, App02 missing; expected App01 RANGE_ERROR; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_range_blank",
+    "description": "Combined local faults: App01 range, App02 blank; expected App01 RANGE_ERROR; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_range_short",
+    "description": "Combined local faults: App01 range, App02 short; expected App01 RANGE_ERROR; App02 READ_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_range_crc",
+    "description": "Combined local faults: App01 range, App02 crc; expected App01 RANGE_ERROR; App02 CRC_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_range_schema",
+    "description": "Combined local faults: App01 range, App02 schema; expected App01 RANGE_ERROR; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_range_compat_id",
+    "description": "Combined local faults: App01 range, App02 compat_id; expected App01 RANGE_ERROR; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "both_range_range",
+    "description": "Combined local faults: App01 range, App02 range; expected App01 RANGE_ERROR; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_header_magic",
+    "description": "CRC-correct header corruption: App01_header_magic; expected App01 COMPAT_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_header_format",
+    "description": "CRC-correct header corruption: App01_header_format; expected App01 COMPAT_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_header_core",
+    "description": "CRC-correct header corruption: App01_header_core; expected App01 COMPAT_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_header_count_zero",
+    "description": "CRC-correct header corruption: App01_header_count_zero; expected App01 COMPAT_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_header_count_extra",
+    "description": "CRC-correct header corruption: App01_header_count_extra; expected App01 COMPAT_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_header_revision_zero",
+    "description": "CRC-correct header corruption: App01_header_revision_zero; expected App01 COMPAT_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_header_id_zero",
+    "description": "CRC-correct header corruption: App01_header_id_zero; expected App01 COMPAT_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_blank_ff",
+    "description": "Local dataset fault: App01_blank_ff; expected App01 MISSING; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_header_magic",
+    "description": "CRC-correct header corruption: App02_header_magic; expected App01 VALID; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_header_format",
+    "description": "CRC-correct header corruption: App02_header_format; expected App01 VALID; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_header_core",
+    "description": "CRC-correct header corruption: App02_header_core; expected App01 VALID; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_header_count_zero",
+    "description": "CRC-correct header corruption: App02_header_count_zero; expected App01 VALID; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_header_count_extra",
+    "description": "CRC-correct header corruption: App02_header_count_extra; expected App01 VALID; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_header_revision_zero",
+    "description": "CRC-correct header corruption: App02_header_revision_zero; expected App01 VALID; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_header_id_zero",
+    "description": "CRC-correct header corruption: App02_header_id_zero; expected App01 VALID; App02 COMPAT_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_blank_ff",
+    "description": "Local dataset fault: App02_blank_ff; expected App01 VALID; App02 MISSING; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "all_minimum",
+    "description": "All calibration values at minimum bounds; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "all_maximum",
+    "description": "All calibration values at maximum bounds; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0000_min",
+    "description": "App01 parameter 0000: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0000_max",
+    "description": "App01 parameter 0000: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0000_above_u8",
+    "description": "App01 parameter 0000: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0001_min",
+    "description": "App01 parameter 0001: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0001_max",
+    "description": "App01 parameter 0001: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0001_above_u8",
+    "description": "App01 parameter 0001: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0002_min",
+    "description": "App01 parameter 0002: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0002_max",
+    "description": "App01 parameter 0002: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0002_above_u8",
+    "description": "App01 parameter 0002: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0003_min",
+    "description": "App01 parameter 0003: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0003_max",
+    "description": "App01 parameter 0003: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0003_above_u8",
+    "description": "App01 parameter 0003: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0004_min",
+    "description": "App01 parameter 0004: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0004_max",
+    "description": "App01 parameter 0004: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0004_above_u8",
+    "description": "App01 parameter 0004: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0005_min",
+    "description": "App01 parameter 0005: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0005_max",
+    "description": "App01 parameter 0005: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0005_above_u8",
+    "description": "App01 parameter 0005: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0006_min",
+    "description": "App01 parameter 0006: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0006_max",
+    "description": "App01 parameter 0006: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0006_above_u8",
+    "description": "App01 parameter 0006: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0007_min",
+    "description": "App01 parameter 0007: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0007_max",
+    "description": "App01 parameter 0007: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0007_above_u8",
+    "description": "App01 parameter 0007: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0008_min",
+    "description": "App01 parameter 0008: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0008_max",
+    "description": "App01 parameter 0008: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0008_above_u8",
+    "description": "App01 parameter 0008: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0009_min",
+    "description": "App01 parameter 0009: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0009_max",
+    "description": "App01 parameter 0009: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0009_above_u8",
+    "description": "App01 parameter 0009: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0010_min",
+    "description": "App01 parameter 0010: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0010_max",
+    "description": "App01 parameter 0010: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0010_above_u8",
+    "description": "App01 parameter 0010: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0011_min",
+    "description": "App01 parameter 0011: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0011_max",
+    "description": "App01 parameter 0011: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0011_above_u8",
+    "description": "App01 parameter 0011: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0012_min",
+    "description": "App01 parameter 0012: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0012_max",
+    "description": "App01 parameter 0012: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0012_above_u8",
+    "description": "App01 parameter 0012: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0013_min",
+    "description": "App01 parameter 0013: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0013_max",
+    "description": "App01 parameter 0013: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0013_above_u8",
+    "description": "App01 parameter 0013: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0014_min",
+    "description": "App01 parameter 0014: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0014_max",
+    "description": "App01 parameter 0014: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0014_above_u8",
+    "description": "App01 parameter 0014: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0015_min",
+    "description": "App01 parameter 0015: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0015_max",
+    "description": "App01 parameter 0015: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0015_above_u8",
+    "description": "App01 parameter 0015: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0016_min",
+    "description": "App01 parameter 0016: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0016_max",
+    "description": "App01 parameter 0016: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0016_above_u8",
+    "description": "App01 parameter 0016: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0017_min",
+    "description": "App01 parameter 0017: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0017_max",
+    "description": "App01 parameter 0017: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0017_above_u8",
+    "description": "App01 parameter 0017: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0018_min",
+    "description": "App01 parameter 0018: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0018_max",
+    "description": "App01 parameter 0018: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0018_above_u8",
+    "description": "App01 parameter 0018: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0019_min",
+    "description": "App01 parameter 0019: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0019_max",
+    "description": "App01 parameter 0019: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0019_above_u8",
+    "description": "App01 parameter 0019: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0020_min",
+    "description": "App01 parameter 0020: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0020_max",
+    "description": "App01 parameter 0020: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0020_above_u8",
+    "description": "App01 parameter 0020: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0021_min",
+    "description": "App01 parameter 0021: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0021_max",
+    "description": "App01 parameter 0021: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0021_above_u8",
+    "description": "App01 parameter 0021: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0022_min",
+    "description": "App01 parameter 0022: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0022_max",
+    "description": "App01 parameter 0022: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0022_above_u8",
+    "description": "App01 parameter 0022: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0023_min",
+    "description": "App01 parameter 0023: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0023_max",
+    "description": "App01 parameter 0023: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0023_above_u8",
+    "description": "App01 parameter 0023: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0024_min",
+    "description": "App01 parameter 0024: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0024_max",
+    "description": "App01 parameter 0024: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0024_above_u8",
+    "description": "App01 parameter 0024: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0025_min",
+    "description": "App01 parameter 0025: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0025_max",
+    "description": "App01 parameter 0025: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0025_above_u8",
+    "description": "App01 parameter 0025: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0026_min",
+    "description": "App01 parameter 0026: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0026_max",
+    "description": "App01 parameter 0026: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0026_above_u8",
+    "description": "App01 parameter 0026: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0027_min",
+    "description": "App01 parameter 0027: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0027_max",
+    "description": "App01 parameter 0027: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_slot0027_above_u8",
+    "description": "App01 parameter 0027: above_u8; expected App01 RANGE_ERROR; App02 VALID; sync TIMEOUT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0000_min",
+    "description": "App02 parameter 0000: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0000_max",
+    "description": "App02 parameter 0000: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0000_above_u8",
+    "description": "App02 parameter 0000: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0001_min",
+    "description": "App02 parameter 0001: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0001_max",
+    "description": "App02 parameter 0001: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0001_above_u8",
+    "description": "App02 parameter 0001: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0002_min",
+    "description": "App02 parameter 0002: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0002_max",
+    "description": "App02 parameter 0002: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0002_above_u8",
+    "description": "App02 parameter 0002: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0003_min",
+    "description": "App02 parameter 0003: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0003_max",
+    "description": "App02 parameter 0003: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0003_above_u8",
+    "description": "App02 parameter 0003: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0004_min",
+    "description": "App02 parameter 0004: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0004_max",
+    "description": "App02 parameter 0004: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0004_above_u8",
+    "description": "App02 parameter 0004: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0005_min",
+    "description": "App02 parameter 0005: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0005_max",
+    "description": "App02 parameter 0005: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0005_above_u8",
+    "description": "App02 parameter 0005: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0006_min",
+    "description": "App02 parameter 0006: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0006_max",
+    "description": "App02 parameter 0006: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0006_above_u8",
+    "description": "App02 parameter 0006: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0007_min",
+    "description": "App02 parameter 0007: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0007_max",
+    "description": "App02 parameter 0007: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0007_above_u8",
+    "description": "App02 parameter 0007: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0008_min",
+    "description": "App02 parameter 0008: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0008_max",
+    "description": "App02 parameter 0008: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0008_above_u8",
+    "description": "App02 parameter 0008: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0009_min",
+    "description": "App02 parameter 0009: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0009_max",
+    "description": "App02 parameter 0009: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0009_above_u8",
+    "description": "App02 parameter 0009: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0010_min",
+    "description": "App02 parameter 0010: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0010_max",
+    "description": "App02 parameter 0010: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0010_above_u8",
+    "description": "App02 parameter 0010: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0011_min",
+    "description": "App02 parameter 0011: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0011_max",
+    "description": "App02 parameter 0011: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0011_above_u8",
+    "description": "App02 parameter 0011: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0012_min",
+    "description": "App02 parameter 0012: min; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0012_max",
+    "description": "App02 parameter 0012: max; expected App01 VALID; App02 VALID; sync OK; revisions 3/3; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_slot0012_above_u8",
+    "description": "App02 parameter 0012: above_u8; expected App01 VALID; App02 RANGE_ERROR; sync WAIT; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "revision_mismatch_reverse",
+    "description": "Two locally valid datasets, differing revisions: revision_mismatch_reverse; expected App01 VALID; App02 VALID; sync VERSION; revisions 4/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte00",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte00; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte01",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte01; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte02",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte02; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte03",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte03; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte04",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte04; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte05",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte05; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte06",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte06; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte07",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte07; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte08",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte08; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte09",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte09; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte10",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte10; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte11",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte11; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte12",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte12; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte13",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte13; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte14",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte14; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte15",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte15; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte16",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte16; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte17",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte17; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte18",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte18; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte19",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte19; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte20",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte20; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte21",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte21; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte22",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte22; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte23",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte23; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte24",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte24; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte25",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte25; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte26",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte26; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte27",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte27; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte28",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte28; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte29",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte29; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte30",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte30; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App01_pair_byte31",
+    "description": "CRC-correct single SHA256 identity byte changed: App01_pair_byte31; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte00",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte00; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte01",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte01; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte02",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte02; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte03",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte03; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte04",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte04; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte05",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte05; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte06",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte06; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte07",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte07; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte08",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte08; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte09",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte09; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte10",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte10; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte11",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte11; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte12",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte12; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte13",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte13; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte14",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte14; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte15",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte15; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte16",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte16; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte17",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte17; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte18",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte18; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte19",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte19; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte20",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte20; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte21",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte21; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte22",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte22; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte23",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte23; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte24",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte24; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte25",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte25; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte26",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte26; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte27",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte27; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte28",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte28; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte29",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte29; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "App02_pair_byte30",
+    "description": "CRC-correct single SHA256 identity byte changed: App02_pair_byte30; expected App01 VALID; App02 VALID; sync VERSION; revisions 3/3; ready=0",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "revision_boundary_1",
+    "description": "Both valid datasets at revision 1; expected App01 VALID; App02 VALID; sync OK; revisions 1/1; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  },
+  {
+    "name": "revision_boundary_4294967295",
+    "description": "Both valid datasets at revision 4294967295; expected App01 VALID; App02 VALID; sync OK; revisions 4294967295/4294967295; ready=1",
+    "status": "NOT_RUN",
+    "detail": "PC not executed"
+  }
+]

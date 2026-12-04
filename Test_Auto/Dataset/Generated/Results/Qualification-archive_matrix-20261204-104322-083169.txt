@@ -1,0 +1,4 @@
+Archive: C:\Match\Projects\BMS_MultiC\Test_Auto\Dataset\Generated\Archives\Campaign_Final-20261204-103641-560197.zip
+Files: 167 SHA256: 0da2aa168681ed09d3f2c01e93b5b20849c72f8ce52ae059082a91f04b477161
+Counts: {'PASS': 14, 'PC_ONLY': 6, 'BLOCKED': 8, 'HW_COMPLEMENTARY': 4} restoration: PASS
+BENCH_ONLY; no ECU operation performed.

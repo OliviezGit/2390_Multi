@@ -1,0 +1,25 @@
+{
+  "classification": "COMPILE_ONLY_DO_NOT_PROGRAM",
+  "builds": {
+    "debug": {
+      "structural_no_overlap": true,
+      "observed_apdb_code_crc_ok": true,
+      "apdb_code_ranges": [
+        {
+          "start": 2147893248,
+          "length": 704512,
+          "crc32": 3366145299
+        },
+        {
+          "start": 2150629376,
+          "length": 278528,
+          "crc32": 2906082716
+        }
+      ],
+      "msw_sha256": "f33b522e500a3ea75293717c2c917f1697dc88c8e1d6b156000745de42316914"
+    }
+  },
+  "acquisition": "DIRECT_PFLASH_UNQUALIFIED",
+  "revision": 2,
+  "dst_sha256": "80800d947d19ff18c503b53a73dc2f3a075dc5af6c2bb510f821a665a3e226a7"
+}

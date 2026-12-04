@@ -1,0 +1,15 @@
+local=1
+revision=1
+ready=1
+cycles=511
+entered=511
+alarm_ok=1
+diag_ready=1
+diag_cycles=250
+before=1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+after=255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,
+active=
+active_requested=
+shared_valid=1
+shared_revision=1
+shared_0=255

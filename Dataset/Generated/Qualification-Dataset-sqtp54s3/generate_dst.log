@@ -1,0 +1,3 @@
+COMMAND: C:\Python313\python.exe Dataset/GenerateDataset.py build --workbook C:\Match\Projects\BMS_MultiC\Dataset\Generated\Qualification-Dataset-sqtp54s3\Calibration.xlsx --output-dir C:\Match\Projects\BMS_MultiC\Dataset\Generated
+C:\Match\Projects\BMS_MultiC\Dataset\Generated\DST.BMS_MultiC.hex: 32768 programmed bytes; SHA256=e6c4954e4abb47c456d529b5a5db80c619b95762b75d722634a19ae63c53041d
+PROTOTYPE ONLY: not native MATCH FDS; do not program target.

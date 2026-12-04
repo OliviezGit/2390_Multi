@@ -90,7 +90,7 @@ function activate({ mode = 'PC', buildConfiguration = 'Debug', analysisChoice, b
 
 /** Fournit le minimum d'un launch.json PC pour tester la resolution du profil GDB. */
 function configuration() {
-    return { name: 'MATCH PC Debug', type: 'cppdbg', request: 'launch', program: 'TTC2038.exe', miDebuggerPath: 'gdb.exe', preLaunchTask: 'TTC: Build PC Debug' };
+    return { name: 'MATCH PC Debug', type: 'cppdbg', request: 'launch', program: 'TTC2390.exe', miDebuggerPath: 'gdb.exe', preLaunchTask: 'TTC: Build PC Debug' };
 }
 
 test('le selecteur surveille le meme fichier que Match.ps1', () => {
@@ -109,7 +109,7 @@ test('GDB refuse le mode HW avant tout lancement', async () => {
 test('GDB conserve le preLaunchTask natif sans controle PowerShell prealable', async () => {
     const result = activate();
     const resolved = await result.provider.resolveDebugConfiguration(result.folder, configuration());
-    assert.equal(resolved.program, 'TTC2038.exe');
+    assert.equal(resolved.program, 'TTC2390.exe');
     assert.equal(resolved.stopAtEntry, true);
     assert.equal(resolved.preLaunchTask, 'TTC: Build PC Debug');
     assert.equal(result.executions.length, 0);

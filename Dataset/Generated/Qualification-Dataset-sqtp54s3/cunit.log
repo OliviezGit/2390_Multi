@@ -1,0 +1,7 @@
+COMMAND: C:\Python313\python.exe .vscode/Run-CUnit.py --dataset-workbook C:\Match\Projects\BMS_MultiC\Dataset\Generated\Qualification-Dataset-sqtp54s3\Calibration.xlsx --dataset-hex C:\Match\Projects\BMS_MultiC\Dataset\Generated\DST.BMS_MultiC.hex
+if (Get-Process TTC2038 -ErrorAction SilentlyContinue) { Write-Error 'Arreter TTC2038 avant le nettoyage'; exit 1 } : 
+Arreter TTC2038 avant le nettoyage
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException
+ 
+Verification PC interrompue : Command '['powershell.exe', '-NoProfile', '-Command', "if (Get-Process TTC2038 -ErrorAction SilentlyContinue) { Write-Error 'Arreter TTC2038 avant le nettoyage'; exit 1 }"]' returned non-zero exit status 1.

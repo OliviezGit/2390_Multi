@@ -1,0 +1,44 @@
+test_aborted_cannot_close (test_finish_qualification.ClosureTests.test_aborted_cannot_close) ... ok
+test_changed_evidence (test_finish_qualification.ClosureTests.test_changed_evidence) ... ok
+test_child_cannot_wait_for_console_input (test_finish_qualification.ClosureTests.test_child_cannot_wait_for_console_input) ... 
+Execution : nvm
+ok
+test_complementary_blocked (test_finish_qualification.ClosureTests.test_complementary_blocked) ... ok
+test_complete_is_not_safety_pass (test_finish_qualification.ClosureTests.test_complete_is_not_safety_pass) ... ok
+test_error_cannot_close (test_finish_qualification.ClosureTests.test_error_cannot_close) ... ok
+test_missing_ecc_evidence_is_review (test_finish_qualification.ClosureTests.test_missing_ecc_evidence_is_review) ... ok
+test_missing_nvm (test_finish_qualification.ClosureTests.test_missing_nvm) ... ok
+test_missing_or_unrestored_trial_blocks_hardware (test_finish_qualification.ClosureTests.test_missing_or_unrestored_trial_blocks_hardware) ... ok
+test_missing_trial (test_finish_qualification.ClosureTests.test_missing_trial) ... ok
+test_nvm_blocked (test_finish_qualification.ClosureTests.test_nvm_blocked) ... ok
+test_offline_error_report_no_subprocess (test_finish_qualification.ClosureTests.test_offline_error_report_no_subprocess) ... 
+Cloture : INCOMPLETE 
+Rapport : C:\Users\RE3G959\AppData\Local\Temp\tmp1967dlda\Generated\Archives\Closure-20261204-093543-584566\QualificationClosure.json 
+Dossier : C:\Users\RE3G959\AppData\Local\Temp\tmp1967dlda\Generated\Archives\Closure-20261204-093543-584566
+BLOCAGE : [Errno 2] No such file or directory: 'C:\\Users\\RE3G959\\AppData\\Local\\Temp\\tmp1967dlda\\missing'
+ok
+test_profile_explicit_override (test_finish_qualification.ClosureTests.test_profile_explicit_override) ... ok
+test_profile_invalid_level_table (test_finish_qualification.ClosureTests.test_profile_invalid_level_table) ... ok
+test_profile_missing_or_unsafe_name (test_finish_qualification.ClosureTests.test_profile_missing_or_unsafe_name) ... ok
+test_profile_reuse_verified_recovery (test_finish_qualification.ClosureTests.test_profile_reuse_verified_recovery) ... ok
+test_profile_source_tampered (test_finish_qualification.ClosureTests.test_profile_source_tampered) ... ok
+test_restoration_proof_required (test_finish_qualification.ClosureTests.test_restoration_proof_required) ... ok
+test_sync_functional_failure (test_finish_qualification.ClosureTests.test_sync_functional_failure) ... ok
+test_sync_unproven_is_review (test_finish_qualification.ClosureTests.test_sync_unproven_is_review) ... ok
+test_trace32_core_access_error_blocks_readback (test_finish_qualification.ClosureTests.test_trace32_core_access_error_blocks_readback) ... TRACE32 closure preflight: native MATCH init, no FLASH writes
+ok
+test_trace32_msw_access_error_blocks_matrix (test_finish_qualification.ClosureTests.test_trace32_msw_access_error_blocks_matrix) ... TRACE32 closure preflight: native MATCH init, no FLASH writes
+ok
+test_trace32_native_init_and_readback (test_finish_qualification.ClosureTests.test_trace32_native_init_and_readback) ... TRACE32 closure preflight: native MATCH init, no FLASH writes
+TRACE32 closure preflight: MSW READBACK PASS
+ok
+test_trace32_not_running_blocks_readback (test_finish_qualification.ClosureTests.test_trace32_not_running_blocks_readback) ... TRACE32 closure preflight: native MATCH init, no FLASH writes
+ok
+test_trace32_power_off_blocks_reset (test_finish_qualification.ClosureTests.test_trace32_power_off_blocks_reset) ... ok
+test_trace32_relay_off_blocks_connection (test_finish_qualification.ClosureTests.test_trace32_relay_off_blocks_connection) ... ok
+test_wrong_native_reference_or_scope (test_finish_qualification.ClosureTests.test_wrong_native_reference_or_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.308s
+
+OK

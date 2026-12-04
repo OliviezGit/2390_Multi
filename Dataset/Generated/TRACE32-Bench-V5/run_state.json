@@ -1,0 +1,9 @@
+{
+  "status": "ABORTED",
+  "selected": [
+    "App01_crc"
+  ],
+  "restoration": "PASS",
+  "last_flash_verified": "App01_crc",
+  "error": "Independent CAN checks failed; inspect can_evidence.json and match_errors_*.json"
+}

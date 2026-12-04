@@ -1,0 +1,40 @@
+{
+  "case": "App01_compat_id",
+  "token": "ec4b62494c7844f9e71922d72d773317",
+  "phase": "after_can",
+  "groups": [
+    {
+      "app": "App01",
+      "block": "gErr_tDST_InvalidApp01Err",
+      "expected_requested": 8,
+      "requested": 8,
+      "active": 8,
+      "internal": 8,
+      "detected": 0,
+      "deleted": 0,
+      "process": 0
+    },
+    {
+      "app": "App01",
+      "block": "gErr_tDST_Bank1_InvalidApp02Err",
+      "expected_requested": 0,
+      "requested": 0,
+      "active": 0,
+      "internal": 0,
+      "detected": 0,
+      "deleted": 0,
+      "process": 0
+    },
+    {
+      "app": "App01",
+      "block": "gErr_tDST_Bank2_InvalidApp02Err",
+      "expected_requested": 0,
+      "requested": 0,
+      "active": 0,
+      "internal": 0,
+      "detected": 0,
+      "deleted": 0,
+      "process": 0
+    }
+  ]
+}

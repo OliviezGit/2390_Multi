@@ -1,0 +1,11 @@
+test_after_erase_refused (test_startup.StartupTests.test_after_erase_refused) ... ok
+test_claim_only_pre_programming (test_startup.StartupTests.test_claim_only_pre_programming) ... ok
+test_existing_guard_refused (test_startup.StartupTests.test_existing_guard_refused) ... ok
+test_failed_load_blocks (test_startup.StartupTests.test_failed_load_blocks) ... ok
+test_live_owner_refused (test_startup.StartupTests.test_live_owner_refused) ... ok
+test_native_initial_load (test_startup.StartupTests.test_native_initial_load) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.125s
+
+OK

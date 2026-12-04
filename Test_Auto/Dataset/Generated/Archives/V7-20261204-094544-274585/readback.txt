@@ -1,0 +1,53 @@
+BRBL JSON directory : C:\Match\Projects\BMS_MultiC\Brbl\Custom_Json
+BRBL JSON selectionne : Brbl_BMS_dedicaded_Key_1AF4.json
+Lecture UDS FDS0/FDS1 seule, aucune programmation, aucun FDR.
+TRACE32 doit etre debranche; banc isole uniquement.
+Vector XL DLL: C:\Match\Projects\BMS_MultiC\Test_Auto\Dataset\vxlapi64.dll
+Vector CAN: {'channel_index': 1, 'serial': 503, 'hw_type': <XL_HardwareType.XL_HWTYPE_VN1640: 59>, 'hw_index': 0, 'hw_channel': 1, 'name': 'VN1640 Channel 2', 'physical_channel': 2, 'on_bus': False, 'bus_params': 'VectorBusParams(bus_type=<XL_BusTypes.XL_BUS_TYPE_CAN: 1>, can=VectorCanParams(bitrate=500000, sjw=1, tseg1=4, tseg2=3, sam=1, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>), canfd=VectorCanFdParams(bitrate=500000, data_bitrate=0, sjw_abr=1, tseg1_abr=4, tseg2_abr=3, sam_abr=1, sjw_dbr=0, tseg1_dbr=0, tseg2_dbr=0, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>))'}
+Vector CAN: {'channel_index': 2, 'serial': 503, 'hw_type': <XL_HardwareType.XL_HWTYPE_VN1640: 59>, 'hw_index': 0, 'hw_channel': 2, 'name': 'VN1640 Channel 3', 'physical_channel': 3, 'on_bus': False, 'bus_params': 'VectorBusParams(bus_type=<XL_BusTypes.XL_BUS_TYPE_CAN: 1>, can=VectorCanParams(bitrate=500000, sjw=1, tseg1=4, tseg2=3, sam=1, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>), canfd=VectorCanFdParams(bitrate=500000, data_bitrate=0, sjw_abr=1, tseg1_abr=4, tseg2_abr=3, sam_abr=1, sjw_dbr=0, tseg1_dbr=0, tseg2_dbr=0, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>))'}
+Vector CAN: {'channel_index': 3, 'serial': 503, 'hw_type': <XL_HardwareType.XL_HWTYPE_VN1640: 59>, 'hw_index': 0, 'hw_channel': 3, 'name': 'VN1640 Channel 4', 'physical_channel': 4, 'on_bus': False, 'bus_params': 'VectorBusParams(bus_type=<XL_BusTypes.XL_BUS_TYPE_CAN: 1>, can=VectorCanParams(bitrate=500000, sjw=1, tseg1=4, tseg2=3, sam=1, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>), canfd=VectorCanFdParams(bitrate=500000, data_bitrate=0, sjw_abr=1, tseg1_abr=4, tseg2_abr=3, sam_abr=1, sjw_dbr=0, tseg1_dbr=0, tseg2_dbr=0, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>))'}
+Vector CAN: {'channel_index': 5, 'serial': 100, 'hw_type': <XL_HardwareType.XL_HWTYPE_VIRTUAL: 1>, 'hw_index': 0, 'hw_channel': 0, 'name': 'Virtual Channel 1', 'physical_channel': 1, 'on_bus': False, 'bus_params': 'VectorBusParams(bus_type=<XL_BusTypes.XL_BUS_TYPE_CAN: 1>, can=VectorCanParams(bitrate=500000, sjw=1, tseg1=4, tseg2=3, sam=1, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>), canfd=VectorCanFdParams(bitrate=500000, data_bitrate=0, sjw_abr=1, tseg1_abr=4, tseg2_abr=3, sam_abr=1, sjw_dbr=0, tseg1_dbr=0, tseg2_dbr=0, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>))'}
+Vector CAN: {'channel_index': 6, 'serial': 100, 'hw_type': <XL_HardwareType.XL_HWTYPE_VIRTUAL: 1>, 'hw_index': 0, 'hw_channel': 1, 'name': 'Virtual Channel 2', 'physical_channel': 2, 'on_bus': False, 'bus_params': 'VectorBusParams(bus_type=<XL_BusTypes.XL_BUS_TYPE_CAN: 1>, can=VectorCanParams(bitrate=500000, sjw=1, tseg1=4, tseg2=3, sam=1, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>), canfd=VectorCanFdParams(bitrate=500000, data_bitrate=0, sjw_abr=1, tseg1_abr=4, tseg2_abr=3, sam_abr=1, sjw_dbr=0, tseg1_dbr=0, tseg2_dbr=0, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>))'}
+Vector direct global index: 2
+Selected Vector hardware: {'channel_index': 2, 'serial': 503, 'hw_type': <XL_HardwareType.XL_HWTYPE_VN1640: 59>, 'hw_index': 0, 'hw_channel': 2}
+Vector opened: Application None: CAN 3; bitrate=500000; TX=18DA1AF4; RX=18DAF41A
+Diagnostic CAN passif : 3 s.
+UDS TX 18DA1AF4: 22 F1 80; expecting 18DAF41A (max 3 s)
+DID F180: 62F18067D3E783000000050000000400000000
+UDS TX 18DA1AF4: 22 F1 81; expecting 18DAF41A (max 3 s)
+DID F181: 62F18143010101010101010101010101010101
+UDS TX 18DA1AF4: 22 F1 82; expecting 18DAF41A (max 3 s)
+DID F182: 62F18242010101010101010101010101010101
+UDS TX 18DA1AF4: 22 FD 10; expecting 18DAF41A (max 3 s)
+DID FD10: 62FD100001000000000000000000000000000000000000
+Silence DM1 attendu (max 20 s).
+Silence DM1 attendu: 2.0/20 s
+Silence DM1 attendu: 4.0/20 s
+Silence DM1 confirme.
+Boot CAN TX=18DA1AF4 RX=18DAF41A; dynamic=True
+Connexion boot F518 : K30/K15 ON pendant la fenetre 6 s.
+TTC2038 boot confirme; SecurityAccess niveau 1.
+FDS 801FC000: PASS 16384/16384 octets, 0 differences.
+FDS 804FC000: PASS 16384/16384 octets, 0 differences.
+Vector XL: vxlapi64.dll already loadable
+Vector CAN: {'channel_index': 1, 'serial': 503, 'hw_type': <XL_HardwareType.XL_HWTYPE_VN1640: 59>, 'hw_index': 0, 'hw_channel': 1, 'name': 'VN1640 Channel 2', 'physical_channel': 2, 'on_bus': False, 'bus_params': 'VectorBusParams(bus_type=<XL_BusTypes.XL_BUS_TYPE_CAN: 1>, can=VectorCanParams(bitrate=500000, sjw=1, tseg1=4, tseg2=3, sam=1, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>), canfd=VectorCanFdParams(bitrate=500000, data_bitrate=0, sjw_abr=1, tseg1_abr=4, tseg2_abr=3, sam_abr=1, sjw_dbr=0, tseg1_dbr=0, tseg2_dbr=0, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>))'}
+Vector CAN: {'channel_index': 2, 'serial': 503, 'hw_type': <XL_HardwareType.XL_HWTYPE_VN1640: 59>, 'hw_index': 0, 'hw_channel': 2, 'name': 'VN1640 Channel 3', 'physical_channel': 3, 'on_bus': False, 'bus_params': 'VectorBusParams(bus_type=<XL_BusTypes.XL_BUS_TYPE_CAN: 1>, can=VectorCanParams(bitrate=500000, sjw=1, tseg1=4, tseg2=3, sam=1, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>), canfd=VectorCanFdParams(bitrate=500000, data_bitrate=0, sjw_abr=1, tseg1_abr=4, tseg2_abr=3, sam_abr=1, sjw_dbr=0, tseg1_dbr=0, tseg2_dbr=0, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>))'}
+Vector CAN: {'channel_index': 3, 'serial': 503, 'hw_type': <XL_HardwareType.XL_HWTYPE_VN1640: 59>, 'hw_index': 0, 'hw_channel': 3, 'name': 'VN1640 Channel 4', 'physical_channel': 4, 'on_bus': False, 'bus_params': 'VectorBusParams(bus_type=<XL_BusTypes.XL_BUS_TYPE_CAN: 1>, can=VectorCanParams(bitrate=500000, sjw=1, tseg1=4, tseg2=3, sam=1, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>), canfd=VectorCanFdParams(bitrate=500000, data_bitrate=0, sjw_abr=1, tseg1_abr=4, tseg2_abr=3, sam_abr=1, sjw_dbr=0, tseg1_dbr=0, tseg2_dbr=0, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>))'}
+Vector CAN: {'channel_index': 5, 'serial': 100, 'hw_type': <XL_HardwareType.XL_HWTYPE_VIRTUAL: 1>, 'hw_index': 0, 'hw_channel': 0, 'name': 'Virtual Channel 1', 'physical_channel': 1, 'on_bus': False, 'bus_params': 'VectorBusParams(bus_type=<XL_BusTypes.XL_BUS_TYPE_CAN: 1>, can=VectorCanParams(bitrate=500000, sjw=1, tseg1=4, tseg2=3, sam=1, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>), canfd=VectorCanFdParams(bitrate=500000, data_bitrate=0, sjw_abr=1, tseg1_abr=4, tseg2_abr=3, sam_abr=1, sjw_dbr=0, tseg1_dbr=0, tseg2_dbr=0, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>))'}
+Vector CAN: {'channel_index': 6, 'serial': 100, 'hw_type': <XL_HardwareType.XL_HWTYPE_VIRTUAL: 1>, 'hw_index': 0, 'hw_channel': 1, 'name': 'Virtual Channel 2', 'physical_channel': 2, 'on_bus': False, 'bus_params': 'VectorBusParams(bus_type=<XL_BusTypes.XL_BUS_TYPE_CAN: 1>, can=VectorCanParams(bitrate=500000, sjw=1, tseg1=4, tseg2=3, sam=1, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>), canfd=VectorCanFdParams(bitrate=500000, data_bitrate=0, sjw_abr=1, tseg1_abr=4, tseg2_abr=3, sam_abr=1, sjw_dbr=0, tseg1_dbr=0, tseg2_dbr=0, output_mode=<XL_OutputMode.XL_OUTPUT_MODE_NORMAL: 1>, can_op_mode=<XL_CANFD_BusParams_CanOpMode.XL_BUS_PARAMS_CANOPMODE_CAN20: 1>))'}
+Vector direct global index: 2
+Selected Vector hardware: {'channel_index': 2, 'serial': 503, 'hw_type': <XL_HardwareType.XL_HWTYPE_VN1640: 59>, 'hw_index': 0, 'hw_channel': 2}
+Vector opened: Application None: CAN 3; bitrate=500000; TX=18DA1AF4; RX=18DAF41A
+DM1 attendu (max 20 s).
+DM1 recu (1.1 s).
+Diagnostic CAN passif : 3 s.
+UDS TX 18DA1AF4: 22 F1 80; expecting 18DAF41A (max 3 s)
+DID F180: 62F18067D3E783000000050000000400000000
+UDS TX 18DA1AF4: 22 F1 81; expecting 18DAF41A (max 3 s)
+DID F181: 62F18143010101010101010101010101010101
+UDS TX 18DA1AF4: 22 F1 82; expecting 18DAF41A (max 3 s)
+DID F182: 62F18242010101010101010101010101010101
+UDS TX 18DA1AF4: 22 FD 10; expecting 18DAF41A (max 3 s)
+DID FD10: 62FD100001000000000000000000000000000000000000
+PASS FDS readback + nominal
+Rapport : C:\Match\Projects\BMS_MultiC\Test_Auto\Dataset\Generated\Results\RecoveryReadback-20261204-094827-413213.json

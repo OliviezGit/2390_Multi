@@ -5,7 +5,7 @@
       "name": "MATCH PC Debug",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/C0_C/_debug/cen_pc/TTC2038/TTC2038.exe",
+      "program": "${workspaceFolder}/C0_C/_debug/cen_pc/TTC2390/TTC2390.exe",
       "cwd": "${workspaceFolder}/C0_C",
       "MIMode": "gdb",
       "miDebuggerPath": "C:/Match/Tools/MinGW/bin/gdb.exe",

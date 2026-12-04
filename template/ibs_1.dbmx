@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MachineDataDBM xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
+  <FileMetadata>
+    <FileVersion>1.7</FileVersion>
+    <FileChecksum>f49a7d30433ca5810ada969d2efa4c7c2b5bc01627fb9c6607673c0667408481</FileChecksum>
+  </FileMetadata>
+  <ExportInfo>
+    <Date>2026-10-22T06:18:16.3417718Z</Date>
+    <PDTVersion>2.12.102.40</PDTVersion>
+    <Languages>
+      <ELanguage>EN</ELanguage>
+    </Languages>
+  </ExportInfo>
+  <EcuInfo>
+    <ID>C0</ID>
+    <Number>0</Number>
+    <Symbol>C0</Symbol>
+    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="16" />
+  </EcuInfo>
+  <MatchInfo>
+    <CoreVersion>7.8.6.2</CoreVersion>
+    <InterfaceVersion>7</InterfaceVersion>
+    <Datatypes>
+      <Datatype Key="FALSE" Value="0" />
+      <Datatype Key="TRUE" Value="1" />
+      <Datatype Key="BI2_MIN" Value="0" />
+      <Datatype Key="BI2_MAX" Value="3" />
+      <Datatype Key="BI2_OFF" Value="0" />
+      <Datatype Key="BI2_ON" Value="1" />
+      <Datatype Key="BI2_ERROR" Value="2" />
+      <Datatype Key="BI2_NOT" Value="3" />
+      <Datatype Key="BI2_UNDEF" Value="3" />
+      <Datatype Key="BI3_MIN" Value="0" />
+      <Datatype Key="BI3_MAX" Value="7" />
+      <Datatype Key="BI3_NEU" Value="0" />
+      <Datatype Key="BI3_POS" Value="1" />
+      <Datatype Key="BI3_NEG" Value="2" />
+      <Datatype Key="BI3_CTLERR" Value="5" />
+      <Datatype Key="BI3_ERROR" Value="6" />
+      <Datatype Key="BI3_NOT" Value="7" />
+      <Datatype Key="BI3_UNDEF" Value="7" />
+      <Datatype Key="BI4_MIN" Value="0" />
+      <Datatype Key="BI4_MAX" Value="15" />
+      <Datatype Key="BI4_ERROR" Value="14" />
+      <Datatype Key="BI4_NOT" Value="15" />
+      <Datatype Key="BI5_MIN" Value="0" />
+      <Datatype Key="BI5_MAX" Value="31" />
+      <Datatype Key="BI5_ERROR" Value="30" />
+      <Datatype Key="BI5_NOT" Value="31" />
+      <Datatype Key="BI6_MIN" Value="0" />
+      <Datatype Key="BI6_MAX" Value="63" />
+      <Datatype Key="BI6_ERROR" Value="62" />
+      <Datatype Key="BI6_NOT" Value="63" />
+      <Datatype Key="BI7_MIN" Value="0" />
+      <Datatype Key="BI7_MAX" Value="127" />
+      <Datatype Key="BI7_ERROR" Value="126" />
+      <Datatype Key="BI7_NOT" Value="127" />
+      <Datatype Key="CH_MIN" Value="0" />
+      <Datatype Key="CH_MAX" Value="127" />
+      <Datatype Key="I8_MIN" Value="-128" />
+      <Datatype Key="I8_MAX" Value="127" />
+      <Datatype Key="I8_LIMIT" Value="121" />
+      <Datatype Key="I8_ERROR" Value="126" />
+      <Datatype Key="I8_UNDEF" Value="127" />
+      <Datatype Key="U8_MIN" Value="0" />
+      <Datatype Key="U8_MAX" Value="255" />
+      <Datatype Key="U8_LIMIT" Value="249" />
+      <Datatype Key="U8_ERROR" Value="254" />
+      <Datatype Key="U8_UNDEF" Value="255" />
+      <Datatype Key="I16_MIN" Value="-32768" />
+      <Datatype Key="I16_MAX" Value="32767" />
+      <Datatype Key="I16_LIMIT" Value="32761" />
+      <Datatype Key="I16_ERROR" Value="32766" />
+      <Datatype Key="I16_UNDEF" Value="32767" />
+      <Datatype Key="U16_MIN" Value="0" />
+      <Datatype Key="U16_MAX" Value="65535" />
+      <Datatype Key="U16_LIMIT" Value="65529" />
+      <Datatype Key="U16_ERROR" Value="65534" />
+      <Datatype Key="U16_UNDEF" Value="65535" />
+      <Datatype Key="I32_MIN" Value="-2147483648" />
+      <Datatype Key="I32_MAX" Value="2147483647" />
+      <Datatype Key="I32_LIMIT" Value="2147483641" />
+      <Datatype Key="I32_ERROR" Value="2147483646" />
+      <Datatype Key="I32_UNDEF" Value="2147483647" />
+      <Datatype Key="U32_MIN" Value="0" />
+      <Datatype Key="U32_MAX" Value="4294967295" />
+      <Datatype Key="U32_LIMIT" Value="4294967289" />
+      <Datatype Key="U32_ERROR" Value="4294967294" />
+      <Datatype Key="U32_UNDEF" Value="4294967295" />
+      <Datatype Key="F32_MIN" Value="-340282300000000000000000000000000000000" />
+      <Datatype Key="F32_MAX" Value="340282300000000000000000000000000000000" />
+    </Datatypes>
+  </MatchInfo>
+  <DefineDefinitions />
+  <EnumDefinitions />
+  <MachineFunctions>
+    <MachineFunction>
+      <Name>FUNC_NONE</Name>
+      <Value>255</Value>
+      <CodeDescription>FUNC_NONE</CodeDescription>
+      <Descriptions />
+    </MachineFunction>
+  </MachineFunctions>
+  <Assemblies>
+    <Assembly>
+      <Name>ASM_NONE</Name>
+      <Value>255</Value>
+      <CodeDescription>ASM_NONE</CodeDescription>
+      <Descriptions />
+    </Assembly>
+  </Assemblies>
+  <Components>
+    <Component>
+      <Name>COMP_NONE</Name>
+      <Value>255</Value>
+      <CodeDescription>COMP_NONE</CodeDescription>
+      <Descriptions />
+    </Component>
+  </Components>
+  <Lists>
+    <ListCals />
+    <ListMems />
+    <ListOpts />
+    <ListPars />
+    <ListRams>
+      <ListRam>
+        <Variables>
+          <Variable>
+            <Id>adf5cb7e-9e35-43b6-a36f-049dd6ef046f</Id>
+            <Index>1</Index>
+            <ComId>30</ComId>
+            <Name>SocNominalBranche1</Name>
+            <DisplayName>u8SocNominalBranche1</DisplayName>
+            <CodeName>u8SocNominalBranche1</CodeName>
+            <VariableDescription>Nominal Soc Value Of Branche 1</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[%]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_UNDEF</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+        </Variables>
+        <HeaderRam>
+          <Index>10</Index>
+          <Name>RamLin_IBS1</Name>
+          <Type>DB_RAM</Type>
+          <Class>DB_RAM_ECU</Class>
+          <RamMode>SINGLE</RamMode>
+          <RamCrcProtectionActive>false</RamCrcProtectionActive>
+          <MainApplication>First App</MainApplication>
+          <ReadOnlyApplications />
+          <SoftwareModule>SWMain</SoftwareModule>
+          <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>
+          <LoadDefaultSetNumberIfErrorFound>1</LoadDefaultSetNumberIfErrorFound>
+          <LoadDefaultIfParamIdxChanged>true</LoadDefaultIfParamIdxChanged>
+          <LoadFlashSetIfFlashParamIndexChanged>true</LoadFlashSetIfFlashParamIndexChanged>
+          <LoadFlashSetIfErrorFound>true</LoadFlashSetIfErrorFound>
+          <LoadDefaultIfFlashSettingChanged>true</LoadDefaultIfFlashSettingChanged>
+          <VersionIndexDefaultValueNumber>0</VersionIndexDefaultValueNumber>
+          <ParamIndexDefaultSetNumber>1</ParamIndexDefaultSetNumber>
+          <MirroredOnEcus />
+          <ActiveDefaultDataSet>1</ActiveDefaultDataSet>
+        </HeaderRam>
+      </ListRam>
+    </ListRams>
+    <ListVerExts />
+  </Lists>
+</MachineDataDBM>

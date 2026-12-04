@@ -1,0 +1,40 @@
+{
+  "case": "both_range_blank",
+  "token": "c43e0bd55ff0fd5c359983261cca8857",
+  "phase": "after_can",
+  "groups": [
+    {
+      "app": "App01",
+      "block": "gErr_tDST_InvalidApp01Err",
+      "expected_requested": 16,
+      "requested": 16,
+      "active": 16,
+      "internal": 16,
+      "detected": 0,
+      "deleted": 0,
+      "process": 0
+    },
+    {
+      "app": "App01",
+      "block": "gErr_tDST_Bank1_InvalidApp02Err",
+      "expected_requested": 1,
+      "requested": 1,
+      "active": 1,
+      "internal": 1,
+      "detected": 0,
+      "deleted": 0,
+      "process": 0
+    },
+    {
+      "app": "App01",
+      "block": "gErr_tDST_Bank2_InvalidApp02Err",
+      "expected_requested": 0,
+      "requested": 0,
+      "active": 0,
+      "internal": 0,
+      "detected": 0,
+      "deleted": 0,
+      "process": 0
+    }
+  ]
+}

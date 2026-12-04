@@ -102,8 +102,14 @@ if ($failed) { exit 1 }
         launch = json.loads((ROOT / ".vscode/launch.json").read_text())["configurations"][0]
         self.assertEqual(launch["MIMode"], "gdb")
         self.assertTrue(Path(launch["miDebuggerPath"]).is_file())
+        self.assertTrue(launch["program"].endswith("TTC2390/TTC2390.exe"))
         self.assertEqual(launch["preLaunchTask"], "TTC: Build PC Debug")
         self.assertIn(launch["preLaunchTask"], labels)
+        for task in tasks:
+            if task["label"].startswith(("TTC: Build ", "TTC: Clean ")):
+                self.assertIn("ECU_TYPE=TTC2390", task.get("args", []), task["label"])
+        simulation = next(task for task in tasks if task["label"] == "TTC: Run Simulation")
+        self.assertTrue(simulation["command"].endswith("TTC2390/TTC2390.exe"))
 
     def test_all_native_make_profiles(self):
         """Controle l'optimisation et la presence du fichier .ach pour chaque profil."""
@@ -148,7 +154,7 @@ if ($failed) { exit 1 }
                     directory for directory in expected_includes
                     if not directory.endswith(f"/src/apps/{other}") and f"/src/apps/{other}/" not in directory
                 ])
-                self.assertIn(f'${{workspaceFolder}}/C0_C/src/apps/{app}/AUTO_CEN_TTC2038', editor['includePath'])
+                self.assertIn(f'${{workspaceFolder}}/C0_C/src/apps/{app}/AUTO_CEN_TTC2390', editor['includePath'])
                 editor_defines = [define for define in editor['defines']
                                   if not define.startswith('_TTC_BUILD_DATE_')]
                 self.assertEqual(editor_defines, profile_defines)
@@ -194,6 +200,7 @@ if ($failed) { exit 1 }
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertNotIn(" clean", result.stdout)
             self.assertIn(" all", result.stdout)
+            self.assertIn("ECU_TYPE=TTC2390", result.stdout.split())
             release = "YES" if entry["Configuration"] == "Release" else "NO"
             self.assertIn(f"RELEASE={release}", result.stdout.split())
         after = [(file.exists(), file.read_bytes() if file.exists() else None) for file in files]
@@ -218,7 +225,7 @@ if ($failed) { exit 1 }
                 probe = self.work / 'native-multic-lint.mk'
                 probe.write_text('.PHONY: native-lint-probe\nnative-lint-probe:\n' + block[1], encoding='ascii')
                 native = run([ROOT / 'C0_C/env/_com/make.exe', '-n', '-f', main,
-                              '-f', probe.as_posix(), 'ECU_TYPE=TTC2038', 'LINT_CHECK=YES',
+                              '-f', probe.as_posix(), 'ECU_TYPE=TTC2390', 'LINT_CHECK=YES',
                               'native-lint-probe'], cwd=ROOT / 'C0_C')
                 self.assertEqual(native.returncode, 0, native.stdout + native.stderr)
                 result = powershell(ROOT / '.vscode/Match.ps1', '-Action', 'Lint',

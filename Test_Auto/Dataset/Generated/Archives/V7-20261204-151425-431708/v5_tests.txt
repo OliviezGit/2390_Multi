@@ -1,0 +1,31 @@
+test_child_error_no_retry (test_full_campaign.V5Tests.test_child_error_no_retry) ... 
+V5: bad
+ok
+test_cleanup_exact_duplicate_only (test_full_campaign.V5Tests.test_cleanup_exact_duplicate_only) ... ok
+test_cleanup_missing_archive_preserved (test_full_campaign.V5Tests.test_cleanup_missing_archive_preserved) ... ok
+test_cleanup_tampered_copy_preserved (test_full_campaign.V5Tests.test_cleanup_tampered_copy_preserved) ... ok
+test_flash_idle_blocks_active_or_unknown_modes (test_full_campaign.V5Tests.test_flash_idle_blocks_active_or_unknown_modes) ... ok
+test_flash_idle_native_empty_string_and_legacy_off (test_full_campaign.V5Tests.test_flash_idle_native_empty_string_and_legacy_off) ... ok
+test_fresh_campaign_sequence (test_full_campaign.V5Tests.test_fresh_campaign_sequence) ... V5: COMPLETE_WITH_RESERVATIONS C:\Users\RE3G959\AppData\Local\Temp\tmptnp5wwdy\Generated\Archives\V5-20261204-151428-156995\QualificationV5.json
+ok
+test_hw_resume_sources_verified_and_tamper (test_full_campaign.V5Tests.test_hw_resume_sources_verified_and_tamper) ... ok
+test_isolate_power_mismatch_no_commands (test_full_campaign.V5Tests.test_isolate_power_mismatch_no_commands) ... ok
+test_isolation_commands_and_no_physical_claim (test_full_campaign.V5Tests.test_isolation_commands_and_no_physical_claim) ... ok
+test_isolation_failure_blocks (test_full_campaign.V5Tests.test_isolation_failure_blocks) ... ok
+test_no_console_input_and_fresh_report (test_full_campaign.V5Tests.test_no_console_input_and_fresh_report) ... 
+V5: native
+ok
+test_power_down_only_when_unpowered (test_full_campaign.V5Tests.test_power_down_only_when_unpowered) ... ok
+test_prepared_resume_evidence_and_tamper (test_full_campaign.V5Tests.test_prepared_resume_evidence_and_tamper) ... ok
+test_profile_explicit (test_full_campaign.V5Tests.test_profile_explicit) ... ok
+test_profile_source_verified_and_tamper (test_full_campaign.V5Tests.test_profile_source_verified_and_tamper) ... ok
+test_rcl_session_released_even_on_error (test_full_campaign.V5Tests.test_rcl_session_released_even_on_error) ... ok
+test_resume_prepared_campaign_no_second_erase (test_full_campaign.V5Tests.test_resume_prepared_campaign_no_second_erase) ... V5: resuming prepared FDS recovery, no repeat erase
+V5: COMPLETE_WITH_RESERVATIONS C:\Users\RE3G959\AppData\Local\Temp\tmpg3obd_fv\Generated\Archives\V5-20261204-151428-868214\QualificationV5.json
+ok
+test_sync_gate_preserves_blocked_and_rejects_failure (test_full_campaign.V5Tests.test_sync_gate_preserves_blocked_and_rejects_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.939s
+
+OK

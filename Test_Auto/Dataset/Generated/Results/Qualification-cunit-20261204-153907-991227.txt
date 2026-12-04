@@ -1,0 +1,195 @@
+gcovr 8.8
+
+Copyright (c) 2013-2026 the gcovr authors
+Copyright (c) 2013 Sandia Corporation.
+Under the terms of Contract DE-AC04-94AL85000 with Sandia Corporation,
+the U.S. Government retains certain rights in this software.
+env\_utility\HyTerminat.exe ./_debug/cen_pc/TTC2038/TTC2038.exe
+env\_utility\HyDel.exe ./_debug/cen_pc/TTC2038/src/ 
+env\_utility\HyDel.exe ./_debug/cen_pc/TTC2038
+env\_utility\HyRebuild.exe -pc -TTC2038 -rv./env/cenTtc2xxx/Hw/V_01_01 -pjTTC2038 -s.\env\cenTtc2xxx\pc\_setting\cen_ttc2038_pc_autoconfig.ach -t.\src\autoconfig.h -objectlist -elib -ealib -esrc -easrc
+INFO: Copy .\env\cenTtc2xxx\pc\_setting\cen_ttc2038_pc_autoconfig.ach to .\src\autoconfig.h
+INFO: Create submakefile [TTC2XXX - TTC2038]
+    Process App[0] App01
+    Process App[1] App02
+INFO: Successful finish submakefile[./env/cenTtc2xxx/Pc/sub_cen_ttc2xxx_pc.mk]
+INFO: Rebuild ./_debug/cen_pc/TTC2038 Folder
+Build task environment
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/TestMngt_App01.o
+C:/Match/Tools/MinGW/bin/gcc.exe --coverage -g -c -o _debug/cen_pc/TTC2038/src/_UnitTests/App01/TestMngt_App01.o src/_UnitTests/App01/TestMngt_App01.c -Wall -O0 -fshort-enums -std=c11 -DDEBUG  -D__TC162__ -D_MAKE_CORE_COUNT_=2 -Wno-attributes -DPOSTPONED -I./src/apps/App01 -I./src/apps/App01/AUTO_CEN_TTC2038 -I./src/apps/App01/CAN -I./src/apps/App01/Dataset -I./src/apps/App01/Lin -I./src/apps/App01/UDS -I./include -I./include/basic -I./include/core -I./include/core/board -I./include/core/pin -I./include/library -I./include/library/signal -I./include/library/signal/SigDbo -I./include/library/signal/SigDeadTim -I./include/library/signal/SigDelay -I./include/library/signal/SigFloatMath -I./include/library/signal/SigI -I./include/library/signal/SigInAnaDbl -I./include/library/signal/SigLut -I./include/library/signal/SigLutd -I./include/library/signal/SigPdt1 -I./include/library/signal/SigPid -I./include/library/signal/SigPt1 -I./include/library/signal/SigRamp -I./include/library/signal/SigSwd -I./include/library/signal/SigSwiDbl -I./include/library/signal/SigTrigger -I./include/library/standard -I./include/library/testsuite -I./include/library/testsuite/cunit -I./include/library/testsuite/cunit/inc -I./include/library/testsuite/cvtest -I./include/library/testsuite/script -I./include/library/testsuite/script/inc -I./include/protocol -I./include/protocol/PtcDmx -I./include/protocol/PtcUds -I./src -I./src/apps -I./src/_UnitTests -I./src/_UnitTests/App01 -I./src/_UnitTests/App01/CAN -I./src/_UnitTests/App01/Dataset -I./src/_UnitTests/App01/Lin -I./src/system -I./src/system/AUTO_CEN_TTC2038 -I./src/system/AUTO_TASKS -DBMS_CUNIT_TESTS
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/TestMngt_Bms.o
+C:/Match/Tools/MinGW/bin/gcc.exe --coverage -g -c -o _debug/cen_pc/TTC2038/src/_UnitTests/App01/TestMngt_Bms.o src/_UnitTests/App01/TestMngt_Bms.c -Wall -O0 -fshort-enums -std=c11 -DDEBUG  -D__TC162__ -D_MAKE_CORE_COUNT_=2 -Wno-attributes -DPOSTPONED -I./src/apps/App01 -I./src/apps/App01/AUTO_CEN_TTC2038 -I./src/apps/App01/CAN -I./src/apps/App01/Dataset -I./src/apps/App01/Lin -I./src/apps/App01/UDS -I./include -I./include/basic -I./include/core -I./include/core/board -I./include/core/pin -I./include/library -I./include/library/signal -I./include/library/signal/SigDbo -I./include/library/signal/SigDeadTim -I./include/library/signal/SigDelay -I./include/library/signal/SigFloatMath -I./include/library/signal/SigI -I./include/library/signal/SigInAnaDbl -I./include/library/signal/SigLut -I./include/library/signal/SigLutd -I./include/library/signal/SigPdt1 -I./include/library/signal/SigPid -I./include/library/signal/SigPt1 -I./include/library/signal/SigRamp -I./include/library/signal/SigSwd -I./include/library/signal/SigSwiDbl -I./include/library/signal/SigTrigger -I./include/library/standard -I./include/library/testsuite -I./include/library/testsuite/cunit -I./include/library/testsuite/cunit/inc -I./include/library/testsuite/cvtest -I./include/library/testsuite/script -I./include/library/testsuite/script/inc -I./include/protocol -I./include/protocol/PtcDmx -I./include/protocol/PtcUds -I./src -I./src/apps -I./src/_UnitTests -I./src/_UnitTests/App01 -I./src/_UnitTests/App01/CAN -I./src/_UnitTests/App01/Dataset -I./src/_UnitTests/App01/Lin -I./src/system -I./src/system/AUTO_CEN_TTC2038 -I./src/system/AUTO_TASKS -DBMS_CUNIT_TESTS
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/TestMngt_DatasetWrite.o
+C:/Match/Tools/MinGW/bin/gcc.exe --coverage -g -c -o _debug/cen_pc/TTC2038/src/_UnitTests/App01/TestMngt_DatasetWrite.o src/_UnitTests/App01/TestMngt_DatasetWrite.c -Wall -O0 -fshort-enums -std=c11 -DDEBUG  -D__TC162__ -D_MAKE_CORE_COUNT_=2 -Wno-attributes -DPOSTPONED -I./src/apps/App01 -I./src/apps/App01/AUTO_CEN_TTC2038 -I./src/apps/App01/CAN -I./src/apps/App01/Dataset -I./src/apps/App01/Lin -I./src/apps/App01/UDS -I./include -I./include/basic -I./include/core -I./include/core/board -I./include/core/pin -I./include/library -I./include/library/signal -I./include/library/signal/SigDbo -I./include/library/signal/SigDeadTim -I./include/library/signal/SigDelay -I./include/library/signal/SigFloatMath -I./include/library/signal/SigI -I./include/library/signal/SigInAnaDbl -I./include/library/signal/SigLut -I./include/library/signal/SigLutd -I./include/library/signal/SigPdt1 -I./include/library/signal/SigPid -I./include/library/signal/SigPt1 -I./include/library/signal/SigRamp -I./include/library/signal/SigSwd -I./include/library/signal/SigSwiDbl -I./include/library/signal/SigTrigger -I./include/library/standard -I./include/library/testsuite -I./include/library/testsuite/cunit -I./include/library/testsuite/cunit/inc -I./include/library/testsuite/cvtest -I./include/library/testsuite/script -I./include/library/testsuite/script/inc -I./include/protocol -I./include/protocol/PtcDmx -I./include/protocol/PtcUds -I./src -I./src/apps -I./src/_UnitTests -I./src/_UnitTests/App01 -I./src/_UnitTests/App01/CAN -I./src/_UnitTests/App01/Dataset -I./src/_UnitTests/App01/Lin -I./src/system -I./src/system/AUTO_CEN_TTC2038 -I./src/system/AUTO_TASKS -DBMS_CUNIT_TESTS
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/CAN/TestMngt_WriteCanData.o
+C:/Match/Tools/MinGW/bin/gcc.exe --coverage -g -c -o _debug/cen_pc/TTC2038/src/_UnitTests/App01/CAN/TestMngt_WriteCanData.o src/_UnitTests/App01/CAN/TestMngt_WriteCanData.c -Wall -O0 -fshort-enums -std=c11 -DDEBUG  -D__TC162__ -D_MAKE_CORE_COUNT_=2 -Wno-attributes -DPOSTPONED -I./src/apps/App01 -I./src/apps/App01/AUTO_CEN_TTC2038 -I./src/apps/App01/CAN -I./src/apps/App01/Dataset -I./src/apps/App01/Lin -I./src/apps/App01/UDS -I./include -I./include/basic -I./include/core -I./include/core/board -I./include/core/pin -I./include/library -I./include/library/signal -I./include/library/signal/SigDbo -I./include/library/signal/SigDeadTim -I./include/library/signal/SigDelay -I./include/library/signal/SigFloatMath -I./include/library/signal/SigI -I./include/library/signal/SigInAnaDbl -I./include/library/signal/SigLut -I./include/library/signal/SigLutd -I./include/library/signal/SigPdt1 -I./include/library/signal/SigPid -I./include/library/signal/SigPt1 -I./include/library/signal/SigRamp -I./include/library/signal/SigSwd -I./include/library/signal/SigSwiDbl -I./include/library/signal/SigTrigger -I./include/library/standard -I./include/library/testsuite -I./include/library/testsuite/cunit -I./include/library/testsuite/cunit/inc -I./include/library/testsuite/cvtest -I./include/library/testsuite/script -I./include/library/testsuite/script/inc -I./include/protocol -I./include/protocol/PtcDmx -I./include/protocol/PtcUds -I./src -I./src/apps -I./src/_UnitTests -I./src/_UnitTests/App01 -I./src/_UnitTests/App01/CAN -I./src/_UnitTests/App01/Dataset -I./src/_UnitTests/App01/Lin -I./src/system -I./src/system/AUTO_CEN_TTC2038 -I./src/system/AUTO_TASKS -DBMS_CUNIT_TESTS
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/Lin/TestMngt_Lin.o
+C:/Match/Tools/MinGW/bin/gcc.exe --coverage -g -c -o _debug/cen_pc/TTC2038/src/_UnitTests/App01/Lin/TestMngt_Lin.o src/_UnitTests/App01/Lin/TestMngt_Lin.c -Wall -O0 -fshort-enums -std=c11 -DDEBUG  -D__TC162__ -D_MAKE_CORE_COUNT_=2 -Wno-attributes -DPOSTPONED -I./src/apps/App01 -I./src/apps/App01/AUTO_CEN_TTC2038 -I./src/apps/App01/CAN -I./src/apps/App01/Dataset -I./src/apps/App01/Lin -I./src/apps/App01/UDS -I./include -I./include/basic -I./include/core -I./include/core/board -I./include/core/pin -I./include/library -I./include/library/signal -I./include/library/signal/SigDbo -I./include/library/signal/SigDeadTim -I./include/library/signal/SigDelay -I./include/library/signal/SigFloatMath -I./include/library/signal/SigI -I./include/library/signal/SigInAnaDbl -I./include/library/signal/SigLut -I./include/library/signal/SigLutd -I./include/library/signal/SigPdt1 -I./include/library/signal/SigPid -I./include/library/signal/SigPt1 -I./include/library/signal/SigRamp -I./include/library/signal/SigSwd -I./include/library/signal/SigSwiDbl -I./include/library/signal/SigTrigger -I./include/library/standard -I./include/library/testsuite -I./include/library/testsuite/cunit -I./include/library/testsuite/cunit/inc -I./include/library/testsuite/cvtest -I./include/library/testsuite/script -I./include/library/testsuite/script/inc -I./include/protocol -I./include/protocol/PtcDmx -I./include/protocol/PtcUds -I./src -I./src/apps -I./src/_UnitTests -I./src/_UnitTests/App01 -I./src/_UnitTests/App01/CAN -I./src/_UnitTests/App01/Dataset -I./src/_UnitTests/App01/Lin -I./src/system -I./src/system/AUTO_CEN_TTC2038 -I./src/system/AUTO_TASKS -DBMS_CUNIT_TESTS
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/Lin/TestMngt_LinTransport.o
+C:/Match/Tools/MinGW/bin/gcc.exe --coverage -g -c -o _debug/cen_pc/TTC2038/src/_UnitTests/App01/Lin/TestMngt_LinTransport.o src/_UnitTests/App01/Lin/TestMngt_LinTransport.c -Wall -O0 -fshort-enums -std=c11 -DDEBUG  -D__TC162__ -D_MAKE_CORE_COUNT_=2 -Wno-attributes -DPOSTPONED -I./src/apps/App01 -I./src/apps/App01/AUTO_CEN_TTC2038 -I./src/apps/App01/CAN -I./src/apps/App01/Dataset -I./src/apps/App01/Lin -I./src/apps/App01/UDS -I./include -I./include/basic -I./include/core -I./include/core/board -I./include/core/pin -I./include/library -I./include/library/signal -I./include/library/signal/SigDbo -I./include/library/signal/SigDeadTim -I./include/library/signal/SigDelay -I./include/library/signal/SigFloatMath -I./include/library/signal/SigI -I./include/library/signal/SigInAnaDbl -I./include/library/signal/SigLut -I./include/library/signal/SigLutd -I./include/library/signal/SigPdt1 -I./include/library/signal/SigPid -I./include/library/signal/SigPt1 -I./include/library/signal/SigRamp -I./include/library/signal/SigSwd -I./include/library/signal/SigSwiDbl -I./include/library/signal/SigTrigger -I./include/library/standard -I./include/library/testsuite -I./include/library/testsuite/cunit -I./include/library/testsuite/cunit/inc -I./include/library/testsuite/cvtest -I./include/library/testsuite/script -I./include/library/testsuite/script/inc -I./include/protocol -I./include/protocol/PtcDmx -I./include/protocol/PtcUds -I./src -I./src/apps -I./src/_UnitTests -I./src/_UnitTests/App01 -I./src/_UnitTests/App01/CAN -I./src/_UnitTests/App01/Dataset -I./src/_UnitTests/App01/Lin -I./src/system -I./src/system/AUTO_CEN_TTC2038 -I./src/system/AUTO_TASKS -DBMS_CUNIT_TESTS
+Building object _debug/cen_pc/TTC2038/test-app02/src/apps/App02/Dataset/DatasetWrite.o
+C:/Match/Tools/MinGW/bin/gcc.exe --coverage -g -c -o _debug/cen_pc/TTC2038/test-app02/src/apps/App02/Dataset/DatasetWrite.o src/apps/App02/Dataset/DatasetWrite.c -Wall -O0 -fshort-enums -std=c11 -DDEBUG  -D__TC162__ -D_MAKE_CORE_COUNT_=2 -Wno-attributes -DPOSTPONED -I./src/apps/App02 -I./src/apps/App02/AUTO_CEN_TTC2038 -I./src/apps/App02/Dataset -I./include -I./include/basic -I./include/core -I./include/core/board -I./include/core/pin -I./include/library -I./include/library/signal -I./include/library/signal/SigDbo -I./include/library/signal/SigDeadTim -I./include/library/signal/SigDelay -I./include/library/signal/SigFloatMath -I./include/library/signal/SigI -I./include/library/signal/SigInAnaDbl -I./include/library/signal/SigLut -I./include/library/signal/SigLutd -I./include/library/signal/SigPdt1 -I./include/library/signal/SigPid -I./include/library/signal/SigPt1 -I./include/library/signal/SigRamp -I./include/library/signal/SigSwd -I./include/library/signal/SigSwiDbl -I./include/library/signal/SigTrigger -I./include/library/standard -I./include/library/testsuite -I./include/library/testsuite/cunit -I./include/library/testsuite/cunit/inc -I./include/library/testsuite/cvtest -I./include/library/testsuite/script -I./include/library/testsuite/script/inc -I./include/protocol -I./include/protocol/PtcDmx -I./include/protocol/PtcUds -I./src -I./src/apps -I./src/_UnitTests -I./src/_UnitTests/App01 -I./src/_UnitTests/App01/CAN -I./src/_UnitTests/App01/Dataset -I./src/_UnitTests/App01/Lin -I./src/system -I./src/system/AUTO_CEN_TTC2038 -I./src/system/AUTO_TASKS -DBMS_CUNIT_TESTS
+Building object _debug/cen_pc/TTC2038/test-app02/src/_UnitTests/App01/TestMngt_DatasetApp02.o
+C:/Match/Tools/MinGW/bin/gcc.exe --coverage -g -c -o _debug/cen_pc/TTC2038/test-app02/src/_UnitTests/App01/TestMngt_DatasetApp02.o src/_UnitTests/App01/TestMngt_DatasetApp02.c -Wall -O0 -fshort-enums -std=c11 -DDEBUG  -D__TC162__ -D_MAKE_CORE_COUNT_=2 -Wno-attributes -DPOSTPONED -I./src/apps/App02 -I./src/apps/App02/AUTO_CEN_TTC2038 -I./src/apps/App02/Dataset -I./include -I./include/basic -I./include/core -I./include/core/board -I./include/core/pin -I./include/library -I./include/library/signal -I./include/library/signal/SigDbo -I./include/library/signal/SigDeadTim -I./include/library/signal/SigDelay -I./include/library/signal/SigFloatMath -I./include/library/signal/SigI -I./include/library/signal/SigInAnaDbl -I./include/library/signal/SigLut -I./include/library/signal/SigLutd -I./include/library/signal/SigPdt1 -I./include/library/signal/SigPid -I./include/library/signal/SigPt1 -I./include/library/signal/SigRamp -I./include/library/signal/SigSwd -I./include/library/signal/SigSwiDbl -I./include/library/signal/SigTrigger -I./include/library/standard -I./include/library/testsuite -I./include/library/testsuite/cunit -I./include/library/testsuite/cunit/inc -I./include/library/testsuite/cvtest -I./include/library/testsuite/script -I./include/library/testsuite/script/inc -I./include/protocol -I./include/protocol/PtcDmx -I./include/protocol/PtcUds -I./src -I./src/apps -I./src/_UnitTests -I./src/_UnitTests/App01 -I./src/_UnitTests/App01/CAN -I./src/_UnitTests/App01/Dataset -I./src/_UnitTests/App01/Lin -I./src/system -I./src/system/AUTO_CEN_TTC2038 -I./src/system/AUTO_TASKS -DBMS_CUNIT_TESTS
+Building object _debug/cen_pc/TTC2038/test-app01/src/_UnitTests/App01/Dataset/TestMngt_DatasetLifecycle.o
+C:/Match/Tools/MinGW/bin/gcc.exe --coverage -g -c -o _debug/cen_pc/TTC2038/test-app01/src/_UnitTests/App01/Dataset/TestMngt_DatasetLifecycle.o src/_UnitTests/App01/Dataset/TestMngt_DatasetLifecycle.c -Wall -O0 -fshort-enums -std=c11 -DDEBUG  -D__TC162__ -D_MAKE_CORE_COUNT_=2 -Wno-attributes -DPOSTPONED -I./src/apps/App01 -I./src/apps/App01/AUTO_CEN_TTC2038 -I./src/apps/App01/CAN -I./src/apps/App01/Dataset -I./src/apps/App01/Lin -I./src/apps/App01/UDS -I./include -I./include/basic -I./include/core -I./include/core/board -I./include/core/pin -I./include/library -I./include/library/signal -I./include/library/signal/SigDbo -I./include/library/signal/SigDeadTim -I./include/library/signal/SigDelay -I./include/library/signal/SigFloatMath -I./include/library/signal/SigI -I./include/library/signal/SigInAnaDbl -I./include/library/signal/SigLut -I./include/library/signal/SigLutd -I./include/library/signal/SigPdt1 -I./include/library/signal/SigPid -I./include/library/signal/SigPt1 -I./include/library/signal/SigRamp -I./include/library/signal/SigSwd -I./include/library/signal/SigSwiDbl -I./include/library/signal/SigTrigger -I./include/library/standard -I./include/library/testsuite -I./include/library/testsuite/cunit -I./include/library/testsuite/cunit/inc -I./include/library/testsuite/cvtest -I./include/library/testsuite/script -I./include/library/testsuite/script/inc -I./include/protocol -I./include/protocol/PtcDmx -I./include/protocol/PtcUds -I./src -I./src/apps -I./src/_UnitTests -I./src/_UnitTests/App01 -I./src/_UnitTests/App01/CAN -I./src/_UnitTests/App01/Dataset -I./src/_UnitTests/App01/Lin -I./src/system -I./src/system/AUTO_CEN_TTC2038 -I./src/system/AUTO_TASKS -DBMS_CUNIT_TESTS
+env\_utility\HyRebuild.exe -pc -TTC2038 -rv./env/cenTtc2xxx/Hw/V_01_01 -pjTTC2038 -s.\env\cenTtc2xxx\pc\_setting\cen_ttc2038_pc_autoconfig.ach -t.\src\autoconfig.h -objectlist -elib -ealib -esrc -easrc -check
+Run HyValidate for App App01
+Run HyValidate for App App02
+HyApiChecker: Compatibility check successful
+Compiler optimization level:  
+Compiler debugging info:     
+Building object _debug/cen_pc/TTC2038/src/main_cen.o
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/CAN/TestMngt_WriteCanData.o
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/Dataset/TestMngt_DatasetLifecycle.o
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/Lin/TestMngt_Lin.o
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/Lin/TestMngt_LinTransport.o
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/TestMngt_App01.o
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/TestMngt_Bms.o
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/TestMngt_DatasetApp02.o
+Building object _debug/cen_pc/TTC2038/src/_UnitTests/App01/TestMngt_DatasetWrite.o
+Building object _debug/cen_pc/TTC2038/src/system/AUTO_CEN_TTC2038/Sys_BloAcc.o
+Building object _debug/cen_pc/TTC2038/src/system/AUTO_CEN_TTC2038/Sys_CanAcc.o
+Building object _debug/cen_pc/TTC2038/src/system/AUTO_CEN_TTC2038/Sys_Ecu.o
+Building object _debug/cen_pc/TTC2038/src/system/AUTO_CEN_TTC2038/Sys_Pin.o
+Building object _debug/cen_pc/TTC2038/src/system/AUTO_CEN_TTC2038/Sys_PtcAcc.o
+Building object _debug/cen_pc/TTC2038/src/system/AUTO_TASKS/AppTaskCfg.o
+Building object _debug/cen_pc/TTC2038/src/system/SysBsp.o
+Building object _debug/cen_pc/TTC2038/src/system/SysCode.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AppCode.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AppMain.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AppMem.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/App_CanAcc.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/App_CanSigRec.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/App_Cfg.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/App_Db.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/App_Db_Acc.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/App_LibTab.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/App_Pin.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/Cfg_CBus.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/Cfg_CRcv.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/Cfg_CSnd.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/Cfg_Err.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/Cfg_LibRegistry.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/Cfg_PtcDmx.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/Cfg_PtcUds.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/Cfg_Sil.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/AUTO_CEN_TTC2038/Cfg_Ver.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/CAN/WriteCanData.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Dataset/Dataset.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Dataset/DatasetApp.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Dataset/DatasetCalibration.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Dataset/ReadParametersIntFlash.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Lin/Lin.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Lin/LinDriver.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Lin/LinIbs.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Lin/LinSchedule.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Lin/LinTransport.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Lin/ReadLinData.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/Lin/WriteLinData.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/UDS/ManageSwitchToBootloader.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/UDS/ReadHardwareInfo.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/UDS/UdsDatasetWrite.o
+Building object _debug/cen_pc/TTC2038/src/apps/App01/UDS/UdsMngt.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AppCode.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AppMain.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AppMem.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AUTO_CEN_TTC2038/App_CanAcc.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AUTO_CEN_TTC2038/App_Cfg.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AUTO_CEN_TTC2038/App_Db.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AUTO_CEN_TTC2038/App_Db_Acc.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AUTO_CEN_TTC2038/App_LibTab.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AUTO_CEN_TTC2038/App_Pin.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AUTO_CEN_TTC2038/Cfg_CBus.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AUTO_CEN_TTC2038/Cfg_LibRegistry.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/AUTO_CEN_TTC2038/Cfg_Ver.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/Dataset/Dataset.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/Dataset/DatasetApp.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/Dataset/DatasetCalibration.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/Dataset/DatasetWrite.o
+Building object _debug/cen_pc/TTC2038/src/apps/App02/Dataset/ReadParametersIntFlash.o
+Create _debug/cen_pc/TTC2038/src/system/system.a
+C:\Match\Tools\MinGW\bin\ar: creating _debug/cen_pc/TTC2038/src/system/system.a
+Done linking APP_App02.dll
+Done linking APP_App01.dll
+*** ECU-PC Resources Information (Version 02.24) ***
+    FLASH : [Use   36.50 kiB][Use  37372 Byte]
+    RAM   : [Use    8.63 kiB][Use    8832 Byte]
+    INFO  : Estimated values for PC simulation. Will differ on hardware!
+***
+nolint
+==================================================
+      Test build version [04.12.26/15:39:45]
+    !!! Compiling for a NO release version !!! 
+==================================================
+DLL 0 loaded: C:/Match/Projects/BMS_MultiC/C0_C/_debug/cen_pc/TTC2038/APP_App01.dll
+DLL 1 loaded: C:/Match/Projects/BMS_MultiC/C0_C/_debug/cen_pc/TTC2038/APP_App02.dll
+<Used CAN0>
+<    -> Client: ECU-C0-CAN0>
+<Used CAN1>
+<    -> Client: ECU-C0-CAN1>
+INIT: Fix-Pin
+INIT: Fix-Pin
+INFO: New Start
+INFO: NvmCnt(1) NvMem-AdrCheck(1/1)
+INFO: Nvm free space: 75 to 4191
+INFO: New Start
+INFO: NvmCnt(1) NvMem-AdrCheck(1/1)
+INFO: Nvm free space: 568 to 4191
+LOAD: NvmSystem
+LOAD: NvmSystem
+LOAD: List of defects
+LOAD: List of defects
+-- APP-VERSION --
+EcuType: TTC2038 / PC-While-Version
+AppVer:  0 0 0 1
+HcpBios: 10 0 6 2
+EcuInfo: LastTime:0sec Err:255
+--
+ERR Lin_Creat: null pointer
+ERR Lin_Creat: null pointer
+ERR Lin_Creat: creation already attempted
+CUnit App01 AppStartUp: 2 test(s), 0 en echec, 0 assertion(s) en echec, statut 0
+-- APP-VERSION --
+EcuType: TTC2038 / PC-While-Version
+AppVer:  0 0 0 1
+HcpBios: 10 0 6 2
+EcuInfo: LastTime:0sec Err:255
+--
+LOAD: DB-NvParamGeneral_2
+LOAD: DB-NvParamGeneral_1
+INFO: Err-Defects Eng(0/0), Dea(0/0)
+INFO: Eve-Defects Eng(0/0)
+INFO: Memory Size 4494 of 30720
+INFO: Err-Defects Eng(0/0), Dea(0/0)
+INFO: Eve-Defects Eng(0/0)
+ERR Lin_Prepare: null pointer
+ERR Lin_Prepare: already initialized, inst CUnitLin
+ERR eLinEnable: -8
+CUnit App01 AppInit: 13 test(s), 0 en echec, 0 assertion(s) en echec, statut 0
+INFO: Memory Size 12117 of 30720
+ERR Lin_Run: init not done, inst CUnitLin
+ERR eLinEnable: -41
+ERR Dataset local store: 0 (request 44, expected 43)
+ERR Dataset local store: -17 (request 43, expected 43)
+CUnit App01 AppRun: 54 test(s), 0 en echec, 0 assertion(s) en echec, statut 0
+AppStartUp: 2/2 tests executes, 2 reussis, 0 echecs
+AppInit: 13/13 tests executes, 13 reussis, 0 echecs
+AppRun: 54/54 tests executes, 54 reussis, 0 echecs
+lines: 93.3% (1036 out of 1110)
+functions: 89.6% (60 out of 67)
+branches: 75.5% (495 out of 656)
+lines: 86.7% (839 out of 968)
+functions: 92.5% (74 out of 80)
+branches: 71.2% (568 out of 798)
+env\_utility\HyTerminat.exe ./_debug/cen_pc/TTC2038/TTC2038.exe
+env\_utility\HyDel.exe ./_debug/cen_pc/TTC2038/src/ 
+env\_utility\HyDel.exe ./_debug/cen_pc/TTC2038
+env\_utility\HyRebuild.exe -pc -TTC2038 -rv./env/cenTtc2xxx/Hw/V_01_01 -pjTTC2038 -s.\env\cenTtc2xxx\pc\_setting\cen_ttc2038_pc_autoconfig.ach -t.\src\autoconfig.h -objectlist -elib -ealib -esrc -easrc
+INFO: Copy .\env\cenTtc2xxx\pc\_setting\cen_ttc2038_pc_autoconfig.ach to .\src\autoconfig.h
+INFO: Create submakefile [TTC2XXX - TTC2038]
+    Process App[0] App01
+    Process App[1] App02
+INFO: Successful finish submakefile[./env/cenTtc2xxx/Pc/sub_cen_ttc2xxx_pc.mk]
+INFO: Rebuild ./_debug/cen_pc/TTC2038 Folder
+Build task environment

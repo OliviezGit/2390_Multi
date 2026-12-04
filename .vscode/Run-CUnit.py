@@ -1,4 +1,4 @@
-"""Build and verify the native TTC2038 PC CUnit campaign."""
+"""Build and verify the native TTC2390 PC CUnit campaign."""
 
 import argparse
 import os
@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 FIRMWARE = ROOT / "C0_C"
-OUTPUT = FIRMWARE / "_debug" / "cen_pc" / "TTC2038"
+OUTPUT = FIRMWARE / "_debug" / "cen_pc" / "TTC2390"
 REPORTS = ROOT / "Output" / "CUnit"
 TEST_OBJECTS = (
     "src/_UnitTests/App01/TestMngt_App01.o",
@@ -85,12 +85,12 @@ def execute(options):
                        cwd=FIRMWARE, check=True)
 
     make = [str(FIRMWARE / "env/_com/make.exe"), "-f",
-            "env/cenTtc2xxx/Pc/main_cen_ttc2xxx_pc.mk", "ECU_TYPE=TTC2038",
+            "env/cenTtc2xxx/Pc/main_cen_ttc2xxx_pc.mk", "ECU_TYPE=TTC2390",
             "RELEASE=NO", "LINT_CHECK=NO"]
     # Refuse an active simulator before vendor clean invokes HyTerminat.
     subprocess.run(["powershell.exe", "-NoProfile", "-Command",
-                    "if (Get-Process TTC2038 -ErrorAction SilentlyContinue) { "
-                    "Write-Error 'Arreter TTC2038 avant le nettoyage'; exit 1 }"],
+                    "if (Get-Process TTC2390 -ErrorAction SilentlyContinue) { "
+                    "Write-Error 'Arreter TTC2390 avant le nettoyage'; exit 1 }"],
                    cwd=FIRMWARE, check=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
     for phase in PHASES:
@@ -176,7 +176,7 @@ def run_campaign(options, gcc, gcov, make):
 
     env = os.environ.copy()
     env["PATH"] = str(MINGW.parent.parent / "Simulator_dlls") + os.pathsep + env.get("PATH", "")
-    simulator = OUTPUT / "TTC2038.exe"
+    simulator = OUTPUT / "TTC2390.exe"
     subprocess.run([str(simulator)], cwd=FIRMWARE, env=env, check=True, timeout=options.timeout)
     check_reports(REPORTS)
 
@@ -208,7 +208,7 @@ def main():
     try:
         execute(options)
     except subprocess.TimeoutExpired:
-        print("TTC2038 n'a pas termine. Verifier la console MATCH, le CAN PC et la progression des phases.",
+        print("TTC2390 n'a pas termine. Verifier la console MATCH, le CAN PC et la progression des phases.",
               file=sys.stderr)
         return 124
     except (OSError, ValueError, ET.ParseError, subprocess.CalledProcessError) as error:

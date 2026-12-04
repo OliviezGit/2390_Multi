@@ -1,0 +1,21 @@
+{
+  "status": "COMPLETED",
+  "selected": [
+    "nominal_excel",
+    "nominal_nondefault",
+    "App01_blank",
+    "App01_crc",
+    "App01_schema",
+    "App01_compat_id",
+    "App01_range",
+    "App02_blank",
+    "App02_crc",
+    "App02_schema",
+    "App02_compat_id",
+    "App02_range",
+    "revision_mismatch",
+    "pair_mismatch_same_revision"
+  ],
+  "restoration": "PASS",
+  "last_flash_verified": "pair_mismatch_same_revision"
+}

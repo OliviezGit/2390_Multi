@@ -1,0 +1,59 @@
+{
+  "classification": "BENCH_ONLY",
+  "campaign": "V7",
+  "date": "2026-12-04T13:52:52.735389+01:00",
+  "status": "INCOMPLETE",
+  "steps": {},
+  "evidence": {},
+  "executions": {
+    "closure_tests": {
+      "status": "PASS",
+      "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135252-734676\\closure_tests.txt",
+      "returncode": 0,
+      "seconds": 0.64,
+      "log_sha256": "d11687b18cfd90a30e20ffc7d68848392fd5426b3d49ce69f3369f2e0cd1ee6c",
+      "reports": []
+    },
+    "v5_tests": {
+      "status": "PASS",
+      "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135252-734676\\v5_tests.txt",
+      "returncode": 0,
+      "seconds": 1.087,
+      "log_sha256": "e9bb9ff1e2836be08ddd797ec43c67fb0a69970b56dc2c1059814749a7197665",
+      "reports": []
+    },
+    "v7_tests": {
+      "status": "PASS",
+      "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135252-734676\\v7_tests.txt",
+      "returncode": 0,
+      "seconds": 0.377,
+      "log_sha256": "e5cc1b332f544ff7f647d4eedf449616d3d19b18b71c78b724122575f214c28d",
+      "reports": []
+    }
+  },
+  "errors": [
+    "Start with known nominal K30/K15 ON"
+  ],
+  "reserves": [
+    "Activite FLASH BUSY et tension physique pendant les coupures non mesurees.",
+    "Nombre exhaustif de resets internes non mesure.",
+    "Reset independant des CPU non qualifie via MATCH.",
+    "Injection RAM != interruption physique de la synchronisation MATCH.",
+    "ECC: resultat fonctionnel uniquement; FD10 protege au niveau teste.",
+    "FTTI, sorties physiques et approbation Safety restent hors de ce verdict.",
+    "TRACE32 Down/TriState commanded; physical probe separation not independently verified.",
+    "Native active-write cut timing is separate characterization; no physical BUSY claim."
+  ],
+  "isolation": {},
+  "cleanup": [],
+  "hardware_started": false,
+  "profile": "Brbl_BMS_dedicaded_Key_1AF4.json",
+  "fdr_sha256": "a7151e787133cfc42aed110f10118bd05e5d0d351b5c906a1cad8f88f8b190e2",
+  "startup_references": {
+    "MSW.BMS_MultiC.hex": "02829dbf906ab4eae23a8b588c19ca353f08a3f2f8eef79ccdd86d962fcbc673",
+    "TTC2038.elf": "9df999b9a30984e30778fb1e6f3699c7fc4a9dea2954c62a0f70b2c330cebc19",
+    "Calibration.xlsm": "1d3f95d2b8872915a156e2b1faab8266e3fb3c6da2cc4722b68e3cc10216a6f4",
+    "C0.dbmx": "09c5bf4d4e61648618b285463424224943c43028b532ece67b2050b842eb05eb",
+    "Excel-DST.hex": "1eda8dc6d5dfacf94ba252855e3e39e24da03e1e7c6653580d4a3d56c2501c5d"
+  }
+}

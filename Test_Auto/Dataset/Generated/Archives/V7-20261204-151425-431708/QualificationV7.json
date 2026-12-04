@@ -1,0 +1,448 @@
+{
+  "classification": "BENCH_ONLY",
+  "campaign": "V7",
+  "date": "2026-12-04T15:14:25.432103+01:00",
+  "status": "INCOMPLETE",
+  "steps": {
+    "python": {
+      "status": "PASS",
+      "returncode": 0,
+      "tests_run": 232
+    },
+    "cunit": {
+      "status": "PASS",
+      "returncode": 0
+    }
+  },
+  "evidence": {
+    "qualification": {
+      "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\QualificationFinal-20261204-135816-302354.json",
+      "sha256": "e7560fd0f6ce5b06a579893bb4b54fd0cc2c0c95c5396f0500494cfbaf4cfde3"
+    },
+    "readback": {
+      "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\RecoveryReadback-20261204-135757-279260.json",
+      "sha256": "f625067d90ecf9d2c78ea1a10f2eb6e2bafbfbf78b63a7e5add3c34e68fe1beb"
+    },
+    "recovery": {
+      "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\RecoveryUDS-20261204-135746-268511.json",
+      "sha256": "054db92727714970fae23ecb6eb45410ce3696d827db122161ad7268e69a9b1a"
+    },
+    "python:log": {
+      "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\Qualification-python-20261204-135816-594024.txt",
+      "sha256": "589ff95429198b3d9f74ca70fd8f1d28af76c3074242355370dc2d859b242d3e"
+    },
+    "cunit:log": {
+      "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\Qualification-cunit-20261204-135818-752916.txt",
+      "sha256": "79f4b1de84040f10ab8295efc87f7902ebf52778d0cb4b79b72a8808c8573cc7"
+    }
+  },
+  "executions": {
+    "closure_tests": {
+      "status": "PASS",
+      "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-151425-431708\\closure_tests.txt",
+      "returncode": 0,
+      "seconds": 0.527,
+      "log_sha256": "19d26a70c8d2a4559032b914c1a3265d3a103048dfb72cbb9a8ee90ea0b1d063",
+      "reports": []
+    },
+    "v5_tests": {
+      "status": "PASS",
+      "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-151425-431708\\v5_tests.txt",
+      "returncode": 0,
+      "seconds": 1.174,
+      "log_sha256": "6c20badebbdae9708d26731619a1bfc870a4d501e8261fbbf4ab7940ee2474bb",
+      "reports": []
+    },
+    "v7_tests": {
+      "status": "PASS",
+      "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-151425-431708\\v7_tests.txt",
+      "returncode": 0,
+      "seconds": 0.43,
+      "log_sha256": "5db7ca66fd65a28c05f1d64fff64cc6efe7dcd12695c0cf2cc3d687ad634682c",
+      "reports": []
+    },
+    "pc_uds": {
+      "status": "RUNNING",
+      "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-151425-431708\\pc_uds.txt"
+    }
+  },
+  "errors": [
+    "KeyboardInterrupt"
+  ],
+  "reserves": [
+    "Activite FLASH BUSY et tension physique pendant les coupures non mesurees.",
+    "Nombre exhaustif de resets internes non mesure.",
+    "Reset independant des CPU non qualifie via MATCH.",
+    "Injection RAM != interruption physique de la synchronisation MATCH.",
+    "ECC: resultat fonctionnel uniquement; FD10 protege au niveau teste.",
+    "FTTI, sorties physiques et approbation Safety restent hors de ce verdict.",
+    "TRACE32 Down/TriState commanded; physical probe separation not independently verified.",
+    "Native active-write cut timing is separate characterization; no physical BUSY claim."
+  ],
+  "isolation": {
+    "uds_resume": {
+      "status": "PASS",
+      "before": {
+        "power": true,
+        "STATE.TARGET()": "running",
+        "STATE.VREF()": "4.699",
+        "STATE.RESET()": "False"
+      },
+      "after": {
+        "power": true,
+        "STATE.TARGET()": "system down",
+        "STATE.VREF()": "4.748",
+        "STATE.RESET()": "False"
+      },
+      "physical_disconnect": "NOT_MEASURED"
+    }
+  },
+  "cleanup": [],
+  "hardware_started": true,
+  "uds_predecessor": {
+    "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135447-059299\\QualificationV7.json",
+    "sha256": "59c2e5c3fdc531232e972d74eb8dbe5d3adb1f6b4ea2dc0a7f75f1e2479c41ed",
+    "lock_owner": "11480",
+    "previous_executions": {
+      "closure_tests": {
+        "status": "PASS",
+        "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135447-059299\\closure_tests.txt",
+        "returncode": 0,
+        "seconds": 0.43,
+        "log_sha256": "b2018efda440c99e27921baa64c60dcd87c8f1c281ae4a335c0bf146167e2625",
+        "reports": []
+      },
+      "v5_tests": {
+        "status": "PASS",
+        "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135447-059299\\v5_tests.txt",
+        "returncode": 0,
+        "seconds": 0.951,
+        "log_sha256": "d8334e118691e3e597483f55e9f5992b2320927391f71a3cb34ca610ff46da0a",
+        "reports": []
+      },
+      "v7_tests": {
+        "status": "PASS",
+        "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135447-059299\\v7_tests.txt",
+        "returncode": 0,
+        "seconds": 0.331,
+        "log_sha256": "bdfb67eea710e1d2b549a368b02da6771fbb2c467795c35a6adc9ed8dc284da4",
+        "reports": []
+      },
+      "initial_reference": {
+        "status": "PASS",
+        "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135447-059299\\initial_reference.txt",
+        "returncode": 0,
+        "seconds": 110.331,
+        "log_sha256": "702ad9d59a45b7b0a62e029b48f706d70c5b682ed97bf73c37a054fa8c526ea4",
+        "reports": [
+          {
+            "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\HW-20261204-135454-287090.json",
+            "sha256": "f816066025579c0e5499f2d0c98594e5618846ea4cc310d54db905db21c18e29"
+          }
+        ]
+      },
+      "prepare_recovery": {
+        "status": "PASS",
+        "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135447-059299\\prepare_recovery.txt",
+        "returncode": 0,
+        "seconds": 48.447,
+        "log_sha256": "b86b40e56cd1886eb003fcdc2bca8a59736557c624a5ca4f78e1747f4fc81efe",
+        "reports": [
+          {
+            "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\Recovery-20261204-135657-165986.json",
+            "sha256": "3345d327d50659d9c5e010132344cbc3506fa1d6c457e9460d292d0c6a6df7e8"
+          }
+        ]
+      },
+      "recovery": {
+        "status": "PASS",
+        "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135447-059299\\recovery.txt",
+        "returncode": 0,
+        "seconds": 10.917,
+        "log_sha256": "6b458030cdba3aac8e7a0930e43cb63703ca4b880a4d15fd3533867c9a84022e",
+        "reports": [
+          {
+            "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\RecoveryUDS-20261204-135746-268511.json",
+            "sha256": "054db92727714970fae23ecb6eb45410ce3696d827db122161ad7268e69a9b1a"
+          }
+        ]
+      },
+      "readback": {
+        "status": "PASS",
+        "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135447-059299\\readback.txt",
+        "returncode": 0,
+        "seconds": 18.625,
+        "log_sha256": "1842e156ab4197292f7cc9bbe2fd545d6e69e7f9555cd0d8bacb6858814e0bbb",
+        "reports": [
+          {
+            "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\RecoveryReadback-20261204-135757-279260.json",
+            "sha256": "f625067d90ecf9d2c78ea1a10f2eb6e2bafbfbf78b63a7e5add3c34e68fe1beb"
+          }
+        ]
+      },
+      "pc_uds": {
+        "status": "FAIL",
+        "log": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Archives\\V7-20261204-135447-059299\\pc_uds.txt",
+        "returncode": 1,
+        "seconds": 1545.447,
+        "log_sha256": "3bc7ae1fc3848e8c1a4eed22b712888e581fe9ef97f8434ca701900e4e08db70",
+        "reports": [
+          {
+            "path": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\QualificationFinal-20261204-135816-302354.json",
+            "sha256": "e7560fd0f6ce5b06a579893bb4b54fd0cc2c0c95c5396f0500494cfbaf4cfde3"
+          }
+        ]
+      }
+    }
+  },
+  "profile": "Brbl_BMS_dedicaded_Key_1AF4.json",
+  "fdr_sha256": "a7151e787133cfc42aed110f10118bd05e5d0d351b5c906a1cad8f88f8b190e2",
+  "startup_references": {
+    "MSW.BMS_MultiC.hex": "02829dbf906ab4eae23a8b588c19ca353f08a3f2f8eef79ccdd86d962fcbc673",
+    "TTC2038.elf": "9df999b9a30984e30778fb1e6f3699c7fc4a9dea2954c62a0f70b2c330cebc19",
+    "Calibration.xlsm": "1d3f95d2b8872915a156e2b1faab8266e3fb3c6da2cc4722b68e3cc10216a6f4",
+    "C0.dbmx": "09c5bf4d4e61648618b285463424224943c43028b532ece67b2050b842eb05eb",
+    "Excel-DST.hex": "1eda8dc6d5dfacf94ba252855e3e39e24da03e1e7c6653580d4a3d56c2501c5d"
+  },
+  "qualification_execution": "ABORTED",
+  "native_qualification_status": "FAIL",
+  "points": {
+    "1": {
+      "status": "PASS",
+      "evidence": "C:\\Match\\Projects\\BMS_MultiC\\Test_Auto\\Dataset\\Generated\\Results\\RecoveryReadback-20261204-135757-279260.json"
+    },
+    "2": {
+      "status": "PASS",
+      "recovered": 6,
+      "total": 6,
+      "trials": {
+        "fdr": "PASS",
+        "erase_request": "PASS",
+        "10": "PASS",
+        "50": "PASS",
+        "90": "PASS",
+        "before_validation": "PASS"
+      },
+      "not_executed": [],
+      "recovery_status": "PASS",
+      "physical_flash_busy": "NOT_MEASURED",
+      "reason": "DST functional restart, full readback and nominal restoration"
+    },
+    "3": {
+      "status": "FAIL",
+      "recovered": 2,
+      "total": 6,
+      "trials": {
+        "fdr": "PASS",
+        "erase_request": "FAIL"
+      },
+      "not_executed": [
+        "10",
+        "50",
+        "90",
+        "before_validation"
+      ],
+      "recovery_status": "NOT_COMPLETED",
+      "physical_flash_busy": "NOT_MEASURED",
+      "reason": "MSW functional restart, authenticated BRBL recovery and full restoration"
+    },
+    "4": {
+      "status": "REVIEW",
+      "reason": "Run existing sync_loss_after_ack; RAM injection not physical transport outage"
+    },
+    "5": {
+      "status": "BLOCKED",
+      "reason": "No qualified continuous physical reset trace"
+    },
+    "6": {
+      "status": "NOT_COMPLETED",
+      "pc": "PASS",
+      "hw": "NOT_RUN"
+    },
+    "7": {
+      "status": "REVIEW",
+      "reason": "Safety approval required; see ECC_Qualification.md"
+    }
+  },
+  "references": {
+    "MSW.BMS_MultiC.hex": "02829dbf906ab4eae23a8b588c19ca353f08a3f2f8eef79ccdd86d962fcbc673",
+    "TTC2038.elf": "9df999b9a30984e30778fb1e6f3699c7fc4a9dea2954c62a0f70b2c330cebc19",
+    "Calibration.xlsm": "1d3f95d2b8872915a156e2b1faab8266e3fb3c6da2cc4722b68e3cc10216a6f4",
+    "C0.dbmx": "09c5bf4d4e61648618b285463424224943c43028b532ece67b2050b842eb05eb",
+    "Excel-DST.hex": "1eda8dc6d5dfacf94ba252855e3e39e24da03e1e7c6653580d4a3d56c2501c5d"
+  },
+  "trials": {
+    "DST_10": {
+      "status": "PASS",
+      "functional": "PASS",
+      "recovery": "PASS",
+      "restoration": "PASS",
+      "verified": true
+    },
+    "DST_50": {
+      "status": "PASS",
+      "functional": "PASS",
+      "recovery": "PASS",
+      "restoration": "PASS",
+      "verified": true
+    },
+    "DST_90": {
+      "status": "PASS",
+      "functional": "PASS",
+      "recovery": "PASS",
+      "restoration": "PASS",
+      "verified": true
+    },
+    "DST_before_validation": {
+      "status": "PASS",
+      "functional": "PASS",
+      "recovery": "PASS",
+      "restoration": "PASS",
+      "verified": true
+    },
+    "DST_erase_request": {
+      "status": "PASS",
+      "functional": "PASS",
+      "recovery": "PASS",
+      "restoration": "PASS",
+      "verified": true
+    },
+    "DST_fdr": {
+      "status": "PASS",
+      "functional": "PASS",
+      "recovery": "PASS",
+      "restoration": "PASS",
+      "verified": true
+    },
+    "MSW_10": {
+      "status": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "recovery": "NOT_RUN",
+      "restoration": "NOT_RUN",
+      "verified": false
+    },
+    "MSW_50": {
+      "status": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "recovery": "NOT_RUN",
+      "restoration": "NOT_RUN",
+      "verified": false
+    },
+    "MSW_90": {
+      "status": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "recovery": "NOT_RUN",
+      "restoration": "NOT_RUN",
+      "verified": false
+    },
+    "MSW_before_validation": {
+      "status": "NOT_RUN",
+      "functional": "NOT_RUN",
+      "recovery": "NOT_RUN",
+      "restoration": "NOT_RUN",
+      "verified": false
+    },
+    "MSW_erase_request": {
+      "status": "FAIL",
+      "functional": "FAIL",
+      "recovery": "PASS",
+      "restoration": "PASS",
+      "verified": false
+    },
+    "MSW_fdr": {
+      "status": "PASS",
+      "functional": "PASS",
+      "recovery": "PASS",
+      "restoration": "PASS",
+      "verified": true
+    }
+  },
+  "resume_nominal": {
+    "status": "PASS",
+    "flash_mode": "",
+    "before_can": {
+      "status": "PASS",
+      "errors": [],
+      "fd10": {
+        "mask": 0,
+        "read_status": 1,
+        "trap_type": 0,
+        "origin": 0,
+        "core": 0,
+        "tcn": 0,
+        "tin": 0,
+        "ttc_trap": 0,
+        "deadd": 0,
+        "dstr": 0,
+        "datr": 0
+      }
+    },
+    "after_can": {
+      "status": "PASS",
+      "errors": [],
+      "fd10": {
+        "mask": 0,
+        "read_status": 1,
+        "trap_type": 0,
+        "origin": 0,
+        "core": 0,
+        "tcn": 0,
+        "tin": 0,
+        "ttc_trap": 0,
+        "deadd": 0,
+        "dstr": 0,
+        "datr": 0
+      }
+    },
+    "msw_readback": "PASS",
+    "fds_readback": "PASS",
+    "fds_bytes": 32768
+  },
+  "trace32_preflight": {
+    "status": "PASS",
+    "relay_initial": {
+      "K30": true,
+      "K15": true
+    },
+    "before": {
+      "power": true,
+      "STATE.TARGET()": "system down",
+      "STATE.VREF()": "4.754",
+      "STATE.RESET()": "False"
+    },
+    "verified_target": {
+      "target": {
+        "power": true,
+        "STATE.TARGET()": "running",
+        "STATE.VREF()": "4.692",
+        "STATE.RESET()": "False"
+      },
+      "cores": {
+        "App01": {
+          "physical_core": {
+            "value": "1"
+          },
+          "CORE_ID": {
+            "value": "0"
+          }
+        },
+        "App02": {
+          "physical_core": {
+            "value": "2"
+          },
+          "CORE_ID": {
+            "value": "1"
+          }
+        }
+      }
+    },
+    "after": {
+      "power": true,
+      "STATE.TARGET()": "running",
+      "STATE.VREF()": "4.699",
+      "STATE.RESET()": "False"
+    },
+    "msw_readback": "PASS",
+    "msw_bytes": 1163264
+  }
+}

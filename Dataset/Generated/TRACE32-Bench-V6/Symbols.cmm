@@ -1,0 +1,37 @@
+; Replace each placeholder with the actual qualified ELF symbol, including scope.
+; Use Var.View in TRACE32 to resolve App01 and App02 independently.
+GLOBAL &App01_m_au8DatasetPair
+&App01_m_au8DatasetPair="UNRESOLVED_App01_m_au8DatasetPair"
+GLOBAL &App01_m_au8PeerPair
+&App01_m_au8PeerPair="UNRESOLVED_App01_m_au8PeerPair"
+GLOBAL &App01_m_boDatasetPeerFault
+&App01_m_boDatasetPeerFault="UNRESOLVED_App01_m_boDatasetPeerFault"
+GLOBAL &App01_m_boDatasetReady
+&App01_m_boDatasetReady="UNRESOLVED_App01_m_boDatasetReady"
+GLOBAL &App01_m_boPeerConfirmed
+&App01_m_boPeerConfirmed="UNRESOLVED_App01_m_boPeerConfirmed"
+GLOBAL &App01_m_boPeerDiagFresh
+&App01_m_boPeerDiagFresh="UNRESOLVED_App01_m_boPeerDiagFresh"
+GLOBAL &App01_m_eDatasetStatus
+&App01_m_eDatasetStatus="UNRESOLVED_App01_m_eDatasetStatus"
+GLOBAL &App01_m_u32DatasetRevision
+&App01_m_u32DatasetRevision="UNRESOLVED_App01_m_u32DatasetRevision"
+GLOBAL &App01_m_u32PeerRevision
+&App01_m_u32PeerRevision="UNRESOLVED_App01_m_u32PeerRevision"
+GLOBAL &App01_m_u8PeerDatasetStatus
+&App01_m_u8PeerDatasetStatus="UNRESOLVED_App01_m_u8PeerDatasetStatus"
+GLOBAL &App01_m_u8PeerDatasetSyncState
+&App01_m_u8PeerDatasetSyncState="UNRESOLVED_App01_m_u8PeerDatasetSyncState"
+GLOBAL &App02_m_au8DatasetPair
+&App02_m_au8DatasetPair="UNRESOLVED_App02_m_au8DatasetPair"
+GLOBAL &App02_m_boDatasetReady
+&App02_m_boDatasetReady="UNRESOLVED_App02_m_boDatasetReady"
+GLOBAL &App02_m_eDatasetStatus
+&App02_m_eDatasetStatus="UNRESOLVED_App02_m_eDatasetStatus"
+GLOBAL &App02_m_eSyncState
+&App02_m_eSyncState="UNRESOLVED_App02_m_eSyncState"
+GLOBAL &App02_m_tSnapshot
+&App02_m_tSnapshot="UNRESOLVED_App02_m_tSnapshot"
+GLOBAL &App02_m_u32DatasetRevision
+&App02_m_u32DatasetRevision="UNRESOLVED_App02_m_u32DatasetRevision"
+ENDDO

@@ -1,0 +1,9 @@
+# Traceability commands preserved in the instantiable module headers.
+# Include this file from the Doxyfile used to document generated modules.
+ALIASES += "testsuite=\par Test suite^^"
+ALIASES += "testcase=\par Test case^^"
+ALIASES += "teststep=\par Test step^^"
+ALIASES += "testpathes=\par Test paths^^"
+ALIASES += "testid=\par Test identifier^^"
+ALIASES += "testrev=\par Test revision^^"
+ALIASES += "testhistory=\par Test history^^"

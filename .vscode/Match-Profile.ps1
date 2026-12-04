@@ -10,7 +10,7 @@
 function Get-MatchMakeArguments {
     <#
     .SYNOPSIS
-        Retourne un tableau d'arguments Make pour TTC2038 et le profil demande.
+        Retourne un tableau d'arguments Make pour TTC2390 et le profil demande.
     .PARAMETER Mode
         PC pour la simulation MinGW ; HW pour le firmware HighTec TriCore.
     .PARAMETER Configuration
@@ -20,7 +20,7 @@ function Get-MatchMakeArguments {
     param([string]$Mode, [string]$Configuration)
     $flavour = if ($Mode -eq 'HW') { 'Hw' } else { 'Pc' }
     $arguments = @('-f', "env/cenTtc2xxx/$flavour/main_cen_ttc2xxx_$($Mode.ToLower()).mk",
-        'ECU_TYPE=TTC2038', "RELEASE=$(if ($Configuration -eq 'Release') {'YES'} else {'NO'})")
+        'ECU_TYPE=TTC2390', "RELEASE=$(if ($Configuration -eq 'Release') {'YES'} else {'NO'})")
     if ($Mode -eq 'HW') {
         $arguments += @("DEBUG_INFO=$(if ($Configuration -eq 'Debug') {'YES'} else {'NO'})",
             "COMP_OPT_LEVEL=$(if ($Configuration -eq 'Debug') {'O0'} else {'O3'})")
@@ -65,7 +65,7 @@ function Get-MatchProfile {
             LintPlus = Read-Export 'LINT_PLUS'
             Compiler = $compiler
             # Preinclure le .ach cible evite de dependre du dernier autoconfig.h genere.
-            ForcedInclude = Join-Path $FirmwareRoot "env/cenTtc2xxx/$flavour/_setting/cen_ttc2038_$($Mode.ToLower())_autoconfig.ach"
+            ForcedInclude = Join-Path $FirmwareRoot "env/cenTtc2xxx/$flavour/_setting/cen_ttc2390_$($Mode.ToLower())_autoconfig.ach"
         }
     } finally { Pop-Location }
 }
