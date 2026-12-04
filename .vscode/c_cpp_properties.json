@@ -1,0 +1,109 @@
+﻿{
+    "version":  4,
+    "configurations":  [
+                           {
+                               "name":  "MATCH HW / Debug / App01",
+                               "compilerPath":  "C:/HIGHTEC/toolchains/tricore/v4.9.4.1/bin/tricore-gcc.exe",
+                               "intelliSenseMode":  "windows-gcc-x86",
+                               "cStandard":  "c99",
+                               "cppStandard":  "c++14",
+                               "defines":  [
+                                               "_TTC_BUILD_DATE_YEAR_=2026",
+                                               "_TTC_BUILD_DATE_MONTH_=11",
+                                               "_TTC_BUILD_DATE_DAY_=30",
+                                               "_TTC_BUILD_DATE_HOUR_=12",
+                                               "_TTC_BUILD_DATE_MINUTE_=53",
+                                               "_MAKE_CORE_COUNT_=2",
+                                               "LFS_NO_MALLOC=1",
+                                               "LFS_NO_DEBUG=1",
+                                               "LFS_NO_WARN=1",
+                                               "LFS_NO_ERROR=1",
+                                               "LFS_THREADSAFE=1"
+                                           ],
+                               "forcedInclude":  [
+                                                     "${workspaceFolder}/C0_C/env/cenTtc2xxx/Hw/_setting/cen_ttc2038_hw_autoconfig.ach"
+                                                 ],
+                               "includePath":  [
+                                                   "${workspaceFolder}/C0_C/env/cenTtc2xxx/Hw/V_01_04/ttc2038/dist/api",
+                                                   "${workspaceFolder}/C0_C/env/cenTtc2xxx/Hw/V_01_04/ttc2038/dist/bsp",
+                                                   "${workspaceFolder}/C0_C/env/cenTtc2xxx/Hw/V_01_04/ttc2038/dist/types",
+                                                   "${workspaceFolder}/C0_C/include",
+                                                   "${workspaceFolder}/C0_C/include/basic",
+                                                   "${workspaceFolder}/C0_C/include/core",
+                                                   "${workspaceFolder}/C0_C/include/core/board",
+                                                   "${workspaceFolder}/C0_C/include/core/pin",
+                                                   "${workspaceFolder}/C0_C/include/library",
+                                                   "${workspaceFolder}/C0_C/include/library/standard",
+                                                   "${workspaceFolder}/C0_C/include/library/testsuite",
+                                                   "${workspaceFolder}/C0_C/include/library/testsuite/cvtest",
+                                                   "${workspaceFolder}/C0_C/include/protocol",
+                                                   "${workspaceFolder}/C0_C/include/protocol/PtcDmx",
+                                                   "${workspaceFolder}/C0_C/include/protocol/PtcUds",
+                                                   "${workspaceFolder}/C0_C/src",
+                                                   "${workspaceFolder}/C0_C/src/apps",
+                                                   "${workspaceFolder}/C0_C/src/_UnitTests",
+                                                   "${workspaceFolder}/C0_C/src/_UnitTests/App01",
+                                                   "${workspaceFolder}/C0_C/src/_UnitTests/App01/Lin",
+                                                   "${workspaceFolder}/C0_C/src/_UnitTests/App02",
+                                                   "${workspaceFolder}/C0_C/src/system",
+                                                   "${workspaceFolder}/C0_C/src/system/AUTO_CEN_TTC2038",
+                                                   "${workspaceFolder}/C0_C/src/system/AUTO_TASKS",
+                                                   "${workspaceFolder}/C0_C/src/apps/App01",
+                                                   "${workspaceFolder}/C0_C/src/apps/App01/AUTO_CEN_TTC2038",
+                                                   "${workspaceFolder}/C0_C/src/apps/App01/Lin",
+                                                   "${workspaceFolder}/C0_C/src/apps/App01/UDS"
+                                               ]
+                           },
+                           {
+                               "name":  "MATCH HW / Debug / App02",
+                               "compilerPath":  "C:/HIGHTEC/toolchains/tricore/v4.9.4.1/bin/tricore-gcc.exe",
+                               "intelliSenseMode":  "windows-gcc-x86",
+                               "cStandard":  "c99",
+                               "cppStandard":  "c++14",
+                               "defines":  [
+                                               "_TTC_BUILD_DATE_YEAR_=2026",
+                                               "_TTC_BUILD_DATE_MONTH_=11",
+                                               "_TTC_BUILD_DATE_DAY_=30",
+                                               "_TTC_BUILD_DATE_HOUR_=12",
+                                               "_TTC_BUILD_DATE_MINUTE_=53",
+                                               "_MAKE_CORE_COUNT_=2",
+                                               "LFS_NO_MALLOC=1",
+                                               "LFS_NO_DEBUG=1",
+                                               "LFS_NO_WARN=1",
+                                               "LFS_NO_ERROR=1",
+                                               "LFS_THREADSAFE=1"
+                                           ],
+                               "forcedInclude":  [
+                                                     "${workspaceFolder}/C0_C/env/cenTtc2xxx/Hw/_setting/cen_ttc2038_hw_autoconfig.ach"
+                                                 ],
+                               "includePath":  [
+                                                   "${workspaceFolder}/C0_C/env/cenTtc2xxx/Hw/V_01_04/ttc2038/dist/api",
+                                                   "${workspaceFolder}/C0_C/env/cenTtc2xxx/Hw/V_01_04/ttc2038/dist/bsp",
+                                                   "${workspaceFolder}/C0_C/env/cenTtc2xxx/Hw/V_01_04/ttc2038/dist/types",
+                                                   "${workspaceFolder}/C0_C/include",
+                                                   "${workspaceFolder}/C0_C/include/basic",
+                                                   "${workspaceFolder}/C0_C/include/core",
+                                                   "${workspaceFolder}/C0_C/include/core/board",
+                                                   "${workspaceFolder}/C0_C/include/core/pin",
+                                                   "${workspaceFolder}/C0_C/include/library",
+                                                   "${workspaceFolder}/C0_C/include/library/standard",
+                                                   "${workspaceFolder}/C0_C/include/library/testsuite",
+                                                   "${workspaceFolder}/C0_C/include/library/testsuite/cvtest",
+                                                   "${workspaceFolder}/C0_C/include/protocol",
+                                                   "${workspaceFolder}/C0_C/include/protocol/PtcDmx",
+                                                   "${workspaceFolder}/C0_C/include/protocol/PtcUds",
+                                                   "${workspaceFolder}/C0_C/src",
+                                                   "${workspaceFolder}/C0_C/src/apps",
+                                                   "${workspaceFolder}/C0_C/src/_UnitTests",
+                                                   "${workspaceFolder}/C0_C/src/_UnitTests/App01",
+                                                   "${workspaceFolder}/C0_C/src/_UnitTests/App01/Lin",
+                                                   "${workspaceFolder}/C0_C/src/_UnitTests/App02",
+                                                   "${workspaceFolder}/C0_C/src/system",
+                                                   "${workspaceFolder}/C0_C/src/system/AUTO_CEN_TTC2038",
+                                                   "${workspaceFolder}/C0_C/src/system/AUTO_TASKS",
+                                                   "${workspaceFolder}/C0_C/src/apps/App02",
+                                                   "${workspaceFolder}/C0_C/src/apps/App02/AUTO_CEN_TTC2038"
+                                               ]
+                           }
+                       ]
+}

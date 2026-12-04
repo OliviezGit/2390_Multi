@@ -1,0 +1,25 @@
+{
+    "files.associations": {
+        "*.h": "c",
+        "*.ldf": "plaintext",
+        "*.cmm": "cmm"
+    },
+    "C_Cpp.default.configurationProvider": "",
+    "cppcheck-official.enable": false,
+    "makefile.configureOnOpen": false,
+    "cmake.configureOnOpen": false,
+    "search.exclude": {
+        "**/_debug": true,
+        "**/.cache": true,
+        "**/__pycache__": true,
+        "**/*.hdb*": true
+    },
+    "files.watcherExclude": {
+        "**/.cache/**": true,
+        "**/__pycache__/**": true,
+        "**/*.hdb*": true
+    },
+    "files.exclude": {
+        "**/__pycache__": true
+    }
+}

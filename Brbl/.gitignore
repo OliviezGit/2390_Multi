@@ -1,0 +1,5 @@
+/Custom_Json/*.json
+/Output/*.hex
+
+# Per-PC encrypted JSON output
+/Output/*.enc

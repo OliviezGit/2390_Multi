@@ -1,0 +1,270 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "TTC: Debug HW",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/.vscode/Match.ps1",
+        "-Action",
+        "Debug",
+        "-Mode",
+        "HW"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "TTC: Lint",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/.vscode/Match.ps1",
+        "-Action",
+        "Lint"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": {
+        "owner": "pclint",
+        "fileLocation": [
+          "autodetect",
+          "${workspaceFolder}/C0_C"
+        ],
+        "pattern": {
+          "regexp": "^(.+?)\\s+(\\d+)\\s+(Error|Warning|Info|Note)\\s+(\\d+):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "severity": 3,
+          "code": 4,
+          "message": 5
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "TTC: Check Toolchain",
+      "type": "process",
+      "command": "python.exe",
+      "args": [
+        "${workspaceFolder}/.vscode/Test-Toolchain.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "TTC: Build PC Debug",
+      "type": "process",
+      "command": "${workspaceFolder}/C0_C/env/_com/make.exe",
+      "args": [
+        "-f",
+        "env/cenTtc2xxx/Pc/main_cen_ttc2xxx_pc.mk",
+        "ECU_TYPE=TTC2038",
+        "RELEASE=NO",
+        "-j4",
+        "all"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/C0_C"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "TTC: Build PC Release",
+      "type": "process",
+      "command": "${workspaceFolder}/C0_C/env/_com/make.exe",
+      "args": [
+        "-f",
+        "env/cenTtc2xxx/Pc/main_cen_ttc2xxx_pc.mk",
+        "ECU_TYPE=TTC2038",
+        "RELEASE=YES",
+        "-j4",
+        "all"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/C0_C"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "TTC: Clean PC",
+      "type": "process",
+      "command": "${workspaceFolder}/C0_C/env/_com/make.exe",
+      "args": [
+        "-f",
+        "env/cenTtc2xxx/Pc/main_cen_ttc2xxx_pc.mk",
+        "ECU_TYPE=TTC2038",
+        "-j4",
+        "-f",
+        "../.vscode/clean.mk",
+        "vscode-clean"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/C0_C"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "TTC: Build HW Debug",
+      "type": "process",
+      "command": "${workspaceFolder}/C0_C/env/_com/make.exe",
+      "args": [
+        "-f",
+        "env/cenTtc2xxx/Hw/main_cen_ttc2xxx_hw.mk",
+        "ECU_TYPE=TTC2038",
+        "RELEASE=NO",
+        "DEBUG_INFO=YES",
+        "COMP_OPT_LEVEL=O0",
+        "-j4",
+        "all"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/C0_C"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "TTC: Build HW Release",
+      "type": "process",
+      "command": "${workspaceFolder}/C0_C/env/_com/make.exe",
+      "args": [
+        "-f",
+        "env/cenTtc2xxx/Hw/main_cen_ttc2xxx_hw.mk",
+        "ECU_TYPE=TTC2038",
+        "RELEASE=YES",
+        "DEBUG_INFO=NO",
+        "COMP_OPT_LEVEL=O3",
+        "-j4",
+        "all"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/C0_C"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "TTC: Clean HW",
+      "type": "process",
+      "command": "${workspaceFolder}/C0_C/env/_com/make.exe",
+      "args": [
+        "-f",
+        "env/cenTtc2xxx/Hw/main_cen_ttc2xxx_hw.mk",
+        "ECU_TYPE=TTC2038",
+        "-j4",
+        "-f",
+        "../.vscode/clean.mk",
+        "vscode-clean"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/C0_C"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "TTC: Run CUnit",
+      "type": "process",
+      "command": "python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/.vscode/Run-CUnit.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "TTC: Verify PC",
+      "type": "process",
+      "command": "python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/.vscode/Run-CUnit.py",
+        "--coverage"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "TTC: Run Simulation",
+      "type": "process",
+      "command": "${workspaceFolder}/C0_C/_debug/cen_pc/TTC2038/TTC2038.exe",
+      "options": {
+        "cwd": "${workspaceFolder}/C0_C"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

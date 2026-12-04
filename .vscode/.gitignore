@@ -1,0 +1,4 @@
+# Outils extraits, paquets VSIX, sondes de tests et caches Python recreables.
+.cache/
+__pycache__/
+*.py[cod]

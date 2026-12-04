@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MATCH PC Debug",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/C0_C/_debug/cen_pc/TTC2038/TTC2038.exe",
+      "cwd": "${workspaceFolder}/C0_C",
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:/Match/Tools/MinGW/bin/gdb.exe",
+      "externalConsole": false,
+      "avoidWindowsConsoleRedirection": true,
+      "internalConsoleOptions": "openOnSessionStart",
+      "logging": {
+        "programOutput": true,
+        "moduleLoad": false,
+        "engineLogging": false,
+        "trace": false,
+        "traceResponse": false
+      },
+      "setupCommands": [
+        {
+          "text": "-gdb-set confirm off",
+          "description": "Arreter le programme sans demander une confirmation interactive",
+          "ignoreFailures": false
+        },
+        {
+          "text": "-gdb-set print thread-events off",
+          "description": "Masquer les notifications de creation et de fin des threads",
+          "ignoreFailures": false
+        }
+      ],
+      "stopAtEntry": true,
+      "preLaunchTask": "TTC: Build PC Debug"
+    }
+  ]
+}
