@@ -1,0 +1,55 @@
+{
+    "brbl_version": {
+        "major": 1,
+        "minor": 0,
+        "patch": 0
+    },
+    "uds_connect_msg": {
+        "timeout": 50,
+        "rid": 62744
+    },
+    "sec_key_table": [
+        {
+            "sec_key": [
+                4182521321,
+                62559889,
+                1028519898,
+                1663123114
+            ]
+        },
+        {
+            "sec_key": [
+                2230213928,
+                3881691087,
+                294473856,
+                684968674
+            ]
+        }
+    ],
+    "can_config": {
+        "baudrate": {
+            "brp": 5,
+            "sjw": 4,
+            "tseg1": 27,
+            "tseg2": 4
+        },
+        "can_fd_enable": false,
+        "channel": 0,
+        "uds_on_can_rx_id": {
+            "extended": 0,
+            "id": 2023
+        },
+        "uds_on_can_tx_id": {
+            "extended": 0,
+            "id": 2031
+        },
+        "uds_on_can_func_rx_id": {
+            "extended": 0,
+            "id": 2015
+        },
+        "abrd_cfg": {
+            "abrd_timeout": 3000
+        }
+    },
+    "dynamic_addr_enable": true
+}

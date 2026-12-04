@@ -1,0 +1,117 @@
+{
+    "name": "match-ttc-2xxxx",
+    "displayName": "Match_ttc_2xxxx",
+    "description": "Controles MATCH : PC/HW, Build, Debug et PC-lint.",
+    "version": "0.9.15",
+    "private": true,
+    "publisher": "ttc-local",
+    "engines": {
+        "vscode": "^1.95.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "main": "./extension.js",
+    "activationEvents": [
+        "workspaceContains:.vscode/Match.ps1"
+    ],
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": false
+        }
+    },
+    "scripts": {
+        "test": "node --test test/*.test.js"
+    },
+    "contributes": {
+        "commands": [
+            {
+                "command": "matchTtcControls.cunit",
+                "title": "Match_ttc_2xxxx: Run CUnit",
+                "enablement": "matchTtcControls.active"
+            },
+            {
+                "command": "matchTtcControls.analyse",
+                "title": "Match_ttc_2xxxx: Analyse du code",
+                "enablement": "matchTtcControls.active"
+            },
+            {
+                "command": "matchTtcControls.lint",
+                "title": "Match_ttc_2xxxx: PC-lint 9.00L",
+                "enablement": "matchTtcControls.active"
+            },
+            {
+                "command": "matchTtcControls.selectMode",
+                "title": "Match_ttc_2xxxx: Select PC / HW",
+                "enablement": "matchTtcControls.active"
+            },
+            {
+                "command": "matchTtcControls.clean",
+                "title": "Match_ttc_2xxxx: Clean",
+                "enablement": "matchTtcControls.active"
+            },
+            {
+                "command": "matchTtcControls.build",
+                "title": "Match_ttc_2xxxx: Build",
+                "enablement": "matchTtcControls.active"
+            },
+            {
+                "command": "matchTtcControls.debug",
+                "title": "Match_ttc_2xxxx: Debug",
+                "enablement": "matchTtcControls.active"
+            },
+            {
+                "command": "matchTtcControls.commitMessage",
+                "title": "Match_ttc_2xxxx: ChatGPT Commit Message",
+                "enablement": "matchTtcControls.active",
+                "icon": {
+                    "light": "resources/chatgpt-light.svg",
+                    "dark": "resources/chatgpt-dark.svg"
+                }
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "matchTtcControls.lint",
+                "key": "ctrl+alt+b l",
+                "when": "matchTtcControls.active"
+            },
+            {
+                "command": "matchTtcControls.selectMode",
+                "key": "ctrl+alt+b m",
+                "when": "matchTtcControls.active"
+            },
+            {
+                "command": "matchTtcControls.clean",
+                "key": "ctrl+alt+b x",
+                "when": "matchTtcControls.active"
+            },
+            {
+                "command": "matchTtcControls.build",
+                "key": "ctrl+alt+b b",
+                "when": "matchTtcControls.active"
+            },
+            {
+                "key": "f5",
+                "command": "matchTtcControls.debug",
+                "when": "matchTtcControls.active && !inDebugMode"
+            }
+        ],
+        "menus": {
+            "scm/title": [
+                {
+                    "command": "matchTtcControls.commitMessage",
+                    "when": "scmProvider == git && matchTtcControls.active",
+                    "group": "navigation@0"
+                }
+            ],
+            "view/title": [
+                {
+                    "command": "matchTtcControls.commitMessage",
+                    "when": "view == workbench.scm && matchTtcControls.active",
+                    "group": "navigation@0"
+                }
+            ]
+        }
+    }
+}
