@@ -4356,10 +4356,10 @@ g_u16EnuStdTypMax:
 	.string	"_TTC_BUILD_DATE_DAY_ 5"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 18"
+	.string	"_TTC_BUILD_DATE_HOUR_ 20"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 56"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 6"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -5974,7 +5974,7 @@ g_u16EnuStdTypMax:
 	.uleb128 0x56
 	.string	"CRCMUX_UNDEF I16_MAX"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.App_DefEnu.h.16.2148a07fad3754706d1f21c1862436c6,comdat
+.section .debug_macro,"G",@progbits,wm4.App_DefEnu.h.16.f28f49a72bfcdb3254a1b632bb234f65,comdat
 .Ldebug_macro18:
 	.uahalf	0x4
 	.byte	0
@@ -5982,10 +5982,13 @@ g_u16EnuStdTypMax:
 	.uleb128 0x10
 	.string	"__APP_DEFENU_H__ "
 	.byte	0x1
-	.uleb128 0x2a
+	.uleb128 0x16
+	.string	"GU16_PARAM_DATASET_ID ((TUint16) 51)"
+	.byte	0x1
+	.uleb128 0x2e
 	.string	"EEENUM01_TYPE TUINT16"
 	.byte	0x1
-	.uleb128 0x2b
+	.uleb128 0x2f
 	.string	"EEENUM02_TYPE TUINT16"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBloSil.h.20.a331f57c333bbaa5530b6b4850450099,comdat

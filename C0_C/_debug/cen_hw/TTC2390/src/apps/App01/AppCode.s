@@ -3233,10 +3233,10 @@ vAppTestEnd:
 	.string	"_TTC_BUILD_DATE_DAY_ 5"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 18"
+	.string	"_TTC_BUILD_DATE_HOUR_ 20"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 56"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 6"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -3831,12 +3831,20 @@ vAppTestEnd:
 	.byte	0x4
 	.byte	0x4
 	.byte	0x4
+	.file 74 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.h"
+	.byte	0x3
+	.uleb128 0x15
+	.uleb128 0x4a
+	.byte	0x1
+	.uleb128 0x10
+	.string	"__APP_DB_ACC_H__ "
 	.byte	0x4
 	.byte	0x4
-	.file 74 "./src/apps/App01/AppCode.h"
+	.byte	0x4
+	.file 75 "./src/apps/App01/AppCode.h"
 	.byte	0x3
 	.uleb128 0x1b
-	.uleb128 0x4a
+	.uleb128 0x4b
 	.byte	0x1
 	.uleb128 0xa
 	.string	"__APPCODE__ "
@@ -5461,7 +5469,7 @@ vAppTestEnd:
 	.uleb128 0x56
 	.string	"CRCMUX_UNDEF I16_MAX"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.App_DefEnu.h.16.2148a07fad3754706d1f21c1862436c6,comdat
+.section .debug_macro,"G",@progbits,wm4.App_DefEnu.h.16.f28f49a72bfcdb3254a1b632bb234f65,comdat
 .Ldebug_macro24:
 	.uahalf	0x4
 	.byte	0
@@ -5469,10 +5477,13 @@ vAppTestEnd:
 	.uleb128 0x10
 	.string	"__APP_DEFENU_H__ "
 	.byte	0x1
-	.uleb128 0x2a
+	.uleb128 0x16
+	.string	"GU16_PARAM_DATASET_ID ((TUint16) 51)"
+	.byte	0x1
+	.uleb128 0x2e
 	.string	"EEENUM01_TYPE TUINT16"
 	.byte	0x1
-	.uleb128 0x2b
+	.uleb128 0x2f
 	.string	"EEENUM02_TYPE TUINT16"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBloSil.h.20.a331f57c333bbaa5530b6b4850450099,comdat

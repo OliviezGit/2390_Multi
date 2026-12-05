@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
-#define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 56
+#define _TTC_BUILD_DATE_HOUR_ 20
+#define _TTC_BUILD_DATE_MINUTE_ 6
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6874,6 +6874,10 @@ enum
 
 
 
+#define GU16_PARAM_DATASET_ID ((TUint16) 51)
+
+
+
 typedef enum {
     GE_EEnum01_0 = 0,
     GE_EEnum01_1 = 1,
@@ -6897,6 +6901,133 @@ typedef enum {
 #define EEENUM01_TYPE TUINT16
 #define EEENUM02_TYPE TUINT16
 # 22 "./src/apps/App02/AUTO_CEN_TTC2390/App_Db.h" 2
+
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint32 u32CrcLastIntFlashParamStored;
+    TUint32 u32RevisionLastIntFlashParamStored;
+    TUint8 u8NewVariable_2;
+    TUint8 u8NewVariable_3;
+    TUint8 u8NewVariable_4;
+    TUint8 u8NewVariable_5;
+    TUint8 u8NewVariable_6;
+}TDbNvParamGeneral_2;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8NewVariable;
+    TUint8 u8NewVariable_1;
+    TUint8 u8NewVariable_2;
+    TUint8 u8NewVariable_3;
+    EEEnum01 eNewVariable_4;
+    TBit2 bi2NewVariable_5;
+    TUint8 u8NewVariable_6;
+    EEEnum02 eNewVariable_7;
+}TDbNvParamGeneral_2_2;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TBoolean boDatasetValid;
+    TUint32 u32DatasetVersion;
+    TUint8 au8DatasetPairSHA256_1[16];
+    TUint8 au8DatasetPairSHA256_2[16];
+    TUint8 u8DatasetStatus;
+    TUint8 u8DatasetSyncState;
+    TUint8 u8DatasetLifecycleRequest;
+    TUint8 u8DatasetLifecycleAck;
+}TDbRamDatasetStatusApp02;
+
+
+
+typedef struct
+{
+    TDbVarInf tInf_CrcLastIntFlashParamStored;
+    TUint32 au32Rng_CrcLastIntFlashParamStored[2];
+    TUint32 u32Def_CrcLastIntFlashParamStored;
+    TDbVarInf tInf_RevisionLastIntFlashParamStored;
+    TUint32 au32Rng_RevisionLastIntFlashParamStored[2];
+    TUint32 u32Def_RevisionLastIntFlashParamStored;
+    TDbVarInf tInf_NewVariable_2;
+    TUint8 au8Rng_NewVariable_2[2];
+    TUint8 u8Def_NewVariable_2;
+    TDbVarInf tInf_NewVariable_3;
+    TUint8 au8Rng_NewVariable_3[2];
+    TUint8 u8Def_NewVariable_3;
+    TDbVarInf tInf_NewVariable_4;
+    TUint8 au8Rng_NewVariable_4[2];
+    TUint8 u8Def_NewVariable_4;
+    TDbVarInf tInf_NewVariable_5;
+    TUint8 au8Rng_NewVariable_5[2];
+    TUint8 u8Def_NewVariable_5;
+    TDbVarInf tInf_NewVariable_6;
+    TUint8 au8Rng_NewVariable_6[2];
+    TUint8 u8Def_NewVariable_6;
+}TDbSetNvParamGeneral_2;
+
+typedef struct
+{
+    TDbVarInf tInf_NewVariable;
+    TUint8 au8Rng_NewVariable[2];
+    TUint8 u8Def_NewVariable;
+    TDbVarInf tInf_NewVariable_1;
+    TUint8 au8Rng_NewVariable_1[2];
+    TUint8 u8Def_NewVariable_1;
+    TDbVarInf tInf_NewVariable_2;
+    TUint8 au8Rng_NewVariable_2[2];
+    TUint8 u8Def_NewVariable_2;
+    TDbVarInf tInf_NewVariable_3;
+    TUint8 au8Rng_NewVariable_3[2];
+    TUint8 u8Def_NewVariable_3;
+    TDbVarInf tInf_NewVariable_4;
+    EEEnum01 aeRng_NewVariable_4[2];
+    EEEnum01 eDef_NewVariable_4;
+    TDbVarInf tInf_NewVariable_5;
+    TBit2 abi2Rng_NewVariable_5[2];
+    TBit2 bi2Def_NewVariable_5;
+    TDbVarInf tInf_NewVariable_6;
+    TUint8 au8Rng_NewVariable_6[2];
+    TUint8 u8Def_NewVariable_6;
+    TDbVarInf tInf_NewVariable_7;
+    EEEnum02 aeRng_NewVariable_7[2];
+    EEEnum02 eDef_NewVariable_7;
+}TDbSetNvParamGeneral_2_2;
+
+typedef struct
+{
+    TDbVarInf tInf_DatasetValid;
+    TBoolean aboRng_DatasetValid[2];
+    TBoolean boDef_DatasetValid;
+    TDbVarInf tInf_DatasetVersion;
+    TUint32 au32Rng_DatasetVersion[2];
+    TUint32 u32Def_DatasetVersion;
+    TDbVarInf tInf_DatasetPairSHA256_1;
+    TUint8 aau8Rng_DatasetPairSHA256_1[16][2];
+    TUint8 au8Def_DatasetPairSHA256_1[16];
+    TDbVarInf tInf_DatasetPairSHA256_2;
+    TUint8 aau8Rng_DatasetPairSHA256_2[16][2];
+    TUint8 au8Def_DatasetPairSHA256_2[16];
+    TDbVarInf tInf_DatasetStatus;
+    TUint8 au8Rng_DatasetStatus[2];
+    TUint8 u8Def_DatasetStatus;
+    TDbVarInf tInf_DatasetSyncState;
+    TUint8 au8Rng_DatasetSyncState[2];
+    TUint8 u8Def_DatasetSyncState;
+    TDbVarInf tInf_DatasetLifecycleRequest;
+    TUint8 au8Rng_DatasetLifecycleRequest[2];
+    TUint8 u8Def_DatasetLifecycleRequest;
+    TDbVarInf tInf_DatasetLifecycleAck;
+    TUint8 au8Rng_DatasetLifecycleAck[2];
+    TUint8 u8Def_DatasetLifecycleAck;
+}TDbSetRamDatasetStatusApp02;
+
+
+extern TDbNvParamGeneral_2 gDb_tNvParamGeneral_2;
+extern TDbNvParamGeneral_2_2 gDb_tNvParamGeneral_2_2;
+extern TDbRamDatasetStatusApp02 gDb_tRamDatasetStatusApp02;
 # 18 "./include/library/standard/ItfBloFla.h" 2
 
 
@@ -9906,7 +10037,9 @@ typedef enum {
 typedef struct
 {
     TDbListRoot tListRoot;
-    TUint8 u8NewVariable;
+    TUint32 u32CrcLastIntFlashParamStored;
+    TUint32 u32RevisionLastIntFlashParamStored;
+    TUint8 au8DST_Arquus_Pn[16];
     TUint8 u8NewVariable_1;
     TUint8 u8NewVariable_2;
     TUint8 u8NewVariable_3;
@@ -9914,9 +10047,21 @@ typedef struct
     TFloat32 af32NewVariable_5[8];
 }TDbNvParamGeneral_1;
 
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TBoolean boDatasetValid;
+    TUint32 u32DatasetVersion;
+    TUint8 au8DatasetPairSHA256_1[16];
+    TUint8 au8DatasetPairSHA256_2[16];
+    TUint8 u8DatasetLifecycleRequest;
+    TUint8 u8DatasetLifecycleAck;
+}TDbRamSharedParameters;
+
 
 
 extern TDbNvParamGeneral_1 gDbSync_tNvParamGeneral_1;
+extern TDbRamSharedParameters gDbSync_tRamSharedParameters;
 # 22 "./src/apps/App02/AUTO_CEN_TTC2390/App_LibTab.h" 2
 
 

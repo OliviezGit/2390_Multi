@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
-#define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 56
+#define _TTC_BUILD_DATE_HOUR_ 20
+#define _TTC_BUILD_DATE_MINUTE_ 6
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5275,6 +5275,10 @@ enum
 
 
 
+#define GU16_PARAM_DATASET_ID ((TUint16) 51)
+
+
+
 typedef enum {
     GE_EEnum01_0 = 0,
     GE_EEnum01_1 = 1,
@@ -5303,7 +5307,9 @@ typedef enum {
 typedef struct
 {
     TDbListRoot tListRoot;
-    TUint8 u8NewVariable;
+    TUint32 u32CrcLastIntFlashParamStored;
+    TUint32 u32RevisionLastIntFlashParamStored;
+    TUint8 au8DST_Arquus_Pn[16];
     TUint8 u8NewVariable_1;
     TUint8 u8NewVariable_2;
     TUint8 u8NewVariable_3;
@@ -5315,20 +5321,42 @@ typedef struct
 {
     TDbListRoot tListRoot;
     TUint8 au8NewVariable[7];
-    TInt8 i8NewVariable_1;
-    TBit2 bi2NewVariable_2;
-    TBit2 bi2NewVariable_3;
     EEEnum02 eNewVariable_4;
     TUint8 u8NewVariable_5;
 }TDbNvParamGeneral_1_1;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TBoolean boDatasetValid;
+    TUint32 u32DatasetVersion;
+    TUint8 au8DatasetPairSHA256_1[16];
+    TUint8 au8DatasetPairSHA256_2[16];
+    TUint8 u8DatasetLifecycleRequest;
+    TUint8 u8DatasetLifecycleAck;
+}TDbRamSharedParameters;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TInt16 i16RetValReadParameters;
+    TUint16 u16IndexParamValueInvalid;
+    TBoolean boIntFlashParamCopied;
+}TDbRamReturnValues;
 
 
 
 typedef struct
 {
-    TDbVarInf tInf_NewVariable;
-    TUint8 au8Rng_NewVariable[2];
-    TUint8 u8Def_NewVariable;
+    TDbVarInf tInf_CrcLastIntFlashParamStored;
+    TUint32 au32Rng_CrcLastIntFlashParamStored[2];
+    TUint32 u32Def_CrcLastIntFlashParamStored;
+    TDbVarInf tInf_RevisionLastIntFlashParamStored;
+    TUint32 au32Rng_RevisionLastIntFlashParamStored[2];
+    TUint32 u32Def_RevisionLastIntFlashParamStored;
+    TDbVarInf tInf_DST_Arquus_Pn;
+    TUint8 aau8Rng_DST_Arquus_Pn[16][2];
+    TUint8 au8Def_DST_Arquus_Pn[16];
     TDbVarInf tInf_NewVariable_1;
     TUint8 au8Rng_NewVariable_1[2];
     TUint8 u8Def_NewVariable_1;
@@ -5351,15 +5379,6 @@ typedef struct
     TDbVarInf tInf_NewVariable;
     TUint8 aau8Rng_NewVariable[7][2];
     TUint8 au8Def_NewVariable[7];
-    TDbVarInf tInf_NewVariable_1;
-    TInt8 ai8Rng_NewVariable_1[2];
-    TInt8 i8Def_NewVariable_1;
-    TDbVarInf tInf_NewVariable_2;
-    TBit2 abi2Rng_NewVariable_2[2];
-    TBit2 bi2Def_NewVariable_2;
-    TDbVarInf tInf_NewVariable_3;
-    TBit2 abi2Rng_NewVariable_3[2];
-    TBit2 bi2Def_NewVariable_3;
     TDbVarInf tInf_NewVariable_4;
     EEEnum02 aeRng_NewVariable_4[2];
     EEEnum02 eDef_NewVariable_4;
@@ -5368,9 +5387,46 @@ typedef struct
     TUint8 u8Def_NewVariable_5;
 }TDbSetNvParamGeneral_1_1;
 
+typedef struct
+{
+    TDbVarInf tInf_DatasetValid;
+    TBoolean aboRng_DatasetValid[2];
+    TBoolean boDef_DatasetValid;
+    TDbVarInf tInf_DatasetVersion;
+    TUint32 au32Rng_DatasetVersion[2];
+    TUint32 u32Def_DatasetVersion;
+    TDbVarInf tInf_DatasetPairSHA256_1;
+    TUint8 aau8Rng_DatasetPairSHA256_1[16][2];
+    TUint8 au8Def_DatasetPairSHA256_1[16];
+    TDbVarInf tInf_DatasetPairSHA256_2;
+    TUint8 aau8Rng_DatasetPairSHA256_2[16][2];
+    TUint8 au8Def_DatasetPairSHA256_2[16];
+    TDbVarInf tInf_DatasetLifecycleRequest;
+    TUint8 au8Rng_DatasetLifecycleRequest[2];
+    TUint8 u8Def_DatasetLifecycleRequest;
+    TDbVarInf tInf_DatasetLifecycleAck;
+    TUint8 au8Rng_DatasetLifecycleAck[2];
+    TUint8 u8Def_DatasetLifecycleAck;
+}TDbSetRamSharedParameters;
+
+typedef struct
+{
+    TDbVarInf tInf_RetValReadParameters;
+    TInt16 ai16Rng_RetValReadParameters[2];
+    TInt16 i16Def_RetValReadParameters;
+    TDbVarInf tInf_IndexParamValueInvalid;
+    TUint16 au16Rng_IndexParamValueInvalid[2];
+    TUint16 u16Def_IndexParamValueInvalid;
+    TDbVarInf tInf_IntFlashParamCopied;
+    TBoolean aboRng_IntFlashParamCopied[2];
+    TBoolean boDef_IntFlashParamCopied;
+}TDbSetRamReturnValues;
+
 
 extern TDbNvParamGeneral_1 gDb_tNvParamGeneral_1;
 extern TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1;
+extern TDbRamSharedParameters gDb_tRamSharedParameters;
+extern TDbRamReturnValues gDb_tRamReturnValues;
 # 17 "src/apps/App01/AUTO_CEN_TTC2390/App_Db.c" 2
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_AppAcc.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_AppAcc.h"
@@ -5397,7 +5453,10 @@ typedef enum
 TDbNvParamGeneral_1 gDb_tNvParamGeneral_1 =
 {
     {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,((TBoolean)0),0,0,((TBoolean)0),((TBoolean)0),((TBoolean)0)},{0,0,0,0,0,0}},{0,(void*)&gDb_catList[0],{(0L),0},0xA05A}},
-    11,
+    0U,
+    0U,
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
     11,
     11,
     11,
@@ -5409,20 +5468,62 @@ TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1 =
 {
     {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,((TBoolean)0),0,0,((TBoolean)0),((TBoolean)0),((TBoolean)0)},{0,0,0,0,0,0}},{1,(void*)&gDb_catList[1],{(0L),0},0xA05A}},
     {12, 12, 12, 12, 12, 12, 12},
-    12,
-    ((TBit2)0x00),
-    ((TBit2)0x03),
     GE_EEnum02_6,
     1
+};
+
+TDbRamSharedParameters gDb_tRamSharedParameters =
+{
+    {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,((TBoolean)0),0,0,((TBoolean)0),((TBoolean)0),((TBoolean)0)},{0,0,0,0,0,0}},{2,(void*)&gDb_catList[2],{(0L),0},0xA05A}},
+    ((TBoolean)0),
+    0U,
+    {0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0},
+    0,
+    0
+};
+
+TDbRamReturnValues gDb_tRamReturnValues =
+{
+    {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,((TBoolean)0),0,0,((TBoolean)0),((TBoolean)0),((TBoolean)0)},{0,0,0,0,0,0}},{3,(void*)&gDb_catList[3],{(0L),0},0xA05A}},
+    ((TInt16)(0x7FFF)),
+    0,
+    ((TBoolean)0)
 };
 
 
 
 const TDbSetNvParamGeneral_1 gDb_ctSetNvParamGeneral_1=
 {
-    {0xffff, 0, TUINT8, 1},
-    {((TUint8)( 0)), ((TUint8)( 255))},
-    11,
+    {0xffff, 41, TUINT32, 1},
+    {((TUint32)( 0)), ((TUint32)(4294967295U))},
+    0U,
+    {0xffff, 42, TUINT32, 1},
+    {((TUint32)( 0)), ((TUint32)(4294967295U))},
+    0U,
+    {0xffff, 43, TUINT8, 16},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
     {0xffff, 1, TUINT8, 1},
     {((TUint8)( 0)), ((TUint8)( 255))},
     11,
@@ -5462,15 +5563,6 @@ const TDbSetNvParamGeneral_1_1 gDb_ctSetNvParamGeneral_1_1=
         { ((TUint8)( 0)), ((TUint8)( 255)) }
     },
     {12, 12, 12, 12, 12, 12, 12},
-    {0xffff, 7, TINT8, 1},
-    {((TInt8)(-128)), ((TInt8)( 127))},
-    12,
-    {0xffff, 8, TBIT2, 1},
-    {((TBit2)0x00), ((TBit2)0x03)},
-    ((TBit2)0x00),
-    {0xffff, 9, TBIT2, 1},
-    {((TBit2)0x00), ((TBit2)0x03)},
-    ((TBit2)0x03),
     {0xffff, 10, TUINT16, 1},
     {GE_EEnum02_0, GE_EEnum02_6},
     GE_EEnum02_6,
@@ -5479,27 +5571,114 @@ const TDbSetNvParamGeneral_1_1 gDb_ctSetNvParamGeneral_1_1=
     1
 };
 
-
-
-
-const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1[6] =
+const TDbSetRamSharedParameters gDb_ctSetRamSharedParameters=
 {
-    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable, (void*)&gDb_tNvParamGeneral_1.u8NewVariable, (void*)&gDb_ctSetNvParamGeneral_1.u8Def_NewVariable, (void*)&gDb_ctSetNvParamGeneral_1.au8Rng_NewVariable[0], 12, 0},
-    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_1, (void*)&gDb_tNvParamGeneral_1.u8NewVariable_1, (void*)&gDb_ctSetNvParamGeneral_1.u8Def_NewVariable_1, (void*)&gDb_ctSetNvParamGeneral_1.au8Rng_NewVariable_1[0], 13, 1},
-    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_2, (void*)&gDb_tNvParamGeneral_1.u8NewVariable_2, (void*)&gDb_ctSetNvParamGeneral_1.u8Def_NewVariable_2, (void*)&gDb_ctSetNvParamGeneral_1.au8Rng_NewVariable_2[0], 14, 2},
-    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_3, (void*)&gDb_tNvParamGeneral_1.u8NewVariable_3, (void*)&gDb_ctSetNvParamGeneral_1.u8Def_NewVariable_3, (void*)&gDb_ctSetNvParamGeneral_1.au8Rng_NewVariable_3[0], 15, 3},
-    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_4, (void*)&gDb_tNvParamGeneral_1.eNewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1.eDef_NewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1.aeRng_NewVariable_4[0], 16, 4},
-    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_5, (void*)&gDb_tNvParamGeneral_1.af32NewVariable_5[0], (void*)&gDb_ctSetNvParamGeneral_1.af32Def_NewVariable_5[0], (void*)&gDb_ctSetNvParamGeneral_1.aaf32Rng_NewVariable_5[0][0], 18, 5}
+    {0xffff, 27, TBOOLEAN, 1},
+    {((TBoolean)0), ((TBoolean)1)},
+    ((TBoolean)0),
+    {0xffff, 28, TUINT32, 1},
+    {((TUint32)( 0)), ((TUint32)(4294967295U))},
+    0U,
+    {0xffff, 29, TUINT8, 16},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0},
+    {0xffff, 30, TUINT8, 16},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0},
+    {0xffff, 31, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    0,
+    {0xffff, 32, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    0
 };
 
-const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1_1[6] =
+const TDbSetRamReturnValues gDb_ctSetRamReturnValues=
 {
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable, (void*)&gDb_tNvParamGeneral_1_1.au8NewVariable[0], (void*)&gDb_ctSetNvParamGeneral_1_1.au8Def_NewVariable[0], (void*)&gDb_ctSetNvParamGeneral_1_1.aau8Rng_NewVariable[0][0], 312, 0},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_1, (void*)&gDb_tNvParamGeneral_1_1.i8NewVariable_1, (void*)&gDb_ctSetNvParamGeneral_1_1.i8Def_NewVariable_1, (void*)&gDb_ctSetNvParamGeneral_1_1.ai8Rng_NewVariable_1[0], 319, 7},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_2, (void*)&gDb_tNvParamGeneral_1_1.bi2NewVariable_2, (void*)&gDb_ctSetNvParamGeneral_1_1.bi2Def_NewVariable_2, (void*)&gDb_ctSetNvParamGeneral_1_1.abi2Rng_NewVariable_2[0], 320, 8},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_3, (void*)&gDb_tNvParamGeneral_1_1.bi2NewVariable_3, (void*)&gDb_ctSetNvParamGeneral_1_1.bi2Def_NewVariable_3, (void*)&gDb_ctSetNvParamGeneral_1_1.abi2Rng_NewVariable_3[0], 321, 9},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_4, (void*)&gDb_tNvParamGeneral_1_1.eNewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1_1.eDef_NewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1_1.aeRng_NewVariable_4[0], 322, 10},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_5, (void*)&gDb_tNvParamGeneral_1_1.u8NewVariable_5, (void*)&gDb_ctSetNvParamGeneral_1_1.u8Def_NewVariable_5, (void*)&gDb_ctSetNvParamGeneral_1_1.au8Rng_NewVariable_5[0], 324, 11}
+    {0xffff, 0, TINT16, 1},
+    {((TInt16)(-32768)), ((TInt16)( 32767))},
+    ((TInt16)(0x7FFF)),
+    {0xffff, 7, TUINT16, 1},
+    {((TUint16)( 0)), ((TUint16)( 65535))},
+    0,
+    {0xffff, 8, TBOOLEAN, 1},
+    {((TBoolean)0), ((TBoolean)1)},
+    ((TBoolean)0)
+};
+
+
+
+
+const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1[8] =
+{
+    { &gDb_ctSetNvParamGeneral_1.tInf_CrcLastIntFlashParamStored, (void*)&gDb_tNvParamGeneral_1.u32CrcLastIntFlashParamStored, (void*)&gDb_ctSetNvParamGeneral_1.u32Def_CrcLastIntFlashParamStored, (void*)&gDb_ctSetNvParamGeneral_1.au32Rng_CrcLastIntFlashParamStored[0], 12, 0},
+    { &gDb_ctSetNvParamGeneral_1.tInf_RevisionLastIntFlashParamStored, (void*)&gDb_tNvParamGeneral_1.u32RevisionLastIntFlashParamStored, (void*)&gDb_ctSetNvParamGeneral_1.u32Def_RevisionLastIntFlashParamStored, (void*)&gDb_ctSetNvParamGeneral_1.au32Rng_RevisionLastIntFlashParamStored[0], 16, 1},
+    { &gDb_ctSetNvParamGeneral_1.tInf_DST_Arquus_Pn, (void*)&gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[0], (void*)&gDb_ctSetNvParamGeneral_1.au8Def_DST_Arquus_Pn[0], (void*)&gDb_ctSetNvParamGeneral_1.aau8Rng_DST_Arquus_Pn[0][0], 20, 2},
+    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_1, (void*)&gDb_tNvParamGeneral_1.u8NewVariable_1, (void*)&gDb_ctSetNvParamGeneral_1.u8Def_NewVariable_1, (void*)&gDb_ctSetNvParamGeneral_1.au8Rng_NewVariable_1[0], 36, 18},
+    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_2, (void*)&gDb_tNvParamGeneral_1.u8NewVariable_2, (void*)&gDb_ctSetNvParamGeneral_1.u8Def_NewVariable_2, (void*)&gDb_ctSetNvParamGeneral_1.au8Rng_NewVariable_2[0], 37, 19},
+    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_3, (void*)&gDb_tNvParamGeneral_1.u8NewVariable_3, (void*)&gDb_ctSetNvParamGeneral_1.u8Def_NewVariable_3, (void*)&gDb_ctSetNvParamGeneral_1.au8Rng_NewVariable_3[0], 38, 20},
+    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_4, (void*)&gDb_tNvParamGeneral_1.eNewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1.eDef_NewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1.aeRng_NewVariable_4[0], 39, 21},
+    { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_5, (void*)&gDb_tNvParamGeneral_1.af32NewVariable_5[0], (void*)&gDb_ctSetNvParamGeneral_1.af32Def_NewVariable_5[0], (void*)&gDb_ctSetNvParamGeneral_1.aaf32Rng_NewVariable_5[0][0], 41, 22}
+};
+
+const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1_1[3] =
+{
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable, (void*)&gDb_tNvParamGeneral_1_1.au8NewVariable[0], (void*)&gDb_ctSetNvParamGeneral_1_1.au8Def_NewVariable[0], (void*)&gDb_ctSetNvParamGeneral_1_1.aau8Rng_NewVariable[0][0], 1012, 0},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_4, (void*)&gDb_tNvParamGeneral_1_1.eNewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1_1.eDef_NewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1_1.aeRng_NewVariable_4[0], 1019, 7},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_5, (void*)&gDb_tNvParamGeneral_1_1.u8NewVariable_5, (void*)&gDb_ctSetNvParamGeneral_1_1.u8Def_NewVariable_5, (void*)&gDb_ctSetNvParamGeneral_1_1.au8Rng_NewVariable_5[0], 1021, 8}
+};
+
+const TDbVarTabRam gDb_catVarTabRamSharedParameters[6] =
+{
+    { &gDb_ctSetRamSharedParameters.tInf_DatasetValid, (void*)&gDb_tRamSharedParameters.boDatasetValid, (void*)&gDb_ctSetRamSharedParameters.boDef_DatasetValid, (void*)&gDb_ctSetRamSharedParameters.aboRng_DatasetValid[0]},
+    { &gDb_ctSetRamSharedParameters.tInf_DatasetVersion, (void*)&gDb_tRamSharedParameters.u32DatasetVersion, (void*)&gDb_ctSetRamSharedParameters.u32Def_DatasetVersion, (void*)&gDb_ctSetRamSharedParameters.au32Rng_DatasetVersion[0]},
+    { &gDb_ctSetRamSharedParameters.tInf_DatasetPairSHA256_1, (void*)&gDb_tRamSharedParameters.au8DatasetPairSHA256_1[0], (void*)&gDb_ctSetRamSharedParameters.au8Def_DatasetPairSHA256_1[0], (void*)&gDb_ctSetRamSharedParameters.aau8Rng_DatasetPairSHA256_1[0][0]},
+    { &gDb_ctSetRamSharedParameters.tInf_DatasetPairSHA256_2, (void*)&gDb_tRamSharedParameters.au8DatasetPairSHA256_2[0], (void*)&gDb_ctSetRamSharedParameters.au8Def_DatasetPairSHA256_2[0], (void*)&gDb_ctSetRamSharedParameters.aau8Rng_DatasetPairSHA256_2[0][0]},
+    { &gDb_ctSetRamSharedParameters.tInf_DatasetLifecycleRequest, (void*)&gDb_tRamSharedParameters.u8DatasetLifecycleRequest, (void*)&gDb_ctSetRamSharedParameters.u8Def_DatasetLifecycleRequest, (void*)&gDb_ctSetRamSharedParameters.au8Rng_DatasetLifecycleRequest[0]},
+    { &gDb_ctSetRamSharedParameters.tInf_DatasetLifecycleAck, (void*)&gDb_tRamSharedParameters.u8DatasetLifecycleAck, (void*)&gDb_ctSetRamSharedParameters.u8Def_DatasetLifecycleAck, (void*)&gDb_ctSetRamSharedParameters.au8Rng_DatasetLifecycleAck[0]}
+};
+
+const TDbVarTabRam gDb_catVarTabRamReturnValues[3] =
+{
+    { &gDb_ctSetRamReturnValues.tInf_RetValReadParameters, (void*)&gDb_tRamReturnValues.i16RetValReadParameters, (void*)&gDb_ctSetRamReturnValues.i16Def_RetValReadParameters, (void*)&gDb_ctSetRamReturnValues.ai16Rng_RetValReadParameters[0]},
+    { &gDb_ctSetRamReturnValues.tInf_IndexParamValueInvalid, (void*)&gDb_tRamReturnValues.u16IndexParamValueInvalid, (void*)&gDb_ctSetRamReturnValues.u16Def_IndexParamValueInvalid, (void*)&gDb_ctSetRamReturnValues.au16Rng_IndexParamValueInvalid[0]},
+    { &gDb_ctSetRamReturnValues.tInf_IntFlashParamCopied, (void*)&gDb_tRamReturnValues.boIntFlashParamCopied, (void*)&gDb_ctSetRamReturnValues.boDef_IntFlashParamCopied, (void*)&gDb_ctSetRamReturnValues.aboRng_IntFlashParamCopied[0]}
 };
 
 
@@ -5508,14 +5687,14 @@ const TDbRoot gDb_ctRoot =
 {
     2,
     1,
-    3033550155U,
-    2,
+    611547656U,
+    4,
     &gDb_catList[0]
 };
 
 
 
-const TDbList gDb_catList[2] =
+const TDbList gDb_catList[4] =
 {
     {
 
@@ -5523,10 +5702,10 @@ const TDbList gDb_catList[2] =
         DB_NVM_PAR,
         DB_NVMEM,
         0,
-        6,
-        13,
-        38,
-        173U,
+        8,
+        30,
+        61,
+        224U,
         0xffffffff,
         &gDb_tNvParamGeneral_1.tListRoot,
 
@@ -5540,12 +5719,12 @@ const TDbList gDb_catList[2] =
         0,
         1,
         1,
-        ((TBoolean)1),
-        ((TBoolean)1),
-        ((TBoolean)1),
         ((TBoolean)0),
+        ((TBoolean)0),
+        ((TBoolean)0),
+        ((TBoolean)1),
         0,
-        ((TBoolean)0),
+        ((TBoolean)1),
         0,
         0,
 
@@ -5594,10 +5773,10 @@ const TDbList gDb_catList[2] =
         DB_NVM_PAR,
         DB_NVMEM,
         1,
-        6,
-        12,
-        13,
-        99U,
+        3,
+        9,
+        10,
+        76U,
         0x00000000,
         &gDb_tNvParamGeneral_1_1.tListRoot,
 
@@ -5611,13 +5790,13 @@ const TDbList gDb_catList[2] =
         0,
         1,
         1,
-        ((TBoolean)1),
-        ((TBoolean)1),
-        ((TBoolean)1),
         ((TBoolean)0),
+        ((TBoolean)0),
+        ((TBoolean)0),
+        ((TBoolean)1),
         0,
-        ((TBoolean)0),
-        300,
+        ((TBoolean)1),
+        1000,
         0,
 
         {
@@ -5645,6 +5824,148 @@ const TDbList gDb_catList[2] =
                 0xAAAA,
                 1059,
                 FMI_31_CONDITION_EXISTS,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            }
+        }
+    },
+    {
+
+        "RamSharedParameters",
+        DB_RAM_ECU,
+        DB_RAM,
+        2,
+        6,
+        36,
+        39,
+        146U,
+        0xffffffff,
+        &gDb_tRamSharedParameters.tListRoot,
+
+        &gDb_catVarTabRamSharedParameters[0],
+        0,
+        ((TBoolean)0),
+
+        (0L),
+        1,
+        0,
+        0,
+        1,
+        1,
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        0,
+        ((TBoolean)0),
+        0,
+        0,
+
+        {
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            }
+        }
+    },
+    {
+
+        "RamReturnValues",
+        DB_RAM_ECU,
+        DB_RAM,
+        3,
+        3,
+        3,
+        5,
+        37U,
+        0x00000000,
+        &gDb_tRamReturnValues.tListRoot,
+
+        &gDb_catVarTabRamReturnValues[0],
+        0,
+        ((TBoolean)0),
+
+        (0L),
+        1,
+        0,
+        0,
+        1,
+        1,
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        0,
+        ((TBoolean)0),
+        0,
+        0,
+
+        {
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
                 0xFF,
                 0xFF
             },

@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
-#define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 56
+#define _TTC_BUILD_DATE_HOUR_ 20
+#define _TTC_BUILD_DATE_MINUTE_ 6
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5274,6 +5274,10 @@ typedef enum
 
 
 
+#define GU16_PARAM_DATASET_ID ((TUint16) 51)
+
+
+
 typedef enum {
     GE_EEnum01_0 = 0,
     GE_EEnum01_1 = 1,
@@ -5304,7 +5308,9 @@ typedef enum {
 typedef struct
 {
     TDbListRoot tListRoot;
-    TUint8 u8NewVariable;
+    TUint32 u32CrcLastIntFlashParamStored;
+    TUint32 u32RevisionLastIntFlashParamStored;
+    TUint8 au8DST_Arquus_Pn[16];
     TUint8 u8NewVariable_1;
     TUint8 u8NewVariable_2;
     TUint8 u8NewVariable_3;
@@ -5312,9 +5318,21 @@ typedef struct
     TFloat32 af32NewVariable_5[8];
 }TDbNvParamGeneral_1;
 
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TBoolean boDatasetValid;
+    TUint32 u32DatasetVersion;
+    TUint8 au8DatasetPairSHA256_1[16];
+    TUint8 au8DatasetPairSHA256_2[16];
+    TUint8 u8DatasetLifecycleRequest;
+    TUint8 u8DatasetLifecycleAck;
+}TDbRamSharedParameters;
+
 
 
 extern TDbNvParamGeneral_1 gDbSync_tNvParamGeneral_1;
+extern TDbRamSharedParameters gDbSync_tRamSharedParameters;
 # 18 "src/apps/App02/AUTO_CEN_TTC2390/App_Db_Acc.c" 2
 
 
@@ -5322,7 +5340,10 @@ extern TDbNvParamGeneral_1 gDbSync_tNvParamGeneral_1;
 TDbNvParamGeneral_1 gDbSync_tNvParamGeneral_1 =
 {
     {DB_LIST_DFLT,{{{0, 0, 0, 0, 0, 0}, {0, 0}}, {0, ((TBoolean)0), 0, 0, ((TBoolean)0), ((TBoolean)0), ((TBoolean)0)}, {0, 0, 0, 0, 0, 0}},{0, (0L), {(0L), 0}, 0xA05A}},
-    11,
+    0U,
+    0U,
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
     11,
     11,
     11,
@@ -5332,15 +5353,30 @@ TDbNvParamGeneral_1 gDbSync_tNvParamGeneral_1 =
 
 static TDbNvParamGeneral_1 m_tNvParamGeneral_1_Cache;
 
+TDbRamSharedParameters gDbSync_tRamSharedParameters =
+{
+    {DB_LIST_DFLT,{{{0, 0, 0, 0, 0, 0}, {0, 0}}, {0, ((TBoolean)0), 0, 0, ((TBoolean)0), ((TBoolean)0), ((TBoolean)0)}, {0, 0, 0, 0, 0, 0}},{1, (0L), {(0L), 0}, 0xA05A}},
+    ((TBoolean)0),
+    0U,
+    {0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0},
+    0,
+    0
+};
+
+static TDbRamSharedParameters m_tRamSharedParameters_Cache;
+
 
 
 const TDbSyncRoot gDb_ctSyncRoot =
 {
-    1,
+    2,
     gDb_catSyncList
 };
 
-const TDbSyncItem gDb_catSyncList[1] =
+const TDbSyncItem gDb_catSyncList[2] =
 {
     {
         {
@@ -5351,6 +5387,17 @@ const TDbSyncItem gDb_catSyncList[1] =
         (TDbNvParamGeneral_1 *const)&gDbSync_tNvParamGeneral_1,
         (TDbNvParamGeneral_1 *const)&m_tNvParamGeneral_1_Cache,
         sizeof (TDbNvParamGeneral_1),
+        DB_SYNC_MANUAL
+    },
+    {
+        {
+            2,
+            APP_APP01,
+            0xffffffff,
+        },
+        (TDbRamSharedParameters *const)&gDbSync_tRamSharedParameters,
+        (TDbRamSharedParameters *const)&m_tRamSharedParameters_Cache,
+        sizeof (TDbRamSharedParameters),
         DB_SYNC_MANUAL
     },
 };

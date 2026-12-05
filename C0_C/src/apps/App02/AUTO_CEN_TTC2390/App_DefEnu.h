@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3234902106
+//! @crc        1336214997
 //! @file       App_DefEnu.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 20:04:17   HYDAC/HCP-CC
+//! @created    2026-12-05 20:06:22   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DEFENU_H__
@@ -17,6 +17,10 @@
 
 // INCLUDES ========================================================================================
 #include <ItfTypes.h>
+
+//!< Define
+#define GU16_PARAM_DATASET_ID                                           ((TUint16) 51)                  //!< 
+
 
 //!< ENUM-TYPES
 typedef enum {
