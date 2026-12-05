@@ -1,5 +1,9 @@
 # Configuration du PDT MATCH pour le Dataset
 
+## État actuel et utilisation
+
+Le classeur `Calibration.2390_Multi.xlsm` livré dans Git contient le module VBA intégré à utiliser directement dans Excel. `Source/VBA/DatasetGenerator.bas` est sa copie textuelle versionnée pour la revue et la maintenance ; aucun import manuel ni script externe n'est nécessaire pour utiliser le classeur livré. Les commits `70a4fdd`, `813d32b` et `725732b` introduisent respectivement le contrôle de largeur à l'exécution, les listes User Enum et les listes natives MATCH. La compilation et l'exécution de la dernière version du VBA sous Excel doivent encore être confirmées. Le rapport PC-lint HW/Debug du 05/12/2026 à 23:20:28 indique aucun diagnostic pour App01, App02 et le système ; il ne constitue pas une qualification du dernier export Excel ni du banc HW.
+
 ## 1. Objet et périmètre
 
 Procédure de mise en conformité d'un projet MATCH avec le générateur VBA `Dataset/Calibration.2390_Multi.xlsm` et l'architecture Dataset de référence BMS_MultiC. Elle couvre exclusivement la calibration, les marqueurs NvMem, la validation locale et la synchronisation des deux applications. Elle exclut le métier BMS, LIN IBS, UDS, BRBL, identification ECU et diagnostic trap (traités séparément).
@@ -131,7 +135,7 @@ Le VBA actuel recherche GU32_PARAM_DATASET_ID ; GU16_PARAM_DATASET_ID n'est pas 
 | App01 | 0 | pflash_app0 | pflash_fds0 | 0x802FC000 | 16 Kio |
 | App02 | 2 | pflash_app2 | pflash_fds2 | 0x808FC000 | 16 Kio |
 
-Ces adresses sont lues dans le MAP ; ne pas les coder en dur dans le VBA. La convention retenue est FDS par emplacement applicatif ; le futur code embarqué doit respecter cette convention. Le bloc Dataset actuel fait 4096 octets, distinct de la capacité totale du secteur FDS.
+Ces adresses sont lues dans le MAP ; ne pas les coder en dur dans le VBA. La convention retenue est FDS par emplacement applicatif ; le code embarqué doit respecter cette convention. Le bloc Dataset actuel fait 4096 octets, distinct de la capacité totale du secteur FDS.
 
 ## 6. Vérification du classeur XLSM
 
@@ -145,13 +149,13 @@ Ces adresses sont lues dans le MAP ; ne pas les coder en dur dans le VBA. La con
 
 La génération DST/MSW complète, le mapping C, le portage du module Dataset, la synchronisation à l'exécution et les essais PC/banc sont des validations distinctes. Ne pas programmer un nouveau DST sur le calculateur avant validation de sa compatibilité avec le logiciel embarqué.
 
-### 6.1 Compatibilité des types PDT — limitation découverte
+### 6.1 Compatibilité des types PDT — fonctionnement actuel
 
-Le générateur actuel refuse `NvParamGeneral_1.eNewVariable_4` (message Unsupported PDT parameter). Cette variable est une énumération MATCH EEENUM01 basée sur TINT16. Ne pas remplacer les types métier par des entiers pour contourner cette erreur.
+Le VBA traite les 15 types natifs MATCH ainsi que les User Enum fondées sur les types entiers compatibles. Il résout les définitions `EnumDefinition` / `EnumValue` du PDT et les confronte au header C généré de l'application propriétaire. Il ne faut pas remplacer les types métier par des entiers.
 
-Le projet contient quatre paramètres énumérés (EEENUM01 et EEENUM02) et un paramètre BI2TBIT2. Le VBA doit résoudre les EnumDefinition / EnumValue du PDT dans le contexte de leur application, respecter leur type de stockage et leurs valeurs numériques, résoudre les symboles TBIT2 à partir des définitions MATCH, et vérifier la cohérence du format Dataset, des CRC de schéma et des mappings C. Ne pas supposer que les valeurs des énumérations sont contiguës.
+La feuille `Enums` contient les symboles et valeurs des User Enum et des types natifs TBOOLEAN et TBIT2 à TBIT7. Les constantes natives proviennent de `MatchInfo/Datatypes` dans `C0.dbmx`, y compris BI2_ON. Les listes déroulantes tiennent compte des bornes PDT ; les valeurs numériques natives sans symbole dédié restent représentables. Les alias et les domaines non contigus des User Enum sont pris en compte. Les listes sont actualisées par CreateDataset ou par la macro RefreshEnums ; RefreshUserEnums reste un alias de compatibilité. Les valeurs existantes sont conservées si elles restent compatibles.
 
-État : prise en charge à développer et à valider ; seule l'erreur sur EEENUM01 a été observée dans Excel. La compatibilité de TBIT2 reste à tester. Aucun changement de type dans le PDT n'est demandé.
+Le classeur livré contient déjà ce VBA : aucun import du BAS n'est requis. La compilation et l'exécution de cette dernière version sous Excel restent à confirmer.
 
 ### 6.2 Audit du contrat VBA / C (types MATCH)
 
@@ -167,9 +171,9 @@ Les 15 types natifs EVarTyp (0..14) sont déjà traités par u8DatasetValueSize,
 
 Le format BMSD v2 est conservé : 4096 octets, en-tête de 96 octets, 1000 slots maximum de 4 octets. VAR = un slot ; ARR = un slot par élément.
 
-Énumérations personnalisées : le PDT définit leur Datatype et leurs EnumValue, mais le header généré déclare de vrais types C enum (EEEnum01, EEEnum02). Vérifier la taille de chaque champ généré (sizeof, assertion de compilation) avant la copie ; ne pas déduire la taille ABI du seul Datatype XML. Le lecteur actuel ne valide que les bornes, pas l'appartenance aux valeurs discrètes d'une enum. Extension proposée : table optionnelle de mots autorisés et nombre d'éléments dans TDatasetValueCfg, générés automatiquement par le VBA, contrôle d'appartenance avant publication, empreinte de schéma incluant le type et les valeurs autorisées. Aucun changement de format physique nécessaire si la représentation tient sur 32 bits. Les types natifs gardent leur fonctionnement actuel.
+Énumérations personnalisées : le PDT définit leur Datatype et leurs EnumValue, tandis que le header généré déclare de vrais types C enum. Les mappings contiennent le domaine discret autorisé, un callback d'écriture typé et la taille native réelle du champ C (`u32NativeSize`, obtenue par `sizeof`). Le lecteur compare cette taille à celle du type MATCH avant d'accepter les valeurs. Il valide également l'appartenance au domaine discret avant publication ou écriture. Les anciens typedef TDatasetSlotSize et assertions de compilation ont été supprimés ; le contrôle est effectué à l'exécution. L'empreinte de schéma couvre les définitions d'enum personnalisées. Le format physique BMSD v2 est inchangé.
 
-Validation à réaliser : toutes les familles natives, bornes et dépassements, tableaux, enums avec trous/valeurs négatives/alias, noms identiques dans différentes applications, refus des symboles inconnus, taille réelle des enums sur PC et TTC2390, cohérence des empreintes et absence de modification RAM lors d'un rejet. Cet audit ne constitue pas un test compilé ; le portage C et la correction VBA ne sont pas encore réalisés.
+Validation restant à confirmer : exécution de la dernière version Excel, cas limites et incompatibilités de largeur PC/HW, cohérence des empreintes et absence de modification RAM lors d'un rejet. Le portage C et VBA est intégré ; le rapport PC-lint sans diagnostic ne remplace pas ces essais.
 
 ## 7. Checklist de conformité
 
@@ -186,7 +190,9 @@ Validation à réaliser : toutes les familles natives, bornes et dépassements, 
 - [ ] Le VBA compile et génère le DST correctement ; les mappings C sont vérifiés.
 - [ ] Le module Dataset embarqué est intégré et validé avant programmation/essais.
 
-## 8. État de référence lors de la rédaction (2026-12-05)
+## 8. Historique — état initial de référence (2026-12-05)
+
+Cette section conserve les constats de l'audit initial ; les écarts GU16, droits RO et marqueurs ont été corrigés depuis. Ne pas utiliser cet historique comme instruction de configuration actuelle.
 
 - Projet : commit [0c20444](https://github.com/OliviezGit/2390_Multi/commit/0c20444b671c88324d2078d18127009adaa4eb84), export [C0.dbmx](https://github.com/OliviezGit/2390_Multi/blob/0c20444b671c88324d2078d18127009adaa4eb84/XML/C0.dbmx), blob `8195c721d8870e08f4bb09367b213e6e55adc15b`.
 - Référence BMS_MultiC : `XML/C0.dbmx`, blob `6894a2b067f9a2c87b68df5284231a97d500291a`.
@@ -232,17 +238,17 @@ Total 26 variables pour quatre listes. Le VBA doit exclure les marqueurs CRC/ré
 - Utiliser les interfaces natives eCoreDbStoreList, eCoreNvmServerStatus, eCoreDbSyncList et eCoreDbSyncListStatusGet ; conserver confirmation de requête et séquence de publication après validation complète.
 - Vérifier le temps de cycle et les délais de synchronisation/shutdown pour chaque projet ; ne pas supposer 10 ms pour toutes les variantes.
 - Vérifier les HEX MSW/DST sans chevauchement ni accès à une banque absente.
-- Portabilité statique du layout confirmée sur cinq packages ; aucune compilation ni essai matériel multi-cible réalisé. Le classeur et le C applicatif restent à modifier.
+- Portabilité statique du layout confirmée sur cinq packages ; aucune compilation ni essai matériel multi-cible réalisé. Le portage du classeur et du C applicatif a été intégré ultérieurement ; la qualification multi-cible reste ouverte.
 
-Dernier état Git contrôlé avant cet ajout : 06c4ad8, export C0.dbmx 8195c721 ; les cinq marqueurs existants restent RW, les définitions générées restent GU16_PARAM_DATASET_ID=51. Les corrections locales éventuelles ne sont pas visibles sur Git.
+Historique de l'audit initial : 06c4ad8, export C0.dbmx 8195c721. Les droits RW et définitions GU16 alors constatés sont corrigés dans l'état PDT décrit en section 10.
 
 ## 10. Mise à jour du générateur XLSM et du contrat C (2026-12-05)
 
-- PDT contrôlé au commit `b5833db`: les quatre listes possèdent leurs huit marqueurs U32 RO, les 26 variables structurelles sont présentes et les deux `GU32_PARAM_DATASET_ID` valent 51. Aucun changement de BSP ni de PDT n'est demandé. Conserver `RamCrcProtectionActive` telle que générée ; tester les deux configurations lors du portage C.
+- PDT contrôlé au commit `b5833db`: les quatre listes possèdent leurs huit marqueurs U32 RO, les 26 variables structurelles sont présentes et les deux `GU32_PARAM_DATASET_ID` valent 51. Aucun changement de BSP ni de PDT n'est demandé. Conserver `RamCrcProtectionActive` telle que générée ; qualifier les deux configurations sur cible.
 - `Calibration.2390_Multi.xlsm` contient le module `DatasetGenerator` mis à jour ; sa source identique est versionnée dans `Dataset/Source/VBA/DatasetGenerator.bas`. Les 15 types natifs existants sont conservés. Les enums sont résolues par `EnumDefinition`/`EnumValue` et confrontées au typedef C et aux valeurs du header de l'application propriétaire. Les définitions identiques répétées sont acceptées ; les définitions contradictoires non résolues sont refusées. Les bornes, valeurs symboliques et membres autorisés sont vérifiés avant export. Les expressions C d'enum non numériques ne sont pas encore prises en charge.
 - Le bouton CreateDataset propose une reconstruction des feuilles App01/App02 si le layout, le type ou l'UUID diffère du PDT. Il conserve les valeurs des identités inchangées, emploie les défauts PDT pour les nouvelles lignes, puis s'arrête pour permettre une revue. Cliquer une seconde fois après revue pour générer le HEX. B7 a été actualisé à 51. Le format physique BMSD v2 et les protections du classeur sont conservés. La valeur de format interne du classeur reste 1 (contrat antérieur), distincte de la version 2 écrite dans l'en-tête BMSD.
-- Les mappings générés comportent une assertion de taille par champ, une liste de mots autorisés pour chaque enum et un callback d'écriture typé. Le lecteur de `Dataset/Source/Common/` vérifie le domaine avant publication. Au portage de `Dataset.c`, remplacer l'appel de `vDatasetWriteValue` dans `vDatasetMapList` par `vDatasetWriteConfiguredValue(destination, &pctValues[index], word)` ; ne pas copier un enum C comme un entier de largeur présumée. Les mappings BMSD v1 historiques ne doivent pas être utilisés.
-- Le cache VBA compilé a été invalidé pour reconstruire le code source modifié à l'ouverture dans Excel. L'intégrité ZIP et la relecture du module VBA ont été vérifiées hors Excel ; la compilation VBA dans Excel, l'exécution CreateDataset, le portage Dataset.c, la compilation MATCH et les essais matériels restent à réaliser. Ne pas programmer un nouveau DST avant ces validations.
+- Les mappings générés contiennent la taille native réelle de chaque champ (`u32NativeSize`), les mots autorisés pour chaque User Enum et un callback d'écriture typé. Le lecteur embarqué vérifie la largeur et le domaine avant publication ; `vDatasetMapList` utilise `vDatasetWriteConfiguredValue`. Aucun typedef d'assertion de taille ni directive PC-lint applicative n'est généré. Les mappings BMSD v1 historiques ne doivent pas être utilisés.
+- Le classeur livré et le BAS versionné sont synchronisés. Aucun import manuel n'est requis. La compilation et l'exécution du VBA de la dernière version sous Excel restent à confirmer, ainsi que les essais matériels avant programmation d'un nouveau DST.
 
 ## 11. Export automatique des mappings C
 
@@ -258,7 +264,7 @@ Le portage conserve les ecritures de listes et la confirmation de requete NvMem 
 
 ## 13. Correction PC-lint 9.00L
 
-Les directives PC-lint applicatives ont ete retirees. Les assertions de taille et les variables de trap pour le debugger restent en place. L'analyse utilise exclusivement les regles natives MATCH, sans suppression locale ou globale ajoutee pour rendre le rapport vierge. Les diagnostics restants doivent etre examines, pas interpretes comme une validation Safety. Les mappings Output et applicatifs restent synchronises. La source VBA versionnee ne contient pas de directive PC-lint ; verifier aussi le module embarque du XLSM avant toute regeneration si son contenu ne peut pas etre inspecte.
+Les directives PC-lint applicatives ont ete retirees. Les anciens typedef d'assertion de taille ont été remplacés par des métadonnées de taille contrôlées à l'exécution ; les structures natives de trap sont conservées et utilisées par App01. L'analyse utilise exclusivement les regles natives MATCH, sans suppression locale ou globale ajoutee pour rendre le rapport vierge. Les diagnostics restants doivent etre examines, pas interpretes comme une validation Safety. Les mappings Output et applicatifs restent synchronises. La source VBA et le module embarqué livrés ne génèrent aucune directive PC-lint. Seuls MATCH et ses configurations natives définissent les règles Lint. Le rapport HW/Debug du 05/12/2026 à 23:20:28 ne signale aucun diagnostic (App01, App02, système).
 
 ## 14. Diagnostic Dataset natif (PDT abf2eac)
 
@@ -268,4 +274,4 @@ Relectures statiques : interfaces PDT (17 symboles, 4 objets), format BMSD v2 et
 
 ## 15. Correction des causes PC-lint sans suppression
 
-Les interfaces Dataset.h sont specialisees comme BMS_MultiC : aucune API trap dans App02. App01 conserve les structures natives MATCH du trap et utilise leur type, CPU et classe pour classifier le verrou ; le resultat de lecture sert au controle de lecture unique. Le type EDatasetSyncState est utilise pour la reception et une valeur distante hors domaine devient INVALID. Les champs PN de configuration inutilises sont retires ; le PN reste un parametre de calibration ordinaire (aucun DID F182 implemente). Les assertions typedef de taille sont remplacees par sizeof du champ C dans la metadata effectivement verifiee par le lecteur avant publication ou ecriture ; les elements de tableau utilisent sizeof(element[0]). La source BAS est adaptee ; importer le module dans le XLSM avant regeneration (classeur embarque non modifie dans ce commit). Aucun changement du format HEX ni des signatures. Aucun ajout de directive Lint, seule la configuration MATCH est autorisee. Relancer Lint et builds PC/HW pour confirmer. La qualification HW reste ouverte.
+Les interfaces Dataset.h sont specialisees comme BMS_MultiC : aucune API trap dans App02. App01 conserve les structures natives MATCH du trap et utilise leur type, CPU et classe pour classifier le verrou ; le resultat de lecture sert au controle de lecture unique. Le type EDatasetSyncState est utilise pour la reception et une valeur distante hors domaine devient INVALID. Les champs PN de configuration inutilises sont retires ; le PN reste un parametre de calibration ordinaire (aucun DID F182 implemente). Les assertions typedef de taille sont remplacees par sizeof du champ C dans la metadata effectivement verifiee par le lecteur avant publication ou ecriture ; les elements de tableau utilisent sizeof(element[0]). La source BAS et le module VBA embarqué dans le XLSM sont synchronisés depuis les commits 813d32b et 725732b. Aucun import manuel n'est nécessaire. Aucun changement du format HEX ni des signatures. Aucun ajout de directive Lint, seule la configuration MATCH est autorisee. Relancer Lint et les builds PC/HW après toute modification ou régénération des mappings. La qualification HW reste ouverte.
