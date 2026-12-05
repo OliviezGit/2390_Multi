@@ -19,7 +19,7 @@ Procédure de mise en conformité d'un projet MATCH avec le générateur VBA `Da
 | RamDatasetStatusApp02 | DB_RAM | DB_RAM_ECU | App02 | App01 | 8 |
 | RamReturnValues | DB_RAM | DB_RAM_ECU | App01 | aucune | 3 |
 
-Total : **22 variables structurelles** (5 NvMem + 17 RAM). Les DB supplémentaires de calibration ne doivent pas contenir de doublons des marqueurs structurels.
+Total : **22 variables pour deux listes NvMem, 26 pour quatre listes** (17 RAM + 1 part number + 2 marqueurs par liste).
 
 ### 2.1 Nommage des listes de calibration
 
@@ -28,7 +28,7 @@ Total : **22 variables structurelles** (5 NvMem + 17 RAM). Les DB supplémentair
 | App01 | NvParamGeneral_1 | NvParamGeneral_1_1, NvParamGeneral_1_aplifrt |
 | App02 | NvParamGeneral_2 | NvParamGeneral_2_1, NvParamGeneral_2_2 |
 
-Règle VBA : `^<baseName>(_[A-Za-z0-9_]+)?$`. Le propriétaire doit correspondre à l'application. Les listes sont ordonnées par leurs indices PDT natifs ; conserver des indices cohérents et distincts. Les deux marqueurs CRC/révision sont créés une seule fois par application, dans la liste de base. Le part number DST de 16 octets appartient à App01 uniquement. Ne pas dupliquer ces variables dans les listes suffixées.
+Règle VBA : `^<baseName>(_[A-Za-z0-9_]+)?$`. Le propriétaire doit correspondre à l'application. Les listes sont ordonnées par leurs indices PDT natifs ; conserver des indices cohérents et distincts. Les deux marqueurs CRC/révision sont obligatoires dans chaque liste NvMem, y compris les listes suffixées : le C de référence enregistre et confirme chaque liste séparément. Le part number DST de 16 octets appartient à App01 uniquement. Les marqueurs de chaque liste sont distincts et ne sont pas des slots de calibration.
 
 ### 2.2 Propriétés de toutes les listes NvMem de calibration
 
@@ -173,13 +173,13 @@ Validation à réaliser : toutes les familles natives, bornes et dépassements, 
 
 ## 7. Checklist de conformité
 
-- [ ] Les deux applications possèdent les 22 variables structurelles réparties conformément au tableau.
-- [ ] Les listes de calibration appartiennent aux bons propriétaires, sans doublons structurels.
+- [ ] Les deux applications possèdent les variables structurelles : 18 + 2 par liste NvMem, soit 26 pour quatre listes.
+- [ ] Les listes de calibration appartiennent aux bons propriétaires, avec deux marqueurs propres à chaque liste.
 - [ ] Les CRC NvMem sont actifs et les trois options Load Flash désactivées sur toutes les listes de calibration.
 - [ ] Les droits de lecture interapplications des deux DB de synchronisation sont corrects.
 - [ ] Les quatre tableaux SHA256 font 16 octets chacun et démarrent à 0.
 - [ ] DatasetValid démarre à FALSE sur les deux applications.
-- [ ] Les cinq marqueurs NvMem internes sont RO pour les huit niveaux d'accès diagnostic.
+- [ ] Les marqueurs NvMem internes sont RO pour les huit niveaux d'accès diagnostic.
 - [ ] Les deux GU32_PARAM_DATASET_ID sont générés et identiques à Identification!B7.
 - [ ] Le code MATCH est régénéré, compilé, avec adresses NvMem contrôlées.
 - [ ] AppTaskCfg.c et MAP concordent ; les régions FDS sont valides et non chevauchantes.
@@ -198,3 +198,40 @@ Validation à réaliser : toutes les familles natives, bornes et dépassements, 
 - Régions FDS observées : pflash_fds0 0x00000000802fc000 0x0000000000004000 ; pflash_fds2 0x00000000808fc000 0x0000000000004000.
 - Le CRC RAM interne de NvParamGeneral_2 est toléré provisoirement ; la compatibilité des accès générés doit être confirmée lors du portage C.
 - L'état du XLSM et la compilation/exécution VBA sous Excel ne sont pas revalidés par cette rédaction. Aucun test matériel ni programmation n'est effectué.
+
+## 9. Audit de portabilité V_01_04 (2026-12-05)
+
+Source : archive V_01_04.zip fournie par l'utilisateur, 849 entrées ; build/_MakeSetupEcu.mak, app/ld/Mapping.ld, app/ld/TaskCfg.ld, dist/ld/BspMemory.ld et BspMemoryFlashApp.ld de chaque cible.
+
+| ECU | CPU applicatifs | FDS valides calculés depuis le linker |
+|---|---|---|
+| TTC2038 | 0..1 | 801FC000, 804FC000 |
+| TTC2310 / TTC2380 / TTC2385 | 0..2 | 802FC000, 804FC000, 805FC000 |
+| TTC2390 | 0..5 | 802FC000, 805FC000, 808FC000, 80BFC000, 80EFC000, 80FFC000 |
+
+TTC2066, TTC2068, TTC2740, TTC2785 et VOL144 sont déclarés dans _MakeSetupEcu.mak mais les packages correspondants ne sont pas fournis. Ne pas extrapoler leur implantation. Les FDS font 0x4000 octets, en fin de banque physique ; TASKCFG occupe les 0x4000 octets précédents. Des régions FDS fictives sont déclarées même pour des banques de longueur nulle : vérifier la containment dans une banque valide du MAP, et le placement de l'application. Ne jamais programmer une adresse issue d'une banque inexistante.
+
+### Correction de la règle des marqueurs par liste (remplace toute règle antérieure par application)
+
+Le code Dataset.c/Dataset.h de BMS_MultiC 4b1afc8 utilise TDatasetListCfg.ptList, pu32StoredCrc, pu32StoredRevision et u16Count pour chaque liste. vDatasetMapList écrit les valeurs et marqueurs dans la même liste ; eDatasetLoadParameters confirme la requête MATCH avant de passer à la suivante. Partager des marqueurs entre listes peut faire sauter une liste après interruption. Conserver cette architecture sans refonte.
+
+| DB | Variables supplémentaires | Type | Défaut | Accès |
+|---|---|---|---|---|
+| NvParamGeneral_1_1 | CrcLastIntFlashParamStored, RevisionLastIntFlashParamStored | TUINT32 VAR dimension 1 | 0 | RO tous niveaux |
+| NvParamGeneral_2_2 | CrcLastIntFlashParamStored, RevisionLastIntFlashParamStored | TUINT32 VAR dimension 1 | 0 | RO tous niveaux |
+
+Total 26 variables pour quatre listes. Le VBA doit exclure les marqueurs CRC/révision des slots de calibration et générer un TDatasetListCfg par liste avec ses propres pointeurs. Une seule occurrence DST_Arquus_Pn dans App01.
+
+### Contrat commun
+
+- Aucun changement des BSP, headers natifs, linker ou ordonnanceur généré MATCH.
+- Détecter le calculateur, le placement CPU et les régions FDS depuis les artefacts du build réel ; refuser les placements ambigus et deux blocs dans le même FDS.
+- Séparer l'identifiant logique du bloc (App01=0, App02=1 dans le format v2) du CPU physique et de son adresse FDS.
+- Générer les mappings C, tailles natives vérifiées, bornes et valeurs d'enum autorisées. Les 15 types EVarTyp sont supportés par le lecteur de référence ; ne pas tronquer les types non supportés.
+- Adapter la récupération des traps ECC à l'affectation CPU/FDS réelle ; les masques historiques CPU0/CPU1 du BMS ne couvrent pas App02 sur CPU2. Le diagnostic UDS/trap complet reste hors périmètre PDT calibration ; ne pas lire un secteur physiquement effacé sans stratégie de récupération validée.
+- Utiliser les interfaces natives eCoreDbStoreList, eCoreNvmServerStatus, eCoreDbSyncList et eCoreDbSyncListStatusGet ; conserver confirmation de requête et séquence de publication après validation complète.
+- Vérifier le temps de cycle et les délais de synchronisation/shutdown pour chaque projet ; ne pas supposer 10 ms pour toutes les variantes.
+- Vérifier les HEX MSW/DST sans chevauchement ni accès à une banque absente.
+- Portabilité statique du layout confirmée sur cinq packages ; aucune compilation ni essai matériel multi-cible réalisé. Le classeur et le C applicatif restent à modifier.
+
+Dernier état Git contrôlé avant cet ajout : 06c4ad8, export C0.dbmx 8195c721 ; les cinq marqueurs existants restent RW, les définitions générées restent GU16_PARAM_DATASET_ID=51. Les corrections locales éventuelles ne sont pas visibles sur Git.
