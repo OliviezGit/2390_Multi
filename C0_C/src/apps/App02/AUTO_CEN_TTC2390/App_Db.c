@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        2177681430
+//! @crc        1645802632
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:59:24   HYDAC/HCP-CC
+//! @created    2026-12-05 20:04:17   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -47,7 +47,7 @@ TDbRamDatasetStatusApp02 gDb_tRamDatasetStatusApp02 =
 {
     {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,FALSE,0,0,FALSE,FALSE,FALSE},{0,0,0,0,0,0}},{2,(TVoid*)&gDb_catList[2],{NULL,0},DB_STAMP}}, //!< tListRoot
     FALSE,                                                  //!< boDatasetValid
-    0U,                                                     //!< u32DatasetVersion
+    U32_UNDEF,                                              //!< u32DatasetVersion
     {0, 0, 0, 0, 0, 0, 0, 0, 
     0, 0, 0, 0, 0, 0, 0, 0},                                //!< au8DatasetPairSHA256_1
     {0, 0, 0, 0, 0, 0, 0, 0, 
@@ -120,7 +120,7 @@ const TDbSetRamDatasetStatusApp02 gDb_ctSetRamDatasetStatusApp02=
     FALSE,                                                  //!< boDef_DatasetValid
     {0xffff, 34, TUINT32, DB_VAR},                          //!< tInf_DatasetVersion
     {U32_MIN, U32_MAX},                                     //!< au32Rng_DatasetVersion[2]
-    0U,                                                     //!< u32Def_DatasetVersion
+    U32_UNDEF,                                              //!< u32Def_DatasetVersion
     {0xffff, 35, TUINT8, 16},                               //!< tInf_DatasetPairSHA256_1
     {
         { U8_MIN, U8_MAX },                                 //!< aau8Rng_DatasetPairSHA256_1[0][2]

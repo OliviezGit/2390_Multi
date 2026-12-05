@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        2756996722
+//! @crc        2724123054
 //! @file       App_Db.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:59:24   HYDAC/HCP-CC
+//! @created    2026-12-05 20:04:17   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_H__
@@ -52,6 +52,14 @@ typedef struct
     TUint8 u8DatasetLifecycleRequest;                        //!< [[-]] Annonce App01: 0=NONE 1=SHUTDOWN 2=WARM
     TUint8 u8DatasetLifecycleAck;                            //!< [[-]] Acquit App01 annonce App02 (0..1)
 }TDbRamSharedParameters;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TInt16 i16RetValReadParameters;                          //!< [[-]] Dataset read return value
+    TUint16 u16IndexParamValueInvalid;                       //!< [[-]]  Index of first invalid parameter
+    TBoolean boIntFlashParamCopied;                          //!< [[-]] Dataset parameters copied to RAM
+}TDbRamReturnValues;
 
 // constant values -------------------------------------------------------------------------------
 
@@ -118,9 +126,23 @@ typedef struct
     TUint8 u8Def_DatasetLifecycleAck;
 }TDbSetRamSharedParameters;
 
+typedef struct
+{
+    TDbVarInf  tInf_RetValReadParameters;
+    TInt16 ai16Rng_RetValReadParameters[2];
+    TInt16 i16Def_RetValReadParameters;
+    TDbVarInf  tInf_IndexParamValueInvalid;
+    TUint16 au16Rng_IndexParamValueInvalid[2];
+    TUint16 u16Def_IndexParamValueInvalid;
+    TDbVarInf  tInf_IntFlashParamCopied;
+    TBoolean aboRng_IntFlashParamCopied[2];
+    TBoolean boDef_IntFlashParamCopied;
+}TDbSetRamReturnValues;
+
 //extern List Access ----------------------------------------------------------------------------
 extern TDbNvParamGeneral_1 gDb_tNvParamGeneral_1;
 extern TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1;
 extern TDbRamSharedParameters gDb_tRamSharedParameters;
+extern TDbRamReturnValues gDb_tRamReturnValues;
 
 #endif // __APP_DB_H__

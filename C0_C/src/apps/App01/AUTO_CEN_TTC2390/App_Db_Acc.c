@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        1285582759
+//! @crc        3483704539
 //! @file       App_Db_Acc.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:59:24   HYDAC/HCP-CC
+//! @created    2026-12-05 20:04:17   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -51,7 +51,7 @@ TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02 =
 {
     {DB_LIST_DFLT,{{{0, 0, 0, 0, 0, 0}, {0, 0}}, {0, FALSE, 0, 0, FALSE, FALSE, FALSE}, {0, 0, 0, 0, 0, 0}},{2, NULL, {NULL, 0}, DB_STAMP}}, // tListRoot
     FALSE,                                                  //!< boDatasetValid
-    0U,                                                     //!< u32DatasetVersion
+    U32_UNDEF,                                              //!< u32DatasetVersion
     {0, 0, 0, 0, 0, 0, 0, 0, 
     0, 0, 0, 0, 0, 0, 0, 0},                                //!< au8DatasetPairSHA256_1
     {0, 0, 0, 0, 0, 0, 0, 0, 
@@ -106,5 +106,5 @@ const TDbSyncItem gDb_catSyncList[3] =
         (TDbRamDatasetStatusApp02 *const)&m_tRamDatasetStatusApp02_Cache,// cpvCache - [STC] Pointer to database list cache
         sizeof (TDbRamDatasetStatusApp02),                   // u32ItemSize - [NUM] Size of the database list in bytes
         DB_SYNC_MANUAL                                       // eSyncMode - [ENU] Mode of synchronization
-    }
+    },
 };
