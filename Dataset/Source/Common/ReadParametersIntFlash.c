@@ -268,9 +268,9 @@ static ERetVal eDatasetCheckDiscrete(const TDatasetValueCfg *pctValue, TUint32 u
     }
     if (pctValue->u16AllowedCount == 0U)
     {
-        return (pctValue->pcu32Allowed == NULL) ? R_OKAY : R_PARAMETER;
+        return ((pctValue->pcu32Allowed == NULL) && (pctValue->pfWrite == NULL)) ? R_OKAY : R_PARAMETER;
     }
-    if ((pctValue->pcu32Allowed == NULL) || (pctValue->eType == TFLOAT32))
+    if ((pctValue->pcu32Allowed == NULL) || (pctValue->pfWrite == NULL) || (pctValue->eType == TFLOAT32))
     {
         return R_PARAMETER;
     }
@@ -359,4 +359,17 @@ ERetVal eReadParametersIntFlash(const TDatasetBlockCfg *pctCfg,
         pu32Values[u32Index] = u32ReadDatasetLe(&pcu8Block[DATASET_HEADER_SIZE + (DATASET_SLOT_SIZE * u32Index)]);
     }
     return R_OKAY;
+}
+
+/** @details The generated mapping checks field width at compile time. */
+TVoid vDatasetWriteConfiguredValue(TVoid *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value)
+{
+    if (pctValue->pfWrite != NULL)
+    {
+        pctValue->pfWrite(pvDestination, u32Value);
+    }
+    else
+    {
+        vDatasetWriteValue(pvDestination, pctValue->eType, u32Value);
+    }
 }

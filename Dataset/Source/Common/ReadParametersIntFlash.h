@@ -22,6 +22,8 @@ enum
 };
 
 /* MODULE STRUCTURES ============================================================================== */
+typedef TVoid (*TDatasetValueWriter)(TVoid *pvDestination, TUint32 u32Value);
+
 typedef struct
 {
     EVarTyp eType;                      //!< Native MATCH data type for one value.
@@ -29,6 +31,7 @@ typedef struct
     TUint32 u32Maximum;                 //!< Upper bound encoded as a slot word.
     const TUint32 *pcu32Allowed;         //!< NULL for native range-only values; discrete enum slot words otherwise.
     TUint16 u16AllowedCount;             //!< Zero for native types; number of allowed enum words otherwise.
+    TDatasetValueWriter pfWrite;          //!< NULL for native types; generated typed assignment for enums.
 } TDatasetValueCfg;
 
 typedef struct
@@ -74,5 +77,9 @@ extern ERetVal eReadParametersIntFlash(const TDatasetBlockCfg *pctCfg,
 //! @pre The mapped object has the declared native MATCH type and the word already passed validation.
 //! @warning Do not use this byte-copy function for a generated C enum. Use a typed mapping assignment after validating its ABI.
 extern TVoid vDatasetWriteValue(TVoid *pvDestination, EVarTyp eType, TUint32 u32Value);
+
+//! @brief Write a validated slot using the generated enum writer or native byte-copy path.
+//! @pre pctValue and destination are valid and the complete block passed validation.
+extern TVoid vDatasetWriteConfiguredValue(TVoid *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value);
 
 #endif /* READ_PARAMETERS_INT_FLASH_H */
