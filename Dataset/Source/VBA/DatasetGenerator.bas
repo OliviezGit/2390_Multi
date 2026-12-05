@@ -31,7 +31,7 @@ Private Type CalibrationApp
     Lists As Collection
     Rows As Collection
     PartNumber As String
-    Signature() As Byte
+    signature() As Byte
     values() As Double
 End Type
 
@@ -71,7 +71,7 @@ Public Function GenerateDatasetFile(Optional ByVal destination As String = "") A
     ' Finish validating both sheets before touching an output file or a workbook cell.
     For app = 0 To 1
         ReadValues ThisWorkbook.Worksheets(apps(app).name), apps(app)
-        signatures(app + 1, 1) = ByteString(apps(app).Signature)
+        signatures(app + 1, 1) = ByteString(apps(app).signature)
     Next app
 
     ' BMSD-v2 identity binds both layouts and both payloads in application order.
@@ -81,7 +81,7 @@ Public Function GenerateDatasetFile(Optional ByVal destination As String = "") A
     PutU32 identity, 12, identificationNumber
     offset = 16
     For app = 0 To 1
-        PutBytes identity, offset, apps(app).Signature
+        PutBytes identity, offset, apps(app).signature
         offset = offset + 32
         For item = 0 To apps(app).Rows.count - 1
             PutU32 identity, offset, apps(app).values(item)
@@ -97,7 +97,7 @@ Public Function GenerateDatasetFile(Optional ByVal destination As String = "") A
         PutU32 block, 12, app
         PutU32 block, 16, apps(app).Rows.count
         PutU32 block, 20, revision
-        PutBytes block, 24, apps(app).Signature
+        PutBytes block, 24, apps(app).signature
         PutBytes block, 56, pair
         PutU32 block, 88, identificationNumber
         For item = 0 To apps(app).Rows.count - 1
@@ -156,14 +156,14 @@ Private Function RenderMapping(ByRef apps() As CalibrationApp, ByVal owner As Lo
         domain = "NULL, 0U"
         writer = "NULL"
         Set allowed = row("allowed")
-        If allowed.Count > 0 Then
+        If allowed.count > 0 Then
             words = ""
-            For Each key In allowed.Keys
+            For Each key In allowed.keys
                 If Len(words) > 0 Then words = words & ", "
                 words = words & WordLiteral(CDbl(key))
             Next key
             domains.Add "static const TUint32 m_cau32Enum" & slot & "[] = { " & words & " };"
-            domain = "m_cau32Enum" & slot & ", " & allowed.Count & "U"
+            domain = "m_cau32Enum" & slot & ", " & allowed.count & "U"
             writer = "vDatasetWriteEnum" & slot
             domains.Add "static TVoid " & writer & "(TVoid *pvDestination, TUint32 u32Value)"
             domains.Add "{"
@@ -193,7 +193,7 @@ Private Function RenderMapping(ByRef apps() As CalibrationApp, ByVal owner As Lo
     lines.Add "#include ""Dataset.h"""
     lines.Add ""
     lines.Add "/* LOCAL VARIABLE DEFINITIONS ===================================================================== */"
-    lines.Add "static const TUint8 m_cau8Schema[] = { " & ByteString(apps(owner).Signature, True) & " };"
+    lines.Add "static const TUint8 m_cau8Schema[] = { " & ByteString(apps(owner).signature, True) & " };"
     lines.Add ""
     lines.Add "// Typed assignments for C enums; actual field widths are validated by the reader."
     lines.Add JoinLines(domains)
@@ -336,7 +336,7 @@ Private Sub LoadApp(ByVal doc As Object, ByVal ids As Object, ByVal types As Obj
 
     json = "{""app"":" & JsonQuote(app.name) & ",""format"":1,""parameters"":[" & entries & "],""product"":" & JsonQuote(ProjectName()) & "}"
     ascii = StrConv(json, vbFromUnicode)
-    app.Signature = Sha256(ascii)
+    app.signature = Sha256(ascii)
 End Sub
 
 Private Sub LoadList(ByVal list As Object, ByVal ids As Object, ByVal types As Object, ByVal identifier As Object, ByRef app As CalibrationApp, ByRef entries As String, ByVal enumHeader As String)
@@ -361,7 +361,7 @@ Private Sub LoadList(ByVal list As Object, ByVal ids As Object, ByVal types As O
     End If
     For Each peer In header.SelectNodes("ReadOnlyApplications/ReadOnlyApplication/Name")
         If Len(readOnlyApps) > 0 Then readOnlyApps = readOnlyApps & ", "
-        readOnlyApps = readOnlyApps & peer.Text
+        readOnlyApps = readOnlyApps & peer.text
     Next peer
     listIndex = Unsigned(Field(header, "Index"), listName & " index")
     flashIndex = Unsigned(Field(header, "VersionIndexDataFlashValues"), listName & " flash index")
@@ -421,13 +421,13 @@ Private Sub LoadList(ByVal list As Object, ByVal ids As Object, ByVal types As O
             high = ResolvedWord(types, symbols, Field(variable, "Max"), nativeType, code)
             If Not InSlotRange(low, low, high, nativeType) Then Fail "Invalid PDT bounds for " & code & "."
             If Len(enumCType) > 0 Then
-                For Each key In symbols.Keys
+                For Each key In symbols.keys
                     word = CDbl(symbols(key))
                     If InSlotRange(word, low, high, nativeType) Then
                         If Not allowed.Exists(word) Then allowed.Add word, True
                     End If
                 Next key
-                If allowed.Count = 0 Or allowed.Count > 65535 Then Fail "Invalid enum domain for " & code & "."
+                If allowed.count = 0 Or allowed.count > 65535 Then Fail "Invalid enum domain for " & code & "."
             End If
             Set positions = CreateObject("Scripting.Dictionary")
             If kind = "ARR" Then
@@ -443,7 +443,7 @@ Private Sub LoadList(ByVal list As Object, ByVal ids As Object, ByVal types As O
                 Set defaultValue = positions(item)
                 nominal = ResolvedWord(types, symbols, Field(defaultValue, "Value"), nativeType, code)
                 If Not InSlotRange(nominal, low, high, nativeType) Then Fail "Invalid PDT range for " & code & "."
-                If allowed.Count > 0 Then
+                If allowed.count > 0 Then
                     If Not allowed.Exists(nominal) Then Fail "Default is not an allowed enum value for " & code & "."
                 End If
                 Set row = CreateObject("Scripting.Dictionary")
@@ -504,7 +504,7 @@ Private Sub RequireDiagnosticRO(ByVal variable As Object, ByVal code As String)
     For Each level In Array("IDE_DEVELOPMENT", "ENGINEERING", "INTEGRATION", "OEM", "SERVICE", "PRODUCTION", "DEALER", "CUSTOMER")
         Set node = variable.SelectSingleNode("AccessRights/AccessRight[@Name='" & CStr(level) & "']")
         If node Is Nothing Then Fail "Missing diagnostic level for " & code & "."
-        If node.Text <> "RO" Then Fail code & " must be protected from diagnostic writes."
+        If node.text <> "RO" Then Fail code & " must be protected from diagnostic writes."
     Next level
 End Sub
 
@@ -592,8 +592,8 @@ End Sub
 
 Private Function CalibrationTableMatches(ByVal sheet As Worksheet, ByRef app As CalibrationApp) As Boolean
     Dim item As Long, row As Object
-    If sheet.Cells(sheet.Rows.Count, 1).End(xlUp).Row <> app.Rows.Count + 1 Then Exit Function
-    For item = 1 To app.Rows.Count
+    If sheet.Cells(sheet.Rows.count, 1).End(xlUp).row <> app.Rows.count + 1 Then Exit Function
+    For item = 1 To app.Rows.count
         Set row = app.Rows(item)
         If CellText(sheet.Cells(item + 1, 1)) <> row("list") & "." & row("code") Then Exit Function
         If CellText(sheet.Cells(item + 1, 3)) <> row("dataType") Then Exit Function
@@ -612,12 +612,16 @@ Private Function RefreshCalibrationTablesIfNeeded() As Boolean
     For owner = 0 To 1
         If Not CalibrationTableMatches(ThisWorkbook.Worksheets(apps(owner).name), apps(owner)) Then changed = True
     Next owner
-    If Not changed Then Exit Function
+    If Not changed Then
+        RefreshEnumValidation apps
+        Exit Function
+    End If
     RefreshCalibrationTablesIfNeeded = True
     If MsgBox("PDT calibration layout changed. Rebuild both tables from C0.dbmx? Existing values are retained only for unchanged parameter identities; new parameters use PDT defaults. No HEX will be generated until you review the tables and click CreateDataset again.", vbYesNo + vbQuestion + vbDefaultButton2, "Dataset generator") <> vbYes Then Exit Function
     For owner = 0 To 1
         RebuildCalibrationTable ThisWorkbook.Worksheets(apps(owner).name), apps(owner)
     Next owner
+    RefreshEnumValidation apps
     With ThisWorkbook.Worksheets("Identification")
         If .ProtectContents Then .Protect DrawingObjects:=True, Contents:=True, Scenarios:=True, UserInterfaceOnly:=True, AllowFiltering:=True
         .Range("B5:B6").ClearContents
@@ -629,14 +633,14 @@ Private Sub RebuildCalibrationTable(ByVal sheet As Worksheet, ByRef app As Calib
     Dim previous As Object, row As Object, key As String, item As Long, last As Long, dest As Long
     Dim value As String, output() As Variant, wasProtected As Boolean, reason As String
     Set previous = CreateObject("Scripting.Dictionary")
-    last = sheet.Cells(sheet.Rows.Count, 1).End(xlUp).Row
+    last = sheet.Cells(sheet.Rows.count, 1).End(xlUp).row
     For item = 2 To last
         key = CellText(sheet.Cells(item, 1)) & "|" & CellText(sheet.Cells(item, 3)) & "|" & CellText(sheet.Cells(item, 9))
         If previous.Exists(key) Then Fail "Duplicate prior calibration row in " & sheet.name & "."
         previous.Add key, CellText(sheet.Cells(item, 2))
     Next item
-    ReDim output(1 To app.Rows.Count, 1 To 10)
-    For item = 1 To app.Rows.Count
+    ReDim output(1 To app.Rows.count, 1 To 10)
+    For item = 1 To app.Rows.count
         Set row = app.Rows(item)
         output(item, 1) = row("list") & "." & row("code")
         output(item, 3) = row("dataType")
@@ -657,7 +661,7 @@ Private Sub RebuildCalibrationTable(ByVal sheet As Worksheet, ByRef app As Calib
     If wasProtected Then sheet.Unprotect
     If sheet.AutoFilterMode Then sheet.AutoFilterMode = False
     If last > 1 Then sheet.Range("A2:J" & last).ClearContents
-    dest = app.Rows.Count + 1
+    dest = app.Rows.count + 1
     With sheet.Range("A2:J" & dest)
         .NumberFormat = "@"
         .Locked = True
@@ -692,7 +696,7 @@ Private Sub ReadValues(ByVal sheet As Worksheet, ByRef app As CalibrationApp)
         value = ResolvedWord(row("constants"), row("symbols"), CellText(sheet.Cells(item + 1, 2)), row("nativeType"), row("code"))
         Dim allowed As Object
         Set allowed = row("allowed")
-        If allowed.Count > 0 Then
+        If allowed.count > 0 Then
             If Not allowed.Exists(value) Then Fail "Value is not an allowed enum member for " & row("list") & "." & row("code") & "."
         End If
         If Not InSlotRange(value, row("minimum"), row("maximum"), row("nativeType")) Then
@@ -777,7 +781,7 @@ Private Function ReadEnumDefinition(ByVal candidate As Object, ByVal headerText 
     pattern.Global = True
     pattern.pattern = "typedef[ \t\r\n]+enum[ \t\r\n]*\{([^}]*)\}[ \t]+" & ctype & "[ \t]*;"
     Set matches = pattern.Execute(headerText)
-    If matches.Count <> 1 Then Exit Function
+    If matches.count <> 1 Then Exit Function
     block = matches(0).SubMatches(0)
     Set generated = CreateObject("Scripting.Dictionary")
     pattern.MultiLine = True
@@ -799,8 +803,8 @@ Private Function ReadEnumDefinition(ByVal candidate As Object, ByVal headerText 
         If SlotWord(CStr(generated(name)), native, definition & "." & name) <> word Then Exit Function
         symbols.Add name, word
     Next item
-    If symbols.Count = 0 Or symbols.Count <> generated.Count Then Exit Function
-    keys = symbols.Keys
+    If symbols.count = 0 Or symbols.count <> generated.count Then Exit Function
+    keys = symbols.keys
     For a = 0 To UBound(keys) - 1
         For b = a + 1 To UBound(keys)
             If StrComp(CStr(keys(a)), CStr(keys(b)), vbBinaryCompare) > 0 Then
@@ -1226,7 +1230,7 @@ Private Function ReadTaskPlacement(ByVal files As Object) As Object
     If activeCpu <> -1 Then Fail "Incomplete MATCH task list."
     If tasks.count <> 2 Or declared.count <> tasks.count Then Fail "This workbook requires exactly App01 and App02."
     If Not tasks.Exists("App01") Or Not tasks.Exists("App02") Then Fail "App01/App02 task missing."
-    For Each key In tasks.Keys
+    For Each key In tasks.keys
         If Not declared.Exists(key) Then Fail "Missing MATCH task declaration: " & key
     Next key
     If tasks("App01") = tasks("App02") Then Fail "Applications share a CPU/FDS slot; independent datasets are not defined."
@@ -1298,7 +1302,7 @@ Private Sub ValidateFdsRegion(ByVal regions As Object, ByVal regionName As Strin
     If size < BlockSize Or area(0) / 16# <> Fix(area(0) / 16#) Then Fail "Invalid FDS size/alignment: " & regionName
     Set bankPattern = CreateObject("VBScript.RegExp")
     bankPattern.pattern = "^pflash[0-9]+$"
-    For Each key In regions.Keys
+    For Each key In regions.keys
         other = regions(key)
         If bankPattern.Test(CStr(key)) Then
             If other(0) <= area(0) And area(1) <= other(1) Then banks = banks + 1
@@ -1353,3 +1357,114 @@ Private Sub DiscoverDatasetLayout(ByVal files As Object, ByRef apps() As Calibra
     Next owner
 End Sub
 
+
+
+' Populate one contiguous, range-filtered list per parameter. The PDT and the
+' generated MATCH header are already reconciled by LoadProject. No enum name
+' or value is hardcoded; aliases are retained and invalid members omitted.
+Public Sub RefreshUserEnums()
+    Dim apps(0 To 1) As CalibrationApp, files As Object, owner As Long
+    On Error GoTo Failed
+    Set files = CreateObject("Scripting.FileSystemObject")
+    LoadProject files, apps
+    For owner = 0 To 1
+        If Not CalibrationTableMatches(ThisWorkbook.Worksheets(apps(owner).name), apps(owner)) Then
+            Fail "PDT layout changed. Use CreateDataset to migrate the calibration tables first."
+        End If
+    Next owner
+    RefreshEnumValidation apps
+    Exit Sub
+Failed:
+    MsgBox Err.Description, vbExclamation, "User Enum refresh"
+End Sub
+
+Private Sub RefreshEnumValidation(ByRef apps() As CalibrationApp)
+    Dim catalogue As Worksheet, target As Worksheet, owner As Long, item As Long
+    Dim record As Object, allowed As Object, symbols As Object, member As Variant
+    Dim first As Long, nextRow As Long, last As Long, word As Double, displayValue As Double
+    Dim wasProtected As Boolean, catalogueProtected As Boolean, reason As String
+    Dim validationFormula As String, data As Variant
+    On Error Resume Next
+    Set catalogue = ThisWorkbook.Worksheets("UserEnums")
+    On Error GoTo Failed
+    If catalogue Is Nothing Then
+        Set catalogue = ThisWorkbook.Worksheets.Add(After:=ThisWorkbook.Worksheets(ThisWorkbook.Worksheets.Count))
+        catalogue.name = "UserEnums"
+    End If
+    catalogueProtected = catalogue.ProtectContents
+    If catalogueProtected Then catalogue.Unprotect
+    catalogue.Cells.ClearContents
+    catalogue.Range("A1:E1").Value = Array("Application", "Parameter", "PDT type", "Symbol", "Value")
+    catalogue.Range("A1:E1").Font.Bold = True
+    catalogue.Range("A1:E1").Interior.Color = RGB(31, 78, 120)
+    catalogue.Range("A1:E1").Font.Color = RGB(255, 255, 255)
+    catalogue.Columns("A").ColumnWidth = 15
+    catalogue.Columns("B").ColumnWidth = 52
+    catalogue.Columns("C:D").ColumnWidth = 26
+    catalogue.Columns("E").ColumnWidth = 18
+    catalogue.Columns("D").NumberFormat = "@"
+    catalogue.Columns("E").NumberFormat = "0"
+    nextRow = 2
+    For owner = 0 To 1
+        Set target = ThisWorkbook.Worksheets(apps(owner).name)
+        wasProtected = target.ProtectContents
+        If wasProtected Then target.Unprotect
+        last = target.Cells(target.Rows.Count, 1).End(xlUp).Row
+        For item = 1 To apps(owner).Rows.Count
+            Set record = apps(owner).Rows(item)
+            Set allowed = record("allowed")
+            ' Remove only previously generated UserEnums validation from this cell.
+            ClearGeneratedEnumValidation target.Cells(item + 1, 2)
+            If allowed.Count > 0 Then
+                Set symbols = record("symbols")
+                first = nextRow
+                For Each member In symbols.Keys
+                    word = CDbl(symbols(member))
+                    If allowed.Exists(word) Then
+                        If nextRow > catalogue.Rows.Count Then Fail "User Enum catalogue exceeds Excel capacity."
+                        displayValue = word
+                        If Left$(CStr(record("nativeType")), 4) = "TINT" And word >= 2147483648# Then displayValue = word - 4294967296#
+                        data = Array(apps(owner).name, record("list") & "." & record("code"), record("dataType"), CStr(member), displayValue)
+                        catalogue.Cells(nextRow, 1).Resize(1, 5).Value = data
+                        nextRow = nextRow + 1
+                    End If
+                Next member
+                If nextRow = first Then Fail "No permitted symbol for " & record("code") & "."
+                validationFormula = "=INDIRECT(""'UserEnums'!$D$" & first & ":$D$" & (nextRow - 1) & """)"
+                With target.Cells(item + 1, 2).Validation
+                    .Delete
+                    .Add Type:=xlValidateList, AlertStyle:=xlValidAlertStop, Formula1:=validationFormula
+                    .IgnoreBlank = False
+                    .InCellDropdown = True
+                    .ShowError = True
+                    .ErrorTitle = "Invalid User Enum"
+                    .ErrorMessage = "Select a symbol permitted by the PDT."
+                End With
+            End If
+        Next item
+        If wasProtected Then target.Protect DrawingObjects:=True, Contents:=True, Scenarios:=True, UserInterfaceOnly:=True, AllowFiltering:=True
+        Set target = Nothing
+        wasProtected = False
+    Next owner
+    catalogue.Protect DrawingObjects:=True, Contents:=True, Scenarios:=True, UserInterfaceOnly:=True, AllowFiltering:=True
+    Exit Sub
+Failed:
+    reason = Err.Description
+    On Error Resume Next
+    If Not target Is Nothing Then
+        If wasProtected Then target.Protect DrawingObjects:=True, Contents:=True, Scenarios:=True, UserInterfaceOnly:=True, AllowFiltering:=True
+    End If
+    If Not catalogue Is Nothing Then
+        If catalogueProtected Then catalogue.Protect DrawingObjects:=True, Contents:=True, Scenarios:=True, UserInterfaceOnly:=True, AllowFiltering:=True
+    End If
+    On Error GoTo 0
+    Fail reason
+End Sub
+
+Private Sub ClearGeneratedEnumValidation(ByVal cell As Range)
+    Dim formula As String
+    On Error Resume Next
+    If cell.Validation.Type = xlValidateList Then formula = cell.Validation.Formula1
+    On Error GoTo 0
+    If InStr(1, formula, "UserEnums", vbTextCompare) > 0 Then cell.Validation.Delete
+End Sub
