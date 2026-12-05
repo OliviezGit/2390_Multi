@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
-#define _TTC_BUILD_DATE_HOUR_ 21
-#define _TTC_BUILD_DATE_MINUTE_ 57
+#define _TTC_BUILD_DATE_HOUR_ 23
+#define _TTC_BUILD_DATE_MINUTE_ 3
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6171,13 +6171,7 @@ typedef enum
     DATASET_EXCHANGE_ACKED,
     DATASET_EXCHANGE_CLOSING
 } EDatasetExchangeStep;
-
-
-
-
-
-
-
+# 91 "src/apps/App02/Dataset/Dataset.h"
 typedef enum
 {
     DATASET_TRAP_NOT_READ = 0,
@@ -6271,7 +6265,7 @@ extern const TDatasetCfg g_ctDatasetCfg;
 
 
 extern void vDatasetInit(TDataset *ptDataset, const TDatasetCfg *pctCfg);
-# 190 "src/apps/App02/Dataset/Dataset.h"
+# 192 "src/apps/App02/Dataset/Dataset.h"
 extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
@@ -6281,10 +6275,10 @@ extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
 extern ERetVal eDatasetSync(TDatasetSync *ptSync);
-# 207 "src/apps/App02/Dataset/Dataset.h"
+# 209 "src/apps/App02/Dataset/Dataset.h"
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
-# 225 "src/apps/App02/Dataset/Dataset.h"
+# 227 "src/apps/App02/Dataset/Dataset.h"
 extern TBoolean boDatasetLossLatched(TBoolean boWasReady, TBoolean boReady, TBoolean boAnnounced);
 
 
@@ -6303,10 +6297,10 @@ extern void vDatasetLifecycleInit(TDatasetLifecycle *ptLife);
 
 
 extern EDatasetLifecycle eDatasetLifecyclePublished(const TDatasetLifecycle *pctLife);
-# 252 "src/apps/App02/Dataset/Dataset.h"
+# 254 "src/apps/App02/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleOpen(TDatasetLifecycle *ptLife, EDatasetLifecycle eRequest,
     TBoolean boPublishedValid);
-# 265 "src/apps/App02/Dataset/Dataset.h"
+# 267 "src/apps/App02/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8PeerRequest,
     TUint8 u8PeerAck, TBoolean boShutdown);
 
@@ -6318,7 +6312,7 @@ extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8Peer
 extern ERetVal eDatasetLifecycleWait(TDatasetLifecycle *ptLife);
 
 extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
-# 290 "src/apps/App02/Dataset/Dataset.h"
+# 292 "src/apps/App02/Dataset/Dataset.h"
 extern void vDatasetAppTrapCheck(void);
 
 

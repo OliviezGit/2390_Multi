@@ -8,112 +8,153 @@
 vAppAutoLibTable:
 .LFB0:
 	.file 1 "src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.c"
-	.loc 1 35 0
+	.loc 1 39 0
 	mov.aa	%a14, %SP
 .LCFI0:
-	.loc 1 36 0
+	.loc 1 40 0
 	movh.a	%a2, hi:gCBus_tCAN_BUS0
 	lea	%a2, [%a2] lo:gCBus_tCAN_BUS0
 	movh	%d15, hi:gCBus_ctCfg_CAN_BUS0
 	addi	%d15, %d15, lo:gCBus_ctCfg_CAN_BUS0
 	st.w	[%a2] 16, %d15
-	.loc 1 37 0
+	.loc 1 41 0
 	movh.a	%a3, hi:g_atObjTab
 	lea	%a15, [%a3] lo:g_atObjTab
 	mov	%d15, 217
 	st.h	[%a3] lo:g_atObjTab, %d15
-	.loc 1 38 0
+	.loc 1 42 0
 	st.a	[%a15] 4, %a2
-	.loc 1 40 0
+	.loc 1 44 0
+	movh.a	%a2, hi:gErr_tDST_InvalidApp01Err
+	lea	%a2, [%a2] lo:gErr_tDST_InvalidApp01Err
+	movh	%d15, hi:gErr_ctCfg_DST_InvalidApp01Err
+	addi	%d15, %d15, lo:gErr_ctCfg_DST_InvalidApp01Err
+	st.w	[%a2] 24, %d15
+	.loc 1 45 0
+	mov	%d15, 214
+	st.h	[%a15] 8, %d15
+	.loc 1 46 0
+	st.a	[%a15] 12, %a2
+	.loc 1 48 0
+	movh.a	%a2, hi:gErr_tDST_Bank1_InvalidApp02Err
+	lea	%a2, [%a2] lo:gErr_tDST_Bank1_InvalidApp02Err
+	movh	%d2, hi:gErr_ctCfg_DST_Bank1_InvalidApp02Err
+	addi	%d2, %d2, lo:gErr_ctCfg_DST_Bank1_InvalidApp02Err
+	st.w	[%a2] 24, %d2
+	.loc 1 49 0
+	st.h	[%a15] 16, %d15
+	.loc 1 50 0
+	st.a	[%a15] 20, %a2
+	.loc 1 52 0
+	movh.a	%a2, hi:gErr_tDST_Bank2_InvalidApp02Err
+	lea	%a2, [%a2] lo:gErr_tDST_Bank2_InvalidApp02Err
+	movh	%d2, hi:gErr_ctCfg_DST_Bank2_InvalidApp02Err
+	addi	%d2, %d2, lo:gErr_ctCfg_DST_Bank2_InvalidApp02Err
+	st.w	[%a2] 24, %d2
+	.loc 1 53 0
+	st.h	[%a15] 24, %d15
+	.loc 1 54 0
+	st.a	[%a15] 28, %a2
+	.loc 1 56 0
+	movh.a	%a2, hi:gErr_tSYS_TrapApp01Err
+	lea	%a2, [%a2] lo:gErr_tSYS_TrapApp01Err
+	movh	%d2, hi:gErr_ctCfg_SYS_TrapApp01Err
+	addi	%d2, %d2, lo:gErr_ctCfg_SYS_TrapApp01Err
+	st.w	[%a2] 24, %d2
+	.loc 1 57 0
+	st.h	[%a15] 32, %d15
+	.loc 1 58 0
+	st.a	[%a15] 36, %a2
+	.loc 1 60 0
 	movh.a	%a2, hi:gSil_tEcu0_Safety
 	lea	%a2, [%a2] lo:gSil_tEcu0_Safety
 	movh	%d15, hi:gSil_ctCfg_Ecu0_Safety
 	addi	%d15, %d15, lo:gSil_ctCfg_Ecu0_Safety
 	st.w	[%a2] 16, %d15
-	.loc 1 41 0
+	.loc 1 61 0
 	mov	%d15, 213
-	st.h	[%a15] 8, %d15
-	.loc 1 42 0
-	st.a	[%a15] 12, %a2
-	.loc 1 44 0
+	st.h	[%a15] 40, %d15
+	.loc 1 62 0
+	st.a	[%a15] 44, %a2
+	.loc 1 64 0
 	movh.a	%a2, hi:gSil_tEcu1_Safety
 	lea	%a2, [%a2] lo:gSil_tEcu1_Safety
 	movh	%d2, hi:gSil_ctCfg_Ecu1_Safety
 	addi	%d2, %d2, lo:gSil_ctCfg_Ecu1_Safety
 	st.w	[%a2] 16, %d2
-	.loc 1 45 0
-	st.h	[%a15] 16, %d15
-	.loc 1 46 0
-	st.a	[%a15] 20, %a2
-	.loc 1 48 0
+	.loc 1 65 0
+	st.h	[%a15] 48, %d15
+	.loc 1 66 0
+	st.a	[%a15] 52, %a2
+	.loc 1 68 0
 	movh.a	%a2, hi:gSil_tEcuSil
 	lea	%a2, [%a2] lo:gSil_tEcuSil
 	movh	%d2, hi:gSil_ctCfg_EcuSil
 	addi	%d2, %d2, lo:gSil_ctCfg_EcuSil
 	st.w	[%a2] 16, %d2
-	.loc 1 49 0
-	st.h	[%a15] 24, %d15
-	.loc 1 50 0
-	st.a	[%a15] 28, %a2
-	.loc 1 52 0
+	.loc 1 69 0
+	st.h	[%a15] 56, %d15
+	.loc 1 70 0
+	st.a	[%a15] 60, %a2
+	.loc 1 72 0
 	movh.a	%a2, hi:gSil_tSensorSupply
 	lea	%a2, [%a2] lo:gSil_tSensorSupply
 	movh	%d2, hi:gSil_ctCfg_SensorSupply
 	addi	%d2, %d2, lo:gSil_ctCfg_SensorSupply
 	st.w	[%a2] 16, %d2
-	.loc 1 53 0
-	st.h	[%a15] 32, %d15
-	.loc 1 54 0
-	st.a	[%a15] 36, %a2
-	.loc 1 56 0
+	.loc 1 73 0
+	st.h	[%a15] 64, %d15
+	.loc 1 74 0
+	st.a	[%a15] 68, %a2
+	.loc 1 76 0
 	mov	%d15, 222
-	st.h	[%a15] 40, %d15
-	.loc 1 57 0
+	st.h	[%a15] 72, %d15
+	.loc 1 77 0
 	movh	%d15, hi:gDb_ctSyncRoot
 	addi	%d15, %d15, lo:gDb_ctSyncRoot
-	st.w	[%a15] 44, %d15
-	.loc 1 59 0
+	st.w	[%a15] 76, %d15
+	.loc 1 79 0
 	mov	%d15, 206
-	st.h	[%a15] 48, %d15
-	.loc 1 60 0
+	st.h	[%a15] 80, %d15
+	.loc 1 80 0
 	movh	%d15, hi:gDb_ctRoot
 	addi	%d15, %d15, lo:gDb_ctRoot
-	st.w	[%a15] 52, %d15
-	.loc 1 62 0
+	st.w	[%a15] 84, %d15
+	.loc 1 82 0
 	mov	%d15, 205
-	st.h	[%a15] 56, %d15
-	.loc 1 63 0
+	st.h	[%a15] 88, %d15
+	.loc 1 83 0
 	movh	%d15, hi:gVer_tInf
 	addi	%d15, %d15, lo:gVer_tInf
-	st.w	[%a15] 60, %d15
-	.loc 1 65 0
+	st.w	[%a15] 92, %d15
+	.loc 1 85 0
 	mov	%d15, 204
-	st.h	[%a15] 64, %d15
-	.loc 1 66 0
+	st.h	[%a15] 96, %d15
+	.loc 1 86 0
 	movh	%d15, hi:gPinInfo_ctAppPin
 	addi	%d15, %d15, lo:gPinInfo_ctAppPin
-	st.w	[%a15] 68, %d15
-	.loc 1 68 0
+	st.w	[%a15] 100, %d15
+	.loc 1 88 0
 	mov	%d15, 202
-	st.h	[%a15] 72, %d15
-	.loc 1 69 0
+	st.h	[%a15] 104, %d15
+	.loc 1 89 0
 	movh	%d15, hi:gApp_tCfg
 	addi	%d15, %d15, lo:gApp_tCfg
-	st.w	[%a15] 76, %d15
-	.loc 1 71 0
+	st.w	[%a15] 108, %d15
+	.loc 1 91 0
 	mov	%d15, 201
-	st.h	[%a15] 80, %d15
-	.loc 1 72 0
+	st.h	[%a15] 112, %d15
+	.loc 1 92 0
 	movh	%d15, hi:gCore_tOut
 	addi	%d15, %d15, lo:gCore_tOut
-	st.w	[%a15] 84, %d15
-	.loc 1 74 0
+	st.w	[%a15] 116, %d15
+	.loc 1 94 0
 	mov	%d15, 200
-	st.h	[%a15] 88, %d15
-	.loc 1 75 0
+	st.h	[%a15] 120, %d15
+	.loc 1 95 0
 	movh	%d15, hi:gCore_tInp
 	addi	%d15, %d15, lo:gCore_tInp
-	st.w	[%a15] 92, %d15
+	st.w	[%a15] 124, %d15
 	ret
 .LFE0:
 	.size	vAppAutoLibTable, .-vAppAutoLibTable
@@ -123,14 +164,14 @@ vAppAutoLibTable:
 	.type	g_u16ObjTabMax, @object
 	.size	g_u16ObjTabMax, 2
 g_u16ObjTabMax:
-	.short	12
+	.short	16
 	.global	g_atObjTab
 .section .bss.a4,"aw",@nobits
 	.align 2
 	.type	g_atObjTab, @object
-	.size	g_atObjTab, 96
+	.size	g_atObjTab, 128
 g_atObjTab:
-	.zero	96
+	.zero	128
 	.global	gSil_tSensorSupply
 	.align 2
 	.type	gSil_tSensorSupply, @object
@@ -155,6 +196,30 @@ gSil_tEcu1_Safety:
 	.size	gSil_tEcu0_Safety, 28
 gSil_tEcu0_Safety:
 	.zero	28
+	.global	gErr_tSYS_TrapApp01Err
+	.align 2
+	.type	gErr_tSYS_TrapApp01Err, @object
+	.size	gErr_tSYS_TrapApp01Err, 36
+gErr_tSYS_TrapApp01Err:
+	.zero	36
+	.global	gErr_tDST_Bank2_InvalidApp02Err
+	.align 2
+	.type	gErr_tDST_Bank2_InvalidApp02Err, @object
+	.size	gErr_tDST_Bank2_InvalidApp02Err, 36
+gErr_tDST_Bank2_InvalidApp02Err:
+	.zero	36
+	.global	gErr_tDST_Bank1_InvalidApp02Err
+	.align 2
+	.type	gErr_tDST_Bank1_InvalidApp02Err, @object
+	.size	gErr_tDST_Bank1_InvalidApp02Err, 36
+gErr_tDST_Bank1_InvalidApp02Err:
+	.zero	36
+	.global	gErr_tDST_InvalidApp01Err
+	.align 2
+	.type	gErr_tDST_InvalidApp01Err, @object
+	.size	gErr_tDST_InvalidApp01Err, 36
+gErr_tDST_InvalidApp01Err:
+	.zero	36
 	.global	gCBus_tCAN_BUS0
 	.align 2
 	.type	gCBus_tCAN_BUS0, @object
@@ -213,15 +278,16 @@ gCore_tInp:
 	.file 10 "./include/core/ItfCoreTypes.h"
 	.file 11 "./include/core/ItfCoreApp.h"
 	.file 12 "./include/core/ItfCoreDb.h"
-	.file 13 "./include/library/standard/ItfBloSil.h"
-	.file 14 "./include/library/standard/ItfBloCBus.h"
-	.file 15 "./include/library/standard/ItfBloCBuf.h"
-	.file 16 "./include/library/standard/ItfBloCSnd.h"
-	.file 17 "./include/library/standard/ItfBloCRcv.h"
-	.file 18 "./src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.h"
+	.file 13 "./include/library/standard/ItfBloErr.h"
+	.file 14 "./include/library/standard/ItfBloSil.h"
+	.file 15 "./include/library/standard/ItfBloCBus.h"
+	.file 16 "./include/library/standard/ItfBloCBuf.h"
+	.file 17 "./include/library/standard/ItfBloCSnd.h"
+	.file 18 "./include/library/standard/ItfBloCRcv.h"
+	.file 19 "./src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x42cf
+	.uaword	0x456d
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -635,15 +701,15 @@ gCore_tInp:
 	.byte	0x8
 	.byte	0x4
 	.byte	0x75
-	.uaword	0x836
-	.uleb128 0x7
-	.string	"pvObj"
+	.uaword	0x834
+	.uleb128 0x9
+	.uaword	.LASF5
 	.byte	0x4
 	.byte	0x77
 	.uaword	0x56b
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF5
+	.uaword	.LASF6
 	.byte	0x4
 	.byte	0x78
 	.uaword	0x2e8
@@ -658,7 +724,7 @@ gCore_tInp:
 	.byte	0x1
 	.byte	0x5
 	.byte	0x12
-	.uaword	0x9d5
+	.uaword	0x9d3
 	.uleb128 0x5
 	.string	"_PINTYP_NA"
 	.sleb128 0
@@ -745,7 +811,7 @@ gCore_tInp:
 	.byte	0x1
 	.byte	0x5
 	.byte	0x34
-	.uaword	0x11c0
+	.uaword	0x11be
 	.uleb128 0x5
 	.string	"_ADC_DIN_D"
 	.sleb128 1
@@ -1081,7 +1147,7 @@ gCore_tInp:
 	.byte	0x1
 	.byte	0x5
 	.byte	0xc3
-	.uaword	0x13d6
+	.uaword	0x13d4
 	.uleb128 0x5
 	.string	"_DAC_DOU_D"
 	.sleb128 0
@@ -1165,7 +1231,7 @@ gCore_tInp:
 	.byte	0x1
 	.byte	0x5
 	.byte	0xf9
-	.uaword	0x1693
+	.uaword	0x1691
 	.uleb128 0x5
 	.string	"_PINSTA_OK"
 	.sleb128 0
@@ -1267,7 +1333,7 @@ gCore_tInp:
 	.byte	0x2
 	.byte	0x5
 	.uahalf	0x11e
-	.uaword	0x17c0
+	.uaword	0x17be
 	.uleb128 0x5
 	.string	"_CAN_RATE_5K"
 	.sleb128 5
@@ -1324,7 +1390,7 @@ gCore_tInp:
 	.byte	0x1
 	.byte	0x5
 	.uahalf	0x134
-	.uaword	0x17f2
+	.uaword	0x17f0
 	.uleb128 0x5
 	.string	"PIN_FIX"
 	.sleb128 0
@@ -1342,12 +1408,12 @@ gCore_tInp:
 	.string	"EAppPinCfg"
 	.byte	0x5
 	.uahalf	0x139
-	.uaword	0x17c0
+	.uaword	0x17be
 	.uleb128 0xc
 	.byte	0xc
 	.byte	0x5
 	.uahalf	0x18b
-	.uaword	0x1859
+	.uaword	0x1857
 	.uleb128 0xd
 	.string	"u8Idx"
 	.byte	0x5
@@ -1355,7 +1421,7 @@ gCore_tInp:
 	.uaword	0x2be
 	.byte	0
 	.uleb128 0xe
-	.uaword	.LASF6
+	.uaword	.LASF7
 	.byte	0x5
 	.uahalf	0x18e
 	.uaword	0x2e8
@@ -1377,12 +1443,12 @@ gCore_tInp:
 	.string	"TSysPinCfg"
 	.byte	0x5
 	.uahalf	0x191
-	.uaword	0x1805
+	.uaword	0x1803
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0x6
 	.byte	0x35
-	.uaword	0x18af
+	.uaword	0x18ad
 	.uleb128 0x5
 	.string	"CAN_BUS0"
 	.sleb128 0
@@ -1403,12 +1469,12 @@ gCore_tInp:
 	.string	"ECanBus"
 	.byte	0x6
 	.byte	0x3b
-	.uaword	0x186c
+	.uaword	0x186a
 	.uleb128 0x4
 	.byte	0x2
 	.byte	0x6
 	.byte	0x3f
-	.uaword	0x194e
+	.uaword	0x194c
 	.uleb128 0x5
 	.string	"CAN_RATE_50K"
 	.sleb128 50
@@ -1438,12 +1504,12 @@ gCore_tInp:
 	.string	"EBitRate"
 	.byte	0x6
 	.byte	0x48
-	.uaword	0x18be
+	.uaword	0x18bc
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0x6
 	.byte	0x73
-	.uaword	0x1bb2
+	.uaword	0x1bb0
 	.uleb128 0x5
 	.string	"IDX_00"
 	.sleb128 0
@@ -1644,7 +1710,7 @@ gCore_tInp:
 	.byte	0x1
 	.byte	0x6
 	.uahalf	0x11a
-	.uaword	0x1bf8
+	.uaword	0x1bf6
 	.uleb128 0x5
 	.string	"PINSUPPLY_NA"
 	.sleb128 0
@@ -1662,7 +1728,7 @@ gCore_tInp:
 	.byte	0x1
 	.byte	0x6
 	.uahalf	0x143
-	.uaword	0x1cd7
+	.uaword	0x1cd5
 	.uleb128 0x5
 	.string	"PINTYP_NA"
 	.sleb128 0
@@ -1716,12 +1782,12 @@ gCore_tInp:
 	.string	"EAppPinTyp"
 	.byte	0x6
 	.uahalf	0x154
-	.uaword	0x1bf8
+	.uaword	0x1bf6
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0x7
 	.byte	0x24
-	.uaword	0x1d8e
+	.uaword	0x1d8c
 	.uleb128 0x5
 	.string	"PINRES_NA"
 	.sleb128 0
@@ -1751,12 +1817,12 @@ gCore_tInp:
 	.string	"EAppPinRes"
 	.byte	0x7
 	.byte	0x2d
-	.uaword	0x1cea
+	.uaword	0x1ce8
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0x7
 	.byte	0x31
-	.uaword	0x1ddb
+	.uaword	0x1dd9
 	.uleb128 0x5
 	.string	"CIO_NA"
 	.sleb128 0
@@ -1774,12 +1840,12 @@ gCore_tInp:
 	.string	"ECioState"
 	.byte	0x7
 	.byte	0x36
-	.uaword	0x1da0
+	.uaword	0x1d9e
 	.uleb128 0x6
 	.byte	0x18
 	.byte	0x7
 	.byte	0x81
-	.uaword	0x1ee7
+	.uaword	0x1ee5
 	.uleb128 0x7
 	.string	"u8Idx"
 	.byte	0x7
@@ -1787,7 +1853,7 @@ gCore_tInp:
 	.uaword	0x2be
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF6
+	.uaword	.LASF7
 	.byte	0x7
 	.byte	0x84
 	.uaword	0x2e8
@@ -1796,25 +1862,25 @@ gCore_tInp:
 	.string	"ePinCfg"
 	.byte	0x7
 	.byte	0x85
-	.uaword	0x17f2
+	.uaword	0x17f0
 	.byte	0x4
 	.uleb128 0x7
 	.string	"ePinTyp"
 	.byte	0x7
 	.byte	0x86
-	.uaword	0x1cd7
+	.uaword	0x1cd5
 	.byte	0x5
 	.uleb128 0x7
 	.string	"eSafety"
 	.byte	0x7
 	.byte	0x87
-	.uaword	0x1ddb
+	.uaword	0x1dd9
 	.byte	0x6
 	.uleb128 0x7
 	.string	"eResPos"
 	.byte	0x7
 	.byte	0x88
-	.uaword	0x1d8e
+	.uaword	0x1d8c
 	.byte	0x7
 	.uleb128 0x7
 	.string	"u16DinThrLo"
@@ -1857,52 +1923,52 @@ gCore_tInp:
 	.string	"TAppPin"
 	.byte	0x7
 	.byte	0x99
-	.uaword	0x1dec
+	.uaword	0x1dea
 	.uleb128 0x6
 	.byte	0x8
 	.byte	0x8
 	.byte	0x16
-	.uaword	0x1f23
+	.uaword	0x1f21
 	.uleb128 0x7
 	.string	"cu8OptRecMax"
 	.byte	0x8
 	.byte	0x18
-	.uaword	0x1f23
+	.uaword	0x1f21
 	.byte	0
 	.uleb128 0x7
 	.string	"cptOpt"
 	.byte	0x8
 	.byte	0x19
-	.uaword	0x1f28
+	.uaword	0x1f26
 	.byte	0x4
 	.byte	0
 	.uleb128 0xf
 	.uaword	0x2be
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x1f2e
+	.uaword	0x1f2c
 	.uleb128 0xf
-	.uaword	0x1ee7
+	.uaword	0x1ee5
 	.uleb128 0x2
 	.string	"TPinOpt"
 	.byte	0x8
 	.byte	0x1a
-	.uaword	0x1ef6
+	.uaword	0x1ef4
 	.uleb128 0x6
 	.byte	0x94
 	.byte	0x8
 	.byte	0x1d
-	.uaword	0x1f5f
+	.uaword	0x1f5d
 	.uleb128 0x7
 	.string	"au16DfltVal"
 	.byte	0x8
 	.byte	0x1f
-	.uaword	0x1f5f
+	.uaword	0x1f5d
 	.byte	0
 	.byte	0
 	.uleb128 0x11
 	.uaword	0x2e8
-	.uaword	0x1f6f
+	.uaword	0x1f6d
 	.uleb128 0x12
 	.uaword	0x3ae
 	.byte	0x49
@@ -1911,80 +1977,80 @@ gCore_tInp:
 	.string	"TAppPinDftVal"
 	.byte	0x8
 	.byte	0x20
-	.uaword	0x1f42
+	.uaword	0x1f40
 	.uleb128 0x6
 	.byte	0x10
 	.byte	0x8
 	.byte	0x23
-	.uaword	0x1fd7
+	.uaword	0x1fd5
 	.uleb128 0x7
 	.string	"cptAppPin"
 	.byte	0x8
 	.byte	0x25
-	.uaword	0x1f28
+	.uaword	0x1f26
 	.byte	0
 	.uleb128 0x7
 	.string	"cptSysPinCfg"
 	.byte	0x8
 	.byte	0x26
-	.uaword	0x1fd7
+	.uaword	0x1fd5
 	.byte	0x4
 	.uleb128 0x7
 	.string	"cptAppOpt"
 	.byte	0x8
 	.byte	0x27
-	.uaword	0x1fe2
+	.uaword	0x1fe0
 	.byte	0x8
 	.uleb128 0x7
 	.string	"ptAppSim"
 	.byte	0x8
 	.byte	0x28
-	.uaword	0x1fed
+	.uaword	0x1feb
 	.byte	0xc
 	.byte	0
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x1fdd
+	.uaword	0x1fdb
 	.uleb128 0xf
-	.uaword	0x1859
+	.uaword	0x1857
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x1fe8
+	.uaword	0x1fe6
 	.uleb128 0xf
-	.uaword	0x1f33
+	.uaword	0x1f31
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x1f6f
+	.uaword	0x1f6d
 	.uleb128 0x2
 	.string	"TPinInfo"
 	.byte	0x8
 	.byte	0x29
-	.uaword	0x1f84
+	.uaword	0x1f82
 	.uleb128 0x6
 	.byte	0x28
 	.byte	0x9
 	.byte	0x21
-	.uaword	0x205c
+	.uaword	0x205a
 	.uleb128 0x9
-	.uaword	.LASF7
+	.uaword	.LASF8
 	.byte	0x9
 	.byte	0x23
 	.uaword	0x2be
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF8
+	.uaword	.LASF9
 	.byte	0x9
 	.byte	0x24
 	.uaword	0x2be
 	.byte	0x1
 	.uleb128 0x9
-	.uaword	.LASF9
+	.uaword	.LASF10
 	.byte	0x9
 	.byte	0x25
 	.uaword	0x2be
 	.byte	0x2
 	.uleb128 0x9
-	.uaword	.LASF10
+	.uaword	.LASF11
 	.byte	0x9
 	.byte	0x26
 	.uaword	0x2e8
@@ -1993,18 +2059,18 @@ gCore_tInp:
 	.string	"achDate"
 	.byte	0x9
 	.byte	0x27
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x6
 	.uleb128 0x7
 	.string	"achTime"
 	.byte	0x9
 	.byte	0x28
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x17
 	.byte	0
 	.uleb128 0x11
 	.uaword	0x288
-	.uaword	0x206c
+	.uaword	0x206a
 	.uleb128 0x12
 	.uaword	0x3ae
 	.byte	0x10
@@ -2013,61 +2079,61 @@ gCore_tInp:
 	.string	"TVerChapCom"
 	.byte	0x9
 	.byte	0x29
-	.uaword	0x2003
+	.uaword	0x2001
 	.uleb128 0x6
 	.byte	0x44
 	.byte	0x9
 	.byte	0x2c
-	.uaword	0x20e4
+	.uaword	0x20e2
 	.uleb128 0x7
 	.string	"achAppSwPartNo"
 	.byte	0x9
 	.byte	0x2e
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0
 	.uleb128 0x7
 	.string	"achAppSwVerNo"
 	.byte	0x9
 	.byte	0x2f
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x11
 	.uleb128 0x7
 	.string	"achAppParPartNo"
 	.byte	0x9
 	.byte	0x30
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x22
 	.uleb128 0x7
 	.string	"achAppParVerNo"
 	.byte	0x9
 	.byte	0x31
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x33
 	.byte	0
 	.uleb128 0x2
 	.string	"TVerAppSwNo"
 	.byte	0x9
 	.byte	0x32
-	.uaword	0x207f
+	.uaword	0x207d
 	.uleb128 0x6
 	.byte	0x2a
 	.byte	0x9
 	.byte	0x35
-	.uaword	0x2177
+	.uaword	0x2175
 	.uleb128 0x9
-	.uaword	.LASF7
+	.uaword	.LASF8
 	.byte	0x9
 	.byte	0x37
 	.uaword	0x2be
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF8
+	.uaword	.LASF9
 	.byte	0x9
 	.byte	0x38
 	.uaword	0x2be
 	.byte	0x1
 	.uleb128 0x9
-	.uaword	.LASF9
+	.uaword	.LASF10
 	.byte	0x9
 	.byte	0x39
 	.uaword	0x2be
@@ -2085,7 +2151,7 @@ gCore_tInp:
 	.uaword	0x2be
 	.byte	0x4
 	.uleb128 0x9
-	.uaword	.LASF10
+	.uaword	.LASF11
 	.byte	0x9
 	.byte	0x3c
 	.uaword	0x2e8
@@ -2094,39 +2160,39 @@ gCore_tInp:
 	.string	"achDate"
 	.byte	0x9
 	.byte	0x3d
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x8
 	.uleb128 0x7
 	.string	"achTime"
 	.byte	0x9
 	.byte	0x3e
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x19
 	.byte	0
 	.uleb128 0x2
 	.string	"TVerChapFra"
 	.byte	0x9
 	.byte	0x3f
-	.uaword	0x20f7
+	.uaword	0x20f5
 	.uleb128 0x6
 	.byte	0x4
 	.byte	0x9
 	.byte	0x42
-	.uaword	0x21b7
+	.uaword	0x21b5
 	.uleb128 0x9
-	.uaword	.LASF7
+	.uaword	.LASF8
 	.byte	0x9
 	.byte	0x44
 	.uaword	0x2be
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF8
+	.uaword	.LASF9
 	.byte	0x9
 	.byte	0x45
 	.uaword	0x2be
 	.byte	0x1
 	.uleb128 0x9
-	.uaword	.LASF10
+	.uaword	.LASF11
 	.byte	0x9
 	.byte	0x46
 	.uaword	0x2e8
@@ -2136,32 +2202,32 @@ gCore_tInp:
 	.string	"TVerChapNumShort"
 	.byte	0x9
 	.byte	0x47
-	.uaword	0x218a
+	.uaword	0x2188
 	.uleb128 0x6
 	.byte	0x6
 	.byte	0x9
 	.byte	0x4a
-	.uaword	0x2208
+	.uaword	0x2206
 	.uleb128 0x9
-	.uaword	.LASF7
+	.uaword	.LASF8
 	.byte	0x9
 	.byte	0x4c
 	.uaword	0x2be
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF8
+	.uaword	.LASF9
 	.byte	0x9
 	.byte	0x4d
 	.uaword	0x2be
 	.byte	0x1
 	.uleb128 0x9
-	.uaword	.LASF9
+	.uaword	.LASF10
 	.byte	0x9
 	.byte	0x4e
 	.uaword	0x2be
 	.byte	0x2
 	.uleb128 0x9
-	.uaword	.LASF10
+	.uaword	.LASF11
 	.byte	0x9
 	.byte	0x4f
 	.uaword	0x2e8
@@ -2171,23 +2237,23 @@ gCore_tInp:
 	.string	"TVerChapNum"
 	.byte	0x9
 	.byte	0x50
-	.uaword	0x21cf
+	.uaword	0x21cd
 	.uleb128 0x6
 	.byte	0x24
 	.byte	0x9
 	.byte	0x53
-	.uaword	0x2262
+	.uaword	0x2260
 	.uleb128 0x7
 	.string	"achSupplier"
 	.byte	0x9
 	.byte	0x55
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0
 	.uleb128 0x7
 	.string	"achVersion"
 	.byte	0x9
 	.byte	0x56
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x11
 	.uleb128 0x7
 	.string	"u16BuildProcNo"
@@ -2200,12 +2266,12 @@ gCore_tInp:
 	.string	"TVerCompiler"
 	.byte	0x9
 	.byte	0x58
-	.uaword	0x221b
+	.uaword	0x2219
 	.uleb128 0x6
 	.byte	0x18
 	.byte	0x9
 	.byte	0x5b
-	.uaword	0x2331
+	.uaword	0x232f
 	.uleb128 0x7
 	.string	"u32EcuLastRunTime"
 	.byte	0x9
@@ -2253,12 +2319,12 @@ gCore_tInp:
 	.string	"TVerEcuMem"
 	.byte	0x9
 	.byte	0x64
-	.uaword	0x2276
+	.uaword	0x2274
 	.uleb128 0x6
 	.byte	0x6
 	.byte	0x9
 	.byte	0x67
-	.uaword	0x239a
+	.uaword	0x2398
 	.uleb128 0x7
 	.string	"u16Year"
 	.byte	0x9
@@ -2294,113 +2360,113 @@ gCore_tInp:
 	.string	"TVerFlashDate"
 	.byte	0x9
 	.byte	0x6e
-	.uaword	0x2343
+	.uaword	0x2341
 	.uleb128 0x13
 	.uahalf	0x318
 	.byte	0x9
 	.byte	0x71
-	.uaword	0x2782
+	.uaword	0x2780
 	.uleb128 0x7
 	.string	"achHistory"
 	.byte	0x9
 	.byte	0x76
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0
 	.uleb128 0x7
 	.string	"achVehicleCode"
 	.byte	0x9
 	.byte	0x78
-	.uaword	0x2782
+	.uaword	0x2780
 	.byte	0x11
 	.uleb128 0x7
 	.string	"achManufacturer"
 	.byte	0x9
 	.byte	0x7b
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x1a
 	.uleb128 0x7
 	.string	"achManuLocation"
 	.byte	0x9
 	.byte	0x7c
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x2b
 	.uleb128 0x7
 	.string	"achBrand"
 	.byte	0x9
 	.byte	0x7d
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x3c
 	.uleb128 0x7
 	.string	"achType"
 	.byte	0x9
 	.byte	0x7e
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x4d
 	.uleb128 0x7
 	.string	"achVehPartNo"
 	.byte	0x9
 	.byte	0x7f
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0x5e
 	.uleb128 0x7
 	.string	"achVehSalesName"
 	.byte	0x9
 	.byte	0x80
-	.uaword	0x2792
+	.uaword	0x2790
 	.byte	0x6f
 	.uleb128 0x7
 	.string	"achVehSerNo"
 	.byte	0x9
 	.byte	0x81
-	.uaword	0x2792
+	.uaword	0x2790
 	.byte	0x90
 	.uleb128 0x7
 	.string	"achVehProdDate"
 	.byte	0x9
 	.byte	0x82
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0xb1
 	.uleb128 0x7
 	.string	"achVehProdTime"
 	.byte	0x9
 	.byte	0x83
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0xc2
 	.uleb128 0x7
 	.string	"achVehMaxSpeed"
 	.byte	0x9
 	.byte	0x84
-	.uaword	0x205c
+	.uaword	0x205a
 	.byte	0xd3
 	.uleb128 0x7
 	.string	"achVehProdCode"
 	.byte	0x9
 	.byte	0x85
-	.uaword	0x2792
+	.uaword	0x2790
 	.byte	0xe4
 	.uleb128 0x14
 	.string	"achVehProdType"
 	.byte	0x9
 	.byte	0x86
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x105
 	.uleb128 0x14
 	.string	"tAppVersion"
 	.byte	0x9
 	.byte	0x89
-	.uaword	0x206c
+	.uaword	0x206a
 	.uahalf	0x116
 	.uleb128 0x14
 	.string	"achAppHydSwNo"
 	.byte	0x9
 	.byte	0x8a
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x13e
 	.uleb128 0x14
 	.string	"tAppCusSwNo"
 	.byte	0x9
 	.byte	0x8b
-	.uaword	0x20e4
+	.uaword	0x20e2
 	.uahalf	0x150
 	.uleb128 0x14
 	.string	"u32SapArtCodeApp"
@@ -2418,115 +2484,115 @@ gCore_tInp:
 	.string	"tFrameVersion"
 	.byte	0x9
 	.byte	0x92
-	.uaword	0x2177
+	.uaword	0x2175
 	.uahalf	0x19c
 	.uleb128 0x14
 	.string	"tHcpBios"
 	.byte	0x9
 	.byte	0x93
-	.uaword	0x206c
+	.uaword	0x206a
 	.uahalf	0x1c6
 	.uleb128 0x14
 	.string	"tBootOrRtsBios"
 	.byte	0x9
 	.byte	0x94
-	.uaword	0x21b7
+	.uaword	0x21b5
 	.uahalf	0x1ee
 	.uleb128 0x14
 	.string	"tIoDriver"
 	.byte	0x9
 	.byte	0x95
-	.uaword	0x21b7
+	.uaword	0x21b5
 	.uahalf	0x1f2
 	.uleb128 0x14
 	.string	"tMiniModul"
 	.byte	0x9
 	.byte	0x96
-	.uaword	0x21b7
+	.uaword	0x21b5
 	.uahalf	0x1f6
 	.uleb128 0x14
 	.string	"tCompiler"
 	.byte	0x9
 	.byte	0x97
-	.uaword	0x2262
+	.uaword	0x2260
 	.uahalf	0x1fa
 	.uleb128 0x14
 	.string	"achEcuType"
 	.byte	0x9
 	.byte	0x9a
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x21e
 	.uleb128 0x14
 	.string	"achEcuVerNo"
 	.byte	0x9
 	.byte	0x9b
-	.uaword	0x2792
+	.uaword	0x2790
 	.uahalf	0x22f
 	.uleb128 0x14
 	.string	"achEcuSerNo"
 	.byte	0x9
 	.byte	0x9c
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x250
 	.uleb128 0x14
 	.string	"achEcuPartNo"
 	.byte	0x9
 	.byte	0x9d
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x261
 	.uleb128 0x14
 	.string	"achEcuAssPartNo"
 	.byte	0x9
 	.byte	0x9e
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x272
 	.uleb128 0x14
 	.string	"achEcuSapPartNo"
 	.byte	0x9
 	.byte	0x9f
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x283
 	.uleb128 0x14
 	.string	"achEcuSapVerNo"
 	.byte	0x9
 	.byte	0xa0
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x294
 	.uleb128 0x14
 	.string	"tWatchdog"
 	.byte	0x9
 	.byte	0xa1
-	.uaword	0x21b7
+	.uaword	0x21b5
 	.uahalf	0x2a6
 	.uleb128 0x14
 	.string	"tFlash"
 	.byte	0x9
 	.byte	0xa2
-	.uaword	0x239a
+	.uaword	0x2398
 	.uahalf	0x2aa
 	.uleb128 0x14
 	.string	"tEcuMem"
 	.byte	0x9
 	.byte	0xa5
-	.uaword	0x2331
+	.uaword	0x232f
 	.uahalf	0x2b0
 	.uleb128 0x14
 	.string	"achEnvVer"
 	.byte	0x9
 	.byte	0xa6
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x2c8
 	.uleb128 0x14
 	.string	"achExeVer"
 	.byte	0x9
 	.byte	0xa7
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x2d9
 	.uleb128 0x14
 	.string	"achPatVer"
 	.byte	0x9
 	.byte	0xa8
-	.uaword	0x205c
+	.uaword	0x205a
 	.uahalf	0x2ea
 	.uleb128 0x14
 	.string	"u32ErrMstFileCrc"
@@ -2562,19 +2628,19 @@ gCore_tInp:
 	.string	"tCoreFrameCheck"
 	.byte	0x9
 	.byte	0xb4
-	.uaword	0x2208
+	.uaword	0x2206
 	.uahalf	0x310
 	.byte	0
 	.uleb128 0x11
 	.uaword	0x288
-	.uaword	0x2792
+	.uaword	0x2790
 	.uleb128 0x12
 	.uaword	0x3ae
 	.byte	0x8
 	.byte	0
 	.uleb128 0x11
 	.uaword	0x288
-	.uaword	0x27a2
+	.uaword	0x27a0
 	.uleb128 0x12
 	.uaword	0x3ae
 	.byte	0x20
@@ -2583,12 +2649,12 @@ gCore_tInp:
 	.string	"TVerInf"
 	.byte	0x9
 	.byte	0xb5
-	.uaword	0x23af
+	.uaword	0x23ad
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0xa
 	.byte	0x43
-	.uaword	0x2810
+	.uaword	0x280e
 	.uleb128 0x5
 	.string	"BLO_RELEASE"
 	.sleb128 0
@@ -2612,12 +2678,12 @@ gCore_tInp:
 	.string	"EBloStatus"
 	.byte	0xa
 	.byte	0x4a
-	.uaword	0x27b1
+	.uaword	0x27af
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0xa
 	.byte	0x67
-	.uaword	0x286c
+	.uaword	0x286a
 	.uleb128 0x5
 	.string	"ERR_SIG_OFF"
 	.sleb128 0
@@ -2635,20 +2701,20 @@ gCore_tInp:
 	.string	"EErrSig"
 	.byte	0xa
 	.byte	0x6c
-	.uaword	0x2822
+	.uaword	0x2820
 	.uleb128 0x6
 	.byte	0x8
 	.byte	0xa
 	.byte	0x6f
-	.uaword	0x289c
+	.uaword	0x289a
 	.uleb128 0x9
-	.uaword	.LASF11
+	.uaword	.LASF12
 	.byte	0xa
 	.byte	0x71
 	.uaword	0x31a
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF12
+	.uaword	.LASF13
 	.byte	0xa
 	.byte	0x72
 	.uaword	0x31a
@@ -2658,12 +2724,12 @@ gCore_tInp:
 	.string	"TCoreErrInp"
 	.byte	0xa
 	.byte	0x73
-	.uaword	0x287b
+	.uaword	0x2879
 	.uleb128 0x6
 	.byte	0xc
 	.byte	0xa
 	.byte	0x76
-	.uaword	0x28db
+	.uaword	0x28d9
 	.uleb128 0x7
 	.string	"boEngineOn"
 	.byte	0xa
@@ -2674,48 +2740,48 @@ gCore_tInp:
 	.string	"tErrInp"
 	.byte	0xa
 	.byte	0x7a
-	.uaword	0x289c
+	.uaword	0x289a
 	.byte	0x4
 	.byte	0
 	.uleb128 0x2
 	.string	"TCoreInp"
 	.byte	0xa
 	.byte	0x7b
-	.uaword	0x28af
+	.uaword	0x28ad
 	.uleb128 0x6
 	.byte	0x10
 	.byte	0xa
 	.byte	0x7e
-	.uaword	0x2960
+	.uaword	0x295e
 	.uleb128 0x7
 	.string	"eCat1Whi"
 	.byte	0xa
 	.byte	0x80
-	.uaword	0x286c
+	.uaword	0x286a
 	.byte	0
 	.uleb128 0x7
 	.string	"eCat2Yel"
 	.byte	0xa
 	.byte	0x81
-	.uaword	0x286c
+	.uaword	0x286a
 	.byte	0x1
 	.uleb128 0x7
 	.string	"eCat3Amb"
 	.byte	0xa
 	.byte	0x82
-	.uaword	0x286c
+	.uaword	0x286a
 	.byte	0x2
 	.uleb128 0x7
 	.string	"eCat4Red"
 	.byte	0xa
 	.byte	0x83
-	.uaword	0x286c
+	.uaword	0x286a
 	.byte	0x3
 	.uleb128 0x7
 	.string	"eCat5Mal"
 	.byte	0xa
 	.byte	0x84
-	.uaword	0x286c
+	.uaword	0x286a
 	.byte	0x4
 	.uleb128 0x7
 	.string	"u64DispOutBits"
@@ -2728,12 +2794,12 @@ gCore_tInp:
 	.string	"TErrSignal"
 	.byte	0xa
 	.byte	0x86
-	.uaword	0x28eb
+	.uaword	0x28e9
 	.uleb128 0x6
 	.byte	0x28
 	.byte	0xa
 	.byte	0x89
-	.uaword	0x29d3
+	.uaword	0x29d1
 	.uleb128 0x7
 	.string	"u64RestModeBits"
 	.byte	0xa
@@ -2747,13 +2813,13 @@ gCore_tInp:
 	.uaword	0x340
 	.byte	0x8
 	.uleb128 0x9
-	.uaword	.LASF11
+	.uaword	.LASF12
 	.byte	0xa
 	.byte	0x8d
 	.uaword	0x31a
 	.byte	0x10
 	.uleb128 0x9
-	.uaword	.LASF12
+	.uaword	.LASF13
 	.byte	0xa
 	.byte	0x8e
 	.uaword	0x31a
@@ -2762,36 +2828,36 @@ gCore_tInp:
 	.string	"tSigCat"
 	.byte	0xa
 	.byte	0x8f
-	.uaword	0x2960
+	.uaword	0x295e
 	.byte	0x18
 	.byte	0
 	.uleb128 0x2
 	.string	"TCoreErrOut"
 	.byte	0xa
 	.byte	0x90
-	.uaword	0x2972
+	.uaword	0x2970
 	.uleb128 0x6
 	.byte	0x28
 	.byte	0xa
 	.byte	0x94
-	.uaword	0x29ff
+	.uaword	0x29fd
 	.uleb128 0x7
 	.string	"tErrOut"
 	.byte	0xa
 	.byte	0x97
-	.uaword	0x29d3
+	.uaword	0x29d1
 	.byte	0
 	.byte	0
 	.uleb128 0x2
 	.string	"TCoreOut"
 	.byte	0xa
 	.byte	0x98
-	.uaword	0x29e6
+	.uaword	0x29e4
 	.uleb128 0x6
 	.byte	0x4
 	.byte	0xa
 	.byte	0xb3
-	.uaword	0x2a47
+	.uaword	0x2a45
 	.uleb128 0x7
 	.string	"u16SetErrBitOn"
 	.byte	0xa
@@ -2809,12 +2875,12 @@ gCore_tInp:
 	.string	"TBehErrCntl"
 	.byte	0xa
 	.byte	0xb7
-	.uaword	0x2a0f
+	.uaword	0x2a0d
 	.uleb128 0x6
 	.byte	0xc
 	.byte	0xa
 	.byte	0xba
-	.uaword	0x2af1
+	.uaword	0x2aef
 	.uleb128 0x7
 	.string	"u16ErrSta"
 	.byte	0xa
@@ -2856,35 +2922,35 @@ gCore_tInp:
 	.string	"TBehErrSta"
 	.byte	0xa
 	.byte	0xcb
-	.uaword	0x2a5a
+	.uaword	0x2a58
 	.uleb128 0x6
 	.byte	0x10
 	.byte	0xa
 	.byte	0xce
-	.uaword	0x2b2d
+	.uaword	0x2b2b
 	.uleb128 0x7
 	.string	"tErrSta"
 	.byte	0xa
 	.byte	0xd0
-	.uaword	0x2af1
+	.uaword	0x2aef
 	.byte	0
 	.uleb128 0x7
 	.string	"tErrCntl"
 	.byte	0xa
 	.byte	0xd1
-	.uaword	0x2a47
+	.uaword	0x2a45
 	.byte	0xc
 	.byte	0
 	.uleb128 0x2
 	.string	"TBehErr"
 	.byte	0xa
 	.byte	0xd2
-	.uaword	0x2b03
+	.uaword	0x2b01
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0xb
 	.byte	0x39
-	.uaword	0x2b9f
+	.uaword	0x2b9d
 	.uleb128 0x5
 	.string	"WDT_REACTION_SAFESTATE"
 	.sleb128 0
@@ -2902,12 +2968,12 @@ gCore_tInp:
 	.string	"EAppWdtReaction"
 	.byte	0xb
 	.byte	0x3e
-	.uaword	0x2b3c
+	.uaword	0x2b3a
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0xb
 	.byte	0x58
-	.uaword	0x2be4
+	.uaword	0x2be2
 	.uleb128 0x5
 	.string	"FAULT_MODE_ECU"
 	.sleb128 0
@@ -2919,12 +2985,12 @@ gCore_tInp:
 	.string	"EFaultMode"
 	.byte	0xb
 	.byte	0x5b
-	.uaword	0x2bb6
+	.uaword	0x2bb4
 	.uleb128 0x6
 	.byte	0xe
 	.byte	0xb
 	.byte	0x5e
-	.uaword	0x2ca0
+	.uaword	0x2c9e
 	.uleb128 0x7
 	.string	"u8Partition"
 	.byte	0xb
@@ -2959,7 +3025,7 @@ gCore_tInp:
 	.string	"eWdtReaction"
 	.byte	0xb
 	.byte	0x6a
-	.uaword	0x2b9f
+	.uaword	0x2b9d
 	.byte	0xa
 	.uleb128 0x7
 	.string	"u8Prio"
@@ -2978,12 +3044,12 @@ gCore_tInp:
 	.string	"TAppSetting"
 	.byte	0xb
 	.byte	0x6d
-	.uaword	0x2bf6
+	.uaword	0x2bf4
 	.uleb128 0x6
 	.byte	0x18
 	.byte	0xb
 	.byte	0x70
-	.uaword	0x2d15
+	.uaword	0x2d13
 	.uleb128 0x7
 	.string	"u64DisplayOutput"
 	.byte	0xb
@@ -3013,12 +3079,12 @@ gCore_tInp:
 	.string	"TAppErrReg"
 	.byte	0xb
 	.byte	0x76
-	.uaword	0x2cb3
+	.uaword	0x2cb1
 	.uleb128 0x6
 	.byte	0xc
 	.byte	0xb
 	.byte	0x86
-	.uaword	0x2de1
+	.uaword	0x2ddf
 	.uleb128 0x7
 	.string	"u8ParmIdx"
 	.byte	0xb
@@ -3029,7 +3095,7 @@ gCore_tInp:
 	.string	"eFaultMode"
 	.byte	0xb
 	.byte	0x89
-	.uaword	0x2be4
+	.uaword	0x2be2
 	.byte	0x1
 	.uleb128 0x7
 	.string	"boFaultDoubleMode"
@@ -3072,17 +3138,17 @@ gCore_tInp:
 	.string	"TAppFault"
 	.byte	0xb
 	.byte	0x90
-	.uaword	0x2d27
+	.uaword	0x2d25
 	.uleb128 0x13
 	.uahalf	0x170
 	.byte	0xb
 	.byte	0x93
-	.uaword	0x2f4d
+	.uaword	0x2f4b
 	.uleb128 0x9
-	.uaword	.LASF13
+	.uaword	.LASF14
 	.byte	0xb
 	.byte	0x95
-	.uaword	0x2792
+	.uaword	0x2790
 	.byte	0
 	.uleb128 0x7
 	.string	"i8MasterId"
@@ -3100,13 +3166,13 @@ gCore_tInp:
 	.string	"tSetting"
 	.byte	0xb
 	.byte	0x98
-	.uaword	0x2ca0
+	.uaword	0x2c9e
 	.byte	0x28
 	.uleb128 0x7
 	.string	"tErrReg"
 	.byte	0xb
 	.byte	0x99
-	.uaword	0x2d15
+	.uaword	0x2d13
 	.byte	0x38
 	.uleb128 0x7
 	.string	"boSupervisor"
@@ -3172,18 +3238,18 @@ gCore_tInp:
 	.string	"tFault"
 	.byte	0xb
 	.byte	0xab
-	.uaword	0x2de1
+	.uaword	0x2ddf
 	.byte	0x68
 	.uleb128 0x9
-	.uaword	.LASF14
+	.uaword	.LASF15
 	.byte	0xb
 	.byte	0xad
-	.uaword	0x2f4d
+	.uaword	0x2f4b
 	.byte	0x74
 	.byte	0
 	.uleb128 0x11
 	.uaword	0x801
-	.uaword	0x2f5d
+	.uaword	0x2f5b
 	.uleb128 0x12
 	.uaword	0x3ae
 	.byte	0x6
@@ -3192,12 +3258,12 @@ gCore_tInp:
 	.string	"TAppCfg"
 	.byte	0xb
 	.byte	0xae
-	.uaword	0x2df2
+	.uaword	0x2df0
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0xc
 	.byte	0x1e
-	.uaword	0x303d
+	.uaword	0x303b
 	.uleb128 0x5
 	.string	"TBOOLEAN"
 	.sleb128 0
@@ -3269,12 +3335,12 @@ gCore_tInp:
 	.string	"EVarTyp"
 	.byte	0xc
 	.byte	0x35
-	.uaword	0x2f6c
+	.uaword	0x2f6a
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0xc
 	.byte	0x39
-	.uaword	0x30a3
+	.uaword	0x30a1
 	.uleb128 0x5
 	.string	"DB_NVM_OPT"
 	.sleb128 0
@@ -3298,12 +3364,12 @@ gCore_tInp:
 	.string	"EDbClass"
 	.byte	0xc
 	.byte	0x4a
-	.uaword	0x304c
+	.uaword	0x304a
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0xc
 	.byte	0x4e
-	.uaword	0x30d0
+	.uaword	0x30ce
 	.uleb128 0x5
 	.string	"DB_RAM"
 	.sleb128 0
@@ -3315,12 +3381,12 @@ gCore_tInp:
 	.string	"EDbListType"
 	.byte	0xc
 	.byte	0x51
-	.uaword	0x30b3
+	.uaword	0x30b1
 	.uleb128 0x4
 	.byte	0x1
 	.byte	0xc
 	.byte	0x55
-	.uaword	0x311d
+	.uaword	0x311b
 	.uleb128 0x5
 	.string	"DB_LIST_DFLT"
 	.sleb128 0
@@ -3335,12 +3401,12 @@ gCore_tInp:
 	.string	"EListStatus"
 	.byte	0xc
 	.byte	0x59
-	.uaword	0x30e3
+	.uaword	0x30e1
 	.uleb128 0x6
 	.byte	0xc
 	.byte	0xc
 	.byte	0x9e
-	.uaword	0x319f
+	.uaword	0x319d
 	.uleb128 0x7
 	.string	"u16DfltParamIdx"
 	.byte	0xc
@@ -3360,13 +3426,13 @@ gCore_tInp:
 	.uaword	0x2e8
 	.byte	0x4
 	.uleb128 0x9
-	.uaword	.LASF15
+	.uaword	.LASF16
 	.byte	0xc
 	.byte	0xa3
 	.uaword	0x2e8
 	.byte	0x6
 	.uleb128 0x9
-	.uaword	.LASF16
+	.uaword	.LASF17
 	.byte	0xc
 	.byte	0xa4
 	.uaword	0x2e8
@@ -3382,12 +3448,12 @@ gCore_tInp:
 	.string	"TDbHeadNvm"
 	.byte	0xc
 	.byte	0xa6
-	.uaword	0x3130
+	.uaword	0x312e
 	.uleb128 0x6
 	.byte	0x8
 	.byte	0xc
 	.byte	0xab
-	.uaword	0x3274
+	.uaword	0x3272
 	.uleb128 0x7
 	.string	"u8ComandDfltSet"
 	.byte	0xc
@@ -3404,31 +3470,31 @@ gCore_tInp:
 	.string	"cu8DfltSetParamIdx"
 	.byte	0xc
 	.byte	0xb2
-	.uaword	0x1f23
+	.uaword	0x1f21
 	.byte	0x2
 	.uleb128 0x7
 	.string	"cu8DfltSetFoundErr"
 	.byte	0xc
 	.byte	0xb3
-	.uaword	0x1f23
+	.uaword	0x1f21
 	.byte	0x3
 	.uleb128 0x7
 	.string	"cboFlashChaParIdx"
 	.byte	0xc
 	.byte	0xb4
-	.uaword	0x3274
+	.uaword	0x3272
 	.byte	0x4
 	.uleb128 0x7
 	.string	"cboFlashFoundErr"
 	.byte	0xc
 	.byte	0xb5
-	.uaword	0x3274
+	.uaword	0x3272
 	.byte	0x5
 	.uleb128 0x7
 	.string	"cboFlashChaFlaSet"
 	.byte	0xc
 	.byte	0xb6
-	.uaword	0x3274
+	.uaword	0x3272
 	.byte	0x6
 	.byte	0
 	.uleb128 0xf
@@ -3437,43 +3503,43 @@ gCore_tInp:
 	.string	"TDbChaOpt"
 	.byte	0xc
 	.byte	0xb7
-	.uaword	0x31b1
+	.uaword	0x31af
 	.uleb128 0x6
 	.byte	0x24
 	.byte	0xc
 	.byte	0xba
-	.uaword	0x32c0
+	.uaword	0x32be
 	.uleb128 0x7
 	.string	"tBehErr"
 	.byte	0xc
 	.byte	0xbd
-	.uaword	0x2b2d
+	.uaword	0x2b2b
 	.byte	0
 	.uleb128 0x7
 	.string	"tChaOpt"
 	.byte	0xc
 	.byte	0xbe
-	.uaword	0x3279
+	.uaword	0x3277
 	.byte	0x10
 	.uleb128 0x7
 	.string	"tNvm"
 	.byte	0xc
 	.byte	0xbf
-	.uaword	0x319f
+	.uaword	0x319d
 	.byte	0x18
 	.byte	0
 	.uleb128 0x2
 	.string	"TDbHead"
 	.byte	0xc
 	.byte	0xc0
-	.uaword	0x328a
+	.uaword	0x3288
 	.uleb128 0x6
 	.byte	0x14
 	.byte	0xc
 	.byte	0xc3
-	.uaword	0x3315
+	.uaword	0x3313
 	.uleb128 0x9
-	.uaword	.LASF17
+	.uaword	.LASF18
 	.byte	0xc
 	.byte	0xc5
 	.uaword	0x2be
@@ -3488,10 +3554,10 @@ gCore_tInp:
 	.string	"tEleErrAdr"
 	.byte	0xc
 	.byte	0xc7
-	.uaword	0x836
+	.uaword	0x834
 	.byte	0x8
 	.uleb128 0x9
-	.uaword	.LASF5
+	.uaword	.LASF6
 	.byte	0xc
 	.byte	0xc8
 	.uaword	0x2e8
@@ -3501,41 +3567,41 @@ gCore_tInp:
 	.string	"TDbListRef"
 	.byte	0xc
 	.byte	0xc9
-	.uaword	0x32cf
+	.uaword	0x32cd
 	.uleb128 0x6
 	.byte	0x3c
 	.byte	0xc
 	.byte	0xcc
-	.uaword	0x3362
+	.uaword	0x3360
 	.uleb128 0x7
 	.string	"eStatus"
 	.byte	0xc
 	.byte	0xce
-	.uaword	0x311d
+	.uaword	0x311b
 	.byte	0
 	.uleb128 0x7
 	.string	"tHead"
 	.byte	0xc
 	.byte	0xcf
-	.uaword	0x32c0
+	.uaword	0x32be
 	.byte	0x2
 	.uleb128 0x7
 	.string	"tPrivateRef"
 	.byte	0xc
 	.byte	0xd0
-	.uaword	0x3315
+	.uaword	0x3313
 	.byte	0x28
 	.byte	0
 	.uleb128 0x2
 	.string	"TDbListRoot"
 	.byte	0xc
 	.byte	0xd1
-	.uaword	0x3327
+	.uaword	0x3325
 	.uleb128 0x6
 	.byte	0x6
 	.byte	0xc
 	.byte	0xdf
-	.uaword	0x33c4
+	.uaword	0x33c2
 	.uleb128 0x7
 	.string	"u16AccCode"
 	.byte	0xc
@@ -3552,7 +3618,7 @@ gCore_tInp:
 	.string	"eType"
 	.byte	0xc
 	.byte	0xec
-	.uaword	0x303d
+	.uaword	0x303b
 	.byte	0x4
 	.uleb128 0x7
 	.string	"u8FctVarDim"
@@ -3565,17 +3631,17 @@ gCore_tInp:
 	.string	"TDbVarInf"
 	.byte	0xc
 	.byte	0xee
-	.uaword	0x3375
+	.uaword	0x3373
 	.uleb128 0x6
 	.byte	0x10
 	.byte	0xc
 	.byte	0xf1
-	.uaword	0x3419
+	.uaword	0x3417
 	.uleb128 0x7
 	.string	"cptInf"
 	.byte	0xc
 	.byte	0xf3
-	.uaword	0x3419
+	.uaword	0x3417
 	.byte	0
 	.uleb128 0x7
 	.string	"vpVal"
@@ -3587,39 +3653,39 @@ gCore_tInp:
 	.string	"cvpDef"
 	.byte	0xc
 	.byte	0xf5
-	.uaword	0x3424
+	.uaword	0x3422
 	.byte	0x8
 	.uleb128 0x7
 	.string	"cvpRng"
 	.byte	0xc
 	.byte	0xf6
-	.uaword	0x3424
+	.uaword	0x3422
 	.byte	0xc
 	.byte	0
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x341f
+	.uaword	0x341d
 	.uleb128 0xf
-	.uaword	0x33c4
+	.uaword	0x33c2
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x342a
+	.uaword	0x3428
 	.uleb128 0x15
 	.uleb128 0x2
 	.string	"TDbVarTabRam"
 	.byte	0xc
 	.byte	0xf7
-	.uaword	0x33d5
+	.uaword	0x33d3
 	.uleb128 0x6
 	.byte	0x14
 	.byte	0xc
 	.byte	0xfa
-	.uaword	0x34aa
+	.uaword	0x34a8
 	.uleb128 0x7
 	.string	"cptInf"
 	.byte	0xc
 	.byte	0xfc
-	.uaword	0x3419
+	.uaword	0x3417
 	.byte	0
 	.uleb128 0x7
 	.string	"vpVal"
@@ -3631,25 +3697,25 @@ gCore_tInp:
 	.string	"cvpDef"
 	.byte	0xc
 	.byte	0xfe
-	.uaword	0x3424
+	.uaword	0x3422
 	.byte	0x8
 	.uleb128 0x7
 	.string	"cvpRng"
 	.byte	0xc
 	.byte	0xff
-	.uaword	0x3424
+	.uaword	0x3422
 	.byte	0xc
 	.uleb128 0xd
 	.string	"cu16Adr"
 	.byte	0xc
 	.uahalf	0x100
-	.uaword	0x34aa
+	.uaword	0x34a8
 	.byte	0x10
 	.uleb128 0xd
 	.string	"cu16ValuePos"
 	.byte	0xc
 	.uahalf	0x101
-	.uaword	0x34aa
+	.uaword	0x34a8
 	.byte	0x12
 	.byte	0
 	.uleb128 0xf
@@ -3658,12 +3724,12 @@ gCore_tInp:
 	.string	"TDbVarTabNvm"
 	.byte	0xc
 	.uahalf	0x102
-	.uaword	0x343f
+	.uaword	0x343d
 	.uleb128 0xc
 	.byte	0xc
 	.byte	0xc
 	.uahalf	0x105
-	.uaword	0x3531
+	.uaword	0x352f
 	.uleb128 0xd
 	.string	"eErrTyp"
 	.byte	0xc
@@ -3711,38 +3777,38 @@ gCore_tInp:
 	.string	"TDbListErr"
 	.byte	0xc
 	.uahalf	0x10e
-	.uaword	0x34c4
+	.uaword	0x34c2
 	.uleb128 0xc
 	.byte	0x88
 	.byte	0xc
 	.uahalf	0x111
-	.uaword	0x37dd
+	.uaword	0x37db
 	.uleb128 0xe
-	.uaword	.LASF13
+	.uaword	.LASF14
 	.byte	0xc
 	.uahalf	0x114
-	.uaword	0x2792
+	.uaword	0x2790
 	.byte	0
 	.uleb128 0xd
 	.string	"eListClass"
 	.byte	0xc
 	.uahalf	0x115
-	.uaword	0x30a3
+	.uaword	0x30a1
 	.byte	0x21
 	.uleb128 0xd
 	.string	"eListType"
 	.byte	0xc
 	.uahalf	0x116
-	.uaword	0x30d0
+	.uaword	0x30ce
 	.byte	0x22
 	.uleb128 0xe
-	.uaword	.LASF17
+	.uaword	.LASF18
 	.byte	0xc
 	.uahalf	0x117
 	.uaword	0x2be
 	.byte	0x23
 	.uleb128 0xe
-	.uaword	.LASF15
+	.uaword	.LASF16
 	.byte	0xc
 	.uahalf	0x118
 	.uaword	0x2e8
@@ -3754,7 +3820,7 @@ gCore_tInp:
 	.uaword	0x2e8
 	.byte	0x26
 	.uleb128 0xe
-	.uaword	.LASF16
+	.uaword	.LASF17
 	.byte	0xc
 	.uahalf	0x11a
 	.uaword	0x2e8
@@ -3775,13 +3841,13 @@ gCore_tInp:
 	.string	"ptListRoot"
 	.byte	0xc
 	.uahalf	0x11d
-	.uaword	0x37dd
+	.uaword	0x37db
 	.byte	0x34
 	.uleb128 0xd
 	.string	"cptRamVarTab"
 	.byte	0xc
 	.uahalf	0x11f
-	.uaword	0x37e3
+	.uaword	0x37e1
 	.byte	0x38
 	.uleb128 0xd
 	.string	"u8RamMode"
@@ -3799,7 +3865,7 @@ gCore_tInp:
 	.string	"cptNvmVarTab"
 	.byte	0xc
 	.uahalf	0x123
-	.uaword	0x37ee
+	.uaword	0x37ec
 	.byte	0x40
 	.uleb128 0xd
 	.string	"u8NvmDfltSet"
@@ -3883,25 +3949,25 @@ gCore_tInp:
 	.string	"atDbErr"
 	.byte	0xc
 	.uahalf	0x132
-	.uaword	0x37f9
+	.uaword	0x37f7
 	.byte	0x58
 	.byte	0
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x3362
+	.uaword	0x3360
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x37e9
+	.uaword	0x37e7
 	.uleb128 0xf
-	.uaword	0x342b
+	.uaword	0x3429
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x37f4
+	.uaword	0x37f2
 	.uleb128 0xf
-	.uaword	0x34af
+	.uaword	0x34ad
 	.uleb128 0x11
-	.uaword	0x3531
-	.uaword	0x3809
+	.uaword	0x352f
+	.uaword	0x3807
 	.uleb128 0x12
 	.uaword	0x3ae
 	.byte	0x3
@@ -3910,12 +3976,12 @@ gCore_tInp:
 	.string	"TDbList"
 	.byte	0xc
 	.uahalf	0x133
-	.uaword	0x3544
+	.uaword	0x3542
 	.uleb128 0xc
 	.byte	0x10
 	.byte	0xc
 	.uahalf	0x136
-	.uaword	0x388a
+	.uaword	0x3888
 	.uleb128 0xd
 	.string	"u8VersMajor"
 	.byte	0xc
@@ -3944,24 +4010,24 @@ gCore_tInp:
 	.string	"pctListTab"
 	.byte	0xc
 	.uahalf	0x13c
-	.uaword	0x388a
+	.uaword	0x3888
 	.byte	0xc
 	.byte	0
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x3890
+	.uaword	0x388e
 	.uleb128 0xf
-	.uaword	0x3809
+	.uaword	0x3807
 	.uleb128 0xb
 	.string	"TDbRoot"
 	.byte	0xc
 	.uahalf	0x13d
-	.uaword	0x3819
+	.uaword	0x3817
 	.uleb128 0xa
 	.byte	0x1
 	.byte	0xc
 	.uahalf	0x1a1
-	.uaword	0x38de
+	.uaword	0x38dc
 	.uleb128 0x5
 	.string	"DB_SYNC_MANUAL"
 	.sleb128 0
@@ -3976,12 +4042,12 @@ gCore_tInp:
 	.string	"EDbSyncMode"
 	.byte	0xc
 	.uahalf	0x1a5
-	.uaword	0x38a5
+	.uaword	0x38a3
 	.uleb128 0xc
 	.byte	0xc
 	.byte	0xc
 	.uahalf	0x1a8
-	.uaword	0x3931
+	.uaword	0x392f
 	.uleb128 0xd
 	.string	"u8ListId"
 	.byte	0xc
@@ -4005,29 +4071,29 @@ gCore_tInp:
 	.string	"TDbAccessControl"
 	.byte	0xc
 	.uahalf	0x1ad
-	.uaword	0x38f2
+	.uaword	0x38f0
 	.uleb128 0xc
 	.byte	0x1c
 	.byte	0xc
 	.uahalf	0x1b0
-	.uaword	0x39ad
+	.uaword	0x39ab
 	.uleb128 0xd
 	.string	"tAcl"
 	.byte	0xc
 	.uahalf	0x1b2
-	.uaword	0x3931
+	.uaword	0x392f
 	.byte	0
 	.uleb128 0xd
 	.string	"cpvList"
 	.byte	0xc
 	.uahalf	0x1b3
-	.uaword	0x39ad
+	.uaword	0x39ab
 	.byte	0xc
 	.uleb128 0xd
 	.string	"cpvCache"
 	.byte	0xc
 	.uahalf	0x1b4
-	.uaword	0x39ad
+	.uaword	0x39ab
 	.byte	0x10
 	.uleb128 0xd
 	.string	"u32ListSize"
@@ -4039,7 +4105,7 @@ gCore_tInp:
 	.string	"eSyncMode"
 	.byte	0xc
 	.uahalf	0x1b6
-	.uaword	0x38de
+	.uaword	0x38dc
 	.byte	0x18
 	.byte	0
 	.uleb128 0xf
@@ -4048,12 +4114,12 @@ gCore_tInp:
 	.string	"TDbSyncItem"
 	.byte	0xc
 	.uahalf	0x1b7
-	.uaword	0x394a
+	.uaword	0x3948
 	.uleb128 0xc
 	.byte	0x8
 	.byte	0xc
 	.uahalf	0x1ba
-	.uaword	0x39f4
+	.uaword	0x39f2
 	.uleb128 0xd
 	.string	"u8Length"
 	.byte	0xc
@@ -4064,123 +4130,279 @@ gCore_tInp:
 	.string	"pctStart"
 	.byte	0xc
 	.uahalf	0x1bd
-	.uaword	0x39f4
+	.uaword	0x39f2
 	.byte	0x4
 	.byte	0
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x39fa
+	.uaword	0x39f8
 	.uleb128 0xf
-	.uaword	0x39b2
+	.uaword	0x39b0
 	.uleb128 0xb
 	.string	"TDbSyncRoot"
 	.byte	0xc
 	.uahalf	0x1be
-	.uaword	0x39c6
+	.uaword	0x39c4
+	.uleb128 0x13
+	.uahalf	0x144
+	.byte	0xd
+	.byte	0x19
+	.uaword	0x3a4b
+	.uleb128 0x9
+	.uaword	.LASF14
+	.byte	0xd
+	.byte	0x1b
+	.uaword	0x2790
+	.byte	0
+	.uleb128 0x9
+	.uaword	.LASF19
+	.byte	0xd
+	.byte	0x1c
+	.uaword	0x280e
+	.byte	0x21
+	.uleb128 0x9
+	.uaword	.LASF20
+	.byte	0xd
+	.byte	0x1e
+	.uaword	0x2be
+	.byte	0x22
+	.uleb128 0x9
+	.uaword	.LASF15
+	.byte	0xd
+	.byte	0x20
+	.uaword	0x3a4b
+	.byte	0x24
+	.byte	0
 	.uleb128 0x11
 	.uaword	0x801
-	.uaword	0x3a23
+	.uaword	0x3a5b
 	.uleb128 0x12
 	.uaword	0x3ae
 	.byte	0x7
 	.byte	0
-	.uleb128 0x13
-	.uahalf	0x144
+	.uleb128 0x2
+	.string	"TErrCfg"
 	.byte	0xd
-	.byte	0x7e
-	.uaword	0x3a5d
+	.byte	0x21
+	.uaword	0x3a11
+	.uleb128 0x6
+	.byte	0x8
+	.byte	0xd
+	.byte	0x24
+	.uaword	0x3aba
+	.uleb128 0x7
+	.string	"eBehProc"
+	.byte	0xd
+	.byte	0x26
+	.uaword	0x280e
+	.byte	0
+	.uleb128 0x7
+	.string	"boIgnoreDiagTime"
+	.byte	0xd
+	.byte	0x27
+	.uaword	0x2ae
+	.byte	0x1
 	.uleb128 0x9
-	.uaword	.LASF13
+	.uaword	.LASF21
 	.byte	0xd
-	.byte	0x80
-	.uaword	0x2792
+	.byte	0x28
+	.uaword	0x2a45
+	.byte	0x2
+	.uleb128 0x7
+	.string	"u8SetErr"
+	.byte	0xd
+	.byte	0x29
+	.uaword	0x2be
+	.byte	0x6
+	.byte	0
+	.uleb128 0x2
+	.string	"TErrInp"
+	.byte	0xd
+	.byte	0x2a
+	.uaword	0x3a6a
+	.uleb128 0x6
+	.byte	0xe
+	.byte	0xd
+	.byte	0x2d
+	.uaword	0x3af2
+	.uleb128 0x7
+	.string	"eBehProcSta"
+	.byte	0xd
+	.byte	0x2f
+	.uaword	0x280e
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF18
+	.uaword	.LASF22
 	.byte	0xd
-	.byte	0x81
-	.uaword	0x2810
-	.byte	0x21
+	.byte	0x30
+	.uaword	0x2aef
+	.byte	0x2
+	.byte	0
+	.uleb128 0x2
+	.string	"TErrOut"
+	.byte	0xd
+	.byte	0x31
+	.uaword	0x3ac9
+	.uleb128 0x6
+	.byte	0xc
+	.byte	0xd
+	.byte	0x34
+	.uaword	0x3b2e
+	.uleb128 0x9
+	.uaword	.LASF23
+	.byte	0xd
+	.byte	0x36
+	.uaword	0x3b2e
+	.byte	0
+	.uleb128 0x9
+	.uaword	.LASF5
+	.byte	0xd
+	.byte	0x37
+	.uaword	0x56b
+	.byte	0x4
+	.uleb128 0x9
+	.uaword	.LASF6
+	.byte	0xd
+	.byte	0x38
+	.uaword	0x2e8
+	.byte	0x8
+	.byte	0
+	.uleb128 0x10
+	.byte	0x4
+	.uaword	0x3b34
+	.uleb128 0xf
+	.uaword	0x3a5b
+	.uleb128 0x2
+	.string	"TErrAdr"
+	.byte	0xd
+	.byte	0x39
+	.uaword	0x3b01
+	.uleb128 0x6
+	.byte	0x24
+	.byte	0xd
+	.byte	0x3c
+	.uaword	0x3b79
+	.uleb128 0x7
+	.string	"tInp"
+	.byte	0xd
+	.byte	0x3e
+	.uaword	0x3aba
+	.byte	0
+	.uleb128 0x7
+	.string	"tOut"
+	.byte	0xd
+	.byte	0x3f
+	.uaword	0x3af2
+	.byte	0x8
+	.uleb128 0x7
+	.string	"tXAdr"
+	.byte	0xd
+	.byte	0x40
+	.uaword	0x3b39
+	.byte	0x18
+	.byte	0
+	.uleb128 0x2
+	.string	"TBloErr"
+	.byte	0xd
+	.byte	0x41
+	.uaword	0x3b48
+	.uleb128 0x13
+	.uahalf	0x144
+	.byte	0xe
+	.byte	0x7e
+	.uaword	0x3bc2
+	.uleb128 0x9
+	.uaword	.LASF14
+	.byte	0xe
+	.byte	0x80
+	.uaword	0x2790
+	.byte	0
 	.uleb128 0x9
 	.uaword	.LASF19
-	.byte	0xd
+	.byte	0xe
+	.byte	0x81
+	.uaword	0x280e
+	.byte	0x21
+	.uleb128 0x9
+	.uaword	.LASF20
+	.byte	0xe
 	.byte	0x83
 	.uaword	0x2be
 	.byte	0x22
 	.uleb128 0x9
-	.uaword	.LASF14
-	.byte	0xd
+	.uaword	.LASF15
+	.byte	0xe
 	.byte	0x85
-	.uaword	0x3a13
+	.uaword	0x3a4b
 	.byte	0x24
 	.byte	0
 	.uleb128 0x2
 	.string	"TSilCfg"
-	.byte	0xd
+	.byte	0xe
 	.byte	0x86
-	.uaword	0x3a23
+	.uaword	0x3b88
 	.uleb128 0x6
 	.byte	0xc
-	.byte	0xd
+	.byte	0xe
 	.byte	0x89
-	.uaword	0x3a9e
-	.uleb128 0x7
-	.string	"cptCfg"
-	.byte	0xd
+	.uaword	0x3bfe
+	.uleb128 0x9
+	.uaword	.LASF23
+	.byte	0xe
 	.byte	0x8b
-	.uaword	0x3a9e
+	.uaword	0x3bfe
 	.byte	0
-	.uleb128 0x7
-	.string	"pvObj"
-	.byte	0xd
+	.uleb128 0x9
+	.uaword	.LASF5
+	.byte	0xe
 	.byte	0x8c
 	.uaword	0x56b
 	.byte	0x4
 	.uleb128 0x9
-	.uaword	.LASF5
-	.byte	0xd
+	.uaword	.LASF6
+	.byte	0xe
 	.byte	0x8d
 	.uaword	0x2e8
 	.byte	0x8
 	.byte	0
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x3aa4
+	.uaword	0x3c04
 	.uleb128 0xf
-	.uaword	0x3a5d
+	.uaword	0x3bc2
 	.uleb128 0x2
 	.string	"TSilAdr"
-	.byte	0xd
+	.byte	0xe
 	.byte	0x8e
-	.uaword	0x3a6c
+	.uaword	0x3bd1
 	.uleb128 0x6
 	.byte	0x1c
-	.byte	0xd
+	.byte	0xe
 	.byte	0x91
-	.uaword	0x3adf
+	.uaword	0x3c3f
 	.uleb128 0x7
 	.string	"tBehErr"
-	.byte	0xd
+	.byte	0xe
 	.byte	0x93
-	.uaword	0x2b2d
+	.uaword	0x2b2b
 	.byte	0
 	.uleb128 0x7
 	.string	"tXAdr"
-	.byte	0xd
+	.byte	0xe
 	.byte	0x94
-	.uaword	0x3aa9
+	.uaword	0x3c09
 	.byte	0x10
 	.byte	0
 	.uleb128 0x2
 	.string	"TBloSil"
-	.byte	0xd
+	.byte	0xe
 	.byte	0x95
-	.uaword	0x3ab8
+	.uaword	0x3c18
 	.uleb128 0x4
 	.byte	0x1
-	.byte	0xe
+	.byte	0xf
 	.byte	0x2b
-	.uaword	0x3c5a
+	.uaword	0x3dba
 	.uleb128 0x5
 	.string	"DM_CBUS_OFF"
 	.sleb128 0
@@ -4235,250 +4457,250 @@ gCore_tInp:
 	.byte	0
 	.uleb128 0x6
 	.byte	0xc
-	.byte	0xe
+	.byte	0xf
 	.byte	0x42
-	.uaword	0x3cb4
+	.uaword	0x3e14
 	.uleb128 0x7
 	.string	"u8HwRcvSize"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x44
 	.uaword	0x2be
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF20
-	.byte	0xe
+	.uaword	.LASF24
+	.byte	0xf
 	.byte	0x45
 	.uaword	0x2be
 	.byte	0x1
 	.uleb128 0x7
 	.string	"boExtId"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x46
 	.uaword	0x2ae
 	.byte	0x2
 	.uleb128 0x7
 	.string	"u32Id"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x47
 	.uaword	0x31a
 	.byte	0x4
 	.uleb128 0x7
 	.string	"u32AccMask"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x48
 	.uaword	0x31a
 	.byte	0x8
 	.byte	0
 	.uleb128 0x2
 	.string	"TCBufHwRcv"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x49
-	.uaword	0x3c5a
+	.uaword	0x3dba
 	.uleb128 0x6
 	.byte	0x2
-	.byte	0xe
+	.byte	0xf
 	.byte	0x4c
-	.uaword	0x3cef
+	.uaword	0x3e4f
 	.uleb128 0x7
 	.string	"u8HwSndSize"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x4e
 	.uaword	0x2be
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF20
-	.byte	0xe
+	.uaword	.LASF24
+	.byte	0xf
 	.byte	0x4f
 	.uaword	0x2be
 	.byte	0x1
 	.byte	0
 	.uleb128 0x2
 	.string	"TCBufHwSnd"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x50
-	.uaword	0x3cc6
+	.uaword	0x3e26
 	.uleb128 0x13
 	.uahalf	0x2d8
-	.byte	0xe
+	.byte	0xf
 	.byte	0x53
-	.uaword	0x3d82
+	.uaword	0x3ee2
 	.uleb128 0x9
-	.uaword	.LASF13
-	.byte	0xe
+	.uaword	.LASF14
+	.byte	0xf
 	.byte	0x56
-	.uaword	0x2792
+	.uaword	0x2790
 	.byte	0
 	.uleb128 0x9
-	.uaword	.LASF18
-	.byte	0xe
+	.uaword	.LASF19
+	.byte	0xf
 	.byte	0x57
-	.uaword	0x2810
+	.uaword	0x280e
 	.byte	0x21
 	.uleb128 0x7
 	.string	"eCanBus"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x59
-	.uaword	0x18af
+	.uaword	0x18ad
 	.byte	0x22
 	.uleb128 0x7
 	.string	"eBitrate"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x5a
-	.uaword	0x194e
+	.uaword	0x194c
 	.byte	0x24
 	.uleb128 0x7
 	.string	"atBufHwRcv"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x60
-	.uaword	0x3d82
+	.uaword	0x3ee2
 	.byte	0x28
 	.uleb128 0x7
 	.string	"atBufHwSnd"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x61
-	.uaword	0x3d92
+	.uaword	0x3ef2
 	.byte	0x88
 	.uleb128 0x9
-	.uaword	.LASF19
-	.byte	0xe
+	.uaword	.LASF20
+	.byte	0xf
 	.byte	0x63
 	.uaword	0x2be
 	.byte	0x94
 	.uleb128 0x9
-	.uaword	.LASF14
-	.byte	0xe
+	.uaword	.LASF15
+	.byte	0xf
 	.byte	0x64
-	.uaword	0x3da2
+	.uaword	0x3f02
 	.byte	0x98
 	.byte	0
 	.uleb128 0x11
-	.uaword	0x3cb4
-	.uaword	0x3d92
+	.uaword	0x3e14
+	.uaword	0x3ef2
 	.uleb128 0x12
 	.uaword	0x3ae
 	.byte	0x7
 	.byte	0
 	.uleb128 0x11
-	.uaword	0x3cef
-	.uaword	0x3da2
+	.uaword	0x3e4f
+	.uaword	0x3f02
 	.uleb128 0x12
 	.uaword	0x3ae
 	.byte	0x5
 	.byte	0
 	.uleb128 0x11
 	.uaword	0x801
-	.uaword	0x3db2
+	.uaword	0x3f12
 	.uleb128 0x12
 	.uaword	0x3ae
 	.byte	0xf
 	.byte	0
 	.uleb128 0x2
 	.string	"TCBusCfg"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x65
-	.uaword	0x3d01
+	.uaword	0x3e61
 	.uleb128 0x6
 	.byte	0xc
-	.byte	0xe
+	.byte	0xf
 	.byte	0x68
-	.uaword	0x3df4
-	.uleb128 0x7
-	.string	"cptCfg"
-	.byte	0xe
+	.uaword	0x3f4f
+	.uleb128 0x9
+	.uaword	.LASF23
+	.byte	0xf
 	.byte	0x6a
-	.uaword	0x3df4
+	.uaword	0x3f4f
 	.byte	0
-	.uleb128 0x7
-	.string	"pvObj"
-	.byte	0xe
+	.uleb128 0x9
+	.uaword	.LASF5
+	.byte	0xf
 	.byte	0x6b
 	.uaword	0x56b
 	.byte	0x4
 	.uleb128 0x9
-	.uaword	.LASF5
-	.byte	0xe
+	.uaword	.LASF6
+	.byte	0xf
 	.byte	0x6c
 	.uaword	0x2e8
 	.byte	0x8
 	.byte	0
 	.uleb128 0x10
 	.byte	0x4
-	.uaword	0x3dfa
+	.uaword	0x3f55
 	.uleb128 0xf
-	.uaword	0x3db2
+	.uaword	0x3f12
 	.uleb128 0x2
 	.string	"TCBusAdr"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x6d
-	.uaword	0x3dc2
+	.uaword	0x3f22
 	.uleb128 0x6
 	.byte	0x4
-	.byte	0xe
+	.byte	0xf
 	.byte	0x70
-	.uaword	0x3e2c
-	.uleb128 0x7
-	.string	"tBehErrCntl"
-	.byte	0xe
+	.uaword	0x3f7f
+	.uleb128 0x9
+	.uaword	.LASF21
+	.byte	0xf
 	.byte	0x72
-	.uaword	0x2a47
+	.uaword	0x2a45
 	.byte	0
 	.byte	0
 	.uleb128 0x2
 	.string	"TCBusInp"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x73
-	.uaword	0x3e0f
+	.uaword	0x3f6a
 	.uleb128 0x6
 	.byte	0xc
-	.byte	0xe
+	.byte	0xf
 	.byte	0x76
-	.uaword	0x3e58
-	.uleb128 0x7
-	.string	"tBehErrSta"
-	.byte	0xe
+	.uaword	0x3fa4
+	.uleb128 0x9
+	.uaword	.LASF22
+	.byte	0xf
 	.byte	0x78
-	.uaword	0x2af1
+	.uaword	0x2aef
 	.byte	0
 	.byte	0
 	.uleb128 0x2
 	.string	"TCBusOut"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x79
-	.uaword	0x3e3c
+	.uaword	0x3f8f
 	.uleb128 0x6
 	.byte	0x1c
-	.byte	0xe
+	.byte	0xf
 	.byte	0x7c
-	.uaword	0x3e99
+	.uaword	0x3fe5
 	.uleb128 0x7
 	.string	"tInp"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x7e
-	.uaword	0x3e2c
+	.uaword	0x3f7f
 	.byte	0
 	.uleb128 0x7
 	.string	"tOut"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x7f
-	.uaword	0x3e58
+	.uaword	0x3fa4
 	.byte	0x4
 	.uleb128 0x7
 	.string	"tXAdr"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x80
-	.uaword	0x3dff
+	.uaword	0x3f5a
 	.byte	0x10
 	.byte	0
 	.uleb128 0x2
 	.string	"TBloCBus"
-	.byte	0xe
+	.byte	0xf
 	.byte	0x81
-	.uaword	0x3e68
+	.uaword	0x3fb4
 	.uleb128 0x4
 	.byte	0x1
-	.byte	0xf
+	.byte	0x10
 	.byte	0x29
-	.uaword	0x3f28
+	.uaword	0x4074
 	.uleb128 0x5
 	.string	"DM_CBUF_SOVERF"
 	.sleb128 0
@@ -4500,9 +4722,9 @@ gCore_tInp:
 	.byte	0
 	.uleb128 0x4
 	.byte	0x1
-	.byte	0x10
+	.byte	0x11
 	.byte	0x18
-	.uaword	0x3fae
+	.uaword	0x40fa
 	.uleb128 0x5
 	.string	"DM_CSND_BOVERF"
 	.sleb128 0
@@ -4527,9 +4749,9 @@ gCore_tInp:
 	.byte	0
 	.uleb128 0x4
 	.byte	0x1
-	.byte	0x11
+	.byte	0x12
 	.byte	0x18
-	.uaword	0x4087
+	.uaword	0x41d3
 	.uleb128 0x5
 	.string	"DM_CRCV_TIMEOUT"
 	.sleb128 0
@@ -4568,7 +4790,7 @@ gCore_tInp:
 	.byte	0x1
 	.string	"vAppAutoLibTable"
 	.byte	0x1
-	.byte	0x22
+	.byte	0x26
 	.byte	0x1
 	.uaword	.LFB0
 	.uaword	.LFE0
@@ -4578,7 +4800,7 @@ gCore_tInp:
 	.uleb128 0x17
 	.string	"g_u16ObjTabMax"
 	.byte	0x1
-	.byte	0x20
+	.byte	0x24
 	.uaword	0x2e8
 	.byte	0x1
 	.byte	0x5
@@ -4586,16 +4808,16 @@ gCore_tInp:
 	.uaword	g_u16ObjTabMax
 	.uleb128 0x11
 	.uaword	0x56d
-	.uaword	0x40d5
+	.uaword	0x4221
 	.uleb128 0x12
 	.uaword	0x3ae
-	.byte	0xb
+	.byte	0xf
 	.byte	0
 	.uleb128 0x17
 	.string	"g_atObjTab"
 	.byte	0x1
-	.byte	0x1f
-	.uaword	0x40c5
+	.byte	0x23
+	.uaword	0x4211
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
@@ -4604,30 +4826,30 @@ gCore_tInp:
 	.string	"gPinInfo_ctAppPin"
 	.byte	0x8
 	.byte	0x67
-	.uaword	0x4109
+	.uaword	0x4255
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0xf
-	.uaword	0x1ff3
+	.uaword	0x1ff1
 	.uleb128 0x18
 	.string	"gVer_tInf"
 	.byte	0x9
 	.byte	0xd2
-	.uaword	0x27a2
+	.uaword	0x27a0
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x18
 	.string	"gApp_tCfg"
 	.byte	0xb
 	.byte	0xe6
-	.uaword	0x2f5d
+	.uaword	0x2f5b
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x17
 	.string	"gCore_tInp"
 	.byte	0x1
 	.byte	0x15
-	.uaword	0x28db
+	.uaword	0x28d9
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
@@ -4636,7 +4858,7 @@ gCore_tInp:
 	.string	"gCore_tOut"
 	.byte	0x1
 	.byte	0x16
-	.uaword	0x29ff
+	.uaword	0x29fd
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
@@ -4645,98 +4867,162 @@ gCore_tInp:
 	.string	"gDb_ctRoot"
 	.byte	0xc
 	.uahalf	0x1d9
-	.uaword	0x417b
+	.uaword	0x42c7
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0xf
-	.uaword	0x3895
+	.uaword	0x3893
 	.uleb128 0x19
 	.string	"gDb_ctSyncRoot"
 	.byte	0xc
 	.uahalf	0x1da
-	.uaword	0x4199
+	.uaword	0x42e5
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0xf
-	.uaword	0x39ff
+	.uaword	0x39fd
 	.uleb128 0x17
 	.string	"gCBus_tCAN_BUS0"
 	.byte	0x1
 	.byte	0x17
-	.uaword	0x3e99
+	.uaword	0x3fe5
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gCBus_tCAN_BUS0
 	.uleb128 0x18
 	.string	"gCBus_ctCfg_CAN_BUS0"
-	.byte	0x12
+	.byte	0x13
 	.byte	0x1e
-	.uaword	0x3dfa
+	.uaword	0x3f55
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x17
+	.string	"gErr_tDST_InvalidApp01Err"
+	.byte	0x1
+	.byte	0x18
+	.uaword	0x3b79
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gErr_tDST_InvalidApp01Err
+	.uleb128 0x18
+	.string	"gErr_ctCfg_DST_InvalidApp01Err"
+	.byte	0x13
+	.byte	0x20
+	.uaword	0x3b34
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x17
+	.string	"gErr_tDST_Bank1_InvalidApp02Err"
+	.byte	0x1
+	.byte	0x19
+	.uaword	0x3b79
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gErr_tDST_Bank1_InvalidApp02Err
+	.uleb128 0x18
+	.string	"gErr_ctCfg_DST_Bank1_InvalidApp02Err"
+	.byte	0x13
+	.byte	0x22
+	.uaword	0x3b34
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x17
+	.string	"gErr_tDST_Bank2_InvalidApp02Err"
+	.byte	0x1
+	.byte	0x1a
+	.uaword	0x3b79
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gErr_tDST_Bank2_InvalidApp02Err
+	.uleb128 0x18
+	.string	"gErr_ctCfg_DST_Bank2_InvalidApp02Err"
+	.byte	0x13
+	.byte	0x24
+	.uaword	0x3b34
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x17
+	.string	"gErr_tSYS_TrapApp01Err"
+	.byte	0x1
+	.byte	0x1b
+	.uaword	0x3b79
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gErr_tSYS_TrapApp01Err
+	.uleb128 0x18
+	.string	"gErr_ctCfg_SYS_TrapApp01Err"
+	.byte	0x13
+	.byte	0x26
+	.uaword	0x3b34
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x17
 	.string	"gSil_tEcu0_Safety"
 	.byte	0x1
-	.byte	0x18
-	.uaword	0x3adf
+	.byte	0x1c
+	.uaword	0x3c3f
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gSil_tEcu0_Safety
 	.uleb128 0x18
 	.string	"gSil_ctCfg_Ecu0_Safety"
-	.byte	0x12
-	.byte	0x20
-	.uaword	0x3aa4
+	.byte	0x13
+	.byte	0x28
+	.uaword	0x3c04
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x17
 	.string	"gSil_tEcu1_Safety"
 	.byte	0x1
-	.byte	0x19
-	.uaword	0x3adf
+	.byte	0x1d
+	.uaword	0x3c3f
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gSil_tEcu1_Safety
 	.uleb128 0x18
 	.string	"gSil_ctCfg_Ecu1_Safety"
-	.byte	0x12
-	.byte	0x22
-	.uaword	0x3aa4
+	.byte	0x13
+	.byte	0x2a
+	.uaword	0x3c04
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x17
 	.string	"gSil_tEcuSil"
 	.byte	0x1
-	.byte	0x1a
-	.uaword	0x3adf
+	.byte	0x1e
+	.uaword	0x3c3f
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gSil_tEcuSil
 	.uleb128 0x18
 	.string	"gSil_ctCfg_EcuSil"
-	.byte	0x12
-	.byte	0x24
-	.uaword	0x3aa4
+	.byte	0x13
+	.byte	0x2c
+	.uaword	0x3c04
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x17
 	.string	"gSil_tSensorSupply"
 	.byte	0x1
-	.byte	0x1b
-	.uaword	0x3adf
+	.byte	0x1f
+	.uaword	0x3c3f
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gSil_tSensorSupply
 	.uleb128 0x18
 	.string	"gSil_ctCfg_SensorSupply"
-	.byte	0x12
-	.byte	0x26
-	.uaword	0x3aa4
+	.byte	0x13
+	.byte	0x2e
+	.uaword	0x3c04
 	.byte	0x1
 	.byte	0x1
 	.byte	0
@@ -5835,10 +6121,10 @@ gCore_tInp:
 	.string	"_TTC_BUILD_DATE_DAY_ 5"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 21"
+	.string	"_TTC_BUILD_DATE_HOUR_ 23"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 57"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 3"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -5857,10 +6143,10 @@ gCore_tInp:
 	.byte	0x1
 	.uleb128 0xb
 	.string	"LFS_THREADSAFE 1"
-	.file 19 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\stdc-predef.h"
+	.file 20 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\stdc-predef.h"
 	.byte	0x3
 	.uleb128 0xc
-	.uleb128 0x13
+	.uleb128 0x14
 	.byte	0x7
 	.uaword	.Ldebug_macro1
 	.byte	0x4
@@ -5876,25 +6162,25 @@ gCore_tInp:
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFTYPES__ "
-	.file 20 "./src/autoconfig.h"
+	.file 21 "./src/autoconfig.h"
 	.byte	0x3
 	.uleb128 0xd
-	.uleb128 0x14
+	.uleb128 0x15
 	.byte	0x7
 	.uaword	.Ldebug_macro2
 	.byte	0x4
-	.file 21 "./src/appconfig.h"
+	.file 22 "./src/appconfig.h"
 	.byte	0x3
 	.uleb128 0xe
-	.uleb128 0x15
+	.uleb128 0x16
 	.byte	0x1
 	.uleb128 0x11
 	.string	"COMPILER_VERIFICATION_FRAMEWORK "
 	.byte	0x4
-	.file 22 "./include/ItfGlobal.h"
+	.file 23 "./include/ItfGlobal.h"
 	.byte	0x3
 	.uleb128 0xf
-	.uleb128 0x16
+	.uleb128 0x17
 	.byte	0x7
 	.uaword	.Ldebug_macro3
 	.byte	0x4
@@ -5904,25 +6190,25 @@ gCore_tInp:
 	.byte	0x1
 	.uleb128 0x12
 	.string	"CORE_OBJ_OFFSET 200"
-	.file 23 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibRegistry.h"
+	.file 24 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibRegistry.h"
 	.byte	0x3
 	.uleb128 0x49
-	.uleb128 0x17
+	.uleb128 0x18
 	.byte	0x1
 	.uleb128 0x10
 	.string	"__CFGLIBREGISTRY__ "
-	.file 24 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcDmx.h"
+	.file 25 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcDmx.h"
 	.byte	0x3
 	.uleb128 0x12
-	.uleb128 0x18
+	.uleb128 0x19
 	.byte	0x1
 	.uleb128 0x10
 	.string	"__CFG_PTCDMX_H__ "
 	.byte	0x4
-	.file 25 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcUds.h"
+	.file 26 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcUds.h"
 	.byte	0x3
 	.uleb128 0x13
-	.uleb128 0x19
+	.uleb128 0x1a
 	.byte	0x1
 	.uleb128 0x10
 	.string	"__CFG_PTCUDS_H__ "
@@ -5931,21 +6217,21 @@ gCore_tInp:
 	.byte	0x4
 	.byte	0x3
 	.uleb128 0x11
-	.uleb128 0x12
+	.uleb128 0x13
 	.byte	0x1
 	.uleb128 0x10
 	.string	"__APP_LIBTAB_H__ "
-	.file 26 "./include/core/ItfCoreAllObj.h"
+	.file 27 "./include/core/ItfCoreAllObj.h"
 	.byte	0x3
 	.uleb128 0x13
-	.uleb128 0x1a
+	.uleb128 0x1b
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFCOREALLOBJ__ "
-	.file 27 "./include/basic/ItfBasEleErr.h"
+	.file 28 "./include/basic/ItfBasEleErr.h"
 	.byte	0x3
 	.uleb128 0xf
-	.uleb128 0x1b
+	.uleb128 0x1c
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFBASELEERR__ "
@@ -5955,10 +6241,10 @@ gCore_tInp:
 	.byte	0x7
 	.uaword	.Ldebug_macro5
 	.byte	0x4
-	.file 28 "./include/core/ItfCore.h"
+	.file 29 "./include/core/ItfCore.h"
 	.byte	0x3
 	.uleb128 0xf
-	.uleb128 0x1c
+	.uleb128 0x1d
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFCORE__ "
@@ -5968,10 +6254,10 @@ gCore_tInp:
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFCOREVER__ "
-	.file 29 "./include/core/ItfCoreCan.h"
+	.file 30 "./include/core/ItfCoreCan.h"
 	.byte	0x3
 	.uleb128 0xf
-	.uleb128 0x1d
+	.uleb128 0x1e
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFCORECAN__ "
@@ -6013,24 +6299,24 @@ gCore_tInp:
 	.byte	0x7
 	.uaword	.Ldebug_macro9
 	.byte	0x4
-	.file 30 "./include/core/ItfCoreEcu.h"
+	.file 31 "./include/core/ItfCoreEcu.h"
 	.byte	0x3
 	.uleb128 0x12
-	.uleb128 0x1e
+	.uleb128 0x1f
 	.byte	0x7
 	.uaword	.Ldebug_macro10
 	.byte	0x4
-	.file 31 "./include/core/ItfCorePin.h"
+	.file 32 "./include/core/ItfCorePin.h"
 	.byte	0x3
 	.uleb128 0x14
-	.uleb128 0x1f
+	.uleb128 0x20
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFCOREPIN__ "
-	.file 32 "./include/core/pin/ItfCorePinTtc2xxx.h"
+	.file 33 "./include/core/pin/ItfCorePinTtc2xxx.h"
 	.byte	0x3
 	.uleb128 0x20
-	.uleb128 0x20
+	.uleb128 0x21
 	.byte	0x7
 	.uaword	.Ldebug_macro11
 	.byte	0x4
@@ -6051,10 +6337,10 @@ gCore_tInp:
 	.byte	0x7
 	.uaword	.Ldebug_macro12
 	.byte	0x4
-	.file 33 "./src/apps/App01/AUTO_CEN_TTC2390/App_ErrDefine.h"
+	.file 34 "./src/apps/App01/AUTO_CEN_TTC2390/App_ErrDefine.h"
 	.byte	0x3
 	.uleb128 0x18
-	.uleb128 0x21
+	.uleb128 0x22
 	.byte	0x1
 	.uleb128 0x10
 	.string	"__APP_ERRDEFINE_H__ "
@@ -6063,10 +6349,10 @@ gCore_tInp:
 	.uaword	.Ldebug_macro13
 	.byte	0x4
 	.byte	0x4
-	.file 34 "./include/core/ItfCoreExc.h"
+	.file 35 "./include/core/ItfCoreExc.h"
 	.byte	0x3
 	.uleb128 0x11
-	.uleb128 0x22
+	.uleb128 0x23
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFCOREEXC__ "
@@ -6077,17 +6363,17 @@ gCore_tInp:
 	.byte	0x7
 	.uaword	.Ldebug_macro14
 	.byte	0x4
-	.file 35 "./include/core/ItfCoreCanSigRec.h"
+	.file 36 "./include/core/ItfCoreCanSigRec.h"
 	.byte	0x3
 	.uleb128 0x13
-	.uleb128 0x23
+	.uleb128 0x24
 	.byte	0x1
 	.uleb128 0x3c
 	.string	"__ITFCORECANSIGREC__ "
-	.file 36 "./include/basic/ItfBasConv.h"
+	.file 37 "./include/basic/ItfBasConv.h"
 	.byte	0x3
 	.uleb128 0x41
-	.uleb128 0x24
+	.uleb128 0x25
 	.byte	0x1
 	.uleb128 0x6e
 	.string	"__ITFBASCONV__ "
@@ -6095,24 +6381,24 @@ gCore_tInp:
 	.byte	0x7
 	.uaword	.Ldebug_macro15
 	.byte	0x4
-	.file 37 "./include/library/standard/ItfBloFla.h"
+	.file 38 "./include/library/standard/ItfBloFla.h"
 	.byte	0x3
 	.uleb128 0x18
-	.uleb128 0x25
+	.uleb128 0x26
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFCOREFLASET__ "
-	.file 38 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db.h"
+	.file 39 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db.h"
 	.byte	0x3
 	.uleb128 0x11
-	.uleb128 0x26
+	.uleb128 0x27
 	.byte	0x1
 	.uleb128 0x10
 	.string	"__APP_DB_H__ "
-	.file 39 "./src/apps/App01/AUTO_CEN_TTC2390/App_DefEnu.h"
+	.file 40 "./src/apps/App01/AUTO_CEN_TTC2390/App_DefEnu.h"
 	.byte	0x3
 	.uleb128 0x15
-	.uleb128 0x27
+	.uleb128 0x28
 	.byte	0x7
 	.uaword	.Ldebug_macro16
 	.byte	0x4
@@ -6123,14 +6409,13 @@ gCore_tInp:
 	.byte	0x4
 	.byte	0x3
 	.uleb128 0x19
-	.uleb128 0xd
+	.uleb128 0xe
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFCORESIL__ "
-	.file 40 "./include/library/standard/ItfBloErr.h"
 	.byte	0x3
 	.uleb128 0x10
-	.uleb128 0x28
+	.uleb128 0xd
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFBLOERR__ "
@@ -6138,16 +6423,15 @@ gCore_tInp:
 	.byte	0x3
 	.uleb128 0x11
 	.uleb128 0x29
-	.byte	0x1
-	.uleb128 0x10
-	.string	"__APP_ERRBITPOS_H__ "
+	.byte	0x7
+	.uaword	.Ldebug_macro17
 	.byte	0x4
 	.byte	0x1
 	.uleb128 0x15
 	.string	"DM_ERR_CNT_MAX 8"
 	.byte	0x4
 	.byte	0x7
-	.uaword	.Ldebug_macro17
+	.uaword	.Ldebug_macro18
 	.byte	0x4
 	.file 42 "./include/library/standard/ItfBloAdc.h"
 	.byte	0x3
@@ -6167,28 +6451,28 @@ gCore_tInp:
 	.byte	0x4
 	.byte	0x3
 	.uleb128 0x1d
-	.uleb128 0xe
-	.byte	0x7
-	.uaword	.Ldebug_macro18
-	.byte	0x4
-	.byte	0x3
-	.uleb128 0x1e
 	.uleb128 0xf
 	.byte	0x7
 	.uaword	.Ldebug_macro19
 	.byte	0x4
 	.byte	0x3
-	.uleb128 0x1f
+	.uleb128 0x1e
 	.uleb128 0x10
+	.byte	0x7
+	.uaword	.Ldebug_macro20
+	.byte	0x4
+	.byte	0x3
+	.uleb128 0x1f
+	.uleb128 0x11
 	.byte	0x1
 	.uleb128 0xb
 	.string	"__ITFBLOCSND__ "
 	.byte	0x4
 	.byte	0x3
 	.uleb128 0x20
-	.uleb128 0x11
+	.uleb128 0x12
 	.byte	0x7
-	.uaword	.Ldebug_macro20
+	.uaword	.Ldebug_macro21
 	.byte	0x4
 	.file 44 "./include/library/standard/ItfBloLBus.h"
 	.byte	0x3
@@ -6202,7 +6486,7 @@ gCore_tInp:
 	.uleb128 0xc
 	.uleb128 0x2d
 	.byte	0x7
-	.uaword	.Ldebug_macro21
+	.uaword	.Ldebug_macro22
 	.byte	0x4
 	.byte	0x4
 	.file 46 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h"
@@ -6240,21 +6524,21 @@ gCore_tInp:
 	.uleb128 0x6c
 	.uleb128 0x32
 	.byte	0x7
-	.uaword	.Ldebug_macro22
+	.uaword	.Ldebug_macro23
 	.byte	0x4
 	.file 51 "./include/basic/ItfBasMath.h"
 	.byte	0x3
 	.uleb128 0x6d
 	.uleb128 0x33
 	.byte	0x7
-	.uaword	.Ldebug_macro23
+	.uaword	.Ldebug_macro24
 	.byte	0x4
 	.file 52 "./include/basic/ItfBasOut.h"
 	.byte	0x3
 	.uleb128 0x6e
 	.uleb128 0x34
 	.byte	0x7
-	.uaword	.Ldebug_macro24
+	.uaword	.Ldebug_macro25
 	.byte	0x4
 	.byte	0x4
 	.file 53 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
@@ -6262,7 +6546,7 @@ gCore_tInp:
 	.uleb128 0x19
 	.uleb128 0x35
 	.byte	0x7
-	.uaword	.Ldebug_macro25
+	.uaword	.Ldebug_macro26
 	.byte	0x4
 	.file 54 "./include/library/signal/SigI/ItfSigI.h"
 	.byte	0x3
@@ -6285,7 +6569,7 @@ gCore_tInp:
 	.uleb128 0x1b
 	.uleb128 0x38
 	.byte	0x7
-	.uaword	.Ldebug_macro26
+	.uaword	.Ldebug_macro27
 	.byte	0x4
 	.file 57 "./include/library/signal/SigLut/ItfSigLut.h"
 	.byte	0x3
@@ -6299,7 +6583,7 @@ gCore_tInp:
 	.uleb128 0xb6
 	.uleb128 0x3a
 	.byte	0x7
-	.uaword	.Ldebug_macro27
+	.uaword	.Ldebug_macro28
 	.byte	0x4
 	.byte	0x4
 	.file 59 "./include/library/signal/SigLutd/ItfSigLutd.h"
@@ -6371,14 +6655,14 @@ gCore_tInp:
 	.uleb128 0x28
 	.uleb128 0x43
 	.byte	0x7
-	.uaword	.Ldebug_macro28
+	.uaword	.Ldebug_macro29
 	.byte	0x4
 	.file 68 "./include/protocol/PtcUds/ItfPtcUds.h"
 	.byte	0x3
 	.uleb128 0x29
 	.uleb128 0x44
 	.byte	0x7
-	.uaword	.Ldebug_macro29
+	.uaword	.Ldebug_macro30
 	.byte	0x4
 	.byte	0x4
 	.byte	0x4
@@ -6392,8 +6676,8 @@ gCore_tInp:
 	.byte	0x4
 	.byte	0x4
 	.byte	0x1
-	.uleb128 0x1d
-	.string	"OBJ_TAB_MAX 12"
+	.uleb128 0x21
+	.string	"OBJ_TAB_MAX 16"
 	.byte	0x4
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.stdcpredef.h.28.a97e2c55a5d159ef4c22e41180407e32,comdat
@@ -7454,8 +7738,85 @@ gCore_tInp:
 	.uleb128 0x2f
 	.string	"EEENUM02_TYPE TUINT16"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.ItfBloSil.h.20.a331f57c333bbaa5530b6b4850450099,comdat
+.section .debug_macro,"G",@progbits,wm4.App_ErrBitPos.h.16.03d396da0cf9232e32ccbf75af59a3a3,comdat
 .Ldebug_macro17:
+	.uahalf	0x4
+	.byte	0
+	.byte	0x1
+	.uleb128 0x10
+	.string	"__APP_ERRBITPOS_H__ "
+	.byte	0x1
+	.uleb128 0x13
+	.string	"DM_APP01_DST_MISSING 0"
+	.byte	0x1
+	.uleb128 0x15
+	.string	"DM_APP02_DST_MISSING 0"
+	.byte	0x1
+	.uleb128 0x17
+	.string	"DM_APP02_DST_SYNC_TIMEOUT 0"
+	.byte	0x1
+	.uleb128 0x19
+	.string	"DM_APP01_TRAP_DETECTED 0"
+	.byte	0x1
+	.uleb128 0x1d
+	.string	"DM_APP01_DST_READ 1"
+	.byte	0x1
+	.uleb128 0x1f
+	.string	"DM_APP02_DST_READ 1"
+	.byte	0x1
+	.uleb128 0x21
+	.string	"DM_APP02_DST_SYNC_INVALID 1"
+	.byte	0x1
+	.uleb128 0x23
+	.string	"DM_APP02_TRAP_DETECTED 1"
+	.byte	0x1
+	.uleb128 0x27
+	.string	"DM_APP01_DST_CRC 2"
+	.byte	0x1
+	.uleb128 0x29
+	.string	"DM_APP02_DST_CRC 2"
+	.byte	0x1
+	.uleb128 0x2b
+	.string	"DM_APP02_DST_SYNC_VERSION 2"
+	.byte	0x1
+	.uleb128 0x2d
+	.string	"DM_ERR_02 2"
+	.byte	0x1
+	.uleb128 0x31
+	.string	"DM_APP01_DST_COMPAT 3"
+	.byte	0x1
+	.uleb128 0x33
+	.string	"DM_APP02_DST_COMPAT 3"
+	.byte	0x1
+	.uleb128 0x35
+	.string	"DM_ERR_03 3"
+	.byte	0x1
+	.uleb128 0x3a
+	.string	"DM_APP01_DST_RANGE 4"
+	.byte	0x1
+	.uleb128 0x3c
+	.string	"DM_APP02_DST_RANGE 4"
+	.byte	0x1
+	.uleb128 0x3e
+	.string	"DM_ERR_04 4"
+	.byte	0x1
+	.uleb128 0x43
+	.string	"DM_APP01_DST_STORE 5"
+	.byte	0x1
+	.uleb128 0x45
+	.string	"DM_APP02_DST_STORE 5"
+	.byte	0x1
+	.uleb128 0x47
+	.string	"DM_ERR_05 5"
+	.byte	0x1
+	.uleb128 0x4c
+	.string	"DM_ERR_06 6"
+	.byte	0x1
+	.uleb128 0x53
+	.string	"DM_ERR_07 7"
+	.byte	0
+.section .debug_macro,"G",@progbits,wm4.ItfBloSil.h.20.a331f57c333bbaa5530b6b4850450099,comdat
+.Ldebug_macro18:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7466,7 +7827,7 @@ gCore_tInp:
 	.string	"SIL_TYPE_ERRLIST SIL_TYPE_APP_ERR"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBloCBus.h.11.9e2dbb93b7493597ee22e3a1596fe4b9,comdat
-.Ldebug_macro18:
+.Ldebug_macro19:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7489,7 +7850,7 @@ gCore_tInp:
 	.string	"CBUSX_HWBUF_MAX (((TUint8)CAN_BUS_MAX)*(CBUS_BUF_HW_RCV_MAX+CBUS_BUF_HW_SND_MAX))"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBloCBuf.h.11.f760cee1cf1f9a447301cf10d4aea7b0,comdat
-.Ldebug_macro19:
+.Ldebug_macro20:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7506,7 +7867,7 @@ gCore_tInp:
 	.string	"SWBUF_NA 0xFF"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBloCRcv.h.11.09779d6909a2f5de1900cf81b65bdeeb,comdat
-.Ldebug_macro20:
+.Ldebug_macro21:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7523,7 +7884,7 @@ gCore_tInp:
 	.string	"RCV_MASK_PGN_SA 0x3FFFFFF"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfCoreLin.h.95.78be613af5b7b7ecdbbbd8c06926a0c7,comdat
-.Ldebug_macro21:
+.Ldebug_macro22:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7540,7 +7901,7 @@ gCore_tInp:
 	.string	"LIN_DATA_LENGTH_MAX 8U"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfCoreLib.h.11.02a00c9e6dfa236cda5331f9ec2276d3,comdat
-.Ldebug_macro22:
+.Ldebug_macro23:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7569,7 +7930,7 @@ gCore_tInp:
 	.string	"BLOCAN_INFO_CUST_MAX 8"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBasMath.h.11.2daa29159bbf752a90b5796f3cdccea0,comdat
-.Ldebug_macro23:
+.Ldebug_macro24:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7580,7 +7941,7 @@ gCore_tInp:
 	.string	"CRC_VALUE_IMPOSSIBLE 0"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBasOut.h.11.d7aa328f72c33fa0ca13b7aa667cc352,comdat
-.Ldebug_macro24:
+.Ldebug_macro25:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7603,7 +7964,7 @@ gCore_tInp:
 	.string	"WAR_DFLT 1"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfSigFloatMath.h.87.449e82e883ad31d6d7ab974d76c41fc4,comdat
-.Ldebug_macro25:
+.Ldebug_macro26:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7776,7 +8137,7 @@ gCore_tInp:
 	.string	"U8_F64_POLY_MAX 20"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfSigInAnaDbl.h.89.c595caec12b5de653b01b2353a1113a6,comdat
-.Ldebug_macro26:
+.Ldebug_macro27:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7787,7 +8148,7 @@ gCore_tInp:
 	.string	"SIGINANADBL_SIZE_3 3"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBasEleTimer.h.11.542ec3b9dd9e8485ad6ebedc6bf35ba1,comdat
-.Ldebug_macro27:
+.Ldebug_macro28:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7798,7 +8159,7 @@ gCore_tInp:
 	.string	"CTRL_MAX_DT 500"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfPtcDmx.h.32.8ff4782da06c885a4db3a6ab89411dac,comdat
-.Ldebug_macro28:
+.Ldebug_macro29:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7824,7 +8185,7 @@ gCore_tInp:
 	.string	"DMX_PGN_ECUID 0x00FDC5"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfPtcUds.h.52.c06c048f83dd5b9f63d65cc15f1dbbe5,comdat
-.Ldebug_macro29:
+.Ldebug_macro30:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -7843,47 +8204,55 @@ gCore_tInp:
 .section .debug_line,"",@progbits
 .Ldebug_line0:
 .section .debug_str,"",@progbits
-.LASF16:
+.LASF17:
 	.string	"u16ShadowBytes"
-.LASF9:
+.LASF5:
+	.string	"pvObj"
+.LASF4:
+	.string	"u8RestrictMode"
+.LASF23:
+	.string	"cptCfg"
+.LASF10:
 	.string	"u8Index"
-.LASF18:
+.LASF19:
 	.string	"eBloProc"
-.LASF20:
+.LASF24:
 	.string	"u8CallCountOfCycle"
-.LASF11:
+.LASF12:
 	.string	"u32SetCondBits"
 .LASF0:
 	.string	"u32ErrNum"
-.LASF19:
+.LASF20:
 	.string	"u8ErrCnt"
-.LASF15:
+.LASF16:
 	.string	"u16VarMax"
-.LASF17:
+.LASF18:
 	.string	"u8ListIdx"
 .LASF3:
 	.string	"u16ErrAccLevel"
-.LASF14:
+.LASF15:
 	.string	"atErrFea"
 .LASF2:
 	.string	"u8ErrModeExt"
-.LASF12:
+.LASF21:
+	.string	"tBehErrCntl"
+.LASF13:
 	.string	"u32RelCondBits"
-.LASF10:
+.LASF11:
 	.string	"u16DevStp"
-.LASF4:
-	.string	"u8RestrictMode"
-.LASF7:
+.LASF22:
+	.string	"tBehErrSta"
+.LASF8:
 	.string	"u8Major"
 .LASF1:
 	.string	"u8ErrMode"
-.LASF8:
+.LASF9:
 	.string	"u8Minor"
-.LASF13:
+.LASF14:
 	.string	"achName"
-.LASF5:
-	.string	"u16Stamp"
 .LASF6:
+	.string	"u16Stamp"
+.LASF7:
 	.string	"u16PinNo"
 	.extern	gApp_tCfg,STT_OBJECT,368
 	.extern	gPinInfo_ctAppPin,STT_OBJECT,16
@@ -7894,5 +8263,9 @@ gCore_tInp:
 	.extern	gSil_ctCfg_EcuSil,STT_OBJECT,324
 	.extern	gSil_ctCfg_Ecu1_Safety,STT_OBJECT,324
 	.extern	gSil_ctCfg_Ecu0_Safety,STT_OBJECT,324
+	.extern	gErr_ctCfg_SYS_TrapApp01Err,STT_OBJECT,324
+	.extern	gErr_ctCfg_DST_Bank2_InvalidApp02Err,STT_OBJECT,324
+	.extern	gErr_ctCfg_DST_Bank1_InvalidApp02Err,STT_OBJECT,324
+	.extern	gErr_ctCfg_DST_InvalidApp01Err,STT_OBJECT,324
 	.extern	gCBus_ctCfg_CAN_BUS0,STT_OBJECT,728
 	.ident	"GCC: (HighTec Release HDP-v4.9.4.1-11fcedf) 4.9.4 build on 2020-09-01"

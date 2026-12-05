@@ -1,21 +1,21 @@
 
 SECTIONS
 {
-    .APPTASK_Beta0.text :
+    .APPTASK_App01.text :
     {
         *(.text)
         *(.text.*)
         *(.text*)
     }
 
-    .APPTASK_Beta0.rodata :
+    .APPTASK_App01.rodata :
     {
         *(.rodata)
         *(.rodata.*)
         *(.rodata*)
     }
 
-    .APPTASK_Beta0.data :
+    .APPTASK_App01.data :
     {
         *(.data.a8*)
         *(.data.a4*)
@@ -25,7 +25,7 @@ SECTIONS
         *(.data)
     }
 
-    .APPTASK_Beta0.bss :
+    .APPTASK_App01.bss :
     {
         *(.bss.a8*)
         *(.bss.a4*)
@@ -35,7 +35,7 @@ SECTIONS
         *(.bss)
     }
 
-    .APPTASK_Beta0.data_dlmu :
+    .APPTASK_App01.data_dlmu :
     {
         *(.data_dlmu.a8*)
         *(.data_dlmu.a4*)
@@ -45,7 +45,7 @@ SECTIONS
         *(.data_dlmu)
     }
 
-    .APPTASK_Beta0.bss_dlmu :
+    .APPTASK_App01.bss_dlmu :
     {
         *(.bss_dlmu.a8*)
         *(.bss_dlmu.a4*)
@@ -55,7 +55,7 @@ SECTIONS
         *(.bss_dlmu)
     }
 
-    .APPTASK_Beta0.data_dam :
+    .APPTASK_App01.data_dam :
     {
         *(.data_dam.a8*)
         *(.data_dam.a4*)
@@ -65,7 +65,7 @@ SECTIONS
         *(.data_dam)
     }
 
-    .APPTASK_Beta0.bss_dam :
+    .APPTASK_App01.bss_dam :
     {
         *(.bss_dam.a8*)
         *(.bss_dam.a4*)
@@ -75,7 +75,7 @@ SECTIONS
         *(.bss_dam)
     }
 
-    .APPTASK_Beta0.data_lmu :
+    .APPTASK_App01.data_lmu :
     {
         *(.data_lmu.a8*)
         *(.data_lmu.a4*)
@@ -85,7 +85,7 @@ SECTIONS
         *(.data_lmu)
     }
 
-    .APPTASK_Beta0.bss_lmu :
+    .APPTASK_App01.bss_lmu :
     {
         *(.bss_lmu.a8*)
         *(.bss_lmu.a4*)
@@ -95,7 +95,7 @@ SECTIONS
         *(.bss_lmu)
     }
 
-    .APPTASK_Beta0.data_emem :
+    .APPTASK_App01.data_emem :
     {
         *(.data_emem.a8*)
         *(.data_emem.a4*)
@@ -105,7 +105,7 @@ SECTIONS
         *(.data_emem)
     }
 
-    .APPTASK_Beta0.bss_emem :
+    .APPTASK_App01.bss_emem :
     {
         *(.bss_emem.a8*)
         *(.bss_emem.a4*)

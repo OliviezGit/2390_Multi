@@ -1,5 +1,0 @@
-
-EXPORT FUNCTION MatchTask AS MatchTask_Beta1
-EXPORT FUNCTION vCoreMainPrepareLoopInternal AS vCoreMainPrepareLoopInternal_Beta1
-EXPORT FUNCTION vCoreMainTriggerOneCycle AS vCoreMainTriggerOneCycle_Beta1
-

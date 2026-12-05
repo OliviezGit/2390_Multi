@@ -1935,14 +1935,14 @@ vAppTestEnd:
 	.byte	0x1
 	.string	"vDatasetAppTrapCheck"
 	.byte	0x6
-	.uahalf	0x122
+	.uahalf	0x124
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x1a
 	.byte	0x1
 	.string	"eDatasetAppStartUp"
 	.byte	0x6
-	.uahalf	0x126
+	.uahalf	0x128
 	.byte	0x1
 	.uaword	0x5fa
 	.byte	0x1
@@ -2023,21 +2023,21 @@ vAppTestEnd:
 	.byte	0x1
 	.string	"vDatasetAppInit"
 	.byte	0x6
-	.uahalf	0x128
+	.uahalf	0x12a
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x19
 	.byte	0x1
 	.string	"vDatasetAppRun"
 	.byte	0x6
-	.uahalf	0x12a
+	.uahalf	0x12c
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x1a
 	.byte	0x1
 	.string	"boDatasetAppReady"
 	.byte	0x6
-	.uahalf	0x132
+	.uahalf	0x134
 	.byte	0x1
 	.uaword	0x627
 	.byte	0x1
@@ -2045,7 +2045,7 @@ vAppTestEnd:
 	.byte	0x1
 	.string	"eDatasetAppShutDown"
 	.byte	0x6
-	.uahalf	0x12f
+	.uahalf	0x131
 	.byte	0x1
 	.uaword	0x5fa
 	.byte	0x1
@@ -3364,10 +3364,10 @@ vAppTestEnd:
 	.string	"_TTC_BUILD_DATE_DAY_ 5"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 21"
+	.string	"_TTC_BUILD_DATE_HOUR_ 23"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 57"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 3"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -3735,16 +3735,15 @@ vAppTestEnd:
 	.byte	0x3
 	.uleb128 0x11
 	.uleb128 0x2e
-	.byte	0x1
-	.uleb128 0x10
-	.string	"__APP_ERRBITPOS_H__ "
+	.byte	0x7
+	.uaword	.Ldebug_macro25
 	.byte	0x4
 	.byte	0x1
 	.uleb128 0x15
 	.string	"DM_ERR_CNT_MAX 8"
 	.byte	0x4
 	.byte	0x7
-	.uaword	.Ldebug_macro25
+	.uaword	.Ldebug_macro26
 	.byte	0x4
 	.file 47 "./include/library/standard/ItfBloAdc.h"
 	.byte	0x3
@@ -3767,14 +3766,14 @@ vAppTestEnd:
 	.uleb128 0x1d
 	.uleb128 0x31
 	.byte	0x7
-	.uaword	.Ldebug_macro26
+	.uaword	.Ldebug_macro27
 	.byte	0x4
 	.file 50 "./include/library/standard/ItfBloCBuf.h"
 	.byte	0x3
 	.uleb128 0x1e
 	.uleb128 0x32
 	.byte	0x7
-	.uaword	.Ldebug_macro27
+	.uaword	.Ldebug_macro28
 	.byte	0x4
 	.file 51 "./include/library/standard/ItfBloCSnd.h"
 	.byte	0x3
@@ -3789,7 +3788,7 @@ vAppTestEnd:
 	.uleb128 0x20
 	.uleb128 0x34
 	.byte	0x7
-	.uaword	.Ldebug_macro28
+	.uaword	.Ldebug_macro29
 	.byte	0x4
 	.file 53 "./include/library/standard/ItfBloLBus.h"
 	.byte	0x3
@@ -3803,7 +3802,7 @@ vAppTestEnd:
 	.uleb128 0xc
 	.uleb128 0x36
 	.byte	0x7
-	.uaword	.Ldebug_macro29
+	.uaword	.Ldebug_macro30
 	.byte	0x4
 	.byte	0x4
 	.file 55 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h"
@@ -3842,7 +3841,7 @@ vAppTestEnd:
 	.uleb128 0x19
 	.uleb128 0x3b
 	.byte	0x7
-	.uaword	.Ldebug_macro30
+	.uaword	.Ldebug_macro31
 	.byte	0x4
 	.file 60 "./include/library/signal/SigI/ItfSigI.h"
 	.byte	0x3
@@ -3865,7 +3864,7 @@ vAppTestEnd:
 	.uleb128 0x1b
 	.uleb128 0x3e
 	.byte	0x7
-	.uaword	.Ldebug_macro31
+	.uaword	.Ldebug_macro32
 	.byte	0x4
 	.file 63 "./include/library/signal/SigLut/ItfSigLut.h"
 	.byte	0x3
@@ -3879,7 +3878,7 @@ vAppTestEnd:
 	.uleb128 0xb6
 	.uleb128 0x40
 	.byte	0x7
-	.uaword	.Ldebug_macro32
+	.uaword	.Ldebug_macro33
 	.byte	0x4
 	.byte	0x4
 	.file 65 "./include/library/signal/SigLutd/ItfSigLutd.h"
@@ -3951,14 +3950,14 @@ vAppTestEnd:
 	.uleb128 0x28
 	.uleb128 0x49
 	.byte	0x7
-	.uaword	.Ldebug_macro33
+	.uaword	.Ldebug_macro34
 	.byte	0x4
 	.file 74 "./include/protocol/PtcUds/ItfPtcUds.h"
 	.byte	0x3
 	.uleb128 0x29
 	.uleb128 0x4a
 	.byte	0x7
-	.uaword	.Ldebug_macro34
+	.uaword	.Ldebug_macro35
 	.byte	0x4
 	.byte	0x4
 	.byte	0x4
@@ -3991,10 +3990,10 @@ vAppTestEnd:
 	.uleb128 0xc
 	.uleb128 0x4d
 	.byte	0x7
-	.uaword	.Ldebug_macro35
+	.uaword	.Ldebug_macro36
 	.byte	0x4
 	.byte	0x7
-	.uaword	.Ldebug_macro36
+	.uaword	.Ldebug_macro37
 	.byte	0x4
 	.byte	0x4
 	.byte	0
@@ -5633,8 +5632,85 @@ vAppTestEnd:
 	.uleb128 0x2f
 	.string	"EEENUM02_TYPE TUINT16"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.ItfBloSil.h.20.a331f57c333bbaa5530b6b4850450099,comdat
+.section .debug_macro,"G",@progbits,wm4.App_ErrBitPos.h.16.03d396da0cf9232e32ccbf75af59a3a3,comdat
 .Ldebug_macro25:
+	.uahalf	0x4
+	.byte	0
+	.byte	0x1
+	.uleb128 0x10
+	.string	"__APP_ERRBITPOS_H__ "
+	.byte	0x1
+	.uleb128 0x13
+	.string	"DM_APP01_DST_MISSING 0"
+	.byte	0x1
+	.uleb128 0x15
+	.string	"DM_APP02_DST_MISSING 0"
+	.byte	0x1
+	.uleb128 0x17
+	.string	"DM_APP02_DST_SYNC_TIMEOUT 0"
+	.byte	0x1
+	.uleb128 0x19
+	.string	"DM_APP01_TRAP_DETECTED 0"
+	.byte	0x1
+	.uleb128 0x1d
+	.string	"DM_APP01_DST_READ 1"
+	.byte	0x1
+	.uleb128 0x1f
+	.string	"DM_APP02_DST_READ 1"
+	.byte	0x1
+	.uleb128 0x21
+	.string	"DM_APP02_DST_SYNC_INVALID 1"
+	.byte	0x1
+	.uleb128 0x23
+	.string	"DM_APP02_TRAP_DETECTED 1"
+	.byte	0x1
+	.uleb128 0x27
+	.string	"DM_APP01_DST_CRC 2"
+	.byte	0x1
+	.uleb128 0x29
+	.string	"DM_APP02_DST_CRC 2"
+	.byte	0x1
+	.uleb128 0x2b
+	.string	"DM_APP02_DST_SYNC_VERSION 2"
+	.byte	0x1
+	.uleb128 0x2d
+	.string	"DM_ERR_02 2"
+	.byte	0x1
+	.uleb128 0x31
+	.string	"DM_APP01_DST_COMPAT 3"
+	.byte	0x1
+	.uleb128 0x33
+	.string	"DM_APP02_DST_COMPAT 3"
+	.byte	0x1
+	.uleb128 0x35
+	.string	"DM_ERR_03 3"
+	.byte	0x1
+	.uleb128 0x3a
+	.string	"DM_APP01_DST_RANGE 4"
+	.byte	0x1
+	.uleb128 0x3c
+	.string	"DM_APP02_DST_RANGE 4"
+	.byte	0x1
+	.uleb128 0x3e
+	.string	"DM_ERR_04 4"
+	.byte	0x1
+	.uleb128 0x43
+	.string	"DM_APP01_DST_STORE 5"
+	.byte	0x1
+	.uleb128 0x45
+	.string	"DM_APP02_DST_STORE 5"
+	.byte	0x1
+	.uleb128 0x47
+	.string	"DM_ERR_05 5"
+	.byte	0x1
+	.uleb128 0x4c
+	.string	"DM_ERR_06 6"
+	.byte	0x1
+	.uleb128 0x53
+	.string	"DM_ERR_07 7"
+	.byte	0
+.section .debug_macro,"G",@progbits,wm4.ItfBloSil.h.20.a331f57c333bbaa5530b6b4850450099,comdat
+.Ldebug_macro26:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5645,7 +5721,7 @@ vAppTestEnd:
 	.string	"SIL_TYPE_ERRLIST SIL_TYPE_APP_ERR"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBloCBus.h.11.9e2dbb93b7493597ee22e3a1596fe4b9,comdat
-.Ldebug_macro26:
+.Ldebug_macro27:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5668,7 +5744,7 @@ vAppTestEnd:
 	.string	"CBUSX_HWBUF_MAX (((TUint8)CAN_BUS_MAX)*(CBUS_BUF_HW_RCV_MAX+CBUS_BUF_HW_SND_MAX))"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBloCBuf.h.11.f760cee1cf1f9a447301cf10d4aea7b0,comdat
-.Ldebug_macro27:
+.Ldebug_macro28:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5685,7 +5761,7 @@ vAppTestEnd:
 	.string	"SWBUF_NA 0xFF"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBloCRcv.h.11.09779d6909a2f5de1900cf81b65bdeeb,comdat
-.Ldebug_macro28:
+.Ldebug_macro29:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5702,7 +5778,7 @@ vAppTestEnd:
 	.string	"RCV_MASK_PGN_SA 0x3FFFFFF"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfCoreLin.h.95.78be613af5b7b7ecdbbbd8c06926a0c7,comdat
-.Ldebug_macro29:
+.Ldebug_macro30:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5719,7 +5795,7 @@ vAppTestEnd:
 	.string	"LIN_DATA_LENGTH_MAX 8U"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfSigFloatMath.h.87.449e82e883ad31d6d7ab974d76c41fc4,comdat
-.Ldebug_macro30:
+.Ldebug_macro31:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5892,7 +5968,7 @@ vAppTestEnd:
 	.string	"U8_F64_POLY_MAX 20"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfSigInAnaDbl.h.89.c595caec12b5de653b01b2353a1113a6,comdat
-.Ldebug_macro31:
+.Ldebug_macro32:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5903,7 +5979,7 @@ vAppTestEnd:
 	.string	"SIGINANADBL_SIZE_3 3"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBasEleTimer.h.11.542ec3b9dd9e8485ad6ebedc6bf35ba1,comdat
-.Ldebug_macro32:
+.Ldebug_macro33:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5914,7 +5990,7 @@ vAppTestEnd:
 	.string	"CTRL_MAX_DT 500"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfPtcDmx.h.32.8ff4782da06c885a4db3a6ab89411dac,comdat
-.Ldebug_macro33:
+.Ldebug_macro34:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5940,7 +6016,7 @@ vAppTestEnd:
 	.string	"DMX_PGN_ECUID 0x00FDC5"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfPtcUds.h.52.c06c048f83dd5b9f63d65cc15f1dbbe5,comdat
-.Ldebug_macro34:
+.Ldebug_macro35:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5957,7 +6033,7 @@ vAppTestEnd:
 	.string	"UDS_ACCESS_MAPPING_TABLE_LEN 8"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ReadParametersIntFlash.h.8.38407d9e7e8b91d7759a886000f32761,comdat
-.Ldebug_macro35:
+.Ldebug_macro36:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
@@ -5968,7 +6044,7 @@ vAppTestEnd:
 	.string	"DATASET_PAIR_SIZE (32U)"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.Dataset.h.20.cade11f66830ebaddd582bc8b60cf1d5,comdat
-.Ldebug_macro36:
+.Ldebug_macro37:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1

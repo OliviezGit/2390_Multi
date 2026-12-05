@@ -1,0 +1,5 @@
+
+EXPORT FUNCTION MatchTask AS MatchTask_App01
+EXPORT FUNCTION vCoreMainPrepareLoopInternal AS vCoreMainPrepareLoopInternal_App01
+EXPORT FUNCTION vCoreMainTriggerOneCycle AS vCoreMainTriggerOneCycle_App01
+

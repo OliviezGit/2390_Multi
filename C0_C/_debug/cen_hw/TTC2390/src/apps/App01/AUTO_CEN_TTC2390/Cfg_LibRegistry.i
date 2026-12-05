@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
-#define _TTC_BUILD_DATE_HOUR_ 21
-#define _TTC_BUILD_DATE_MINUTE_ 57
+#define _TTC_BUILD_DATE_HOUR_ 23
+#define _TTC_BUILD_DATE_MINUTE_ 3
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6311,6 +6311,73 @@ extern TDbRamReturnValues gDb_tRamReturnValues;
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_ErrBitPos.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_ErrBitPos.h"
 #define __APP_ERRBITPOS_H__ 
+
+
+#define DM_APP01_DST_MISSING 0
+
+#define DM_APP02_DST_MISSING 0
+
+#define DM_APP02_DST_SYNC_TIMEOUT 0
+
+#define DM_APP01_TRAP_DETECTED 0
+
+
+
+#define DM_APP01_DST_READ 1
+
+#define DM_APP02_DST_READ 1
+
+#define DM_APP02_DST_SYNC_INVALID 1
+
+#define DM_APP02_TRAP_DETECTED 1
+
+
+
+#define DM_APP01_DST_CRC 2
+
+#define DM_APP02_DST_CRC 2
+
+#define DM_APP02_DST_SYNC_VERSION 2
+
+#define DM_ERR_02 2
+
+
+
+#define DM_APP01_DST_COMPAT 3
+
+#define DM_APP02_DST_COMPAT 3
+
+#define DM_ERR_03 3
+
+
+
+
+#define DM_APP01_DST_RANGE 4
+
+#define DM_APP02_DST_RANGE 4
+
+#define DM_ERR_04 4
+
+
+
+
+#define DM_APP01_DST_STORE 5
+
+#define DM_APP02_DST_STORE 5
+
+#define DM_ERR_05 5
+
+
+
+
+#define DM_ERR_06 6
+
+
+
+
+
+
+#define DM_ERR_07 7
 # 18 "./include/library/standard/ItfBloErr.h" 2
 
 

@@ -8,6 +8,7 @@ _debug/cen_hw/TTC2390/src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.obj
 _debug/cen_hw/TTC2390/src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.obj 
 _debug/cen_hw/TTC2390/src/apps/App01/AUTO_CEN_TTC2390/App_Pin.obj 
 _debug/cen_hw/TTC2390/src/apps/App01/AUTO_CEN_TTC2390/Cfg_CBus.obj 
+_debug/cen_hw/TTC2390/src/apps/App01/AUTO_CEN_TTC2390/Cfg_Err.obj 
 _debug/cen_hw/TTC2390/src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibRegistry.obj 
 _debug/cen_hw/TTC2390/src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcDmx.obj 
 _debug/cen_hw/TTC2390/src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcUds.obj 

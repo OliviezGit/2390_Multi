@@ -26,7 +26,7 @@ gVer_tInf:
 	.zero	31
 	.string	"05.12.2026"
 	.zero	6
-	.string	"20:50:23"
+	.string	"22:26:46"
 	.zero	8
 	.string	"20 km/h"
 	.zero	9
@@ -62,10 +62,10 @@ gVer_tInf:
 	.byte	0
 	.byte	0
 	.zero	1
-	.short	18
+	.short	21
 	.string	"05.12.2026"
 	.zero	6
-	.string	"20:50:23"
+	.string	"22:26:46"
 	.zero	8
 	.byte	-1
 	.byte	-1
@@ -2179,10 +2179,10 @@ gVer_tInf:
 	.string	"_TTC_BUILD_DATE_DAY_ 5"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 21"
+	.string	"_TTC_BUILD_DATE_HOUR_ 23"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 57"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 3"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

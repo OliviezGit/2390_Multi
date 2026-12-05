@@ -98,6 +98,7 @@ $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/App_Pin.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_CBus.obj \
+$(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_Err.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibRegistry.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcDmx.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcUds.obj \
@@ -188,6 +189,7 @@ SUB_LINT_APP_App01 = \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\App_LibTab.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\App_Pin.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_CBus.c \
+	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_Err.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_LibRegistry.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_PtcDmx.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_PtcUds.c \

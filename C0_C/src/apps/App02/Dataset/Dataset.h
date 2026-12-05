@@ -86,6 +86,8 @@ typedef enum
 //lint -esym(769, EDatasetTrapRead::DATASET_TRAP_NOT_READ, EDatasetTrapRead::DATASET_TRAP_EMPTY, EDatasetTrapRead::DATASET_TRAP_RECORD, EDatasetTrapRead::DATASET_TRAP_READ_FAILED)
 //lint -esym(755, DATASET_TRAP_LOCK_FDS0, DATASET_TRAP_LOCK_FDS1, DATASET_TRAP_TYPE_NONE, DATASET_TRAP_TYPE_UNKNOWN, DATASET_TRAP_TTC_C4_T6_DIE)
 //lint -esym(759, vDatasetAppTrapCheck)
+//lint -esym(757, vDatasetAppTrapCheck)
+//lint -esym(768, TDatasetTrapRecord::u32Deadd, TDatasetTrapRecord::u32Dstr, TDatasetTrapRecord::u32Datr, TDatasetTrapRecord::u8Type, TDatasetTrapRecord::u8Origin, TDatasetTrapRecord::u8Core, TDatasetTrapRecord::u8Tcn, TDatasetTrapRecord::u8Tin, TDatasetTrapRecord::u8TtcTrap)
 typedef enum
 {
     DATASET_TRAP_NOT_READ = 0,      //!< Record pas encore lu depuis le demarrage C.

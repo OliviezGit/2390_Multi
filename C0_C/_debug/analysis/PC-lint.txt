@@ -1,18 +1,5 @@
 ﻿Analyse PC-lint MATCH - 2390_Multi
-Resultat : Echec de l'analyse (code Make 2)
+Resultat : Analyse terminee, aucun diagnostic signale
 Profil : HW / Debug
-Etapes lancees : App01
-Date : 05/12/2026 21:57:07 (Paris)
-Diagnostics : 0 erreur(s), 0 avertissement(s), 4 information(s)
-
-Messages :
-[App01]
-Info 769: global enumeration constant 'EDatasetSyncState::DATASET_SYNC_TIMEOUT' (line 61, file .\src\apps\App01\Dataset\Dataset.h) not referenced
-.\src\apps\App01\Dataset\Dataset.h  61  Info 830: Location cited in prior message
-Info 769: global enumeration constant 'EDatasetSyncState::DATASET_SYNC_INVALID' (line 62, file .\src\apps\App01\Dataset\Dataset.h) not referenced
-.\src\apps\App01\Dataset\Dataset.h  62  Info 830: Location cited in prior message
-Info 769: global enumeration constant 'EDatasetSyncState::DATASET_SYNC_VERSION' (line 63, file .\src\apps\App01\Dataset\Dataset.h) not referenced
-.\src\apps\App01\Dataset\Dataset.h  63  Info 830: Location cited in prior message
-Info 769: global enumeration constant 'EDatasetTrapRead::DATASET_TRAP_NOT_READ' (line 91, file .\src\apps\App01\Dataset\Dataset.h) not referenced
-.\src\apps\App01\Dataset\Dataset.h  91  Info 830: Location cited in prior message
-make: *** [vscode-lint] Error 8
+Etapes lancees : App01, App02, systeme
+Date : 05/12/2026 22:50:25 (Paris)

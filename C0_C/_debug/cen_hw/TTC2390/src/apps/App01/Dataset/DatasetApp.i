@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
-#define _TTC_BUILD_DATE_HOUR_ 21
-#define _TTC_BUILD_DATE_MINUTE_ 57
+#define _TTC_BUILD_DATE_HOUR_ 23
+#define _TTC_BUILD_DATE_MINUTE_ 3
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6006,13 +6006,7 @@ typedef enum
     DATASET_EXCHANGE_ACKED,
     DATASET_EXCHANGE_CLOSING
 } EDatasetExchangeStep;
-
-
-
-
-
-
-
+# 91 "src/apps/App01/Dataset/Dataset.h"
 typedef enum
 {
     DATASET_TRAP_NOT_READ = 0,
@@ -6106,7 +6100,7 @@ extern const TDatasetCfg g_ctDatasetCfg;
 
 
 extern void vDatasetInit(TDataset *ptDataset, const TDatasetCfg *pctCfg);
-# 190 "src/apps/App01/Dataset/Dataset.h"
+# 192 "src/apps/App01/Dataset/Dataset.h"
 extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
@@ -6116,10 +6110,10 @@ extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
 extern ERetVal eDatasetSync(TDatasetSync *ptSync);
-# 207 "src/apps/App01/Dataset/Dataset.h"
+# 209 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
-# 225 "src/apps/App01/Dataset/Dataset.h"
+# 227 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLossLatched(TBoolean boWasReady, TBoolean boReady, TBoolean boAnnounced);
 
 
@@ -6138,10 +6132,10 @@ extern void vDatasetLifecycleInit(TDatasetLifecycle *ptLife);
 
 
 extern EDatasetLifecycle eDatasetLifecyclePublished(const TDatasetLifecycle *pctLife);
-# 252 "src/apps/App01/Dataset/Dataset.h"
+# 254 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleOpen(TDatasetLifecycle *ptLife, EDatasetLifecycle eRequest,
     TBoolean boPublishedValid);
-# 265 "src/apps/App01/Dataset/Dataset.h"
+# 267 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8PeerRequest,
     TUint8 u8PeerAck, TBoolean boShutdown);
 
@@ -6153,7 +6147,7 @@ extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8Peer
 extern ERetVal eDatasetLifecycleWait(TDatasetLifecycle *ptLife);
 
 extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
-# 290 "src/apps/App01/Dataset/Dataset.h"
+# 292 "src/apps/App01/Dataset/Dataset.h"
 extern void vDatasetAppTrapCheck(void);
 
 
@@ -6398,6 +6392,4224 @@ extern TDbNvParamGeneral_2 gDbSync_tNvParamGeneral_2;
 extern TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2;
 extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
 # 23 "src/apps/App01/Dataset/DatasetApp.c" 2
+# 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_ErrBitPos.h" 1
+# 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_ErrBitPos.h"
+#define __APP_ERRBITPOS_H__ 
+
+
+#define DM_APP01_DST_MISSING 0
+
+#define DM_APP02_DST_MISSING 0
+
+#define DM_APP02_DST_SYNC_TIMEOUT 0
+
+#define DM_APP01_TRAP_DETECTED 0
+
+
+
+#define DM_APP01_DST_READ 1
+
+#define DM_APP02_DST_READ 1
+
+#define DM_APP02_DST_SYNC_INVALID 1
+
+#define DM_APP02_TRAP_DETECTED 1
+
+
+
+#define DM_APP01_DST_CRC 2
+
+#define DM_APP02_DST_CRC 2
+
+#define DM_APP02_DST_SYNC_VERSION 2
+
+#define DM_ERR_02 2
+
+
+
+#define DM_APP01_DST_COMPAT 3
+
+#define DM_APP02_DST_COMPAT 3
+
+#define DM_ERR_03 3
+
+
+
+
+#define DM_APP01_DST_RANGE 4
+
+#define DM_APP02_DST_RANGE 4
+
+#define DM_ERR_04 4
+
+
+
+
+#define DM_APP01_DST_STORE 5
+
+#define DM_APP02_DST_STORE 5
+
+#define DM_ERR_05 5
+
+
+
+
+#define DM_ERR_06 6
+
+
+
+
+
+
+#define DM_ERR_07 7
+# 24 "src/apps/App01/Dataset/DatasetApp.c" 2
+# 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.h" 1
+# 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.h"
+#define __APP_LIBTAB_H__ 
+
+
+# 1 "./include/core/ItfCoreAllObj.h" 1
+# 11 "./include/core/ItfCoreAllObj.h"
+#define __ITFCOREALLOBJ__ 
+
+
+
+
+
+# 1 "./include/core/ItfCoreExc.h" 1
+# 11 "./include/core/ItfCoreExc.h"
+#define __ITFCOREEXC__ 
+# 21 "./include/core/ItfCoreExc.h"
+    typedef struct
+    {
+        TUint32 u32ErrNum;
+        TUint8 u8ErrMode;
+        TUint8 u8ErrModeExt;
+    } TExcFault;
+
+
+    typedef struct
+    {
+        TChar achName[(32+1)];
+
+        TUint8 u8BitPosition;
+        TUint8 u8ExcCnt;
+
+        TExcFault atCode[8];
+    } TExcCfg;
+# 47 "./include/core/ItfCoreExc.h"
+    extern ERetVal eCoreExcGrpInit( TExcCfg* ptCfg );
+# 18 "./include/core/ItfCoreAllObj.h" 2
+
+# 1 "./include/core/ItfCoreCanSigRec.h" 1
+# 60 "./include/core/ItfCoreCanSigRec.h"
+#define __ITFCORECANSIGREC__ 
+
+
+
+
+# 1 "./include/basic/ItfBasConv.h" 1
+# 110 "./include/basic/ItfBasConv.h"
+#define __ITFBASCONV__ 
+# 129 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32ShiftDownU64( TUint64 u64Val );
+# 142 "./include/basic/ItfBasConv.h"
+    extern TUint64 u64ShiftUp32( TUint32 u32Val );
+# 157 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16CopyFromArr( TUint8 au8Array[2] );
+# 172 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16CopyFromArr( TUint8 au8Array[2] );
+# 183 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32CopyFromArr( TUint8 au8Array[4] );
+# 194 "./include/basic/ItfBasConv.h"
+    extern TInt32 i32CopyFromArr( TUint8 au8Array[4] );
+# 211 "./include/basic/ItfBasConv.h"
+    extern void vCopyU16toArr( TUint16 u16Val, TUint8 au8Adr[2] );
+# 228 "./include/basic/ItfBasConv.h"
+    extern void vCopyI16toArr( TInt16 i16Val, TUint8 au8Adr[2] );
+# 247 "./include/basic/ItfBasConv.h"
+    extern void vCopyU32toArr( TUint32 u32Val, TUint8 au8Adr[4] );
+# 266 "./include/basic/ItfBasConv.h"
+    extern void vCopyI32toArr( TInt32 i32Val, TUint8 au8Adr[4] );
+# 281 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16Swap( TUint16 u16Val );
+# 296 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32Swap( TUint32 u32Val );
+# 310 "./include/basic/ItfBasConv.h"
+    extern TUint64 u64Swap( TUint64 u64Val );
+# 323 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16ConvFromCanArr( TUint8 au8Array[2] );
+# 334 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16ConvFromCanArr( TUint8 au8Array[2] );
+# 345 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32ConvFromCanArr( TUint8 au8Array[4] );
+# 356 "./include/basic/ItfBasConv.h"
+    extern TInt32 i32ConvFromCanArr( TUint8 au8Array[4] );
+# 367 "./include/basic/ItfBasConv.h"
+    extern TUint64 u64ConvFromCanArr( TUint8 au8Array[8] );
+# 378 "./include/basic/ItfBasConv.h"
+    extern TInt64 i64ConvFromCanArr( TUint8 au8Array[8] );
+# 389 "./include/basic/ItfBasConv.h"
+    extern TFloat32 f32ConvFromCanArr( TUint8 au8Array[4] );
+# 401 "./include/basic/ItfBasConv.h"
+    extern void vConvU16toCanArr( TUint16 u16Val, TUint8 au8Adr[2] );
+# 413 "./include/basic/ItfBasConv.h"
+    extern void vConvI16toCanArr( TInt16 i16Val, TUint8 au8Adr[2] );
+# 425 "./include/basic/ItfBasConv.h"
+    extern void vConvU32toCanArr( TUint32 u32Val, TUint8 au8Adr[4] );
+# 437 "./include/basic/ItfBasConv.h"
+    extern void vConvI32toCanArr( TInt32 i32Val, TUint8 au8Adr[4] );
+# 449 "./include/basic/ItfBasConv.h"
+    extern void vConvF32toCanArr( TFloat32 f32Val, TUint8 au8Adr[4] );
+# 461 "./include/basic/ItfBasConv.h"
+    extern void vConvU64toCanArr( TUint64 u64Val, TUint8 au8Adr[8] );
+# 473 "./include/basic/ItfBasConv.h"
+    extern void vConvI64toCanArr( TInt64 i64Val, TUint8 au8Adr[8] );
+# 483 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16ConvCanDat( ECanFormat eFormat, TUint8* pu8Adr );
+# 493 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16ConvCanDat( ECanFormat eFormat, TUint8* pu8Adr );
+# 503 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32ConvCanDat( ECanFormat eFormat, TUint8* pu8Adr );
+# 513 "./include/basic/ItfBasConv.h"
+    extern TInt32 i32ConvCanDat( ECanFormat eFormat, TUint8* pu8Adr );
+# 523 "./include/basic/ItfBasConv.h"
+    extern TUint64 u64ConvCanDat( ECanFormat eFormat, TUint8* pu8Adr );
+# 533 "./include/basic/ItfBasConv.h"
+    extern TInt64 i64ConvCanDat( ECanFormat eFormat, TUint8* pu8Adr );
+# 556 "./include/basic/ItfBasConv.h"
+    extern void vConvU16toCanDat( ECanFormat eFormat, TUint16 u16Val, TUint8 au8Adr[2] );
+# 578 "./include/basic/ItfBasConv.h"
+    extern void vConvI16toCanDat( ECanFormat eFormat, TInt16 i16Val, TUint8 au8Adr[2] );
+# 604 "./include/basic/ItfBasConv.h"
+    extern void vConvU32toCanDat( ECanFormat eFormat, TUint32 u32Val, TUint8 au8Adr[4] );
+# 630 "./include/basic/ItfBasConv.h"
+    extern void vConvI32toCanDat( ECanFormat eFormat, TInt32 i32Val, TUint8 au8Adr[4] );
+
+
+
+
+
+
+
+    extern void vConvU64toCanDat( ECanFormat eFormat, TUint64 u64Val, TUint8 au8Adr[8] );
+
+
+
+
+
+
+
+    extern void vConvI64toCanDat( ECanFormat eFormat, TInt64 i64Val, TUint8 au8Adr[8] );
+# 655 "./include/basic/ItfBasConv.h"
+    extern TBoolean boCastBo( TBoolean boVar );
+# 664 "./include/basic/ItfBasConv.h"
+    extern TInt8 i8CastU8( TUint8 u8Var );
+# 673 "./include/basic/ItfBasConv.h"
+    extern TInt8 i8CastI16( TInt16 i16Var );
+# 682 "./include/basic/ItfBasConv.h"
+    extern TInt8 i8CastU16( TUint16 u16Var );
+# 691 "./include/basic/ItfBasConv.h"
+    extern TInt8 i8CastI32( TInt32 i32Var );
+# 700 "./include/basic/ItfBasConv.h"
+    extern TInt8 i8CastU32( TUint32 u32Var );
+# 712 "./include/basic/ItfBasConv.h"
+    extern TUint8 u8CastI8( TInt8 i8Var );
+# 721 "./include/basic/ItfBasConv.h"
+    extern TUint8 u8CastI16( TInt16 i16Var );
+# 730 "./include/basic/ItfBasConv.h"
+    extern TUint8 u8CastU16( TUint16 u16Var );
+# 739 "./include/basic/ItfBasConv.h"
+    extern TUint8 u8CastI32 ( TInt32 i32Var );
+# 748 "./include/basic/ItfBasConv.h"
+    extern TUint8 u8CastU32( TUint32 u32Var );
+# 759 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16CastU16( TUint16 u16Var );
+# 768 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16CastI32( TInt32 i32Var );
+# 777 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16CastU32( TUint32 u32Var );
+# 788 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16CastI16( TInt16 i16Var );
+# 797 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16CastI32( TInt32 i32Var );
+# 806 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16CastU32( TUint32 u32Var );
+# 819 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16CastOffsetI32(TInt32 i32Var);
+# 828 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16CastOffsetU16(TUint16 u16Var);
+# 840 "./include/basic/ItfBasConv.h"
+    extern TInt32 i32CastOffsetU16(TUint16 u16Var);
+# 849 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16CastU64( TUint64 u64Var );
+# 860 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32CastI16( TInt16 i16Var );
+
+
+
+
+
+
+
+    extern TUint32 u32CastI32( TInt32 i32Var );
+# 877 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32CastU64( TUint64 u64Var );
+# 886 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32CastI64( TInt64 i64Var );
+# 897 "./include/basic/ItfBasConv.h"
+    extern TInt32 i32CastU32( TUint32 u32Var );
+# 906 "./include/basic/ItfBasConv.h"
+    extern TInt32 i32CastI64( TInt64 i64Var );
+
+
+
+
+
+
+    extern TFloat32 f32CastI64(TInt64 i64Var);
+# 922 "./include/basic/ItfBasConv.h"
+    extern TUint64 u64CastI64(TInt64 i64Var);
+
+
+
+
+
+
+    extern TInt64 i64CastU64( TUint64 u64Var );
+# 950 "./include/basic/ItfBasConv.h"
+    extern void vSet1BitU8( TUint8 u8Pos, TBoolean boState, TUint8 *pu8RetVar );
+# 968 "./include/basic/ItfBasConv.h"
+    extern void vSet2BitU8( TUint8 u8Pos, TBit2 bi2State, TUint8 *pu8RetVar );
+# 986 "./include/basic/ItfBasConv.h"
+    extern void vSet3BitU8( TUint8 u8Pos, TBit3 bi3State, TUint8 *pu8RetVar );
+# 1004 "./include/basic/ItfBasConv.h"
+    extern void vSet4BitU8( TUint8 u8Pos, TBit4 bi4State, TUint8 *pu8RetVar );
+# 1022 "./include/basic/ItfBasConv.h"
+    extern void vSet5BitU8( TUint8 u8Pos, TBit5 bi5State, TUint8 *pu8RetVar );
+# 1040 "./include/basic/ItfBasConv.h"
+    extern void vSet1BitU16( TUint8 u8Pos, TBoolean boState, TUint16 *pu16RetVar );
+# 1058 "./include/basic/ItfBasConv.h"
+     extern void vSet2BitU16( TUint8 u8Pos, TBit2 bi2State, TUint16 *pu16RetVar );
+# 1069 "./include/basic/ItfBasConv.h"
+    extern void vSet1BitU32( TUint8 u8Pos, TBoolean boState, TUint32 *pu32RetVar );
+# 1080 "./include/basic/ItfBasConv.h"
+    extern void vSet2BitU32( TUint8 u8Pos, TBit2 bi2State, TUint32 *pu32RetVar );
+# 1091 "./include/basic/ItfBasConv.h"
+    extern void vSet1BitU64( TUint8 u8Pos, TBoolean boState, TUint64 *pu64RetVar );
+# 1102 "./include/basic/ItfBasConv.h"
+    extern void vSet64BitAu32( TUint8 u8Pos, TBoolean boState, TUint32 au32Array[2] );
+# 1113 "./include/basic/ItfBasConv.h"
+    extern void vSet2BitU64( TUint8 u8Pos, TBit2 bi2State, TUint64 *pu64RetVar );
+# 1125 "./include/basic/ItfBasConv.h"
+    extern void vSetxBitU32( TUint8 u8Pos, TUint8 u8Size, TUint32 u32Value, TUint32 *pu32RetVar );
+# 1138 "./include/basic/ItfBasConv.h"
+    extern void vSetxBitU64( ECanFormat eFormat, TUint8 u8Pos, TUint8 u8Size, TUint32 u32Value, TUint64 *pu64RetVar );
+# 1150 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32GetxBitU64( ECanFormat eFormat, TUint8 u8Pos, TUint8 u8Size, TUint64 u64InpVar );
+# 1174 "./include/basic/ItfBasConv.h"
+    extern void vValConvertToBinaere( TUint64 u64Val, TChar *pchBin, TChar *pchPos);
+# 1196 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32GetValueInvBits( TUint32 u32Val, TUint8 u8Size );
+# 1208 "./include/basic/ItfBasConv.h"
+    extern TBoolean boGet1BitU8( TUint8 u8Pos, TUint8 u8InpVar );
+# 1218 "./include/basic/ItfBasConv.h"
+    extern TBit2 bi2Get2BitU8( TUint8 u8Pos, TUint8 u8InpVar );
+# 1234 "./include/basic/ItfBasConv.h"
+    extern TBit3 bi3Get3BitU8( TUint8 u8Pos, TUint8 u8InpVar );
+# 1244 "./include/basic/ItfBasConv.h"
+    extern TBit4 bi4Get4BitU8( TUint8 u8Pos, TUint8 u8InpVar );
+# 1254 "./include/basic/ItfBasConv.h"
+    extern TBit5 bi5Get5BitU8( TUint8 u8Pos, TUint8 u8InpVar );
+# 1264 "./include/basic/ItfBasConv.h"
+    extern TBit6 bi6Get6BitU8( TUint8 u8Pos, TUint8 u8InpVar );
+# 1274 "./include/basic/ItfBasConv.h"
+    extern TBoolean boGet1BitU16( TUint8 u8Pos, TUint16 u16InpVar );
+# 1284 "./include/basic/ItfBasConv.h"
+    extern TBit2 bi2Get2BitU16( TUint8 u8Pos, TUint16 u16InpVar );
+# 1294 "./include/basic/ItfBasConv.h"
+    extern TBoolean boGet1BitU32( TUint8 u8Pos, TUint32 u32InpVar );
+# 1304 "./include/basic/ItfBasConv.h"
+    extern TBit2 bi2Get2BitU32( TUint8 u8Pos, TUint32 u32InpVar );
+# 1314 "./include/basic/ItfBasConv.h"
+    extern TBoolean boGet1BitU64( TUint8 u8Pos, TUint64 u64InpVar );
+# 1332 "./include/basic/ItfBasConv.h"
+    extern TBoolean boGet1BitAU32( TUint8 u8Pos, TUint32 au32InpVar[2] );
+# 1358 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16GetCurveY( TInt16 i16X, TUint8 u8Size, TUint16 au16Px[], TUint16 au16Py[] );
+# 1367 "./include/basic/ItfBasConv.h"
+    extern TInt8 i8AbsI8( TInt8 i8Val );
+# 1376 "./include/basic/ItfBasConv.h"
+    extern TUint8 u8AbsI8( TInt8 i8Val );
+# 1385 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16AbsI16( TInt16 i16Val );
+# 1394 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16AbsI16( TInt16 i16Val );
+# 1403 "./include/basic/ItfBasConv.h"
+    extern TInt32 i32AbsI32( TInt32 i32Val );
+# 1412 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32AbsI32( TInt32 i32Val );
+# 1421 "./include/basic/ItfBasConv.h"
+    extern TInt64 i64AbsI64( TInt64 i64Val );
+# 1430 "./include/basic/ItfBasConv.h"
+    extern TUint64 u64AbsI64( TInt64 i64Val );
+# 1440 "./include/basic/ItfBasConv.h"
+    extern TUint8 u8Min2U8( TUint8 u8A, TUint8 u8B );
+# 1459 "./include/basic/ItfBasConv.h"
+    extern TInt8 i8RangeMinMax ( TInt8 i8Val, TInt8 i8Min, TInt8 i8Max );
+# 1478 "./include/basic/ItfBasConv.h"
+    extern TUint8 u8RangeMinMax( TUint8 u8Val, TUint8 u8Min, TUint8 u8Max );
+# 1497 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16RangeMinMax( TInt16 i16Val, TInt16 i16Min, TInt16 i16Max );
+# 1516 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16RangeMinMax( TUint16 u16Val, TUint16 u16Min, TUint16 u16Max);
+# 1535 "./include/basic/ItfBasConv.h"
+    extern TInt32 i32RangeMinMax( TInt32 i32Val, TInt32 i32Min, TInt32 i32Max );
+# 1554 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32RangeMinMax( TUint32 u32Val, TUint32 u32Min, TUint32 u32Max );
+# 1566 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32ValWithToleranceVal( TUint32 u32Val, TInt32 i32Perc );
+# 1576 "./include/basic/ItfBasConv.h"
+    extern TUint16 u16ToleranceVal( TUint16 u16Val, TUint8 u8Perc );
+# 1586 "./include/basic/ItfBasConv.h"
+    extern TUint32 u32ToleranceVal( TUint32 u32Val, TUint8 u8Perc );
+# 1601 "./include/basic/ItfBasConv.h"
+    extern void vTimeConvMsToHmss( TUint32 u32Time, TUint32* pu32Hours, TUint8* pu8Min, TUint8* pu8Sec, TUint16* pu16Ms );
+# 1613 "./include/basic/ItfBasConv.h"
+    extern void vTimeConvSecToHms( TUint32 u32Time, TUint32* pu32Hours, TUint8* pu8Min, TUint8* pu8Sec );
+# 1624 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16CelsiusToKelvin( TInt16 i16Celsius );
+# 1633 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16KelvinToCelsius( TInt16 i16Kelvin );
+# 1642 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16CelsiusToFahrenheit( TInt16 i16Celsius );
+# 1651 "./include/basic/ItfBasConv.h"
+    extern TInt16 i16FahrenheitToCelsius( TInt16 i16Fahrenheit );
+# 1670 "./include/basic/ItfBasConv.h"
+    extern TBoolean boDataChange( TUint8 *pu8DataOrg, TUint8 *pu8DataCpy, TUint32 u32Size );
+# 1682 "./include/basic/ItfBasConv.h"
+    extern TBoolean boStringCopy( TChar *pchDestination, const TChar *cpchSource, TUint8 u8StrLen );
+# 1693 "./include/basic/ItfBasConv.h"
+    extern TBoolean boStringCat( TChar *pchDestination, const TChar *cpchSource, TUint8 u8StrLen );
+# 66 "./include/core/ItfCoreCanSigRec.h" 2
+
+
+
+
+
+
+#define CSR_STAMP 0xA06A
+#define CANREC_NAME_STR_LEN (32+1)
+#define CANREC_SPECIAL_DIM 4
+
+#define CRCMUX_START 5000
+#define REC_NO_2APP_OPFFSET 10000
+#define CRCMUX_START_2APP (REC_NO_2APP_OPFFSET + CRCMUX_START)
+
+
+
+
+
+
+#define CRCMUX_NONE U16_MAX
+#define CRCMUX_UNDEF I16_MAX
+
+
+    typedef enum
+    {
+        ERSIG_INIT,
+        ERSIG_DFLT,
+        ERSIG_HOLD
+    }EErSig;
+
+
+    typedef enum
+    {
+        SBSIG_MANUALLY,
+        SBSIG_DOWN
+
+    }ESbSig;
+
+
+    typedef enum
+    {
+        SIG_OKAY,
+        SIG_SPECIAL,
+        SIG_ERR_MIN,
+        SIG_ERR_MAX,
+        SIG_ERR_NA
+    }ESigSta;
+
+
+
+
+    typedef struct
+    {
+        TBoolean boMin;
+        TBoolean boMax;
+        TBoolean boInit;
+        TBoolean boDflt;
+    }TCanSigRecRng_bo;
+
+
+    typedef struct
+    {
+        TChar chMin;
+        TChar chMax;
+        TChar chInit;
+        TChar chDflt;
+    }TCanSigRecRng_ch;
+
+
+    typedef struct
+    {
+        TInt8 i8Min;
+        TInt8 i8Max;
+        TInt8 i8Init;
+        TInt8 i8Dflt;
+    }TCanSigRecRng_i8;
+
+
+
+    typedef struct
+    {
+       TUint8 u8Min;
+       TUint8 u8Max;
+       TUint8 u8Init;
+       TUint8 u8Dflt;
+    }TCanSigRecRng_u8;
+
+
+
+    typedef struct
+    {
+        TInt16 i16Min;
+        TInt16 i16Max;
+        TInt16 i16Init;
+        TInt16 i16Dflt;
+    }TCanSigRecRng_i16;
+
+
+
+    typedef struct
+    {
+       TUint16 u16Min;
+       TUint16 u16Max;
+       TUint16 u16Init;
+       TUint16 u16Dflt;
+    }TCanSigRecRng_u16;
+
+
+
+    typedef struct
+    {
+        TInt32 i32Min;
+        TInt32 i32Max;
+        TInt32 i32Init;
+        TInt32 i32Dflt;
+    }TCanSigRecRng_i32;
+
+
+
+    typedef struct
+    {
+       TUint32 u32Min;
+       TUint32 u32Max;
+       TUint32 u32Init;
+       TUint32 u32Dflt;
+    }TCanSigRecRng_u32;
+
+
+    typedef struct
+    {
+       TFloat32 f32Min;
+       TFloat32 f32Max;
+       TFloat32 f32Init;
+       TFloat32 f32Dflt;
+    }TCanSigRecRng_f32;
+
+
+    typedef struct
+    {
+       TDbLink tDbLink;
+       ESbSig eSbSig;
+    }TCsrDbInfo;
+
+
+    typedef struct
+    {
+       TCsrDbInfo tDbInfo;
+       EErSig eErSig;
+       EVarTyp eCanType;
+       EVarTyp eAppType;
+       TUint8 u8Start;
+       TUint8 u8Size;
+       TUint8 u8SpecialCnt;
+
+       TInt32 i32Off;
+       TInt32 i32Mul;
+       TInt32 i32Div;
+    }TCanSigRecInf;
+
+
+    typedef struct
+    {
+        TCanSigRecInf *ptInf;
+        void *pvRng;
+        void *pvVal;
+        void *pvOldVal;
+
+        ESigSta *peErr;
+
+        void *pvSpecialValCan;
+        void *pvSpecialValApp;
+    }TRecDat;
+
+
+    typedef struct
+    {
+        TChar achName[(32+1)];
+        TUint8 u8Dlc;
+        TUint8 u8CanByteDflt;
+        ECanFormat eCanFormat;
+        TUint8 u8MasterReceiveId;
+        TUint8 u8RecCnt;
+        const TRecDat *cptRecDat;
+        TUint16 u16RecNo;
+        TUint16 u16Stamp;
+    }TCanSigRecRoot;
+
+
+    typedef struct
+    {
+        TUint16 u16CanRecCnt;
+        void *vpFirstCanRec;
+        TUint16 u16CanRecMuxCnt;
+        void *vpFirstCanMuxRec;
+        TUint16 *pu16FirstCanMuxRecCnt;
+    }TCanSigRecRootTab;
+
+    extern const TCanSigRecRootTab g_ctCanSigRecRootTab;
+# 273 "./include/core/ItfCoreCanSigRec.h"
+    extern ESigSta eCoreGetCanSigRecErrSta( TCanSigRecRoot *ptRoot, TUint8 u8Pos );
+# 286 "./include/core/ItfCoreCanSigRec.h"
+    extern ERetVal eCoreBufSetCanSigRecSndOut( const TCanSigRecRoot *cptRoot );
+# 299 "./include/core/ItfCoreCanSigRec.h"
+    extern ERetVal eCoreBufSetCanSigRecSndOutMux( const void *cpvMux );
+# 312 "./include/core/ItfCoreCanSigRec.h"
+    extern ERetVal eCoreGetCanSigRecMsgCnt( const TCanSigRecRoot *cptRoot, TUint8 *pu8MsgCnt );
+# 325 "./include/core/ItfCoreCanSigRec.h"
+    extern ERetVal eCoreGetCanSigRegMsgData( const TCanSigRecRoot *cptRoot, TRcvMsg *ptMsg );
+# 338 "./include/core/ItfCoreCanSigRec.h"
+    extern ERetVal eCoreGetSigRecCanDataUpdate( const TCanSigRecRoot *cptRoot, TUint8 au8CanData[8], TBoolean *pboCha );
+# 351 "./include/core/ItfCoreCanSigRec.h"
+    extern ERetVal eCoreGetSigRecBufMsgCntMux( const void *cpvMux, TUint8 *pu8MsgCnt );
+# 365 "./include/core/ItfCoreCanSigRec.h"
+    extern ERetVal eCoreGetMsgFromRcvBufMux( const void *cpvMux, TRcvMsg *ptMsg );
+# 378 "./include/core/ItfCoreCanSigRec.h"
+    extern ERetVal eCoreGetSigRecFromCanDataBufMux( const void *cpvMux, TUint8 au8CanData[8], TBoolean *pboCha );
+# 20 "./include/core/ItfCoreAllObj.h" 2
+
+
+
+
+# 1 "./include/library/standard/ItfBloFla.h" 1
+# 11 "./include/library/standard/ItfBloFla.h"
+#define __ITFCOREFLASET__ 
+# 21 "./include/library/standard/ItfBloFla.h"
+#define FLA_SET_MAX_REC 126
+
+
+    enum
+    {
+        DM_FLA_READ,
+        DM_FLA_ALL_CNT_MAX
+    };
+
+
+    typedef struct
+    {
+        TUint8 u8ListIdx;
+        TUint8 u8VarIdx;
+        TUint8 u8ElmSize;
+        TUint8 u8ArrDim;
+        TUint16 u16VarAdrOff;
+        void *pvRamAdr;
+    }TFlaCfgVarRec;
+
+
+    typedef struct
+    {
+        TChar achName[(32+1)];
+        EAccLevel eLowAccLevel;
+        TUint32 u32Address;
+
+
+
+        TDbListErr tErr;
+        void *pvRamList;
+        TUint16 u16ShadowBytes;
+        TUint16 u16VarRecCnt;
+        TFlaCfgVarRec *ptVarRec;
+    }TFlaCfg;
+
+
+    typedef struct
+    {
+        const TFlaCfg* cptCfg;
+               void* pvObj;
+               TUint16 u16Stamp;
+    }TFlaAdr;
+
+
+    typedef struct
+    {
+        TBehErr tBehErr;
+        TFlaAdr tXAdr;
+    }TBloFla;
+# 79 "./include/library/standard/ItfBloFla.h"
+    extern ERetVal eBloFlashDbListStatus( void );
+# 91 "./include/library/standard/ItfBloFla.h"
+    extern ERetVal eBloFlash( TBloFla* ptBlo );
+# 100 "./include/library/standard/ItfBloFla.h"
+    extern TBoolean boBloFlaGetErrStaBit( TBloFla* ptBlo, TUint8 u8BitPos );
+
+
+
+
+
+
+
+    extern TUint16 u16BloFlaGetErrStaAll( TBloFla* ptBlo );
+# 118 "./include/library/standard/ItfBloFla.h"
+    extern TBoolean boBloFlaGetErrEveBit( TBloFla* ptBlo, TBoolean boDetect, TUint8 u8BitPos );
+# 127 "./include/library/standard/ItfBloFla.h"
+    extern TUint16 u16BloFlaGetErrEveAll( TBloFla* ptBlo, TBoolean boDetect );
+# 139 "./include/library/standard/ItfBloFla.h"
+    extern ERetVal eCoreSkipFlaCrc( TBoolean boSkipCrc );
+# 25 "./include/core/ItfCoreAllObj.h" 2
+# 1 "./include/library/standard/ItfBloSil.h" 1
+# 11 "./include/library/standard/ItfBloSil.h"
+#define __ITFCORESIL__ 
+
+
+
+
+# 1 "./include/library/standard/ItfBloErr.h" 1
+# 11 "./include/library/standard/ItfBloErr.h"
+#define __ITFBLOERR__ 
+# 21 "./include/library/standard/ItfBloErr.h"
+#define DM_ERR_CNT_MAX 8
+
+
+
+    typedef struct
+    {
+       TChar achName[(32+1)];
+       EBloStatus eBloProc;
+
+       TUint8 u8ErrCnt;
+
+       TErrCfgFea atErrFea[8];
+    } TErrCfg;
+
+
+    typedef struct
+    {
+        EBloStatus eBehProc;
+        TBoolean boIgnoreDiagTime;
+        TBehErrCntl tBehErrCntl;
+        TUint8 u8SetErr;
+    } TErrInp;
+
+
+    typedef struct
+    {
+        EBloStatus eBehProcSta;
+        TBehErrSta tBehErrSta;
+    } TErrOut;
+
+
+    typedef struct
+    {
+        const TErrCfg* cptCfg;
+              void* pvObj;
+              TUint16 u16Stamp;
+    }TErrAdr;
+
+
+    typedef struct
+    {
+        TErrInp tInp;
+        TErrOut tOut;
+        TErrAdr tXAdr;
+    } TBloErr;
+# 77 "./include/library/standard/ItfBloErr.h"
+     extern ERetVal eBloErrCreate( TBloErr* ptBlo, const TErrCfg* cptCfg );
+# 86 "./include/library/standard/ItfBloErr.h"
+    extern ERetVal eBloErrInit( TBloErr *ptBlo );
+# 100 "./include/library/standard/ItfBloErr.h"
+    extern ERetVal eBloErrAccumDebounce( TBloErr *ptBlo, TUint8 u8EleCallTime );
+# 110 "./include/library/standard/ItfBloErr.h"
+    extern ERetVal eBloErr( TBloErr* ptBlo );
+
+
+
+
+
+
+
+    extern void vBloErrSetInpBit( TBloErr* ptBlo, TUint8 u8BitPos, TBoolean boErrSta );
+# 127 "./include/library/standard/ItfBloErr.h"
+    extern TBoolean boBloErrGetInpBit( TBloErr* ptBlo, TUint8 u8BitPos );
+# 136 "./include/library/standard/ItfBloErr.h"
+    extern TBoolean boBloErrGetErrStaBit( TBloErr* ptBlo, TUint8 u8BitPos );
+
+
+
+
+
+
+
+    extern TUint16 u16BloErrGetErrStaAll( TBloErr* ptBlo );
+# 154 "./include/library/standard/ItfBloErr.h"
+    extern TBoolean boBloErrGetErrEveBit( TBloErr* ptBlo, TBoolean boDetect, TUint8 u8BitPos );
+# 163 "./include/library/standard/ItfBloErr.h"
+    extern TUint16 u16BloErrGetErrEveAll( TBloErr* ptBlo, TBoolean boDetect );
+# 17 "./include/library/standard/ItfBloSil.h" 2
+
+
+
+#define DIAG_NO_FAULT 0xFF
+
+
+
+
+
+    enum
+    {
+        DM_ECU0_INPBOARDNON,
+        DM_ECU0_INPBOARDFAT,
+        DM_ECU0_INPUTPINS,
+        DM_ECU0_DOUT,
+        DM_ECU0_PWMOUT,
+        DM_ECU0_CORE,
+        DM_ECU0_MEM,
+        DM_ECU0_WD
+    };
+
+    enum
+    {
+        DM_ECU1_SSW,
+        DM_ECU1_APP_SAFESTATE,
+        DM_ECU1_SYSTASK_WD,
+        DM_ECU1_REQ_SAFESTATE,
+        DM_ECU1_OTHERS,
+        DM_ECU1_UNDEF
+    };
+
+
+
+
+
+
+
+    enum
+    {
+        DM_ECU_TASK_OVERLOAD,
+        DM_ECU_BAT_TO_LOW,
+        DM_ECU_BAT_TO_HIGH,
+        DM_ECU_TEMP_TO_LOW,
+        DM_ECU_TEMP_TO_HIGH
+    };
+
+
+
+    enum
+    {
+
+             DM_SEN_S0_TO_LOW
+            ,DM_SEN_S0_TO_HIGH
+
+            ,DM_SEN_S1_TO_LOW
+            ,DM_SEN_S1_TO_HIGH
+            ,DM_SEN_SV_TO_LOW
+            ,DM_SEN_SV_TO_HIGH
+
+
+
+    };
+# 92 "./include/library/standard/ItfBloSil.h"
+    enum
+    {
+        DM_APP_TASK_OVERLOAD,
+        DM_LIST_LOAD_ONESET,
+        DM_LIST_LOAD_DEFECT,
+        DM_LIST_STORE_DEFECT,
+        DM_LIST_OVERFLOW,
+        DM_APP_TASK_WDT,
+
+        DM_APP_WCET_ERR
+    };
+
+
+    typedef enum
+    {
+        SIL_TYPE_ECU0_SAFETY,
+        SIL_TYPE_ECU1_SAFETY,
+        SIL_TYPE_ECUSIL,
+        SIL_TYPE_SENSORSUPPLY,
+
+
+
+        SIL_TYPE_APP_ERR,
+        SIL_TYPE_MAX,
+
+    }ESilType;
+
+
+#define SIL_TYPE_ERRLIST SIL_TYPE_APP_ERR
+
+
+
+
+
+    typedef struct
+    {
+        TChar achName[(32+1)];
+        EBloStatus eBloProc;
+
+        TUint8 u8ErrCnt;
+
+        TErrCfgFea atErrFea[8];
+    } TSilCfg;
+
+
+    typedef struct
+    {
+        const TSilCfg* cptCfg;
+              void* pvObj;
+              TUint16 u16Stamp;
+    }TSilAdr;
+
+
+    typedef struct
+    {
+        TBehErr tBehErr;
+        TSilAdr tXAdr;
+    } TBloSil;
+# 162 "./include/library/standard/ItfBloSil.h"
+    void vBloSilCriticalNeverStart( TUint32 u32ErrCodeA, TUint32 u32ErrCodeB, TUint32 u32ErrCodeC );
+# 171 "./include/library/standard/ItfBloSil.h"
+    extern TBoolean boBloSilGetErrStaBit( TBloSil* ptBlo, TUint8 u8BitPos );
+
+
+
+
+
+
+
+    extern TUint16 u16BloSilGetErrStaAll( TBloSil* ptBlo );
+# 189 "./include/library/standard/ItfBloSil.h"
+    extern TBoolean boBloSilGetErrEveBit( TBloSil* ptBlo, TBoolean boDetect, TUint8 u8BitPos );
+# 198 "./include/library/standard/ItfBloSil.h"
+    extern TUint16 u16BloSilGetErrEveAll( TBloSil* ptBlo, TBoolean boDetect );
+
+
+
+
+
+
+    extern TBloSil* ptBloSilGetAppErr( void );
+
+
+
+
+
+
+
+    extern TUint16 u16DiagManGetSilBits( ESilType eSilType );
+
+
+
+
+
+
+    extern EDiagState eDiagManDiagState( TDiaErrorCode* ptErrorCode );
+# 26 "./include/core/ItfCoreAllObj.h" 2
+
+# 1 "./include/library/standard/ItfBloAdc.h" 1
+# 11 "./include/library/standard/ItfBloAdc.h"
+#define __ITFBLOADC__ 
+# 22 "./include/library/standard/ItfBloAdc.h"
+    typedef struct
+    {
+
+        TChar achName[(32+1)];
+        EBloStatus eBloProc;
+
+        EAdcTyp eTyp;
+
+        TBoolean boPinConnected;
+        EPin ePin;
+    }TAdcCfg;
+
+
+    typedef struct
+    {
+        EBloStatus eBehProc;
+    } TAdcInp;
+
+
+    typedef struct
+    {
+        EBloStatus eBehProcSta;
+        TUint16 u16Val;
+        EPinStatus eSta;
+    } TAdcOut;
+
+
+    typedef struct
+    {
+        const TAdcCfg* cptCfg;
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TAdcAdr;
+
+
+    typedef struct
+    {
+        TAdcInp tInp;
+        TAdcOut tOut;
+        TAdcAdr tXAdr;
+    } TBloAdc;
+# 72 "./include/library/standard/ItfBloAdc.h"
+    extern ERetVal eBloAdcCreate( TBloAdc* ptBlo, const TAdcCfg* cptCfg );
+# 94 "./include/library/standard/ItfBloAdc.h"
+    extern ERetVal eBloAdcInit( TBloAdc* ptBlo );
+# 103 "./include/library/standard/ItfBloAdc.h"
+    extern ERetVal eBloAdc( TBloAdc* ptBlo );
+
+
+
+
+
+
+
+    extern TUint16 u16BloAdcGetVal( TBloAdc* ptBlo );
+
+
+
+
+
+
+    extern EPinStatus eBloAdcGetSta( TBloAdc* ptBlo );
+# 28 "./include/core/ItfCoreAllObj.h" 2
+# 1 "./include/library/standard/ItfBloDac.h" 1
+# 11 "./include/library/standard/ItfBloDac.h"
+#define __ITFBLODAC__ 
+# 22 "./include/library/standard/ItfBloDac.h"
+ typedef struct
+ {
+
+     TChar achName[(32+1)];
+        EBloStatus eBloProc;
+
+        EDacTyp eTyp;
+
+        TBoolean boPinConnected;
+        EPin ePin;
+ }TDacCfg;
+
+
+    typedef struct
+    {
+        EBloStatus eBehProc;
+        TUint16 u16Val;
+    } TDacInp;
+
+
+    typedef struct
+    {
+        EBloStatus eBehProcSta;
+        EPinStatus eSta;
+    } TDacOut;
+
+
+    typedef struct
+    {
+        const TDacCfg* cptCfg;
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TDacAdr;
+
+
+    typedef struct
+    {
+        TDacInp tInp;
+        TDacOut tOut;
+        TDacAdr tXAdr;
+    } TBloDac;
+# 72 "./include/library/standard/ItfBloDac.h"
+    extern ERetVal eBloDacCreate( TBloDac* ptBlo, const TDacCfg* cptCfg );
+# 92 "./include/library/standard/ItfBloDac.h"
+    extern ERetVal eBloDacInit( TBloDac* ptBlo );
+# 103 "./include/library/standard/ItfBloDac.h"
+    extern ERetVal eBloDac( TBloDac* ptBlo );
+# 112 "./include/library/standard/ItfBloDac.h"
+    extern EPinStatus eBloDacSetVal( TBloDac* ptBlo, TUint16 u16Val );
+# 29 "./include/core/ItfCoreAllObj.h" 2
+# 1 "./include/library/standard/ItfBloCBus.h" 1
+# 11 "./include/library/standard/ItfBloCBus.h"
+#define __ITFBLOCBUS__ 
+# 28 "./include/library/standard/ItfBloCBus.h"
+#define CBUS_BUF_HW_RCV_MAX_CFG 8U
+#define CBUS_BUF_HW_RCV_MAX 2U
+#define CBUS_BUF_HW_SND_MAX_CFG 6U
+#define CBUS_BUF_HW_SND_MAX 5U
+
+
+
+
+
+
+
+#define CBUSX_HWBUF_MAX (((TUint8)CAN_BUS_MAX)*(CBUS_BUF_HW_RCV_MAX+CBUS_BUF_HW_SND_MAX))
+
+
+    enum
+    {
+        DM_CBUS_OFF,
+        DM_CBUS_WARN,
+        DM_CBUS_HOVERF_RCV0,
+        DM_CBUS_HOVERF_RCV1,
+        DM_CBUS_HOVERF_RCV2,
+        DM_CBUS_HOVERF_RCV3,
+        DM_CBUS_HOVERF_RCV4,
+        DM_CBUS_HOVERF_RCV5,
+        DM_CBUS_HOVERF_RCV6,
+        DM_CBUS_HOVERF_RCV7,
+        DM_CBUS_HOVERF_SND0,
+        DM_CBUS_HOVERF_SND1,
+        DM_CBUS_HOVERF_SND2,
+        DM_CBUS_HOVERF_SND3,
+        DM_CBUS_HOVERF_SND4,
+        DM_CBUS_HOVERF_SND5,
+        DM_CBUS_CNT_MAX
+    };
+
+
+
+
+    typedef struct
+    {
+        TUint8 u8HwRcvSize;
+        TUint8 u8CallCountOfCycle;
+        TBoolean boExtId;
+        TUint32 u32Id;
+        TUint32 u32AccMask;
+    }TCBufHwRcv;
+
+
+    typedef struct
+    {
+        TUint8 u8HwSndSize;
+        TUint8 u8CallCountOfCycle;
+    }TCBufHwSnd;
+
+
+    typedef struct
+    {
+
+        TChar achName[(32+1)];
+        EBloStatus eBloProc;
+
+        ECanBus eCanBus;
+        EBitRate eBitrate;
+
+
+
+
+
+        TCBufHwRcv atBufHwRcv[8U];
+        TCBufHwSnd atBufHwSnd[6U];
+
+        TUint8 u8ErrCnt;
+        TErrCfgFea atErrFea[DM_CBUS_CNT_MAX];
+    }TCBusCfg;
+
+
+    typedef struct
+    {
+        const TCBusCfg* cptCfg;
+              void* pvObj;
+              TUint16 u16Stamp;
+    }TCBusAdr;
+
+
+    typedef struct
+    {
+        TBehErrCntl tBehErrCntl;
+    } TCBusInp;
+
+
+    typedef struct
+    {
+        TBehErrSta tBehErrSta;
+    } TCBusOut;
+
+
+    typedef struct
+    {
+        TCBusInp tInp;
+        TCBusOut tOut;
+        TCBusAdr tXAdr;
+    }TBloCBus;
+# 141 "./include/library/standard/ItfBloCBus.h"
+    extern ERetVal eBloCBusCreate( TBloCBus *ptBlo, const TCBusCfg* cptCfg );
+# 159 "./include/library/standard/ItfBloCBus.h"
+    extern ERetVal eBloCBusInit( TBloCBus *ptBlo );
+# 175 "./include/library/standard/ItfBloCBus.h"
+    extern ERetVal eBloCBusReInit( TBloCBus *ptBlo, EBitRate eBitrate );
+# 191 "./include/library/standard/ItfBloCBus.h"
+    extern ERetVal eBloCBusSnd( TBloCBus *ptBlo, ECBusHwBuf eSndBuf, TSndMsg *ptSndMsg );
+# 200 "./include/library/standard/ItfBloCBus.h"
+    extern TBoolean boBloCBusGetErrStaBit( TBloCBus* ptBlo, TUint8 u8BitPos );
+
+
+
+
+
+
+
+    extern TUint16 u16BloCBusGetErrStaAll( TBloCBus* ptBlo );
+# 218 "./include/library/standard/ItfBloCBus.h"
+    extern TBoolean boBloCBusGetErrEveBit( TBloCBus* ptBlo, TBoolean boDetect, TUint8 u8BitPos );
+# 227 "./include/library/standard/ItfBloCBus.h"
+    extern TUint16 u16BloCBusGetErrEveAll( TBloCBus* ptBlo, TBoolean boDetect );
+# 236 "./include/library/standard/ItfBloCBus.h"
+    extern TBoolean boBloCBusGetCBufErrSta( TBloCBus* ptBlo, ECBusHwBuf eCBuf );
+# 256 "./include/library/standard/ItfBloCBus.h"
+    extern ERetVal eBloCBusSetTxErrCntCalls( TBloCBus* ptBlo, TUint8 u8TxErr1, TUint8 u8CntPerCycle1, TUint8 u8TxErr2, TUint8 u8CntPerCycle2 );
+# 30 "./include/core/ItfCoreAllObj.h" 2
+# 1 "./include/library/standard/ItfBloCBuf.h" 1
+# 11 "./include/library/standard/ItfBloCBuf.h"
+#define __ITFBLOCBUF__ 
+# 32 "./include/library/standard/ItfBloCBuf.h"
+#define BUF_SW_RCV_MAX 16
+#define BUF_SW_SND_MAX 16
+
+
+
+#define SWBUF_NA 0xFF
+
+
+    enum
+    {
+        DM_CBUF_SOVERF,
+        DM_CBUF_CNT_MAX = 1,
+        DM_CBUF_CBUS_OFF,
+        DM_CBUF_CBUS_WARN,
+        DM_CBUF_CBUS_HOVERF,
+        DM_CBUF_ALL_CNT_MAX
+    };
+
+
+
+
+    typedef struct
+    {
+
+        TChar achName[(32+1)];
+        TUint8 u8CBufPosIdx;
+        EBloStatus eBloProc;
+
+        ECBusHwBuf eCBusHwBufNo;
+        TUint8 u8CallCountOfCycle;
+        TUint8 u8SwBufSize;
+
+        TUint8 u8ErrCnt;
+        TErrCfgFea atErrFea[DM_CBUF_CNT_MAX];
+    }TCBufCfg;
+
+
+    typedef struct
+    {
+        const TCBufCfg* cptCfg;
+              void* pvObj;
+              TUint16 u16Stamp;
+    }TCBufAdr;
+
+
+    typedef struct
+    {
+        TBehErrCntl tBehErrCntl;
+    } TCBufInp;
+
+
+
+    typedef struct
+    {
+        TBehErrSta tBehErrSta;
+    } TCBufOut;
+
+
+    typedef struct
+    {
+        TCBufInp tInp;
+        TCBufOut tOut;
+        TCBufAdr tXAdr;
+    }TBloCBuf;
+# 108 "./include/library/standard/ItfBloCBuf.h"
+    extern ERetVal eBloCBufCreate( TBloCBuf *ptBlo, const TCBufCfg* cptCfg );
+# 127 "./include/library/standard/ItfBloCBuf.h"
+    extern ERetVal eBloCBufInit( TBloCBuf *ptBlo );
+# 140 "./include/library/standard/ItfBloCBuf.h"
+    extern ERetVal eBloCBufSnd( TBloCBuf *ptBlo, TSndMsg *ptSndMsg );
+# 154 "./include/library/standard/ItfBloCBuf.h"
+    extern ERetVal eBloCBufGetNoPreDefineRcvMsg( TBloCBuf *ptBlo, TRcvMsg *ptRcvMsg );
+# 163 "./include/library/standard/ItfBloCBuf.h"
+    extern TBoolean boBloCBufGetErrStaBit( TBloCBuf* ptBlo, TUint8 u8BitPos );
+
+
+
+
+
+
+
+    extern TUint16 u16BloCBufGetErrStaAll( TBloCBuf* ptBlo );
+# 181 "./include/library/standard/ItfBloCBuf.h"
+    extern TBoolean boBloCBufGetErrEveBit( TBloCBuf* ptBlo, TBoolean boDetect, TUint8 u8BitPos );
+# 190 "./include/library/standard/ItfBloCBuf.h"
+    extern TUint16 u16BloCBufGetErrEveAll( TBloCBuf* ptBlo, TBoolean boDetect );
+# 31 "./include/core/ItfCoreAllObj.h" 2
+# 1 "./include/library/standard/ItfBloCSnd.h" 1
+# 11 "./include/library/standard/ItfBloCSnd.h"
+#define __ITFBLOCSND__ 
+# 23 "./include/library/standard/ItfBloCSnd.h"
+    enum
+    {
+        DM_CSND_BOVERF,
+        DM_CSND_CNT_MAX = 1,
+        DM_CSND_BUS_OFF,
+        DM_CSND_CBUS_WARN,
+        DM_CSND_HOVERF,
+        DM_CSND_SOVERF,
+        DM_CSND_ALL_MAX
+    };
+
+
+    typedef enum
+    {
+        SNDTYP_CYCLIC,
+        SNDTYP_EVENT,
+        SNDTYP_CYCEVE,
+        SNDTYP_MSGBUF
+    }ESndType;
+
+
+    typedef enum
+    {
+        SNDSTART_ACTIVE,
+        SNDSTART_NA,
+        SNDSTART_ACTIVE_NO_FIRST
+    }ESndStart;
+
+
+
+
+    typedef struct
+    {
+
+        TChar achName[(32+1)];
+        EBloStatus eBloProc;
+
+        TUint8 u8CBufPosIdx;
+        ESndType eType;
+        ESndStart eStart;
+        TUint8 u8MsgBufSize;
+        TBoolean boBufferCheck;
+        TUint16 u16CycTim;
+        TUint16 u16MinCycTim;
+        TUint16 u16OffTim;
+        TBoolean boExtId;
+        TUint32 u32Id;
+        TUint16 u16CanSigRecLink;
+
+        TBoolean boSafeInvMsg;
+        TUint16 u16SafeInvDelay;
+        TBoolean boSafeCnt;
+
+        TUint8 u8ErrCnt;
+        TErrCfgFea atErrFea[DM_CSND_CNT_MAX];
+    }TCSndCfg;
+
+
+    typedef struct
+    {
+        const TCSndCfg* cptCfg;
+              void* pvObj;
+              TUint16 u16Stamp;
+    }TCSndAdr;
+
+
+
+    typedef struct
+    {
+        TBehErrCntl tBehErrCntl;
+        TUint32 u32CanId;
+        TBoolean boExtId;
+        ESndStart eStart;
+        ESndType eType;
+        TBoolean boSndNow;
+    }TCSndInp;
+
+
+    typedef struct
+    {
+        TBehErrSta tBehErrSta;
+        TBoolean boSndDat;
+        TBoolean boSndDatChg;
+        TUint32 u32SndTim;
+        TUint32 u32SndPer;
+        TUint32 u32SndCnt;
+    }TCSndOut;
+
+
+    typedef struct
+    {
+        TCSndInp tInp;
+        TCSndOut tOut;
+        TCSndAdr tXAdr;
+    }TBloCSnd;
+# 126 "./include/library/standard/ItfBloCSnd.h"
+    typedef void (*TFpvCSndMsgModifyCb) ( TSndMsg *ptMsg );
+
+
+
+
+
+
+    extern void vBloCSndSetMsgModifyCb( TFpvCSndMsgModifyCb pfvMsgModifyCb );
+# 146 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndCreate( TBloCSnd *ptBlo, const TCSndCfg* cptCfg );
+# 155 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndInit( TBloCSnd *ptBlo );
+# 164 "./include/library/standard/ItfBloCSnd.h"
+    extern TBoolean boBloCSndGetErrStaBit( TBloCSnd* ptBlo, TUint8 u8BitPos );
+
+
+
+
+
+
+
+    extern TUint16 u16BloCSndGetErrStaAll( TBloCSnd* ptBlo );
+# 182 "./include/library/standard/ItfBloCSnd.h"
+    extern TBoolean boBloCSndGetErrEveBit( TBloCSnd* ptBlo, TBoolean boDetect, TUint8 u8BitPos );
+# 191 "./include/library/standard/ItfBloCSnd.h"
+    extern TUint16 u16BloCSndGetErrEveAll( TBloCSnd* ptBlo, TBoolean boDetect );
+# 202 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndChangAction( TBloCSnd *ptBlo, ESndStart eStart, ESndType eType );
+# 212 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndNow( TBloCSnd *ptBlo );
+
+
+
+
+
+
+
+    extern ERetVal eBloCSndErrCntl( TBloCSnd *ptBlo );
+# 231 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndChangeCanId( TBloCSnd *ptBlo, TUint32 u32Id, TBoolean boExtId );
+# 243 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndChangeCanIdJ1939( TBloCSnd *ptBlo, TUint8 u8Pri, TUint32 u32Pgn, TUint8 u8Sa );
+# 253 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndChangeCanIdJ1939Pri( TBloCSnd *ptBlo, TUint8 u8Pri );
+# 262 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndChangeCanIdJ1939Pgn( TBloCSnd *ptBlo, TUint32 u32Pgn );
+# 272 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndChangeCanIdJ1939Sa( TBloCSnd *ptBlo,TUint8 u8Sa );
+# 285 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndChangeCanIdInc( TBloCSnd *ptBlo, TUint32 u32InvId );
+# 297 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndChangeCanTiming( TBloCSnd *ptBlo, TUint16 u16CycTim, TUint16 u16MinCycTim );
+# 308 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloSndResetCbusTimer( ECanBus eCanBus );
+# 322 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndConfigureScheduling( TBoolean boNewAlgo, TBoolean boReapplyOffset );
+# 335 "./include/library/standard/ItfBloCSnd.h"
+    extern ERetVal eBloCSndGetCanId( TBloCSnd* const pctBlo, TUint32* const pcu32CanId, TBoolean* const pcboExtended );
+# 32 "./include/core/ItfCoreAllObj.h" 2
+# 1 "./include/library/standard/ItfBloCRcv.h" 1
+# 11 "./include/library/standard/ItfBloCRcv.h"
+#define __ITFBLOCRCV__ 
+# 23 "./include/library/standard/ItfBloCRcv.h"
+    enum
+    {
+        DM_CRCV_TIMEOUT,
+        DM_CRCV_BOVERF,
+        DM_CRCV_INVMSG,
+        DM_CRCV_CNTFAULT,
+        DM_CRCV_TIMESLOT,
+        DM_CRCV_CNT_MAX = 5,
+        DM_CRCV_BUS_OFF,
+        DM_CRCV_CBUS_WARN,
+        DM_CRCV_CBUS_HOVERF,
+        DM_CRCV_CBUF_SOVERF,
+        DM_CRCV_ALL_MAX
+    };
+
+
+#define RCV_MASK_NA 0x1FFFFFFF
+#define RCV_MASK_PGN 0x3FFFF00
+#define RCV_MASK_PGN_SA 0x3FFFFFF
+
+
+
+
+    typedef struct
+    {
+
+        TChar achName[(32+1)];
+        EBloStatus eBloProc;
+
+        TUint8 u8CBufPosIdx;
+        TUint16 u16FirstCheckTim;
+        TUint16 u16CycTimOut;
+        TUint8 u8MsgBufSize;
+        TBoolean boBufferCheck;
+        TBoolean boExtId;
+        TUint32 u32Id;
+        TUint32 u32IdMask;
+        TUint16 u16CanSigRecLink;
+
+        TBoolean boSafeInvMsg;
+        TUint16 u16SafeInvRcvSlot;
+        TBoolean boSafeCnt;
+
+        TUint8 u8ErrCnt;
+        TErrCfgFea atErrFea[DM_CRCV_CNT_MAX];
+    }TCRcvCfg;
+
+
+    typedef struct
+    {
+        const TCRcvCfg *cptCfg;
+              void *pvObj;
+              TUint16 u16Stamp;
+    }TCRcvAdr;
+
+
+    typedef struct
+    {
+        TBehErrCntl tBehErrCntl;
+    } TCRcvInp;
+
+
+    typedef struct
+    {
+        TBehErrSta tBehErrSta;
+        TBoolean boRcvDat;
+        TBoolean boRcvDatChg;
+        TUint32 u32RcvTim;
+        TUint32 u32RcvPer;
+        TUint32 u32RcvCnt;
+
+        TUint32 u32RcvCanId;
+
+    } TCRcvOut;
+
+
+    typedef struct
+    {
+        TCRcvInp tInp;
+        TCRcvOut tOut;
+        TCRcvAdr tXAdr;
+    }TBloCRcv;
+# 118 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvCreate( TBloCRcv *ptBlo, const TCRcvCfg* cptCfg );
+# 127 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvInit( TBloCRcv *ptBlo );
+# 136 "./include/library/standard/ItfBloCRcv.h"
+    extern TBoolean boBloCRcvGetErrStaBit( TBloCRcv* ptBlo, TUint8 u8BitPos );
+
+
+
+
+
+
+
+    extern TUint16 u16BloCRcvGetErrStaAll( TBloCRcv* ptBlo );
+# 154 "./include/library/standard/ItfBloCRcv.h"
+    extern TBoolean boBloCRcvGetErrEveBit( TBloCRcv* ptBlo, TBoolean boDetect, TUint8 u8BitPos );
+# 163 "./include/library/standard/ItfBloCRcv.h"
+    extern TUint16 u16BloCRcvGetErrEveAll( TBloCRcv* ptBlo, TBoolean boDetect );
+# 174 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvChangeCanId( TBloCRcv *ptBlo, TUint32 u32Id, TBoolean boExtId );
+# 186 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvChangeCanIdJ1939( TBloCRcv *ptBlo, TUint8 u8Pri, TUint32 u32Pgn, TUint8 u8Sa );
+# 196 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvChangeCanIdJ1939Pri( TBloCRcv *ptBlo, TUint8 u8Pri );
+# 205 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvChangeCanIdJ1939Pgn( TBloCRcv *ptBlo, TUint32 u32Pgn );
+# 215 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvChangeCanIdJ1939Sa( TBloCRcv *ptBlo, TUint8 u8Sa );
+# 228 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvChangeCanIdInc( TBloCRcv *ptBlo, TUint32 u32NegId );
+# 241 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvMapInvDataOut( TBloCRcv *ptBlo, TUint8 u8Start, TUint8 u8Size );
+# 251 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvChangeCanTiming( TBloCRcv *ptBlo, TUint16 u16CycTimOut );
+# 263 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloCRcvResetFirstCheckTime( TBloCRcv *ptBlo );
+# 277 "./include/library/standard/ItfBloCRcv.h"
+    extern ERetVal eBloRcvGetReceivedCanId( TBloCRcv* const pctBlo, TUint32* const pcu32CanId, TBoolean* const pcboExtended );
+# 33 "./include/core/ItfCoreAllObj.h" 2
+# 1 "./include/library/standard/ItfBloLBus.h" 1
+# 9 "./include/library/standard/ItfBloLBus.h"
+#define __ITFBLOLBUS__ 
+
+
+# 1 "./include/core/ItfCoreLin.h" 1
+# 95 "./include/core/ItfCoreLin.h"
+#define __ITFCORELIN__ 
+# 237 "./include/core/ItfCoreLin.h"
+#define LIN_ID_MAX 63U
+
+
+#define LIN_DATA_LENGTH_MIN 1U
+#define LIN_DATA_LENGTH_MAX 8U
+
+
+    typedef enum
+    {
+        LIN_BUS0,
+
+
+
+        LIN_BUS_MAX
+    }ELinBus;
+
+
+    typedef enum
+    {
+        LIN_RATE_1200,
+        LIN_RATE_2400,
+        LIN_RATE_4800,
+        LIN_RATE_9600,
+        LIN_RATE_19200,
+        LIN_RATE_20000,
+        LIN_RATE_MAX
+    }ELinBaudRate;
+
+
+    typedef enum
+    {
+        LIN_CST_CLASSIC,
+        LIN_CST_ENHANCED
+    }ELinChecksumType;
+
+
+    typedef enum
+    {
+        LINSTA_OKAY,
+        LINSTA_BUSY,
+        LINSTA_OPERATION_FAILED,
+        LINSTA_RESPONSE_READY,
+        LINSTA_PARITY_ERROR,
+        LINSTA_CHECKSUM_ERROR,
+        LINSTA_COLLISION,
+        LINSTA_FRAMING,
+        LINSTA_TIMEOUT,
+        LINSTA_RXFIFO_OVERFLOW,
+        LINSTA_TXFIFO_OVERFLOW
+    }ELinBusSta;
+
+
+    typedef struct
+    {
+        TUint8 au8Data[ 8U ];
+        TUint8 u8Dlc;
+        TUint8 u8DlcRx;
+        TUint8 u8Id;
+        ELinChecksumType eChecksumType;
+    }TLinMsg;
+# 309 "./include/core/ItfCoreLin.h"
+    extern ERetVal eCoreLinInit( ELinBus eBus, ELinBaudRate eBaudrate );
+# 319 "./include/core/ItfCoreLin.h"
+    extern ERetVal eCoreLinDeInit( ELinBus eBus );
+# 329 "./include/core/ItfCoreLin.h"
+    extern ERetVal eCoreLinSetBaudrate( ELinBus eBus, ELinBaudRate eBaudrate );
+# 339 "./include/core/ItfCoreLin.h"
+    extern ERetVal eCoreLinWrWakeup( ELinBus eBus );
+# 353 "./include/core/ItfCoreLin.h"
+    extern ERetVal eCoreLinWrHead( ELinBus eBus, TUint8 u8Id );
+# 365 "./include/core/ItfCoreLin.h"
+    extern ERetVal eCoreLinWrHeadAndResp( ELinBus eBus, TLinMsg *ptMsg );
+# 377 "./include/core/ItfCoreLin.h"
+    extern ERetVal eCoreLinWrHeadAndReqResp( ELinBus eBus, TLinMsg *ptMsg );
+# 389 "./include/core/ItfCoreLin.h"
+    extern ERetVal eCoreLinReadResp( ELinBus eBus, TLinMsg *ptMsg );
+# 401 "./include/core/ItfCoreLin.h"
+    extern ERetVal eCoreLinSta( ELinBus eBus, ELinBusSta *peSta );
+# 13 "./include/library/standard/ItfBloLBus.h" 2
+# 34 "./include/core/ItfCoreAllObj.h" 2
+
+
+# 1 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 1
+# 16 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h"
+#define __CFGLIBCUSTOMER__ 
+
+
+
+
+
+# 1 "./include/library/signal/SigDbo/ItfSigDbo.h" 1
+# 82 "./include/library/signal/SigDbo/ItfSigDbo.h"
+#define __ITFSIGDBO__ 
+# 92 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    typedef enum
+    {
+        DBOTYP_BOOL,
+        DBOTYP_BI2,
+        DBOTYP_BI3,
+        DBOTYP_U8,
+        DBOTYP_MAX
+    } EDebTyp;
+
+
+
+
+
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigDboAdr;
+# 120 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern const TVerChapCom *cptSigDboVersionsInfo( void );
+
+
+
+
+
+
+
+    extern TBoolean boSigDboVersionCheck( void );
+# 148 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern ERetVal eSigDboCreate( TSigDboAdr *ptSigAdr,
+                                const TChar *cpchNa );
+# 171 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern ERetVal eSigDboInit( TSigDboAdr *ptSigAdr,
+                                EDebTyp eDebTyp,
+                                TUint8 u8SetVal,
+                                TUint32 u32Dt);
+# 189 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TBoolean boSigDbo(TSigDboAdr* ptSigAdr, TBoolean boInp);
+# 202 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TBit2 bi2SigDbo(TSigDboAdr* ptSigAdr, TUint8 u8Inp);
+# 215 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TBit3 bi3SigDbo(TSigDboAdr* ptSigAdr, TUint8 u8Inp);
+# 228 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TUint8 u8SigDbo(TSigDboAdr* ptSigAdr, TUint8 u8Inp);
+# 249 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern ERetVal eSigDboSetType(TSigDboAdr* ptSigAdr, EDebTyp eDebTyp);
+# 266 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern ERetVal eSigDboSetDebTime(TSigDboAdr* ptSigAdr, TUint32 u32Dt);
+# 285 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern ERetVal eSigDboSetStaVal(TSigDboAdr* ptSigAdr, TUint8 u8SetVal);
+# 300 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TChar* pchSigDboGetName(TSigDboAdr* ptSigAdr);
+# 313 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern ERetVal eSigDboGetInitSta(TSigDboAdr* ptSigAdr);
+# 325 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TBoolean boSigDboGetInpVal(TSigDboAdr* ptSigAdr );
+# 337 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TBit2 bi2SigDboGetInpVal(TSigDboAdr* ptSigAdr );
+# 349 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TBit3 bi3SigDboGetInpVal(TSigDboAdr* ptSigAdr );
+# 361 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TUint8 u8SigDboGetInpVal(TSigDboAdr* ptSigAdr );
+# 373 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TBoolean boSigDboGetOutVal(TSigDboAdr* ptSigAdr );
+# 385 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TBit2 bi2SigDboGetOutVal(TSigDboAdr* ptSigAdr );
+# 397 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TBit3 bi3SigDboGetOutVal(TSigDboAdr* ptSigAdr );
+# 409 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TUint8 u8SigDboGetOutVal(TSigDboAdr* ptSigAdr );
+# 421 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TBoolean boSigDboGetEve(TSigDboAdr* ptSigAdr);
+# 433 "./include/library/signal/SigDbo/ItfSigDbo.h"
+    extern TUint32 u32SigDboGetDtToEve(TSigDboAdr* ptSigAdr);
+# 23 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigDeadTim/ItfSigDeadTim.h" 1
+# 94 "./include/library/signal/SigDeadTim/ItfSigDeadTim.h"
+#define __ITFSIGDEADTIM__ 
+
+
+
+
+
+
+
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigDeadTimAdr;
+# 118 "./include/library/signal/SigDeadTim/ItfSigDeadTim.h"
+    extern const TVerChapCom *cptSigDeadTimVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigDeadTimVersionCheck( void );
+# 145 "./include/library/signal/SigDeadTim/ItfSigDeadTim.h"
+    extern ERetVal eSigDeadTimCreate( TSigDeadTimAdr* ptSigAdr,
+                                    const TChar* cpchNa );
+# 165 "./include/library/signal/SigDeadTim/ItfSigDeadTim.h"
+    extern ERetVal eSigDeadTimInit(TSigDeadTimAdr* ptSigAdr,
+                                    TBoolean boInitStatus,
+                                    TUint16 u16DeadTimeHigh,
+                                    TUint16 u16DeadTimeLow );
+# 183 "./include/library/signal/SigDeadTim/ItfSigDeadTim.h"
+    extern TBoolean boSigDeadTim( TSigDeadTimAdr* ptSigAdr,
+                                        TBoolean boX );
+# 202 "./include/library/signal/SigDeadTim/ItfSigDeadTim.h"
+    extern ERetVal eSigDeadTimRestart( TSigDeadTimAdr* ptSigAdr );
+# 217 "./include/library/signal/SigDeadTim/ItfSigDeadTim.h"
+    extern TChar* pchSigDeadTimGetName( TSigDeadTimAdr* ptSigAdr);
+# 24 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+
+# 1 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h" 1
+# 87 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+#define __ITFSIGFLOATMATH__ 
+# 101 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+#define COMPILER_SWITCH_FLOAT_FULL_ACCESS 
+
+
+#define F32_ZERO 0.0f
+#define F64_ZERO 0.0
+#define F32_ONE 1.0f
+#define F64_ONE 1.0
+
+#define PID_PRO_GAIN 0
+#define PID_INT_GAIN 1
+#define PID_DER_GAIN 2
+#define PID_GAIN_CNT 3
+
+#define PID_INT_STATE 0
+#define PID_DER_STATE 1
+#define PID_STATE_CNT 2
+
+#define HIGH_PASS_STATE_IN 0
+#define HIGH_PASS_STATE_OUT 1
+#define HIGH_PASS_STATE_CNT 2
+
+#define F32_PI 3.14159265358979323846f
+#define F64_PI 3.14159265358979323846
+
+#define F32_DECIP1 10.0f
+#define F32_DECIP2 100.0f
+#define F32_DECIP3 1000.0f
+#define F32_DECIP4 10000.0f
+#define F32_DECIP5 100000.0f
+#define F32_DECIP6 1000000.0f
+#define F32_DECIP7 10000000.0f
+#define F32_DECIP8 100000000.0f
+#define F32_DECIP9 1000000000.0f
+
+#define F32_DECIN1 0.1f
+#define F32_DECIN2 0.01f
+#define F32_DECIN3 0.001f
+#define F32_DECIN4 0.0001f
+#define F32_DECIN5 0.00001f
+#define F32_DECIN6 0.000001f
+#define F32_DECIN7 0.0000001f
+#define F32_DECIN8 0.00000001f
+#define F32_DECIN9 0.000000001f
+
+#define F64_DECIP1 10.0
+#define F64_DECIP2 100.0
+#define F64_DECIP3 1000.0
+#define F64_DECIP4 10000.0
+#define F64_DECIP5 100000.0
+#define F64_DECIP6 1000000.0
+#define F64_DECIP7 10000000.0
+#define F64_DECIP8 100000000.0
+#define F64_DECIP9 1000000000.0
+
+#define F64_DECIN1 0.1
+#define F64_DECIN2 0.01
+#define F64_DECIN3 0.001
+#define F64_DECIN4 0.0001
+#define F64_DECIN5 0.00001
+#define F64_DECIN6 0.000001
+#define F64_DECIN7 0.0000001
+#define F64_DECIN8 0.00000001
+#define F64_DECIN9 0.000000001
+
+
+
+
+#define U8_F32_POLY_MAX 10
+
+
+
+
+#define U8_F64_POLY_MAX 20
+
+
+
+
+    typedef enum
+    {
+        LUTMODE_LIMITATION,
+        LUTMODE_EXTRAPOLATE,
+        LUTMODE_DEAD_RANGE
+    }EFloatLutMode;
+
+
+    typedef enum
+    {
+        PID_TYPE_IDEAL,
+        PID_TYPE_PARALLEL
+    }EFloatSigPidTyp;
+
+
+    typedef enum
+    {
+        TRAJ_TYPE_POLY,
+        TRAJ_TYPE_CONST_ACC
+    }EFloatSigTrajTyp;
+
+
+    typedef enum
+    {
+        F_DIMENSION_1 = 1,
+        F_DIMENSION_2 = 2,
+        F_DIMENSION_3 = 3,
+        F_DIMENSION_4 = 4,
+        F_DIMENSION_5 = 5
+    }EMatxDim;
+
+
+
+
+
+    typedef struct
+    {
+        TFloat32 f32X;
+        TFloat32 f32Y;
+    } TPntF32;
+
+    typedef struct
+    {
+        TFloat64 f64X;
+        TFloat64 f64Y;
+    } TPntF64;
+
+
+    typedef struct
+    {
+        TFloat32* af32Items;
+        EMatxDim eCntRows;
+        EMatxDim eCntColumns;
+        TBoolean boCreated;
+    }TMatrixF32;
+
+
+    typedef struct
+    {
+        TFloat64* af64Items;
+        EMatxDim eCntRows;
+        EMatxDim eCntColumns;
+        TBoolean boCreated;
+    }TMatrixF64;
+# 251 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern const TVerChapCom *cptSigFloatMathVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigFloatMathVersionCheck (void);
+# 270 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32GetNaN(void);
+
+
+
+
+
+
+
+    extern TFloat32 f32Tan(const TFloat32 cf32In);
+
+
+
+
+
+
+
+    extern TFloat32 f32Atan2(const TFloat32 cf32Y, const TFloat32 cf32X);
+# 297 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32SqrtF32(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TFloat32 f32AbsF32(const TFloat32 cf32In);
+# 321 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32Limit(const TFloat32 cf32In,
+                             const TFloat32 cf32MinIn,
+                             const TFloat32 cf32MaxIn);
+
+
+
+
+
+
+
+    extern TBoolean boIsNaNF32(const TFloat32 cf32In);
+
+
+
+
+
+    extern TFloat32 f32GetPInf(void);
+
+
+
+
+
+    extern TFloat32 f32GetMInf(void);
+# 358 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TBoolean boIsFiniteF32(const TFloat32 cf32In);
+# 376 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TInt8 i8CastF32(const TFloat32 cf32Var);
+# 385 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TUint8 u8CastF32(const TFloat32 cf32Var);
+# 394 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TInt16 i16CastF32(const TFloat32 cf32Var);
+# 403 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TUint16 u16CastF32(const TFloat32 cf32Var);
+# 412 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TInt32 i32CastF32(const TFloat32 cf32Var);
+# 421 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TUint32 u32CastF32(const TFloat32 cf32Var);
+# 430 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TInt64 i64CastF32(const TFloat32 cf32Var);
+# 439 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TUint64 u64CastF32(const TFloat32 cf32Var);
+# 448 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TInt8 i8CastF64(const TFloat64 cf64Var);
+# 457 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TUint8 u8CastF64(const TFloat64 cf64Var);
+# 466 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TInt16 i16CastF64(const TFloat64 cf64Var);
+# 475 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TUint16 u16CastF64(const TFloat64 cf64Var);
+# 484 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TInt32 i32CastF64(const TFloat64 cf64Var);
+# 493 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TUint32 u32CastF64(const TFloat64 cf64Var);
+# 502 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TInt64 i64CastF64(const TFloat64 cf64Var);
+# 511 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TUint64 u64CastF64(const TFloat64 cf64Var);
+
+
+
+
+
+
+
+    extern TFloat32 f32CastF64(const TFloat64 cf64Var);
+
+
+
+
+
+
+
+    extern TFloat32 f32GetInf(const TFloat32 cf32In);
+
+
+
+
+
+    extern TFloat64 f64GetNaN(void);
+
+
+
+
+
+
+    extern TBoolean boIsNaNF64(const TFloat64 cf64In);
+
+
+
+
+
+    extern TFloat64 f64GetPInf(void);
+# 555 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32SignF32(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TBoolean boIsNegativeF32(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TBoolean boIsPositiveF32(const TFloat32 cf32In);
+
+
+
+
+
+
+
+    extern TBoolean boIsZeroF32(const TFloat32 cf32In ,
+                                const TFloat32 cf32Range
+                                );
+# 588 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TBoolean boIsEqualF32( const TFloat32 cf32A ,
+                                const TFloat32 cf32B ,
+                                const TFloat32 cf32Range
+                                );
+# 606 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TBoolean boInRangeF32( const TFloat32 cf32In ,
+                                    const TFloat32 cf32MinIn ,
+                                    const TFloat32 cf32MaxIn
+                                    );
+# 618 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32Min( const TFloat32 cf32A ,
+                            const TFloat32 cf32B
+                            );
+# 629 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32Max( const TFloat32 cf32A ,
+                            const TFloat32 cf32B
+                            );
+# 640 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32PowF32( const TFloat32 cf32Base ,
+                                const TFloat32 cf32Exponent
+                                );
+# 652 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32Exp(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TFloat32 f32AbsSqrtF32( const TFloat32 cf32In );
+
+
+
+
+
+
+    extern TFloat32 f32CbrtF32( const TFloat32 cf32In );
+# 677 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32RoundF32( const TFloat32 cf32In );
+# 694 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerDerivationF32( const TFloat32 cf32Val ,
+                                                  TFloat32* const pcf32ValOld,
+                                            const TFloat32 cf32CycleTime,
+                                                  TFloat32* const pcf32Result
+                                            );
+
+
+
+
+
+
+    extern TFloat32 f32Sin(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TFloat32 f32Cos(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TFloat32 f32Asin(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TFloat32 f32Acos(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TFloat32 f32Atan(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TFloat32 f32Sinh(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TFloat32 f32Cosh(const TFloat32 cf32In);
+
+
+
+
+
+
+    extern TFloat32 f32Tanh(const TFloat32 cf32In);
+# 766 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TBoolean boAbsDiffInToleranceF32(const TFloat32 cf32A ,
+                                            const TFloat32 cf32B ,
+                                            const TFloat32 cf32Tolerance
+                                            );
+
+
+
+
+
+
+
+    extern TFloat32 f32ModF32( const TFloat32 cf32In ,
+                                const TFloat32 cf32Divisor
+                                );
+
+
+
+
+
+
+
+    extern TFloat32 f32FloorF32( const TFloat32 cf32In );
+# 796 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32Log(const TFloat32 cf32In);
+# 805 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32Log10(const TFloat32 cf32In);
+# 825 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32LogB(const TFloat32 cf32B,const TFloat32 cf32X);
+
+
+
+
+
+
+    extern TFloat32 f32CeilF32( const TFloat32 cf32In );
+# 853 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32CalcLine2Dots( const TFloat32 cf32Val ,
+                                        const TFloat32 cf32ValMin ,
+                                        const TFloat32 cf32CustMin ,
+                                        const TFloat32 cf32ValMax ,
+                                        const TFloat32 cf32CustMax
+                                        );
+# 880 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat32 f32CalcLine2DotsLimited(const TFloat32 cf32Val ,
+                                            const TFloat32 cf32ValMin ,
+                                            const TFloat32 cf32CustMin ,
+                                            const TFloat32 cf32ValMax ,
+                                            const TFloat32 cf32CustMax
+                                            );
+# 924 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcLutF32( const TFloat32 cf32Val ,
+                                const TPntF32 const ccatPointList[] ,
+                                const TUint8 cu8PointCnt ,
+                                const EFloatLutMode ceFloatLutModeFirst,
+                                const EFloatLutMode ceFloatLutModeLast ,
+                                      TFloat32* const pcf32Result
+                                );
+# 947 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCheckLutPointsF32( const TPntF32 const ccatPointList[],
+                                        const TUint8 cu8PointCnt
+                                        );
+# 962 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerIntegrationF32( const TFloat32 cf32Val ,
+                                                      TFloat32* const pcf32AccInt ,
+                                                const TFloat32 cf32CycleTime
+                                                );
+# 984 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64GetMInf(void);
+
+
+
+
+
+
+    extern TFloat64 f64GetInf(const TFloat64 cf64In);
+# 1006 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TBoolean boIsFiniteF64(const TFloat64 cf64In);
+
+
+
+
+
+
+    extern TFloat64 f64AbsF64(const TFloat64 cf64In);
+# 1022 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64SignF64(const TFloat64 cf64In);
+
+
+
+
+
+
+    extern TBoolean boIsNegativeF64(const TFloat64 cf64In);
+
+
+
+
+
+
+    extern TBoolean boIsPositiveF64(const TFloat64 cf64In);
+
+
+
+
+
+
+
+    extern TBoolean boIsZeroF64(const TFloat64 cf64In ,
+                                const TFloat64 cf64Range
+                                );
+# 1055 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TBoolean boIsEqualF64( const TFloat64 cf64A ,
+                                const TFloat64 cf64B ,
+                                const TFloat64 cf64Range
+                                );
+# 1073 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TBoolean boInRangeF64( const TFloat64 cf64In ,
+                                    const TFloat64 cf64MinIn ,
+                                    const TFloat64 cf64MaxIn
+                                    );
+# 1085 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64Min( const TFloat64 cf64A ,
+                            const TFloat64 cf64B
+                            );
+# 1096 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64Max( const TFloat64 cf64A ,
+                            const TFloat64 cf64B
+                            );
+# 1116 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64Limit( const TFloat64 cf64In ,
+                                const TFloat64 cf64MinIn ,
+                                const TFloat64 cf64MaxIn
+                                );
+# 1131 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TBoolean boAbsDiffInToleranceF32(const TFloat32 cf32A ,
+                                            const TFloat32 cf32B ,
+                                            const TFloat32 cf32Tolerance
+                                            );
+# 1146 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TBoolean boAbsDiffInToleranceF64(const TFloat64 cf64A ,
+                                            const TFloat64 cf64B ,
+                                            const TFloat64 cf64Tolerance
+                                            );
+# 1158 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64PowF64( const TFloat64 cf64Base ,
+                                const TFloat64 cf64Exponent
+                                );
+
+
+
+
+
+
+    extern TFloat64 f64SqrtF64( const TFloat64 cf64In );
+
+
+
+
+
+
+    extern TFloat64 f64AbsSqrtF64( const TFloat64 cf64In );
+
+
+
+
+
+
+    extern TFloat32 f32CbrtF32( const TFloat32 cf32In );
+
+
+
+
+
+
+    extern TFloat64 f64CbrtF64( const TFloat64 cf64In );
+
+
+
+
+
+
+
+    extern TFloat64 f64ModF64( const TFloat64 cf64In ,
+                                const TFloat64 cf64Divisor
+                                );
+
+
+
+
+
+
+    extern TFloat64 f64FloorF64( const TFloat64 cf64In );
+
+
+
+
+
+
+    extern TFloat64 f64CeilF64( const TFloat64 cf64In );
+# 1222 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eSplitF32( const TFloat32 cf32In ,
+                                      TFloat32* const pcf32Integer,
+                                      TFloat32* const pcf32Decimal
+                                );
+# 1235 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eSplitF64( const TFloat64 cf64In ,
+                                      TFloat64* const pcf64Integer,
+                                      TFloat64* const pcf64Decimal
+                                );
+# 1249 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64RoundF64( const TFloat64 cf64In );
+# 1272 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64CalcLine2Dots( const TFloat64 cf64Val ,
+                                        const TFloat64 cf64ValMin ,
+                                        const TFloat64 cf64CustMin ,
+                                        const TFloat64 cf64ValMax ,
+                                        const TFloat64 cf64CustMax
+                                        );
+# 1299 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64CalcLine2DotsLimited(const TFloat64 cf64Val ,
+                                            const TFloat64 cf64ValMin ,
+                                            const TFloat64 cf64CustMin ,
+                                            const TFloat64 cf64ValMax ,
+                                            const TFloat64 cf64CustMax
+                                            );
+# 1321 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCheckLutPointsF64( const TPntF64 const ccatPointList[],
+                                        const TUint8 cu8PointCnt
+                                        );
+# 1362 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcLutF64( const TFloat64 cf64Val ,
+                                const TPntF64 const ccatPointList[] ,
+                                const TUint8 cu8PointCnt ,
+                                const EFloatLutMode ceFloatLutModeFirst,
+                                const EFloatLutMode ceFloatLutModeLast ,
+                                      TFloat64* const pcf64Result
+                                );
+# 1381 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerIntegrationF64( const TFloat64 cf64Val ,
+                                                      TFloat64* const pcf64AccInt ,
+                                                const TFloat64 cf64CycleTime
+                                                );
+# 1401 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerDerivationF64( const TFloat64 cf64Val ,
+                                                  TFloat64* const pcf64ValOld,
+                                            const TFloat64 cf64CycleTime,
+                                                  TFloat64* const pcf64Result
+                                            );
+# 1438 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerLowPass1OmegaF32( const TFloat32 cf32Val ,
+                                                      TFloat32* const pcf32LowState,
+                                                const TFloat32 cf32CycleTime,
+                                                const TFloat32 cf32FOmega ,
+                                                      TFloat32* const pcf32Result
+                                                );
+# 1467 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerLowPass1TimeF32( const TFloat32 cf32Val ,
+                                                      TFloat32* const pcf32LowState,
+                                                const TFloat32 cf32CycleTime,
+                                                const TFloat32 cf32FConstant,
+                                                      TFloat32* const pcf32Result
+                                                );
+# 1505 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerLowPass1OmegaF64( const TFloat64 cf64Val ,
+                                                      TFloat64* const pcf64LowState,
+                                                const TFloat64 cf64CycleTime,
+                                                const TFloat64 cf64FOmega ,
+                                                      TFloat64* const pcf64Result
+                                                );
+# 1534 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerLowPass1TimeF64( const TFloat64 cf64Val ,
+                                                      TFloat64* const pcf64LowState,
+                                                const TFloat64 cf64CycleTime,
+                                                const TFloat64 cf64FConstant,
+                                                      TFloat64* const pcf64Result
+                                                );
+# 1570 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerHighPass1OmegaF32( const TFloat32 cf32Val ,
+                                                      TFloat32 af32HighState[2] ,
+                                                const TFloat32 cf32CycleTime ,
+                                                const TFloat32 cf32FOmega ,
+                                                      TFloat32* const pcf32Result
+                                                );
+# 1601 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerHighPass1TimeF32( const TFloat32 cf32Val ,
+                                                      TFloat32 af32HighState[2] ,
+                                                const TFloat32 cf32CycleTime ,
+                                                const TFloat32 cf32FConstant ,
+                                                      TFloat32* const pcf32Result
+                                                );
+# 1637 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerHighPass1OmegaF64( const TFloat64 cf64Val ,
+                                                      TFloat64 af64HighState[2] ,
+                                                const TFloat64 cf64CycleTime ,
+                                                const TFloat64 cf64FOmega ,
+                                                      TFloat64* const pcf64Result
+                                                );
+# 1668 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcEulerHighPass1TimeF64( const TFloat64 cf64Val ,
+                                                      TFloat64 af64HighState[2] ,
+                                                const TFloat64 cf64CycleTime ,
+                                                const TFloat64 cf64FConstant ,
+                                                      TFloat64* const pcf64Result
+                                                );
+# 1697 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcPolynomialF32( const TFloat32 cf32Val ,
+                                        const TFloat32 caf32Coefficients[],
+                                        const TUint8 cu8Order ,
+                                              TFloat32* const pcf32Result
+                                        );
+# 1725 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcPolynomialF64( const TFloat64 cf64Val ,
+                                        const TFloat64 caf64Coefficients[],
+                                        const TUint8 cu8Order ,
+                                              TFloat64* const pcf64Result
+                                        );
+# 1754 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcPidSimpleF32( const TFloat32 cf32ActVal ,
+                                        const TFloat32 cf32CmdVal ,
+                                        const TFloat32 caf32Gains[3] ,
+                                              TFloat32 af32State[2] ,
+                                        const TFloat32 cf32CycleTime ,
+                                              TFloat32* const pcf32Result ,
+                                        const EFloatSigPidTyp cePidType
+                                        );
+# 1786 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcPidSimpleF64( const TFloat64 cf64ActVal ,
+                                        const TFloat64 cf64CmdVal ,
+                                        const TFloat64 caf64Gains[3] ,
+                                              TFloat64 af64State[2] ,
+                                        const TFloat64 cf64CycleTime ,
+                                              TFloat64* const pcf64Result ,
+                                        const EFloatSigPidTyp cePidType
+                                        );
+# 1822 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcNormPolyTrajectoryF32( const TFloat32 cf32ActTime ,
+                                                         TFloat32* pf32ActX,
+                                                         TFloat32* pf32ActdX,
+                                                         TFloat32* pf32ActddX
+                                                 );
+# 1855 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcNormPolyTrajectoryF64( const TFloat64 cf64ActTime ,
+                                                       TFloat64* pf64ActX ,
+                                                       TFloat64* pf64ActdX ,
+                                                       TFloat64* pf64ActddX
+                                                );
+# 1896 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcConstAccTrajectoryF32( const TFloat32 cf32UsedAcc ,
+                                                const TFloat32 cf32ActTime ,
+                                                        TFloat32* pf32ActX ,
+                                                        TFloat32* pf32ActdX ,
+                                                        TFloat32* pf32ActddX
+                                                );
+# 1939 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCalcConstAccTrajectoryF64( const TFloat64 cf64UsedAcc ,
+                                                const TFloat64 cf64ActTime ,
+                                                       TFloat64* pf64ActX ,
+                                                       TFloat64* pf64ActdX ,
+                                                       TFloat64* pf64ActddX
+                                                );
+# 1958 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64Sin(const TFloat64 cf64In);
+
+
+
+
+
+
+    extern TFloat64 f64Cos(const TFloat64 cf64In);
+
+
+
+
+
+
+
+    extern TFloat64 f64Tan(const TFloat64 cf64In);
+
+
+
+
+
+
+    extern TFloat64 f64Asin(const TFloat64 cf64In);
+
+
+
+
+
+
+    extern TFloat64 f64Acos(const TFloat64 cf64In);
+
+
+
+
+
+
+
+    extern TFloat64 f64Atan2(const TFloat64 cf64Y,const TFloat64 cf64X);
+
+
+
+
+
+
+    extern TFloat64 f64Sinh(const TFloat64 cf64In);
+
+
+
+
+
+
+    extern TFloat64 f64Atan(const TFloat64 cf64In);
+
+
+
+
+
+
+    extern TFloat64 f64Cosh(const TFloat64 cf64In);
+
+
+
+
+
+
+    extern TFloat64 f64Tanh(const TFloat64 cf64In);
+# 2033 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64Exp(const TFloat64 cf64In);
+# 2042 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64Log(const TFloat64 cf64In);
+# 2051 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64Log10(const TFloat64 cf64In);
+# 2071 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern TFloat64 f64LogB(const TFloat64 cf64B,const TFloat64 cf64X);
+# 2089 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eCreateMatrixFromArrayF32( TMatrixF32* const pctMatrixF32 ,
+                                                const EMatxDim ceCntRow ,
+                                                const EMatxDim ceCntCol ,
+                                                        TFloat32 af32SrcArray[],
+                                                const TUint8 cu8ArrayLength
+                                                );
+# 2105 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eMatrixScaleF32( TMatrixF32* const pctMatrixF32A,
+                                    const TFloat32 cf32Scale
+                                    );
+# 2119 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eScaleMatrixF32( const TMatrixF32* const cpctMatrixF32A,
+                                            TMatrixF32* const pctMatrixF32B,
+                                    const TFloat32 cf32Scale
+                                    );
+# 2132 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eMatrixTransposeF32( TMatrixF32* const pctMatrixF32A);
+# 2149 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eTransposeMatrixF32( const TMatrixF32* const cpctMatrixF32A,
+                                                TMatrixF32* const pctMatrixF32B
+                                        );
+# 2164 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eAddMatrixF32( TMatrixF32* const pctMatrixF32A,
+                                    const TMatrixF32* const cpctMatrixF32B
+                                    );
+# 2180 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eSumMatrixF32( const TMatrixF32* const cpctMatrixF32A,
+                                    const TMatrixF32* const cpctMatrixF32B,
+                                            TMatrixF32* const pctMatrixF32C
+                                    );
+# 2197 "./include/library/signal/SigFloatMath/ItfSigFloatMath.h"
+    extern ERetVal eMulMatrixF32( const TMatrixF32* const cpctMatrixF32A,
+                                    const TMatrixF32* const cpctMatrixF32B,
+                                            TMatrixF32* const pctMatrixF32C
+                                    );
+# 26 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigI/ItfSigI.h" 1
+# 115 "./include/library/signal/SigI/ItfSigI.h"
+#define __ITFSIGI__ 
+
+
+
+# 1 "./include/basic/ItfBasStruc.h" 1
+# 11 "./include/basic/ItfBasStruc.h"
+#define __ITFBASSTRUC__ 
+# 22 "./include/basic/ItfBasStruc.h"
+    typedef struct
+    {
+        TInt16 i16X;
+        TInt16 i16Y;
+    } TPntI16;
+
+
+    typedef struct
+    {
+        TBit2 bi2Cmd;
+        TInt16 i16Sig;
+    } TSigCmd;
+
+
+    typedef struct
+    {
+        TBit3 bi3Dir;
+        TInt16 i16Sig;
+    } TSigDir;
+# 54 "./include/basic/ItfBasStruc.h"
+    extern void vSetStrucSigCmd(TBit2 bi2Cmd, TInt16 i16Sig, TSigCmd* ptStruc);
+# 67 "./include/basic/ItfBasStruc.h"
+    extern ERetVal eSetStrucSigPnt( TUint8 u8ArrMax, TInt16 ai16X[], TInt16 ai16Y[], TUint8 u8PntMax, TPntI16 *ptPnt );
+
+
+
+
+
+
+
+    extern void vSetStrucSigDir(TBit3 bi3Dir, TInt16 i16Sig, TSigDir* ptStruc);
+# 120 "./include/library/signal/SigI/ItfSigI.h" 2
+
+
+
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigIAdr;
+# 139 "./include/library/signal/SigI/ItfSigI.h"
+    extern const TVerChapCom *cptSigIVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigIVersionCheck( void );
+# 166 "./include/library/signal/SigI/ItfSigI.h"
+    extern ERetVal eSigICreate( TSigIAdr* ptSigAdr,
+                                const TChar* cpchNa);
+# 200 "./include/library/signal/SigI/ItfSigI.h"
+    extern ERetVal eSigIInit( TSigIAdr* ptSigAdr,
+                                TUint16 u16Dt,
+                                TUint16 u16Ti,
+                                TInt16 i16Y0,
+                                TInt16 i16YMin,
+                                TInt16 i16YMax);
+# 220 "./include/library/signal/SigI/ItfSigI.h"
+    extern TInt16 i16SigI(TSigIAdr* ptSigAdr,
+                            TInt16 i16X);
+# 243 "./include/library/signal/SigI/ItfSigI.h"
+    extern ERetVal eSigISetRange( TSigIAdr* ptSigAdr,
+                                    TInt16 i16YMin,
+                                    TInt16 i16YMax);
+# 265 "./include/library/signal/SigI/ItfSigI.h"
+    extern ERetVal eSigICalcParam( TSigIAdr* ptSigAdr,
+                                    TUint16 u16Ti);
+# 285 "./include/library/signal/SigI/ItfSigI.h"
+    extern ERetVal eSigISetStaVal(TSigIAdr* ptSigAdr, TInt16 i16Y0);
+# 300 "./include/library/signal/SigI/ItfSigI.h"
+    extern TChar* pchSigIGetName( TSigIAdr* ptSigAdr);
+# 313 "./include/library/signal/SigI/ItfSigI.h"
+    extern ERetVal eSigIGetInitSta(TSigIAdr* ptSigAdr);
+# 326 "./include/library/signal/SigI/ItfSigI.h"
+    extern TInt16 i16SigIGetInpVal( TSigIAdr* ptSigAdr);
+# 340 "./include/library/signal/SigI/ItfSigI.h"
+    extern TInt16 i16SigIGetOutVal(TSigIAdr* ptSigAdr);
+# 27 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h" 1
+# 89 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+#define _ITFSIGINANADBL_H 
+
+
+
+
+
+
+
+#define SIGINANADBL_SIZE_3 3
+
+
+
+
+    enum
+    {
+
+
+
+        SIGINANADBL_ERR_MC_HL = 0,
+
+
+
+
+        SIGINANADBL_ERR_MC_LL = 1,
+
+
+
+
+        SIGINANADBL_ERR_SC_HL = 2,
+
+
+
+
+        SIGINANADBL_ERR_SC_LL = 3,
+
+
+
+
+
+        SIGINANADBL_ERR_CD = 4,
+
+
+
+
+        SIGINANADBL_ERR_IE = 5
+    };
+
+
+
+     typedef enum
+     {
+
+         LIMP_DISABLE,
+
+
+         LIMP_ENABLE,
+
+
+         LIMP_NONE
+
+     }ELimpMode;
+
+
+
+
+    typedef struct
+    {
+
+
+
+
+
+
+
+        TUint8 u8DevLim;
+# 175 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+        TUint8 u8DeadZone;
+
+
+        TInt16 ai16OutChar[3];
+
+
+        TInt16 ai16InpCharMc[3];
+
+
+        TInt16 ai16InpCharSc[3];
+# 200 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+        EInpBeh eInpBeh;
+# 217 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+        TBoolean boLimpMode;
+
+
+
+        TInt16 i16InpLimHighMc;
+
+
+
+        TInt16 i16InpLimLowMc;
+
+
+
+        TInt16 i16InpLimHighSc;
+
+
+
+        TInt16 i16InpLimLowSc;
+
+
+
+
+
+
+
+        TInt16 i16InpValDefMc;
+
+    }TSigInAnaDblCfg;
+
+
+
+
+    typedef struct
+    {
+
+        void* pvObj;
+
+        TUint16 u16Stamp;
+
+    }TSigInAnaDblAdr;
+# 265 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+    extern const TVerChapCom *cptSigInAnaDblVersionsInfo(void);
+
+
+
+
+
+
+    extern TBoolean boSigInAnaDblVersionCheck(void);
+# 286 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+    extern ERetVal eSigInAnaDblCreate(TSigInAnaDblAdr* ptSigAdr,
+                                      const TChar* cpchNa);
+# 312 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+    extern ERetVal eSigInAnaDblInit(TSigInAnaDblAdr* ptSigAdr,
+                                    TInt16* ai16InCharMaster,
+                                    TInt16* ai16InCharSlave,
+                                    TUint8 u8DevLim,
+                                    TUint8 u8DeadZone,
+                                    TInt16* ai16OutChar);
+# 334 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+    extern ERetVal eSigInAnaDblInitWithCfg(TSigInAnaDblAdr *ptSigAdr,
+                                           TSigInAnaDblCfg *ptCfg);
+# 345 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+    extern TChar* pchSigInAnaDblGetName(TSigInAnaDblAdr* ptSigAdr);
+# 365 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+    extern ERetVal eSigInAnaDbl(TSigInAnaDblAdr* ptSigAdr,
+                                TInt16 i16InMaster,
+                                TInt16 i16InSlave,
+                                TInt16* pi16Out);
+# 430 "./include/library/signal/SigInAnaDbl/ItfSigInAnaDbl.h"
+    extern ERetVal eSigInAnaDblWithErr(TSigInAnaDblAdr *ptSigAdr,
+                                       TInt16 i16InpValMc,
+                                       TInt16 i16InpValSc,
+                                       TBoolean boTrgErrRctExt,
+                                       TSigInAnaDblCfg *ptCfg,
+                                       TInt16 *pi16OutVal,
+                                       TUint8 *pu8ErrFld);
+# 28 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigLut/ItfSigLut.h" 1
+# 176 "./include/library/signal/SigLut/ItfSigLut.h"
+#define __ITFSIGLUT__ 
+
+
+
+
+
+# 1 "./include/basic/ItfBasEleTimer.h" 1
+# 11 "./include/basic/ItfBasEleTimer.h"
+#define __ITFBASTIMER__ 
+
+
+
+
+
+
+#define CTRL_MAX_DT 500
+
+
+
+    typedef enum
+    {
+        TIMTYP_ABORT,
+        TIMTYP_RECUR,
+        TIMTYP_STOP
+    } ETimTyp;
+
+
+ typedef struct
+    {
+        void *pvObj;
+        TUint16 u16Stamp;
+    } TEleTimAdr;
+# 53 "./include/basic/ItfBasEleTimer.h"
+    extern ERetVal eEleTimerCreate( TEleTimAdr* ptEleAdr, const TChar* cpchNa );
+# 67 "./include/basic/ItfBasEleTimer.h"
+ extern ERetVal eEleTimerInit( TEleTimAdr* ptEleAdr, ETimTyp eTimTyp, TUint32 u32Dt );
+# 77 "./include/basic/ItfBasEleTimer.h"
+    extern TChar* pchEleTimerGetName(TEleTimAdr* ptEleAdr);
+# 88 "./include/basic/ItfBasEleTimer.h"
+    extern ERetVal eEleTimerSetTime( TEleTimAdr* ptEleAdr, TUint32 u32Dt );
+# 99 "./include/basic/ItfBasEleTimer.h"
+    extern ERetVal eEleTimerSetType( TEleTimAdr* ptEleAdr, ETimTyp eTimTyp );
+# 110 "./include/basic/ItfBasEleTimer.h"
+ extern TUint32 u32EleTimerStart( TEleTimAdr* ptEleAdr );
+# 126 "./include/basic/ItfBasEleTimer.h"
+ extern ERetVal eEleTimerManStop( TEleTimAdr* ptEleAdr, TUint32* pu32Dt );
+
+
+
+
+
+
+
+ extern TBoolean boEleTimerGetStatus( TEleTimAdr* ptEleAdr );
+
+
+
+
+
+
+
+ extern TBoolean boEleTimerGetEvent( TEleTimAdr* ptEleAdr );
+
+
+
+
+
+
+
+ extern TUint32 u32EleTimerGetDt( TEleTimAdr* ptEleAdr );
+# 163 "./include/basic/ItfBasEleTimer.h"
+ extern TBoolean boEleTimerCalculate( TEleTimAdr* ptEleAdr );
+# 183 "./include/library/signal/SigLut/ItfSigLut.h" 2
+# 195 "./include/library/signal/SigLut/ItfSigLut.h"
+    typedef enum
+    {
+        LUTMOD_LIMITATION,
+        LUTMOD_EXTRAPOLATE,
+        LUTMOD_DEAD_RANGE,
+        LUTMOD_START_ZERO,
+        LUTMOD_MAX
+
+    }ELutMode;
+
+
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigLutAdr;
+# 222 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern const TVerChapCom *cptSigLutVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigLutVersionCheck( void );
+# 255 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern ERetVal eSigLutCreate( TSigLutAdr* ptSigAdr, const TChar* cpchNa, TUint8 u8PntMax );
+# 289 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern ERetVal eSigLutInit( TSigLutAdr* ptSigAdr, ELutMode eModeFirst, ELutMode eModeLast, TBoolean boMirCha, TUint8 u8PntMax, TPntI16* ptPnt );
+# 311 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern ERetVal eSigLutSetChars( TSigLutAdr* ptSigAdr, TUint8 u8PntMax, TPntI16* ptPnt );
+# 331 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern ERetVal eSigLutSetMirCha( TSigLutAdr* ptSigAdr, TBoolean boMirCha );
+# 354 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern ERetVal eSigLutSetMode( TSigLutAdr* ptSigAdr, ELutMode eModeFirst, ELutMode eModeLast );
+# 370 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern TChar* pchLutGetName( TSigLutAdr* ptSigAdr );
+# 392 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern ERetVal eSigLutGetInitSta( TSigLutAdr* ptSigAdr );
+# 403 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern TInt16 i16SigLutGetYOffSet( TSigLutAdr* ptSigAdr );
+# 415 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern TInt16 i16SigLutGetYLastNode( TSigLutAdr* ptSigAdr );
+# 431 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern TInt16 i16SigLutGetYNode( TSigLutAdr* ptSigAdr, TUint8 u8Idx );
+# 447 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern TInt16 i16SigLutGetXNode( TSigLutAdr* ptSigAdr, TUint8 u8Idx );
+# 461 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern ERetVal eSigLutGetChars(TSigLutAdr* ptSigAdr, TUint8 u8PntQnt, TPntI16 atPnti16[]);
+# 479 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern TInt16 i16SigLut( TSigLutAdr* ptSigAdr, TInt16 i16X );
+# 519 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern ERetVal eSigLutCmd( TSigLutAdr* ptSigAdr, TSigCmd* ptX, TSigCmd* ptY );
+# 546 "./include/library/signal/SigLut/ItfSigLut.h"
+    extern ERetVal eSigLutDir( TSigLutAdr* ptSigAdr, TSigDir* ptX, TSigDir* ptY );
+# 29 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigLutd/ItfSigLutd.h" 1
+# 198 "./include/library/signal/SigLutd/ItfSigLutd.h"
+#define __ITFSIGLUTD__ 
+# 210 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    typedef enum
+    {
+        LUTDMOD_LIMITATION,
+        LUTDMOD_EXTRAPOLATE,
+
+        LUTDMOD_DEAD_RANGE,
+        LUTDMOD_START_ZERO,
+        LUTDMOD_MAX
+    }ELutdMode;
+
+
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigLutdAdr;
+# 237 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern const TVerChapCom *cptSigLutdVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigLutdVersionCheck( void );
+# 260 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern ERetVal eSigLutdCreate( TSigLutdAdr* ptSigAdr, const TChar* cpchNa, TUint8 u8PntPosMax, TUint8 u8PntNegMax );
+# 296 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern ERetVal eSigLutdInit(TSigLutdAdr* ptSigAdr, ELutdMode eModeFirst, ELutdMode eModeLast, TUint8 u8PntPosMax, TPntI16* ptPntPos, TUint8 u8PntNegMax, TPntI16* ptPntNeg);
+# 320 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern ERetVal eSigLutdSetCurves(TSigLutdAdr* ptSigAdr, TUint8 u8PntPosMax, TPntI16* ptPntPos, TUint8 u8PntNegMax, TPntI16* ptPntNeg);
+# 339 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern ERetVal eSigLutdSetMode(TSigLutdAdr* ptSigAdr, ELutdMode eModeFirst, ELutdMode eModeLast);
+# 352 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern TChar* pchLutdGetName(TSigLutdAdr* ptSigAdr);
+# 363 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern ERetVal eSigLutdGetInitSta(TSigLutdAdr* ptSigAdr);
+# 380 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern ERetVal eSigLutdGetYOffSet(TSigLutdAdr* ptSigAdr, TBit3 bi3Dir, TInt16 * const pci16Y);
+# 398 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern ERetVal eSigLutdGetYLastNode(TSigLutdAdr* ptSigAdr, TBit3 bi3Dir, TInt16 * const pci16Y);
+# 411 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern TInt16 i16SigLutd(TSigLutdAdr* ptSigAdr, TInt16 i16X);
+# 451 "./include/library/signal/SigLutd/ItfSigLutd.h"
+    extern ERetVal eSigLutdDir(TSigLutdAdr* ptSigAdr, TSigDir* ptX, TSigDir* ptY);
+# 30 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigPdt1/ItfSigPdt1.h" 1
+# 162 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+#define __ItfSIGPDT1__ 
+# 175 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigPdt1Adr;
+# 190 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern const TVerChapCom *cptSigPdt1VersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigPdt1VersionCheck( void );
+# 217 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern ERetVal eSigPdt1Create( TSigPdt1Adr* ptSigAdr,
+                                    const TChar* cpchNa );
+# 254 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern ERetVal eSigPdt1Init( TSigPdt1Adr* ptSigAdr,
+                                    TUint16 u16Dt,
+                                    TUint16 u16Gp,
+                                    TUint16 u16Td,
+                                    TUint16 u16T1,
+                                    TInt16 i16Y0,
+                                    TInt16 i16YMin,
+                                    TInt16 i16YMax);
+# 276 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern TInt16 i16SigPdt1( TSigPdt1Adr* ptSigAdr,
+                                TInt16 i16X);
+# 299 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern ERetVal eSigPdt1SetRange( TSigPdt1Adr* ptSigAdr,
+                                        TInt16 i16YMin,
+                                        TInt16 i16YMax);
+# 323 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern ERetVal eSigPdt1CalcParam ( TSigPdt1Adr* ptSigAdr,
+                                        TUint16 u16Gp,
+                                        TUint16 u16Td,
+                                        TUint16 u16T1);
+# 344 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern ERetVal eSigPdt1SetStaVal( TSigPdt1Adr* ptSigAdr,
+                                        TInt16 i16Y0);
+# 360 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern TChar* pchSigPdt1GetName( TSigPdt1Adr* ptSigAdr);
+# 373 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern ERetVal eSigPdt1GetInitSta(TSigPdt1Adr* ptSigAdr);
+# 386 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern TInt16 i16SigPdt1GetInpVal(TSigPdt1Adr* ptSigAdr);
+# 401 "./include/library/signal/SigPdt1/ItfSigPdt1.h"
+    extern TInt16 i16SigPdt1GetOutVal(TSigPdt1Adr* ptSigAdr);
+# 31 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigPid/ItfSigPid.h" 1
+# 224 "./include/library/signal/SigPid/ItfSigPid.h"
+#define __ITFSIGPWMPID__ 
+# 234 "./include/library/signal/SigPid/ItfSigPid.h"
+    typedef enum
+    {
+        PID_TYPE0_IDEAL,
+        PID_TYPE1_PARALLEL,
+        PID_TYPS_MAX
+    }ESigPidTyp;
+
+
+
+
+
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigPidAdr;
+# 260 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern const TVerChapCom *cptSigPidVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigPidVersionCheck( void );
+# 287 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern ERetVal eSigPidCreate( TSigPidAdr* ptSigAdr, const TChar* cpchNa );
+# 320 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern ERetVal eSigPidInit( TSigPidAdr* ptSigAdr,
+                                TInt16 i16IniVal,
+                                TUint16 u16Gp,
+                                TUint16 u16Ti,
+                                TUint16 u16Td,
+                                TUint16 u16DtCyc,
+                                TInt32 i32OutValMin,
+                                TInt32 i32OutValMax,
+                                ESigPidTyp ePidMode);
+# 362 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern ERetVal eSigPidT1Init( TSigPidAdr* ptSigAdr,
+                                    TInt16 i16IniVal,
+                                    TUint16 u16Gp,
+                                    TUint16 u16Ti,
+                                    TUint16 u16Td,
+                                    TUint16 u16N,
+                                    TUint16 u16DtCyc,
+                                    TInt32 i32OutValMin,
+                                    TInt32 i32OutValMax ,
+                                    ESigPidTyp ePidMode);
+# 387 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern TUint16 u16SigPid( TSigPidAdr* ptSigAdr, TUint16 u16Des, TUint16 u16Act );
+# 401 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern TInt16 i16SigPid( TSigPidAdr* ptSigAdr, TInt16 i16Des, TInt16 i16Act );
+# 418 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern ERetVal eSigPidReInit( TSigPidAdr* ptSigAdr );
+# 436 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern ERetVal eSigPidReset (TSigPidAdr* ptSigAdr, TInt16 i16IniVal);
+# 455 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern ERetVal eSigPidSetIniVal (TSigPidAdr* ptSigAdr, TInt32 i32OutVal);
+# 476 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern ERetVal eSigPidSetCntlParam( TSigPidAdr* ptSigAdr, TUint16 u16Gp, TUint16 u16Ti, TUint16 u16Td);
+# 493 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern ERetVal eSigPidSetMinMax( TSigPidAdr* ptSigAdr, TInt32 i32OutValMin, TInt32 i32OutValMax);
+# 508 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern TChar* pchPidGetName(TSigPidAdr* ptSigAdr);
+# 522 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern ERetVal eSigPidGetInitSta(TSigPidAdr* ptSigAdr);
+# 537 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern TUint16 u16SigPidGetOutVal( TSigPidAdr* ptSigAdr );
+# 552 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern TInt16 i16SigPidGetOutVal( TSigPidAdr* ptSigAdr );
+# 565 "./include/library/signal/SigPid/ItfSigPid.h"
+    extern TUint32 u32SigPidGetOutAverage( TSigPidAdr* ptSigAdr );
+# 32 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigPt1/ItfSigPt1.h" 1
+# 133 "./include/library/signal/SigPt1/ItfSigPt1.h"
+#define __ITFSIGPT1__ 
+# 147 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigPt1Adr;
+# 163 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern const TVerChapCom *cptSigPt1VersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigPt1VersionCheck( void );
+# 190 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern ERetVal eSigPt1Create(TSigPt1Adr* ptSigAdr, const TChar* cpchNa );
+# 225 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern ERetVal eSigPt1Init( TSigPt1Adr *ptSigAdr,
+                                TUint16 u16Dt,
+                                TUint16 u16Gp,
+                                TUint16 u16T1,
+                                TInt16 i16Y0,
+                                TInt16 i16YMin,
+                                TInt16 i16YMax);
+# 246 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern TInt16 i16SigPt1(TSigPt1Adr* ptSigAdr, TInt16 i16X);
+# 267 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern ERetVal eSigPt1SetRange(TSigPt1Adr* ptSigAdr, TInt16 i16YMin, TInt16 i16YMax);
+# 283 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern ERetVal eSigPt1CalcParam(TSigPt1Adr* ptSigAdr, TUint16 u16Gp, TUint16 u16T1);
+# 301 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern ERetVal eSigPt1SetStaVal(TSigPt1Adr* ptSigAdr, TInt16 i16Y0);
+# 316 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern TChar* pchPt1GetName(TSigPt1Adr* ptSigAdr);
+# 329 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern ERetVal eSigPt1GetInitSta(TSigPt1Adr* ptSigAdr);
+# 342 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern TInt16 i16SigPt1GetInpVal( TSigPt1Adr* ptSigAdr);
+# 356 "./include/library/signal/SigPt1/ItfSigPt1.h"
+    extern TInt16 i16SigPt1GetOutVal( TSigPt1Adr* ptSigAdr);
+# 33 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigRamp/ItfSigRamp.h" 1
+# 193 "./include/library/signal/SigRamp/ItfSigRamp.h"
+#define __ITFSIGRAMP__ 
+# 203 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    typedef enum
+    {
+        RAMPTYPE_NONLIN = 0,
+
+
+        RAMPTYPE_LINEAR = 1,
+
+        RAMPTYPE_MAX = 2
+    } ERampCalcTyp;
+
+
+
+
+
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigRampAdr;
+# 233 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern const TVerChapCom *cptSigRampVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigRampVersionCheck( void );
+# 260 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern ERetVal eSigRampCreate( TSigRampAdr *ptSigAdr, const TChar* cpchNa );
+# 291 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern ERetVal eSigRampInit(TSigRampAdr *ptSigAdr,
+                                TUint16 u16Dt,
+                                ERampCalcTyp eCalcType,
+                                TInt16 i16Y0,
+                                TInt16 i16YMin,
+                                TInt16 i16YMax );
+# 315 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern TInt16 i16SigRampTS1( TSigRampAdr* ptSigAdr, TInt16 i16X, TUint16 u16T );
+# 337 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern TInt16 i16SigRampTS2(TSigRampAdr* ptSigAdr,
+                                TInt16 i16X,
+                                TUint16 u16TIncr,
+                                TUint16 u16TDecr );
+# 367 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern TInt16 i16SigRampTS4(TSigRampAdr *ptSigAdr,
+                                TInt16 i16X,
+                                TUint16 u16TPosIncr,
+                                TUint16 u16TPosDecr,
+                                TUint16 u16TNegIncr,
+                                TUint16 u16TNegDecr);
+# 391 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern TInt16 i16SigRampRS1( TSigRampAdr* ptSigAdr, TInt16 i16X, TUint16 u16Yp );
+# 414 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern TInt16 i16SigRampRS2(TSigRampAdr *ptSigAdr,
+                                TInt16 i16X,
+                                TUint16 u16YpIncr,
+                                TUint16 u16YpDecr );
+# 439 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern ERetVal eSigRampSetRange( TSigRampAdr* ptSigAdr, TInt16 i16YMin, TInt16 i16YMax );
+# 457 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern ERetVal eSigRampSetCalcType( TSigRampAdr* ptSigAdr, ERampCalcTyp eCalcType );
+# 475 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern ERetVal eSigRampSetStaVal( TSigRampAdr* ptSigAdr, TInt16 i16Y0 );
+# 490 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern TChar* pchRampGetName(TSigRampAdr* ptSigAdr);
+# 503 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern ERetVal eSigRampGetInitSta( TSigRampAdr* ptSigAdr );
+# 517 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern ERampCalcTyp eSigRampGetCalcType( TSigRampAdr* ptSigAdr );
+# 532 "./include/library/signal/SigRamp/ItfSigRamp.h"
+    extern TInt16 i16SigRampGetVal( TSigRampAdr* ptSigAdr );
+# 34 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigSwd/ItfSigSwd.h" 1
+# 59 "./include/library/signal/SigSwd/ItfSigSwd.h"
+#define __ITFSIGSWD__ 
+# 70 "./include/library/signal/SigSwd/ItfSigSwd.h"
+    typedef enum
+    {
+        SWD_INPUT_MASTER,
+        SWD_INPUT_SLAVE
+    }ESwdInTyp;
+
+
+    typedef enum
+    {
+        SWD_TYP0_NO_NC,
+        SWD_TYP1_NC_NO,
+        SWD_TYP2_NO_NO,
+        SWD_TYP3_NC_NC,
+        SWD_TYPS_MAX
+    } ESwdTyp;
+
+
+
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigSwdAdr;
+# 104 "./include/library/signal/SigSwd/ItfSigSwd.h"
+    extern const TVerChapCom *cptSigSwdVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigSwdVersionCheck( void );
+# 125 "./include/library/signal/SigSwd/ItfSigSwd.h"
+    extern ERetVal eSigSwdCreate( TSigSwdAdr *ptSigAdr, const TChar* cpchNa );
+# 146 "./include/library/signal/SigSwd/ItfSigSwd.h"
+    extern ERetVal eSigSwdInit( TSigSwdAdr* ptSigAdr, ESwdTyp eSwdTyp, TUint16 u16DebTimOn, TUint16 u16DebTimOff, TUint16 u16DebTimErr, TBit2 bi2SetSta);
+# 156 "./include/library/signal/SigSwd/ItfSigSwd.h"
+    extern TChar* pchSigSwdGetName(TSigSwdAdr* ptSigAdr);
+# 166 "./include/library/signal/SigSwd/ItfSigSwd.h"
+    extern ERetVal eSigSwdGetInitSta(TSigSwdAdr* ptSigAdr);
+# 178 "./include/library/signal/SigSwd/ItfSigSwd.h"
+    extern ERetVal eSigSwdSetStaVal( TSigSwdAdr* ptSigAdr, TBit2 bi2SetSta );
+# 187 "./include/library/signal/SigSwd/ItfSigSwd.h"
+    extern TBit2 bi2SigSwdGetInpSta( TSigSwdAdr* ptSigAdr, ESwdInTyp eInSig );
+
+
+
+
+
+
+
+    extern TBit2 bi2SigSwdGetOutSta( TSigSwdAdr* ptSigAdr );
+
+
+
+
+
+
+
+    extern TBoolean boSigSwdGetEve( TSigSwdAdr* ptSigAdr );
+# 215 "./include/library/signal/SigSwd/ItfSigSwd.h"
+    extern TBit2 bi2SigSwd( TSigSwdAdr* ptSigAdr, TBit2 bi2InpMas, TBit2 bi2InpSla );
+# 35 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigSwiDbl/ItfSigSwiDbl.h" 1
+# 105 "./include/library/signal/SigSwiDbl/ItfSigSwiDbl.h"
+#define ITFSIGSWIDBL_H_ 
+
+
+
+
+
+
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigSwiDblAdr;
+
+
+    enum
+    {
+        SWIDBL_NONC,
+        SWIDBL_NCNO,
+        SWIDBL_NONO,
+        SWIDBL_NCNC
+    };
+# 136 "./include/library/signal/SigSwiDbl/ItfSigSwiDbl.h"
+    extern const TVerChapCom *cptSigSwiDblVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigSwiDblVersionCheck( void );
+# 156 "./include/library/signal/SigSwiDbl/ItfSigSwiDbl.h"
+    extern ERetVal eSigSwiDblCreate( TSigSwiDblAdr* ptSigAdr, const TChar* pchNa );
+# 171 "./include/library/signal/SigSwiDbl/ItfSigSwiDbl.h"
+    extern ERetVal eSigSwiDblInit( TSigSwiDblAdr* ptSigAdr, TUint32 u32DebTimeSwitches, TUint32 u32DelayTimeError, TUint8 u8SwiDblConfig );
+# 181 "./include/library/signal/SigSwiDbl/ItfSigSwiDbl.h"
+    extern TChar* pchSigSwiDblGetName(TSigSwiDblAdr* ptSigAdr);
+# 190 "./include/library/signal/SigSwiDbl/ItfSigSwiDbl.h"
+    extern TBit2 bi2SigSwiDbl(TSigSwiDblAdr* ptSigAdr, TBit2 bi2Swi0, TBit2 bi2Swi1);
+# 36 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/library/signal/SigTrigger/ItfSigTrigger.h" 1
+# 90 "./include/library/signal/SigTrigger/ItfSigTrigger.h"
+#define ITFSIGTRIGGER_H_ 
+
+
+
+
+
+
+
+typedef enum {
+
+            TRIG_NORM,
+
+
+            TRIG_PULSE,
+            TRIG_LATCH
+
+
+} ESigTriggerTyp;
+
+
+
+
+typedef enum {
+            TRIG_EDGE_NONE,
+            TRIG_RISE_EDGE,
+            TRIG_FALL_EDGE,
+            TRIG_ANY_OR_INVERS_EDGE
+} ESigTriggerEdgeTyp;
+
+
+
+
+
+    typedef struct
+    {
+        void* pvObj;
+        TUint16 u16Stamp;
+    }TSigTriggerAdr;
+# 138 "./include/library/signal/SigTrigger/ItfSigTrigger.h"
+    extern const TVerChapCom *cptSigTriggerVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boSigTriggerVersionCheck( void );
+# 165 "./include/library/signal/SigTrigger/ItfSigTrigger.h"
+    extern ERetVal eSigTriggerCreate( TSigTriggerAdr* ptSigAdr, const TChar* cpchNa );
+# 183 "./include/library/signal/SigTrigger/ItfSigTrigger.h"
+    extern ERetVal eSigTriggerInit( TSigTriggerAdr* ptSigAdr
+            ,const EInpBeh ceInpBeh
+            ,const ESigTriggerTyp ceTriggerTyp
+            ,const ESigTriggerEdgeTyp ceTriggerEdgeType
+            ,TUint16 u16InitPulseTime);
+# 196 "./include/library/signal/SigTrigger/ItfSigTrigger.h"
+    extern TUint16 u16SigTriggerGetCnt(TSigTriggerAdr *ptSigAdr);
+# 207 "./include/library/signal/SigTrigger/ItfSigTrigger.h"
+    extern ERetVal eSigTriggerSetPulseTime(TSigTriggerAdr* ptSigAdr, TUint16 u16NewPulseTime);
+# 220 "./include/library/signal/SigTrigger/ItfSigTrigger.h"
+    extern TChar* pchSigTriggerGetName(TSigTriggerAdr* ptSigAdr);
+# 231 "./include/library/signal/SigTrigger/ItfSigTrigger.h"
+    extern ERetVal eSigTriggerReset(TSigTriggerAdr *ptSigAdr, TBit2 bi2ResetState);
+# 240 "./include/library/signal/SigTrigger/ItfSigTrigger.h"
+    extern TBit2 bi2SigTriggerGetState(TSigTriggerAdr *ptSigAdr);
+# 256 "./include/library/signal/SigTrigger/ItfSigTrigger.h"
+    extern TBit2 bi2SigTrigger(TSigTriggerAdr* ptSigAdr,TBit2 bi2InpVal);
+# 37 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+
+
+
+# 1 "./include/protocol/PtcDmx/ItfPtcDmx.h" 1
+# 32 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+#define __ITFPTCDMX__ 
+
+
+
+
+
+
+
+#define DM_PTC_DMX_OVERFLOW 0
+#define DM_PTC_DMX_FAULT_MAX 1
+
+#define DM_PTC_DMX_SPN_MAP_MEMBER 10
+
+
+
+#define DMX_PGN_ACL 0x00EE00
+#define DMX_PGN_SOFT 0x00FEDA
+#define DMX_PGN_ECUID 0x00FDC5
+
+
+    typedef enum
+    {
+        DM_DTC_VER1,
+        DM_DTC_VER2,
+        DM_DTC_VER3,
+        DM_DTC_VER4
+    }EDmDtcVer;
+
+
+
+    typedef enum
+    {
+       DMX_TYPE_DM1,
+       DMX_TYPE_DM2,
+       DMX_TYPE_DM3,
+       DMX_TYPE_DM4,
+       DMX_TYPE_DM11,
+       DMX_TYPE_DM14,
+       DMX_TYPE_DM15,
+       DMX_TYPE_DM16,
+       DMX_TYPE_DM31,
+       DMX_TYPE_ACK,
+       DMX_TYPE_NOTHING
+    } EDmxType;
+
+
+
+    typedef struct
+    {
+        TUint32 u32Span;
+        TUint8 u8ListIdx;
+        TUint8 u8VarIdx;
+        TUint8 u8VarArrIdx;
+    }TPtcDmxSpnMember;
+
+
+    typedef struct
+    {
+        TChar achName[(32+1)];
+        TBoolean boDmxActiv;
+        ECBusHwBuf eDmxSndHwBufNo;
+        ECBusHwBuf eDmxRcvHwBufNo;
+        TUint8 u8DmxPrioRevPage;
+        TUint8 u8DmxPrioRevPageTp;
+        TUint8 u8DmxPf;
+        TUint8 u8DmxSa;
+        TUint8 u8DmxDa;
+        EDmDtcVer eDmxDtcVersion;
+        TUint16 u16DmxTimeout;
+        ECanFormat eDmxEndian;
+        TPtcDmxSpnMember atSpnMap[10];
+
+        TErrCfgFea atErrFea[1];
+    }TPtcDmx;
+# 119 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    typedef ERetVal (*TFpeDmxFreezeFrameFunc)( TUint32 u32Errocode, TUint16 u16MaxLength,
+                                               TUint8 au8Data[], TUint16* pu16DataLen );
+# 134 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    typedef ERetVal (*TFpeDmxRequestCallback)( TUint32 u32Pgn, TUint16 u16MaxDataLen,
+                                               TUint8 au8Data[], TUint16* pu16DataLen );
+# 146 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern ERetVal ePtcDmxSetFreezeframeFunc( TUint8 const cu8InstNo, TFpeDmxFreezeFrameFunc pfeFreezeframeFunc );
+
+
+
+
+
+
+    extern const TVerChapCom *cptPtcDmxVersionsInfo( void );
+
+
+
+
+
+
+
+    extern TBoolean boPtcDmxVersionCheck( void );
+
+
+
+
+
+    extern void vPtcDmxAppCall( EMainPhase eMainPhase );
+
+
+
+
+    extern ERetVal ePtcDmxShutDown( void );
+# 181 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern TBoolean boPtcDmxRcvHwBuf( ECBusHwBuf eHwBuf, TRcvMsg* ptRcvMsg );
+# 190 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern TBoolean boPtcDmxSndHwBuf( ECBusHwBuf eHwBuf, TSndMsg* ptSndMsg );
+# 208 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern ERetVal ePtcDmxCanIdChange( TUint8 const cu8InstNo, TUint8 u8PrioRevPage, TUint8 u8Pf,
+                                        TUint8 u8Sa, TUint8 u8Da, EDmDtcVer eDmDtcVersion );
+# 223 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern ERetVal ePtcDmxAction( TUint8 const cu8InstNo, TBoolean boStatus );
+# 234 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern ERetVal ePtcDmxSetAccessLevel( TUint8 const cu8InstNo, EAccLevel eLevel );
+# 249 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern ERetVal ePtcDmxClearDtcOk( TUint8 const cu8InstNo, TBoolean boIgnitionOn, TBoolean boMotorNotRunning );
+# 260 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern ERetVal ePtcDmxPrioEnable( TUint8 const cu8InstNo, TBoolean boEnable );
+# 278 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern ERetVal eDmxModifySpnWithPattern( TUint8 const cu8InstNo, TUint8 u8Pos, TUint8 u8Size, TUint8 u8Pattern );
+# 291 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern ERetVal eDmxModifySpnWithOffset( TUint8 const cu8InstNo, TUint32 u32Offset );
+
+
+
+
+
+
+    extern TBoolean boDmxSndMultiMsgActive( TUint8 const cu8InstNo );
+
+
+
+
+
+
+
+    extern const TBehErrSta *cptPtcDmxErrSta( TUint8 const cu8InstNo, TBehErrCntl *ptErrCntl );
+# 318 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern ERetVal ePtcDmxSetSkipUnhandledMsg( TUint8 const cu8InstNo, TBoolean boSkipUnhandledMsg );
+# 329 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern ERetVal ePtcDmxSetRqstCallback( TUint8 const cu8InstNo, TFpeDmxRequestCallback pfeRequestCallback );
+# 348 "./include/protocol/PtcDmx/ItfPtcDmx.h"
+    extern EDmxType ePtcDmxGetAllDmxMsg( TUint8 const cu8InstNo, TSndMsg* ptSndMsg );
+# 41 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 1 "./include/protocol/PtcUds/ItfPtcUds.h" 1
+# 52 "./include/protocol/PtcUds/ItfPtcUds.h"
+#define __ITFPTCUDS__ 
+
+
+
+
+
+
+#define DM_PTC_UDS_OVERFLOW 0
+#define DM_PTC_UDS_FAULT_MAX 1
+
+
+#define UDS_ACCESS_MAPPING_TABLE_LEN 8
+
+    enum
+    {
+        UDS_LEV_DS_ISOSAERESRVD = 0x00,
+        UDS_LEV_DS_DS = 0x01,
+        UDS_LEV_DS_PRGS = 0x02,
+        UDS_LEV_DS_EXTDS = 0x03,
+        UDS_LEV_DS_SSDS = 0x04,
+        UDS_LEV_DS_EOL = 0x40
+
+
+
+    };
+
+    enum
+    {
+        UDS_LOCKED_SECURITYLEVEL = 0x00,
+        UDS_UNDEF_SECURITYLEVEL = 0x7f
+    };
+
+    enum
+    {
+        UDS_LEV_ER_HW_RESET = 0x01,
+        UDS_LEV_ER_K15_RESET = 0x02,
+        UDS_LEV_ER_SW_RESET = 0x03
+    };
+
+    enum
+    {
+        UDS_LEV_RCTP_STR = 0x01,
+        UDS_LEV_RCTP_STPR = 0x02,
+        UDS_LEV_RCTP_RRR = 0x03
+    };
+
+    typedef enum
+    {
+       UDS_FIX_REQ = 0,
+       UDS_FIRST_1_REQ = 1,
+       UDS_FIRST_2_REQ = 2,
+       UDS_FIRST_3_REQ = 3,
+       UDS_FIRST_4_REQ = 4,
+       UDS_ALL_REQ
+    } EUdsRequestMode;
+
+    typedef enum
+    {
+        UDS_COM_GR = 0x10,
+        UDS_COM_SNS = 0x11,
+        UDS_COM_SFNS = 0x12,
+        UDS_COM_IMLOIF = 0x13,
+        UDS_COM_RTL = 0x14,
+        UDS_COM_BRR = 0x21,
+        UDS_COM_CNC = 0x22,
+        UDS_COM_RSE = 0x24,
+        UDS_COM_NRFSC = 0x25,
+        UDS_COM_FPEORA = 0x26,
+        UDS_COM_ROOR = 0x31,
+        UDS_COM_SAD = 0x33,
+        UDS_COM_IK = 0x35,
+        UDS_COM_ENOA = 0x36,
+        UDS_COM_RTDNE = 0x37,
+
+        UDS_COM_UDNA = 0x70,
+        UDS_COM_TDS = 0x71,
+        UDS_COM_GPF = 0x72,
+        UDS_COM_WBSC = 0x73,
+        UDS_COM_RCRRP = 0x78,
+        UDS_COM_SFNSIAS = 0x7E,
+        UDS_COM_SNSIAS = 0x7F,
+
+
+
+        UDS_COM_RPMTH = 0x81,
+        UDS_COM_RPMTL = 0x82,
+        UDS_COM_EIR = 0x83,
+        UDS_COM_EINR = 0x84,
+        UDS_COM_ERTTL = 0x85,
+        UDS_COM_TEMPTH = 0x86,
+        UDS_COM_TEMPTL = 0x87,
+        UDS_COM_VSTH = 0x88,
+        UDS_COM_VSTL = 0x89,
+        UDS_COM_TPTH = 0x8A,
+        UDS_COM_TPTL = 0x8B,
+        UDS_COM_TRNIN = 0x8C,
+        UDS_COM_TRNIG = 0x8D,
+        UDS_COM_BSNC = 0x8F,
+        UDS_COM_SLNIP = 0x90,
+        UDS_COM_TCCL = 0x91,
+        UDS_COM_VTH = 0x92,
+        UDS_COM_VTL = 0x93,
+        UDS_COM_UDR = 0x94,
+
+        UDS_COM_PR = 0x0
+
+    } EUdsResponseCode;
+
+    typedef enum
+    {
+        UDS_SID_DIAGNOSTIC_SESSION_CONTROL = 0x10,
+        UDS_SID_ECU_RESET = 0x11,
+        UDS_SID_CDTCI = 0x14,
+        UDS_SID_RDTCI = 0x19,
+        UDS_SID_READ_DATA_BY_IDENTIFIER = 0x22,
+        UDS_SID_READ_MEMORY_BY_ADDRESS = 0x23,
+        UDS_SID_RSDBI = 0x24,
+        UDS_SID_SECURITY_ACCESS = 0x27,
+        UDS_SID_COMMUNICATION_CONTROL = 0x28,
+        UDS_SID_RDBPI = 0x2A,
+        UDS_SID_DDDI = 0x2C,
+        UDS_SID_WRITE_DATA_BY_IDENTIFIER = 0x2E,
+        UDS_SID_IOCBI = 0x2F,
+        UDS_SID_ROUTINE_CONTROL = 0x31,
+        UDS_SID_REQUEST_DOWNLOAD = 0x34,
+        UDS_SID_REQUEST_UPLOAD = 0x35,
+        UDS_SID_TRANSFER_DATA = 0x36,
+        UDS_SID_REQUEST_TRANSFER_EXIT = 0x37,
+        UDS_SID_WRITE_MEMORY_BY_ADDRESS = 0x3D,
+        UDS_SID_TESTER_PRESENT = 0x3E,
+        UDS_SID_ACCESS_TIMING_PARAMETER = 0x83,
+        UDS_SID_SECURED_DATA_TRANSMISSION = 0x84,
+        UDS_SID_CONTROL_DTC_SETTING = 0x85,
+        UDS_SID_RESPONSE_ON_EVENT = 0x86,
+        UDS_SID_LINK_CONTROL = 0x87,
+
+        UDS_NR_SI = 0x7F
+
+    } EUdsServiceIdentifier;
+
+
+
+    typedef enum
+    {
+        UDS_LEV_RDTCI_RNODTCBSM = 0x01,
+        UDS_LEV_RDTCI_RDTCBSM = 0x02,
+        UDS_LEV_RDTCI_RDTCSSI = 0x03,
+        UDS_LEV_RDTCI_RDTCSSBDTC = 0x04,
+        UDS_LEV_RDTCI_RDTCSDBRN = 0x05,
+        UDS_LEV_RDTCI_RDTCEDRBDN = 0x06,
+        UDS_LEV_RDTCI_RNODTCBSMR = 0x07,
+        UDS_LEV_RDTCI_RDTCBSMR = 0x08,
+        UDS_LEV_RDTCI_RSIODTC = 0x09,
+        UDS_LEV_RDTCI_RSUPDTC = 0x0A,
+        UDS_LEV_RDTCI_RFTFDTC = 0x0B,
+        UDS_LEV_RDTCI_RFCDTC = 0x0C,
+        UDS_LEV_RDTCI_RMRTFDTC = 0x0D,
+        UDS_LEV_RDTCI_RMRCDTC = 0x0E,
+        UDS_LEV_RDTCI_RMMDTCBSM = 0x0F,
+        UDS_LEV_RDTCI_RMDEDRBDN = 0x10,
+        UDS_LEV_RDTCI_RNOMMDTCBSM = 0x11
+
+    } EUdsRdtcSf;
+
+
+    typedef enum
+    {
+        UDS_LEV_CTRLTP_ERXTX = 0x00,
+        UDS_LEV_CTRLTP_ERXDTX = 0x01,
+        UDS_LEV_CTRLTP_DRXETX = 0x02,
+        UDS_LEV_CTRLTP_DRXTX = 0x03,
+        UDS_LEV_CTRLTP_ERXDTXWEAI = 0x04,
+        UDS_LEV_CTRLTP_ERXTXWEAI = 0x05,
+
+
+
+        UDS_LEV_CTRLTP_ISOSAERESRVD = 0x7F
+    } EUdsComCtrlSf;
+
+    typedef enum
+    {
+        UDS_LEV_CTP_ISOSAERESRVD = 0x0,
+        UDS_LEV_CTP_NCM = 0x1,
+        UDS_LEV_CTP_NWMCM = 0x2,
+        UDS_LEV_CTP_NWMCM_NCM = 0x3
+    } EUdsComCtrlComType;
+
+    typedef enum
+    {
+        UDS_LEV_DTCSTP_ISOSAERESRVD = 0x00,
+        UDS_LEV_DTCSTP_ON = 0x01,
+        UDS_LEV_DTCSTP_OFF = 0x02
+
+
+
+    } EUdsCdtcsSf;
+
+    typedef enum
+    {
+        UDS_LEV_IOCBI_RCTECU = 0x00,
+        UDS_LEV_IOCBI_RTD = 0x01,
+        UDS_LEV_IOCBI_FCS = 0x02,
+        UDS_LEV_IOCBI_STA = 0x03
+
+    } EUdsIoCbICp;
+
+
+    typedef enum
+    {
+        UDS_BLSWITCH_MANUAL = 0x0,
+        UDS_BLSWITCH_AUTO_DSC = 0x1,
+        UDS_BLSWITCH_AUTO_SA = 0x2
+    } EUdsBlSwitchMode;
+
+    typedef enum
+    {
+        UDS_DBSTORE_MODE_SHUTDOWN = 0x0,
+        UDS_DBSTORE_MODE_DIRECT = 0x1,
+        UDS_DBSTORE_MODE_NOSTORE = 0x2
+    } EUdsDbStoreMode;
+
+    typedef struct
+    {
+        TUint8 u8UdsSecurityLevel;
+        EAccLevel eMatchAccessLevel;
+    } TUdsAccessLevelMapping;
+
+
+
+    typedef struct
+    {
+
+        TChar achName[(32+1)];
+
+        TBoolean boUdsActiv;
+        EUdsRequestMode eUdsReqMode;
+        ECBusHwBuf eUdsSndHwBufNo;
+        ECBusHwBuf eUdsRcvHwBufNo;
+        TBoolean boUdsCanExt;
+        TUint16 u16UdsPhyStartAdr;
+        TUint8 u8UdsPhyTaAdr;
+        TUint8 u8UdsPhySaAdr;
+        TUint8 u8UdsPhyRaAdr;
+        TUint16 u16UdsFuncStartAdr;
+        TUint8 u8UdsFuncTaAdr;
+        TUint8 u8UdsFuncSaAdr;
+        TUint8 u8UdsFuncRaAdr;
+
+        ECanFormat eUdsDatIdForm;
+        ECanFormat eUdsDatValForm;
+        ECanFormat eUdsSevValForm;
+        TUint8 u8UdsVersion;
+
+        ECanFormat eDtcFormat;
+        TUint16 u16BufInLen;
+        TUint16 u16BufOutLen;
+
+        TUint8 u8UdsFillByte;
+
+        TUdsAccessLevelMapping atAccessLevelMapping[8];
+
+        TErrCfgFea atErrFea[1];
+    }TPtcUds;
+# 328 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef EUdsResponseCode (*TFpeUdsSeedFunction)( TUint8 const cu8UdsInstanceNumber,
+                                                     TUint8 u8RequestSeedValue,
+                                                     TUint8 au8AccessDataRecord[],
+                                                     TUint8 u8AccessDataRecordLength,
+                                                     TUint8 u8SeedBufferMaxSize,
+                                                     TUint8 au8SeedBuffer[],
+                                                     TUint8* pu8SeedSize );
+# 347 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef EUdsResponseCode (*TFpeUdsKeyFunction)( TUint8 const cu8UdsInstanceNumber,
+                                                    TUint8 u8SendKeyValue,
+                                                    TUint8 u8SeedSize,
+                                                    TUint8 au8SeedBuffer[],
+                                                    TUint8 u8KeyMaxSize,
+                                                    TUint8 au8KeyBuffer[],
+                                                    TUint8* pu8KeySize );
+# 364 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef EUdsResponseCode (*TFpeUdsConditionFunction)( TUint8 const cu8UdsInstanceNumber,
+                                                          TUint16 u16ServiceId,
+                                                          TUint8 au8Data[], TUint16 u16DataLen );
+# 379 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef EUdsResponseCode (*TFpeUdsReadDidFunction)( TUint8 const cu8UdsInstanceNumber,
+                                                        TUint16 u16Did, TUint16 u16MDataMaxLen,
+                                                        TUint8 au8DataBuffer[],
+                                                        TUint16* pu16DataSize );
+# 395 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef EUdsResponseCode (*TFpeUdsWriteDidFunction)( TUint8 const cu8UdsInstanceNumber, TUint16 u16Did, TUint16 u16DataLen,
+                                                         TUint8 au8DataBuffer[], TUint8* pu8State );
+# 410 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef EUdsResponseCode (*TFpeUdsRoutineControlFunction)( TUint8 const cu8UdsInstanceNumber,
+                                                               TUint8 u8RoutineControlType,
+                                                               TUint16 u16RoutineIdentifier,
+                                                               TUint8 au8RoutineControlOptionRec[],
+                                                               TUint16 u16RecordLen,
+                                                               TUint8 au8RoutineStatusRec[],
+                                                               TUint16* pu16RoutineStatusRecLen );
+# 429 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef EUdsResponseCode (*TFpeUdsIOControlFunction)( TUint8 const cu8UdsInstanceNumber,
+                                                          TUint16 u16DataIdentifier,
+                                                          EUdsIoCbICp eIOControlParameter,
+                                                          TUint8 au8ControlStateMask[],
+                                                          TUint8 u8ControlStatusMaskLength,
+                                                          TUint8 au8ControlStatusRecord[],
+                                                          TUint8* pu8ControlStatusLength );
+# 445 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef EUdsResponseCode (*TFpeUdsCommCtrlFunc)( TUint8 const cu8UdsInstanceNumber,
+                                                     TUint8 u8ComControlType,
+                                                     TUint8 u8ComType );
+# 457 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef EUdsResponseCode (*TFpeUdsCtrlDtcFunc)( TUint8 const cu8UdsInstanceNumber,
+                                                    TUint8 u8SettingType,
+                                                    TUint8* pu8ControlOptionRecord,
+                                                    TUint8 u8ControlOptionLength );
+# 480 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef EUdsResponseCode (*TFpeUdsDtcSnapshotFunc)( TUint8 const cu8UdsInstanceNumber,
+                                                        TCoreErrRecExt* ptRecExt, TUint8 u8DtcSnapshotRecNo,
+                                                        TUint16 u16MaxDataLen,
+                                                        TUint8 au8Data[], TUint16* pu16DataLen );
+# 493 "./include/protocol/PtcUds/ItfPtcUds.h"
+    typedef void (*TFpvUdsSessionSwitchFunction)( TUint8 const cu8UdsInstanceNumber,
+                                                   TUint8 u8NewSession, TUint8 u8OldSession );
+# 503 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern const TBehErrSta *cptPtcUdsErrSta( TUint8 const cu8UdsInstanceNumber, TBehErrCntl *ptErrCntl );
+
+
+
+
+
+    extern const TVerChapCom *cptPtcUdsVersionsInfo( void );
+
+
+
+
+
+
+    extern TBoolean boPtcUdsVersionCheck( void );
+
+
+
+
+
+    extern void vPtcUdsAppCall( EMainPhase eMainPhase );
+
+
+
+
+    extern ERetVal ePtcUdsShutDown( void );
+# 536 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern TBoolean boPtcUdsRcvHwBuf( ECBusHwBuf eHwBuf, TRcvMsg* ptRcvMsg );
+# 545 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern TBoolean boPtcUdsSndHwBuf( ECBusHwBuf eHwBuf, TSndMsg* ptSndMsg );
+# 557 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetWriteDataByIdentifierMode( TUint8 const cu8UdsInstanceNumber, EUdsDbStoreMode eUdsDbStoreMode );
+# 571 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetKeyVehSerNoPosition( TUint8 const cu8UdsInstanceNumber, TUint8 u8Pos );
+# 581 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetSeedFunction( TUint8 const cu8UdsInstanceNumber,TFpeUdsSeedFunction pfePtcUdsSeedFunction );
+# 591 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetKeyFunction( TUint8 const cu8UdsInstanceNumber,TFpeUdsKeyFunction pfePtcUdsKeyFunction );
+# 601 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetConditionFunction( TUint8 const cu8UdsInstanceNumber, TFpeUdsConditionFunction pfePtcUdsConditionFunction );
+# 612 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetReadDidFunction( TUint8 const cu8UdsInstanceNumber, TFpeUdsReadDidFunction pfePtcUdsReadDidFunction );
+# 622 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetWriteDidFunction( TUint8 const cu8UdsInstanceNumber, TFpeUdsWriteDidFunction pfePtcUdsWriteDidFunction );
+# 633 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetRoutineControlFunc( TUint8 const cu8UdsInstanceNumber, TFpeUdsRoutineControlFunction pfeRoutineControlFunc );
+# 644 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetIOControlFunc( TUint8 const cu8UdsInstanceNumber, TFpeUdsIOControlFunction pfeIOControlFunc );
+# 654 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetSessionSwitchFunc( TUint8 const cu8UdsInstanceNumber, TFpvUdsSessionSwitchFunction pfvSessionSwitchFunc );
+
+
+
+
+
+
+
+    extern TUint8 u8PtcUdsGetDiagnosticSession( TUint8 const cu8UdsInstanceNumber );
+
+
+
+
+
+
+
+    extern TUint8 u8PtcUdsGetUnlockedSecurityLevel( TUint8 const cu8UdsInstanceNumber );
+# 683 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetAccessLevelMapping( TUint8 const cu8UdsInstanceNumber, TUint8 u8EntryIndex,
+                                                 TUint8 u8UdsSecurityLevel, EAccLevel eMatchAccessLevel );
+
+
+
+
+
+
+
+    extern EAccLevel ePtcUdsGetAccessLevel( TUint8 const cu8UdsInstanceNumber );
+# 702 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetErrListAccess( TUint8 const cu8UdsInstanceNumber, EAccLevel eAcc );
+# 714 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetSecurityAccessTimeout( TUint8 const cu8UdsInstanceNumber, TUint32 u32SecurityLockoutTime,
+                                                    TUint8 u8MaxSecurityAccessAttempts );
+# 726 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetDtcSnapshotFunction( TUint8 const cu8UdsInstanceNumber, TFpeUdsDtcSnapshotFunc pfeDtcSnapShotFunc );
+# 738 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetCommCtrlFunction( TUint8 const cu8UdsInstanceNumber, TFpeUdsCommCtrlFunc pfeComControlFunc );
+# 754 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetCtrlDtcFunction( TUint8 const cu8UdsInstanceNumber, TFpeUdsCtrlDtcFunc pfeCtrlDtcFunc );
+# 773 "./include/protocol/PtcUds/ItfPtcUds.h"
+    ERetVal ePtcUdsConfigureBootloaderSwitch( EUdsBlSwitchMode eSwitchMode,
+                                              TBoolean boBootloaderResponse, TBoolean boSoftBlSwitch );
+
+
+
+
+
+
+
+    extern TBoolean boPtcUdsIsCanExt( TUint8 const cu8UdsInstanceNumber );
+
+
+
+
+
+    extern TUint32 u32PtcUdsGetPhyRcvId( TUint8 const cu8UdsInstanceNumber );
+
+
+
+
+
+    extern TUint32 u32PtcUdsGetPhySndId( TUint8 const cu8UdsInstanceNumber );
+
+
+
+
+
+    extern TUint32 u32PtcUdsGetFuncRcvId( TUint8 const cu8UdsInstanceNumber );
+
+
+
+
+
+    extern TUint8 u8PtcUdsGetFailedAttempts( TUint8 const cu8UdsInstanceNumber );
+
+
+
+
+
+    extern void vPtcUdsSetFailedAttempts( TUint8 const cu8UdsInstanceNumber, TUint8 u8NumberOfFailedAttempts );
+# 830 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsReInitCanIds( TUint8 const cu8UdsInstanceNumber, TBoolean boExt, TUint8 u8Sa, TUint8 u8Ta, TUint8 u8FuncSa, TUint8 u8FuncTa );
+# 842 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSetCanIds( TUint8 const cu8UdsInstanceNumber, TBoolean boExt, TUint32 u32Rcv, TUint32 u32Snd, TUint32 u32RcvFunc );
+# 858 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsValidateBrbl( void );
+# 872 "./include/protocol/PtcUds/ItfPtcUds.h"
+    EUdsResponseCode ePtcUdsGetDataFromBrbl( TUint16 u16Did, TUint16 u16MaxDataLen,
+                                             TUint8 au8Data[], TUint16* pu16DataLen );
+
+
+
+
+
+    extern TUint32 u32PtcUdsCreateSeed( void );
+# 891 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern TUint32 u32PtcUdsCreateKey( TUint32 u32Seed, TUint32 au32KeyMask[], TBoolean boMaskBrblEncrypted );
+# 901 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsCheckBlConsistency( TUint32 u32RcvId, TUint32 u32SndId, TUint32 u32FuncRcvId );
+# 914 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsGetSecretKey( TUint8 u8KeyNum, TUint32* const pcu32KeyBuffer, TUint8 u8KeyBufferLen );
+# 941 "./include/protocol/PtcUds/ItfPtcUds.h"
+    extern ERetVal ePtcUdsSwitchToBl( EUdsBlSwitchMode eSwitchMode, TBoolean boBlResponse );
+
+
+
+
+
+    extern ERetVal ePtcUdsPrepSwitchToProgs( void );
+
+
+
+
+
+
+
+    extern ERetVal ePtcUdsHardReset( void );
+# 42 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibCustomer.h" 2
+# 37 "./include/core/ItfCoreAllObj.h" 2
+# 20 "./src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.h" 2
+
+
+
+
+
+void vAppAutoLibTable( void );
+
+
+
+extern TBloCBus gCBus_tCAN_BUS0;
+extern const TCBusCfg gCBus_ctCfg_CAN_BUS0;
+extern TBloErr gErr_tDST_InvalidApp01Err;
+extern const TErrCfg gErr_ctCfg_DST_InvalidApp01Err;
+extern TBloErr gErr_tDST_Bank1_InvalidApp02Err;
+extern const TErrCfg gErr_ctCfg_DST_Bank1_InvalidApp02Err;
+extern TBloErr gErr_tDST_Bank2_InvalidApp02Err;
+extern const TErrCfg gErr_ctCfg_DST_Bank2_InvalidApp02Err;
+extern TBloErr gErr_tSYS_TrapApp01Err;
+extern const TErrCfg gErr_ctCfg_SYS_TrapApp01Err;
+extern TBloSil gSil_tEcu0_Safety;
+extern const TSilCfg gSil_ctCfg_Ecu0_Safety;
+extern TBloSil gSil_tEcu1_Safety;
+extern const TSilCfg gSil_ctCfg_Ecu1_Safety;
+extern TBloSil gSil_tEcuSil;
+extern const TSilCfg gSil_ctCfg_EcuSil;
+extern TBloSil gSil_tSensorSupply;
+extern const TSilCfg gSil_ctCfg_SensorSupply;
+# 25 "src/apps/App01/Dataset/DatasetApp.c" 2
+
 
 # 1 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h" 1 3
 
@@ -6908,11 +11120,11 @@ size_t strnlen_s(const char *, size_t);
 
 
 
-# 25 "src/apps/App01/Dataset/DatasetApp.c" 2
+# 28 "src/apps/App01/Dataset/DatasetApp.c" 2
 
 
 
-enum { DATASET_RETURN_TIMEOUT_MS = 2000 };
+enum { DATASET_RETURN_TIMEOUT_MS = 2000, DATASET_PEER_CPU = 2 };
 
 
 
@@ -6924,6 +11136,8 @@ static TUint8 m_u8PeerSync;
 static TBoolean m_boSyncConfigured;
 static TBoolean m_boPeerMatched;
 static TBoolean m_boPeerReady;
+static TBoolean m_boReturnTimeout;
+static TBoolean m_boReturnInvalid;
 static TBoolean m_boReady;
 
 static TBoolean m_boRevoked;
@@ -6966,16 +11180,17 @@ static void vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pctR
         return;
     }
 
-
-
-
     if (pctRecord->u8Core == gApp_tCfg.tSetting.u8Partition)
     {
         m_u8TrapLock |= (TUint8)(0x01U);
     }
-    else
+    else if (pctRecord->u8Core == (TUint8)DATASET_PEER_CPU)
     {
         m_u8TrapLock |= (TUint8)(0x02U);
+    }
+    else
+    {
+
     }
 }
 
@@ -7032,7 +11247,7 @@ static void vDatasetPublishLifecycle(void)
     gDb_tRamSharedParameters.u8DatasetLifecycleRequest = (TUint8)eDatasetLifecyclePublished(&m_tLife);
     gDb_tRamSharedParameters.u8DatasetLifecycleAck = (TUint8)m_tLife.ePeerHandled;
 }
-# 157 "src/apps/App01/Dataset/DatasetApp.c"
+# 163 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetPublish(TBoolean boCandidate, TBoolean boApplied)
 {
     const TUint32 u32Revision = (boCandidate == ((TBoolean)1)) ? m_tDataset.tBlock.u32Revision : 0U;
@@ -7094,6 +11309,8 @@ void vDatasetAppInit(void)
     m_u8PeerSync = (TUint8)DATASET_SYNC_WAIT;
     m_boPeerMatched = ((TBoolean)0);
     m_boPeerReady = ((TBoolean)0);
+    m_boReturnTimeout = ((TBoolean)0);
+    m_boReturnInvalid = ((TBoolean)0);
     m_boReady = ((TBoolean)0);
     if ((m_u8TrapLock & (0x01U)) != 0U)
     {
@@ -7111,7 +11328,7 @@ void vDatasetAppInit(void)
     gDb_tRamReturnValues.u16IndexParamValueInvalid = m_tDataset.u16InvalidRow;
     gDb_tRamReturnValues.boIntFlashParamCopied = ((TBoolean)0);
 }
-# 246 "src/apps/App01/Dataset/DatasetApp.c"
+# 254 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetReceive(TBoolean boShutdown)
 {
     const ERetVal eResult = (m_boSyncConfigured == ((TBoolean)1)) ? eDatasetSync(&m_tSync) : R_CONFIG;
@@ -7125,12 +11342,15 @@ static void vDatasetReceive(TBoolean boShutdown)
     }
     if ((eResult != R_BUSY) && (eResult != R_OKAY))
     {
+        m_boReturnInvalid = ((TBoolean)1);
         m_u16Age = u16MaxCalls;
     }
     if (eResult == R_OKAY)
     {
 
         m_u16Age = 0U;
+        m_boReturnTimeout = ((TBoolean)0);
+        m_boReturnInvalid = ((TBoolean)0);
         eStepBefore = m_tLife.eStep;
         (void)boDatasetLifecycleTrack(&m_tLife, gDbSync_tRamDatasetStatusApp02.u8DatasetLifecycleRequest,
             gDbSync_tRamDatasetStatusApp02.u8DatasetLifecycleAck, boShutdown);
@@ -7155,16 +11375,56 @@ static void vDatasetReceive(TBoolean boShutdown)
     }
     if (m_u16Age >= u16MaxCalls)
     {
+        m_boReturnTimeout = (m_boReturnInvalid == ((TBoolean)0)) ? ((TBoolean)1) : ((TBoolean)0);
         m_boPeerMatched = ((TBoolean)0);
         m_boPeerReady = ((TBoolean)0);
     }
 }
-
-
-
-
-
-
+# 313 "src/apps/App01/Dataset/DatasetApp.c"
+static void vDatasetReport(void)
+{
+    const TUint8 eLocal = (TUint8)m_tDataset.eStatus;
+    const TUint8 ePeer = ((m_u8TrapLock & (0x02U)) != 0U)
+        ? (TUint8)DATASET_READ_ERROR : m_u8PeerStatus;
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, 0,
+        (eLocal == (TUint8)DATASET_MISSING) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, 1,
+        (eLocal == (TUint8)DATASET_READ_ERROR) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, 2,
+        (eLocal == (TUint8)DATASET_CRC_ERROR) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, 3,
+        (eLocal == (TUint8)DATASET_COMPAT_ERROR) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, 4,
+        (eLocal == (TUint8)DATASET_RANGE_ERROR) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, 5,
+        (eLocal == (TUint8)DATASET_STORE_ERROR) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, 0,
+        (ePeer == (TUint8)DATASET_MISSING) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, 1,
+        (ePeer == (TUint8)DATASET_READ_ERROR) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, 2,
+        (ePeer == (TUint8)DATASET_CRC_ERROR) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, 3,
+        (ePeer == (TUint8)DATASET_COMPAT_ERROR) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, 4,
+        (ePeer == (TUint8)DATASET_RANGE_ERROR) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, 5,
+        (ePeer == (TUint8)DATASET_STORE_ERROR) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_Bank2_InvalidApp02Err, 0,
+        ((m_boReturnTimeout == ((TBoolean)1)) || (m_u8PeerSync == (TUint8)DATASET_SYNC_TIMEOUT)) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_Bank2_InvalidApp02Err, 1,
+        ((m_boReturnInvalid == ((TBoolean)1)) || (m_u8PeerSync == (TUint8)DATASET_SYNC_INVALID) || (m_boRevoked == ((TBoolean)1))) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tDST_Bank2_InvalidApp02Err, 2,
+        (m_u8PeerSync == (TUint8)DATASET_SYNC_VERSION) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tSYS_TrapApp01Err, 0,
+        ((m_u8TrapLock & (0x01U)) != 0U) ? ((TBoolean)1) : ((TBoolean)0));
+    vBloErrSetInpBit(&gErr_tSYS_TrapApp01Err, 1,
+        ((m_u8TrapLock & (0x02U)) != 0U) ? ((TBoolean)1) : ((TBoolean)0));
+    (void)eBloErr(&gErr_tDST_InvalidApp01Err);
+    (void)eBloErr(&gErr_tDST_Bank1_InvalidApp02Err);
+    (void)eBloErr(&gErr_tDST_Bank2_InvalidApp02Err);
+    (void)eBloErr(&gErr_tSYS_TrapApp01Err);
+}
 
 void vDatasetAppRun(void)
 {
@@ -7200,8 +11460,9 @@ void vDatasetAppRun(void)
     vDatasetPublish(boCandidate,
         ((boCandidate == ((TBoolean)1)) && (m_tDataset.boReady == ((TBoolean)1))) ? ((TBoolean)1) : ((TBoolean)0));
     gDb_tRamReturnValues.boIntFlashParamCopied = m_tDataset.boReady;
+    vDatasetReport();
 }
-# 344 "src/apps/App01/Dataset/DatasetApp.c"
+# 403 "src/apps/App01/Dataset/DatasetApp.c"
 ERetVal eDatasetAppShutDown(void)
 {
 
