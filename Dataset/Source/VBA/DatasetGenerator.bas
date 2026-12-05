@@ -1434,6 +1434,7 @@ End Sub
 Private Sub RefreshEnumValidation(ByRef apps() As CalibrationApp)
     Dim catalogue As Worksheet, target As Worksheet, owner As Long, item As Long
     Dim record As Object, allowed As Object, symbols As Object, member As Variant
+    Dim numericChoices As Object, numericKey As String
     Dim first As Long, nextRow As Long, last As Long, word As Double, displayValue As Double
     Dim wasProtected As Boolean, catalogueProtected As Boolean, reason As String
     Dim validationFormula As String, data As Variant
@@ -1448,7 +1449,7 @@ Private Sub RefreshEnumValidation(ByRef apps() As CalibrationApp)
     catalogueProtected = catalogue.ProtectContents
     If catalogueProtected Then catalogue.Unprotect
     catalogue.Cells.ClearContents
-    catalogue.Range("A1:E1").Value = Array("Application", "Parameter", "PDT type", "Symbol", "Value")
+    catalogue.Range("A1:E1").Value = Array("Application", "Parameter", "PDT type", "Choice", "Value")
     catalogue.Range("A1:E1").Font.Bold = True
     catalogue.Range("A1:E1").Interior.Color = RGB(31, 78, 120)
     catalogue.Range("A1:E1").Font.Color = RGB(255, 255, 255)
@@ -1456,7 +1457,7 @@ Private Sub RefreshEnumValidation(ByRef apps() As CalibrationApp)
     catalogue.Columns("B").ColumnWidth = 52
     catalogue.Columns("C:D").ColumnWidth = 26
     catalogue.Columns("E").ColumnWidth = 18
-    catalogue.Columns("D").NumberFormat = "@"
+    catalogue.Columns("D").NumberFormat = "General"
     catalogue.Columns("E").NumberFormat = "0"
     nextRow = 2
     For owner = 0 To 1
@@ -1472,6 +1473,7 @@ Private Sub RefreshEnumValidation(ByRef apps() As CalibrationApp)
             ClearGeneratedEnumValidation target.Cells(item + 1, 2)
             If symbols.Count > 0 Then
                 first = nextRow
+                Set numericChoices = CreateObject("Scripting.Dictionary")
                 For Each member In symbols.Keys
                     word = CDbl(symbols(member))
                     If InSlotRange(word, CDbl(record("minimum")), CDbl(record("maximum")), CStr(record("nativeType"))) _
@@ -1479,12 +1481,25 @@ Private Sub RefreshEnumValidation(ByRef apps() As CalibrationApp)
                         If nextRow > catalogue.Rows.Count Then Fail "Enum catalogue exceeds Excel capacity."
                         displayValue = word
                         If Left$(CStr(record("nativeType")), 4) = "TINT" And word >= 2147483648# Then displayValue = word - 4294967296#
-                        data = Array(apps(owner).name, record("list") & "." & record("code"), record("dataType"), CStr(member), displayValue)
-                        catalogue.Cells(nextRow, 1).Resize(1, 5).Value = data
-                        nextRow = nextRow + 1
+                        numericKey = Dec(displayValue)
+                        If Not numericChoices.Exists(numericKey) Then numericChoices.Add numericKey, displayValue
+                        ' Native unnamed values are already decimal keys; append them only once below.
+                        If CStr(member) <> numericKey Then
+                            data = Array(apps(owner).name, record("list") & "." & record("code"), record("dataType"), CStr(member), displayValue)
+                            catalogue.Cells(nextRow, 1).Resize(1, 5).Value = data
+                            nextRow = nextRow + 1
+                        End If
                     End If
                 Next member
-                If nextRow = first Then Fail "No permitted symbol for " & record("code") & "."
+                For Each member In numericChoices.Keys
+                    If nextRow > catalogue.Rows.Count Then Fail "Enum catalogue exceeds Excel capacity."
+                    displayValue = CDbl(numericChoices(member))
+                    ' Store an actual numeric cell, not a string, so Excel accepts numeric input.
+                    data = Array(apps(owner).name, record("list") & "." & record("code"), record("dataType"), displayValue, displayValue)
+                    catalogue.Cells(nextRow, 1).Resize(1, 5).Value = data
+                    nextRow = nextRow + 1
+                Next member
+                If nextRow = first Then Fail "No permitted value for " & record("code") & "."
                 validationFormula = "=INDIRECT(""'Enums'!$D$" & first & ":$D$" & (nextRow - 1) & """)"
                 With target.Cells(item + 1, 2).Validation
                     .Delete
