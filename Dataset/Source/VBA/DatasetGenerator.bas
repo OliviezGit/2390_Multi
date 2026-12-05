@@ -405,6 +405,8 @@ Private Sub LoadList(ByVal list As Object, ByVal ids As Object, ByVal types As O
                 enumCType = enumInfo("ctype")
                 enumSchema = enumInfo("signature")
                 Set symbols = enumInfo("symbols")
+            Else
+                Set symbols = NativeEnumSymbols(types, nativeType)
             End If
             If nativeType = "" Or dimension = 0 Or defaults.length <> dimension _
                 Or (kind <> "ARR" And kind <> "VAR") Or (kind = "VAR" And dimension <> 1) Then
@@ -660,7 +662,12 @@ Private Sub RebuildCalibrationTable(ByVal sheet As Worksheet, ByRef app As Calib
     On Error GoTo Failed
     If wasProtected Then sheet.Unprotect
     If sheet.AutoFilterMode Then sheet.AutoFilterMode = False
-    If last > 1 Then sheet.Range("A2:J" & last).ClearContents
+    If last > 1 Then
+        For item = 2 To last
+            ClearGeneratedEnumValidation sheet.Cells(item, 2)
+        Next item
+        sheet.Range("A2:J" & last).ClearContents
+    End If
     dest = app.Rows.count + 1
     With sheet.Range("A2:J" & dest)
         .NumberFormat = "@"
@@ -716,6 +723,48 @@ Private Function NativeScalar(ByVal dataType As String) As String
         Case "BI2TBIT2", "BI3TBIT3", "BI4TBIT4", "BI5TBIT5", "BI6TBIT6", "BI7TBIT7"
             NativeScalar = Mid$(dataType, 4)
     End Select
+End Function
+
+
+' Native MATCH symbols come from /MachineDataDBM/MatchInfo/Datatypes/Datatype.
+' Do not invent labels or duplicate native numeric constants. MIN/MAX are bounds,
+' not state labels. Unnamed representable values keep a decimal choice.
+' Only user-defined C enums use discrete domains and generated typed writers.
+Private Function NativeEnumSymbols(ByVal types As Object, ByVal nativeType As String) As Object
+    Dim result As Object, represented As Object, key As Variant
+    Dim prefix As String, name As String, word As Double, minimum As Long, maximum As Long, number As Long
+    Set result = CreateObject("Scripting.Dictionary")
+    Set represented = CreateObject("Scripting.Dictionary")
+    Select Case nativeType
+        Case "TBOOLEAN"
+            If Not types.Exists("FALSE") Or Not types.Exists("TRUE") Then Fail "Missing MATCH Boolean definitions. Regenerate C0.dbmx."
+            For Each key In Array("FALSE", "TRUE")
+                word = SlotWord(CStr(types(key)), nativeType, CStr(key))
+                result.Add CStr(key), word
+                If Not represented.Exists(word) Then represented.Add word, True
+            Next key
+            If represented.Count <> 2 Then Fail "Inconsistent MATCH Boolean definitions."
+        Case "TBIT2", "TBIT3", "TBIT4", "TBIT5", "TBIT6", "TBIT7"
+            prefix = "BI" & Right$(nativeType, 1) & "_"
+            If Not types.Exists(prefix & "MIN") Or Not types.Exists(prefix & "MAX") Then Fail "Missing MATCH bounds for " & nativeType & "."
+            minimum = CLng(SlotWord(CStr(types(prefix & "MIN")), nativeType, prefix & "MIN"))
+            maximum = CLng(SlotWord(CStr(types(prefix & "MAX")), nativeType, prefix & "MAX"))
+            If minimum > maximum Then Fail "Invalid MATCH bounds for " & nativeType & "."
+            For Each key In types.Keys
+                name = CStr(key)
+                If Left$(name, Len(prefix)) = prefix And name <> prefix & "MIN" And name <> prefix & "MAX" Then
+                    word = SlotWord(CStr(types(key)), nativeType, name)
+                    If word < minimum Or word > maximum Then Fail "MATCH symbol outside its native bounds: " & name
+                    result.Add name, word
+                    If Not represented.Exists(word) Then represented.Add word, True
+                End If
+            Next key
+            For number = minimum To maximum
+                word = CDbl(number)
+                If Not represented.Exists(word) Then result.Add Dec(word), word
+            Next number
+    End Select
+    Set NativeEnumSymbols = result
 End Function
 
 Private Function PdtSlotWord(ByVal types As Object, ByVal text As String, ByVal nativeType As String, ByVal label As String) As Double
@@ -1363,6 +1412,10 @@ End Sub
 ' generated MATCH header are already reconciled by LoadProject. No enum name
 ' or value is hardcoded; aliases are retained and invalid members omitted.
 Public Sub RefreshUserEnums()
+    RefreshEnums
+End Sub
+
+Public Sub RefreshEnums()
     Dim apps(0 To 1) As CalibrationApp, files As Object, owner As Long
     On Error GoTo Failed
     Set files = CreateObject("Scripting.FileSystemObject")
@@ -1375,7 +1428,7 @@ Public Sub RefreshUserEnums()
     RefreshEnumValidation apps
     Exit Sub
 Failed:
-    MsgBox Err.Description, vbExclamation, "User Enum refresh"
+    MsgBox Err.Description, vbExclamation, "MATCH / User Enum refresh"
 End Sub
 
 Private Sub RefreshEnumValidation(ByRef apps() As CalibrationApp)
@@ -1385,12 +1438,13 @@ Private Sub RefreshEnumValidation(ByRef apps() As CalibrationApp)
     Dim wasProtected As Boolean, catalogueProtected As Boolean, reason As String
     Dim validationFormula As String, data As Variant
     On Error Resume Next
-    Set catalogue = ThisWorkbook.Worksheets("UserEnums")
+    Set catalogue = ThisWorkbook.Worksheets("Enums")
+    If catalogue Is Nothing Then Set catalogue = ThisWorkbook.Worksheets("UserEnums")
     On Error GoTo Failed
     If catalogue Is Nothing Then
         Set catalogue = ThisWorkbook.Worksheets.Add(After:=ThisWorkbook.Worksheets(ThisWorkbook.Worksheets.Count))
-        catalogue.name = "UserEnums"
     End If
+    If catalogue.name <> "Enums" Then catalogue.name = "Enums"
     catalogueProtected = catalogue.ProtectContents
     If catalogueProtected Then catalogue.Unprotect
     catalogue.Cells.ClearContents
@@ -1413,15 +1467,16 @@ Private Sub RefreshEnumValidation(ByRef apps() As CalibrationApp)
         For item = 1 To apps(owner).Rows.Count
             Set record = apps(owner).Rows(item)
             Set allowed = record("allowed")
-            ' Remove only previously generated UserEnums validation from this cell.
+            Set symbols = record("symbols")
+            ' Remove only previously generated enum validation from this cell.
             ClearGeneratedEnumValidation target.Cells(item + 1, 2)
-            If allowed.Count > 0 Then
-                Set symbols = record("symbols")
+            If symbols.Count > 0 Then
                 first = nextRow
                 For Each member In symbols.Keys
                     word = CDbl(symbols(member))
-                    If allowed.Exists(word) Then
-                        If nextRow > catalogue.Rows.Count Then Fail "User Enum catalogue exceeds Excel capacity."
+                    If InSlotRange(word, CDbl(record("minimum")), CDbl(record("maximum")), CStr(record("nativeType"))) _
+                        And (allowed.Count = 0 Or allowed.Exists(word)) Then
+                        If nextRow > catalogue.Rows.Count Then Fail "Enum catalogue exceeds Excel capacity."
                         displayValue = word
                         If Left$(CStr(record("nativeType")), 4) = "TINT" And word >= 2147483648# Then displayValue = word - 4294967296#
                         data = Array(apps(owner).name, record("list") & "." & record("code"), record("dataType"), CStr(member), displayValue)
@@ -1430,15 +1485,15 @@ Private Sub RefreshEnumValidation(ByRef apps() As CalibrationApp)
                     End If
                 Next member
                 If nextRow = first Then Fail "No permitted symbol for " & record("code") & "."
-                validationFormula = "=INDIRECT(""'UserEnums'!$D$" & first & ":$D$" & (nextRow - 1) & """)"
+                validationFormula = "=INDIRECT(""'Enums'!$D$" & first & ":$D$" & (nextRow - 1) & """)"
                 With target.Cells(item + 1, 2).Validation
                     .Delete
                     .Add Type:=xlValidateList, AlertStyle:=xlValidAlertStop, Formula1:=validationFormula
                     .IgnoreBlank = False
                     .InCellDropdown = True
                     .ShowError = True
-                    .ErrorTitle = "Invalid User Enum"
-                    .ErrorMessage = "Select a symbol permitted by the PDT."
+                    .ErrorTitle = "Invalid Enum"
+                    .ErrorMessage = "Select a value permitted by MATCH and the PDT."
                 End With
             End If
         Next item
@@ -1466,5 +1521,5 @@ Private Sub ClearGeneratedEnumValidation(ByVal cell As Range)
     On Error Resume Next
     If cell.Validation.Type = xlValidateList Then formula = cell.Validation.Formula1
     On Error GoTo 0
-    If InStr(1, formula, "UserEnums", vbTextCompare) > 0 Then cell.Validation.Delete
+    If InStr(1, formula, "UserEnums", vbTextCompare) > 0 Or InStr(1, formula, "'Enums'!", vbTextCompare) > 0 Then cell.Validation.Delete
 End Sub
