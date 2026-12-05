@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        2290184065
+//! @crc        2017014015
 //! @file       App_Db.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:10:43   HYDAC/HCP-CC
+//! @created    2026-12-05 19:31:50   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_H__
@@ -24,14 +24,14 @@
 typedef struct
 {
     TDbListRoot tListRoot;
-    TUint8 u8NewVariable;                                    //!< [[custom]] 
-    TUint8 u8NewVariable_1;                                  //!< [[custom]] 
+    TUint32 u32CrcLastIntFlashParamStored;                   //!< [[-]] Last applied DST CRC32
+    TUint32 u32RevisionLastIntFlashParamStored;              //!< [[custom]] Last applied DST revision
     TUint8 u8NewVariable_2;                                  //!< [[custom]] 
     TUint8 u8NewVariable_3;                                  //!< [[custom]] 
     TUint8 u8NewVariable_4;                                  //!< [[custom]] 
     TUint8 u8NewVariable_5;                                  //!< [[custom]] 
     TUint8 u8NewVariable_6;                                  //!< [[custom]] 
-}TDbNvParamGeneral_2_1;
+}TDbNvParamGeneral_2;
 
 typedef struct
 {
@@ -50,12 +50,12 @@ typedef struct
 
 typedef struct
 {
-    TDbVarInf  tInf_NewVariable;
-    TUint8 au8Rng_NewVariable[2];
-    TUint8 u8Def_NewVariable;
-    TDbVarInf  tInf_NewVariable_1;
-    TUint8 au8Rng_NewVariable_1[2];
-    TUint8 u8Def_NewVariable_1;
+    TDbVarInf  tInf_CrcLastIntFlashParamStored;
+    TUint32 au32Rng_CrcLastIntFlashParamStored[2];
+    TUint32 u32Def_CrcLastIntFlashParamStored;
+    TDbVarInf  tInf_RevisionLastIntFlashParamStored;
+    TUint32 au32Rng_RevisionLastIntFlashParamStored[2];
+    TUint32 u32Def_RevisionLastIntFlashParamStored;
     TDbVarInf  tInf_NewVariable_2;
     TUint8 au8Rng_NewVariable_2[2];
     TUint8 u8Def_NewVariable_2;
@@ -71,7 +71,7 @@ typedef struct
     TDbVarInf  tInf_NewVariable_6;
     TUint8 au8Rng_NewVariable_6[2];
     TUint8 u8Def_NewVariable_6;
-}TDbSetNvParamGeneral_2_1;
+}TDbSetNvParamGeneral_2;
 
 typedef struct
 {
@@ -102,7 +102,7 @@ typedef struct
 }TDbSetNvParamGeneral_2_2;
 
 //extern List Access ----------------------------------------------------------------------------
-extern TDbNvParamGeneral_2_1 gDb_tNvParamGeneral_2_1;
+extern TDbNvParamGeneral_2 gDb_tNvParamGeneral_2;
 extern TDbNvParamGeneral_2_2 gDb_tNvParamGeneral_2_2;
 
 #endif // __APP_DB_H__
