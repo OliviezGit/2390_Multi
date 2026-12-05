@@ -145,6 +145,14 @@ Ces adresses sont lues dans le MAP ; ne pas les coder en dur dans le VBA. La con
 
 La génération DST/MSW complète, le mapping C, le portage du module Dataset, la synchronisation à l'exécution et les essais PC/banc sont des validations distinctes. Ne pas programmer un nouveau DST sur le calculateur avant validation de sa compatibilité avec le logiciel embarqué.
 
+### 6.1 Compatibilité des types PDT — limitation découverte
+
+Le générateur actuel refuse `NvParamGeneral_1.eNewVariable_4` (message Unsupported PDT parameter). Cette variable est une énumération MATCH EEENUM01 basée sur TINT16. Ne pas remplacer les types métier par des entiers pour contourner cette erreur.
+
+Le projet contient quatre paramètres énumérés (EEENUM01 et EEENUM02) et un paramètre BI2TBIT2. Le VBA doit résoudre les EnumDefinition / EnumValue du PDT dans le contexte de leur application, respecter leur type de stockage et leurs valeurs numériques, résoudre les symboles TBIT2 à partir des définitions MATCH, et vérifier la cohérence du format Dataset, des CRC de schéma et des mappings C. Ne pas supposer que les valeurs des énumérations sont contiguës.
+
+État : prise en charge à développer et à valider ; seule l'erreur sur EEENUM01 a été observée dans Excel. La compatibilité de TBIT2 reste à tester. Aucun changement de type dans le PDT n'est demandé.
+
 ## 7. Checklist de conformité
 
 - [ ] Les deux applications possèdent les 22 variables structurelles réparties conformément au tableau.
