@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        492583148
+//! @crc        2290184065
 //! @file       App_Db.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 18:54:56   HYDAC/HCP-CC
+//! @created    2026-12-05 19:10:43   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_H__
@@ -21,8 +21,88 @@
 #include <App_DefEnu.h>
 
 //RAM interface ----------------------------------------------------------------------------
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8NewVariable;                                    //!< [[custom]] 
+    TUint8 u8NewVariable_1;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_2;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_3;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_4;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_5;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_6;                                  //!< [[custom]] 
+}TDbNvParamGeneral_2_1;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8NewVariable;                                    //!< [[custom]] 
+    TUint8 u8NewVariable_1;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_2;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_3;                                  //!< [[custom]] 
+    EEEnum01 eNewVariable_4;                                 //!< [[custom]] 
+    TBit2 bi2NewVariable_5;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_6;                                  //!< [[custom]] 
+    EEEnum02 eNewVariable_7;                                 //!< [[custom]] 
+}TDbNvParamGeneral_2_2;
+
 // constant values -------------------------------------------------------------------------------
 
+typedef struct
+{
+    TDbVarInf  tInf_NewVariable;
+    TUint8 au8Rng_NewVariable[2];
+    TUint8 u8Def_NewVariable;
+    TDbVarInf  tInf_NewVariable_1;
+    TUint8 au8Rng_NewVariable_1[2];
+    TUint8 u8Def_NewVariable_1;
+    TDbVarInf  tInf_NewVariable_2;
+    TUint8 au8Rng_NewVariable_2[2];
+    TUint8 u8Def_NewVariable_2;
+    TDbVarInf  tInf_NewVariable_3;
+    TUint8 au8Rng_NewVariable_3[2];
+    TUint8 u8Def_NewVariable_3;
+    TDbVarInf  tInf_NewVariable_4;
+    TUint8 au8Rng_NewVariable_4[2];
+    TUint8 u8Def_NewVariable_4;
+    TDbVarInf  tInf_NewVariable_5;
+    TUint8 au8Rng_NewVariable_5[2];
+    TUint8 u8Def_NewVariable_5;
+    TDbVarInf  tInf_NewVariable_6;
+    TUint8 au8Rng_NewVariable_6[2];
+    TUint8 u8Def_NewVariable_6;
+}TDbSetNvParamGeneral_2_1;
+
+typedef struct
+{
+    TDbVarInf  tInf_NewVariable;
+    TUint8 au8Rng_NewVariable[2];
+    TUint8 u8Def_NewVariable;
+    TDbVarInf  tInf_NewVariable_1;
+    TUint8 au8Rng_NewVariable_1[2];
+    TUint8 u8Def_NewVariable_1;
+    TDbVarInf  tInf_NewVariable_2;
+    TUint8 au8Rng_NewVariable_2[2];
+    TUint8 u8Def_NewVariable_2;
+    TDbVarInf  tInf_NewVariable_3;
+    TUint8 au8Rng_NewVariable_3[2];
+    TUint8 u8Def_NewVariable_3;
+    TDbVarInf  tInf_NewVariable_4;
+    EEEnum01 aeRng_NewVariable_4[2];
+    EEEnum01 eDef_NewVariable_4;
+    TDbVarInf  tInf_NewVariable_5;
+    TBit2 abi2Rng_NewVariable_5[2];
+    TBit2 bi2Def_NewVariable_5;
+    TDbVarInf  tInf_NewVariable_6;
+    TUint8 au8Rng_NewVariable_6[2];
+    TUint8 u8Def_NewVariable_6;
+    TDbVarInf  tInf_NewVariable_7;
+    EEEnum02 aeRng_NewVariable_7[2];
+    EEEnum02 eDef_NewVariable_7;
+}TDbSetNvParamGeneral_2_2;
+
 //extern List Access ----------------------------------------------------------------------------
+extern TDbNvParamGeneral_2_1 gDb_tNvParamGeneral_2_1;
+extern TDbNvParamGeneral_2_2 gDb_tNvParamGeneral_2_2;
 
 #endif // __APP_DB_H__

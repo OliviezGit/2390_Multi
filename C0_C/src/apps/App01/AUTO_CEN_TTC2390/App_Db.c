@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3599313259
+//! @crc        3817192779
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 18:54:56   HYDAC/HCP-CC
+//! @created    2026-12-05 19:10:43   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -118,12 +118,12 @@ const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1[6] =
 
 const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1_1[6] =
 {    //!< *cptInf *vpVal *cvpDataRang *cvpDataDef cu16Adr cu16ValuePos
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable, (TVoid*)&gDb_tNvParamGeneral_1_1.au8NewVariable[0], (TVoid*)&gDb_ctSetNvParamGeneral_1_1.au8Def_NewVariable[0], (TVoid*)&gDb_ctSetNvParamGeneral_1_1.aau8Rng_NewVariable[0][0], 312, 0},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_1, (TVoid*)&gDb_tNvParamGeneral_1_1.i8NewVariable_1, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.i8Def_NewVariable_1, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.ai8Rng_NewVariable_1[0], 319, 7},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_2, (TVoid*)&gDb_tNvParamGeneral_1_1.bi2NewVariable_2, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.bi2Def_NewVariable_2, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.abi2Rng_NewVariable_2[0], 320, 8},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_3, (TVoid*)&gDb_tNvParamGeneral_1_1.bi2NewVariable_3, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.bi2Def_NewVariable_3, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.abi2Rng_NewVariable_3[0], 321, 9},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_4, (TVoid*)&gDb_tNvParamGeneral_1_1.eNewVariable_4, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.eDef_NewVariable_4, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.aeRng_NewVariable_4[0], 322, 10},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_5, (TVoid*)&gDb_tNvParamGeneral_1_1.u8NewVariable_5, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.u8Def_NewVariable_5, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.au8Rng_NewVariable_5[0], 324, 11}
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable, (TVoid*)&gDb_tNvParamGeneral_1_1.au8NewVariable[0], (TVoid*)&gDb_ctSetNvParamGeneral_1_1.au8Def_NewVariable[0], (TVoid*)&gDb_ctSetNvParamGeneral_1_1.aau8Rng_NewVariable[0][0], 1012, 0},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_1, (TVoid*)&gDb_tNvParamGeneral_1_1.i8NewVariable_1, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.i8Def_NewVariable_1, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.ai8Rng_NewVariable_1[0], 1019, 7},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_2, (TVoid*)&gDb_tNvParamGeneral_1_1.bi2NewVariable_2, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.bi2Def_NewVariable_2, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.abi2Rng_NewVariable_2[0], 1020, 8},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_3, (TVoid*)&gDb_tNvParamGeneral_1_1.bi2NewVariable_3, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.bi2Def_NewVariable_3, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.abi2Rng_NewVariable_3[0], 1021, 9},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_4, (TVoid*)&gDb_tNvParamGeneral_1_1.eNewVariable_4, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.eDef_NewVariable_4, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.aeRng_NewVariable_4[0], 1022, 10},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_5, (TVoid*)&gDb_tNvParamGeneral_1_1.u8NewVariable_5, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.u8Def_NewVariable_5, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.au8Rng_NewVariable_5[0], 1024, 11}
 };
 
 // Database Entry --------------------------------------------------------------------------------
@@ -132,7 +132,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,                                                      //u8VersMajor - [NUM] Database Versionnumber Major
     1,                                                      //u8VerMinor - [NUM] Database Versionnumber Minor
-    3033550155U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
+    4125774650U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
     2,                                                      //u8ListMax - [NUM] Count of Lists
     &gDb_catList[0]                                         //pctListTab - [STC] Pointer to the first list entry
 };
@@ -167,9 +167,9 @@ const TDbList gDb_catList[2] =
         TRUE,                                               //!< boNvmLoadFlashChaParIdx   - [NUM] Flash Param Idx has change - load that Flash Setting
         TRUE,                                               //!< boNvmLoadFlashFoundErr    - [NUM] List Error is there - load that Flash Setting
         TRUE,                                               //!< boNvmLoadFlashChaFlaSet   - [NUM] Flash Setting has change - load that Flash Setting
-        FALSE,                                              //!< boNvmValueRangeCheck   - [NUM] List Range Check
+        TRUE,                                               //!< boNvmValueRangeCheck   - [NUM] List Range Check
         DB_SINGLE,                                          //!< u8NvmNvmListMode - [DEF] Single/Double
-        FALSE,                                              //!< boNvmCrc - [DEF] with CRC
+        TRUE,                                               //!< boNvmCrc - [DEF] with CRC
         0,                                                  //!< u16NvmAutoStartAdr - [NUM] Autostart Adr
         0,                                                  //!< u16NvmDoubleStartAdr - [NUM] - List Double Start Adr
     //!< ** Error (RAM/NvMem)
@@ -238,10 +238,10 @@ const TDbList gDb_catList[2] =
         TRUE,                                               //!< boNvmLoadFlashChaParIdx   - [NUM] Flash Param Idx has change - load that Flash Setting
         TRUE,                                               //!< boNvmLoadFlashFoundErr    - [NUM] List Error is there - load that Flash Setting
         TRUE,                                               //!< boNvmLoadFlashChaFlaSet   - [NUM] Flash Setting has change - load that Flash Setting
-        FALSE,                                              //!< boNvmValueRangeCheck   - [NUM] List Range Check
+        TRUE,                                               //!< boNvmValueRangeCheck   - [NUM] List Range Check
         DB_SINGLE,                                          //!< u8NvmNvmListMode - [DEF] Single/Double
-        FALSE,                                              //!< boNvmCrc - [DEF] with CRC
-        300,                                                //!< u16NvmAutoStartAdr - [NUM] Autostart Adr
+        TRUE,                                               //!< boNvmCrc - [DEF] with CRC
+        1000,                                               //!< u16NvmAutoStartAdr - [NUM] Autostart Adr
         0,                                                  //!< u16NvmDoubleStartAdr - [NUM] - List Double Start Adr
     //!< ** Error (RAM/NvMem)
         { //!< List Error definition
