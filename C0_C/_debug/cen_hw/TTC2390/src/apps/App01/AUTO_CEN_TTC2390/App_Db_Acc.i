@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
 #define _TTC_BUILD_DATE_HOUR_ 20
-#define _TTC_BUILD_DATE_MINUTE_ 32
+#define _TTC_BUILD_DATE_MINUTE_ 50
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5339,6 +5339,8 @@ typedef struct
 typedef struct
 {
     TDbListRoot tListRoot;
+    TUint32 u32CrcLastIntFlashParamStored;
+    TUint32 u32RevisionLastIntFlashParamStored;
     TUint8 u8NewVariable;
     TUint8 u8NewVariable_1;
     TUint8 u8NewVariable_2;
@@ -5388,6 +5390,8 @@ static TDbNvParamGeneral_2 m_tNvParamGeneral_2_Cache;
 TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2 =
 {
     {DB_LIST_DFLT,{{{0, 0, 0, 0, 0, 0}, {0, 0}}, {0, ((TBoolean)0), 0, 0, ((TBoolean)0), ((TBoolean)0), ((TBoolean)0)}, {0, 0, 0, 0, 0, 0}},{1, (0L), {(0L), 0}, 0xA05A}},
+    0U,
+    0U,
     22,
     22,
     22,

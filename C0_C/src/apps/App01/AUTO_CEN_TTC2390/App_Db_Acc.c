@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3483704539
+//! @crc        2357617283
 //! @file       App_Db_Acc.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 20:32:22   HYDAC/HCP-CC
+//! @created    2026-12-05 20:50:23   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -35,6 +35,8 @@ static TDbNvParamGeneral_2 m_tNvParamGeneral_2_Cache;
 TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2 =
 {
     {DB_LIST_DFLT,{{{0, 0, 0, 0, 0, 0}, {0, 0}}, {0, FALSE, 0, 0, FALSE, FALSE, FALSE}, {0, 0, 0, 0, 0, 0}},{1, NULL, {NULL, 0}, DB_STAMP}}, // tListRoot
+    0U,                                                     //!< u32CrcLastIntFlashParamStored
+    0U,                                                     //!< u32RevisionLastIntFlashParamStored
     22,                                                     //!< u8NewVariable
     22,                                                     //!< u8NewVariable_1
     22,                                                     //!< u8NewVariable_2

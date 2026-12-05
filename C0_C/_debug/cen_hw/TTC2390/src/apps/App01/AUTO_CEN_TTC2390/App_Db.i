@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
 #define _TTC_BUILD_DATE_HOUR_ 20
-#define _TTC_BUILD_DATE_MINUTE_ 32
+#define _TTC_BUILD_DATE_MINUTE_ 50
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5320,6 +5320,8 @@ typedef struct
 typedef struct
 {
     TDbListRoot tListRoot;
+    TUint32 u32CrcLastIntFlashParamStored;
+    TUint32 u32RevisionLastIntFlashParamStored;
     TUint8 au8NewVariable[7];
     EEEnum02 eNewVariable_4;
     TUint8 u8NewVariable_5;
@@ -5376,6 +5378,12 @@ typedef struct
 
 typedef struct
 {
+    TDbVarInf tInf_CrcLastIntFlashParamStored;
+    TUint32 au32Rng_CrcLastIntFlashParamStored[2];
+    TUint32 u32Def_CrcLastIntFlashParamStored;
+    TDbVarInf tInf_RevisionLastIntFlashParamStored;
+    TUint32 au32Rng_RevisionLastIntFlashParamStored[2];
+    TUint32 u32Def_RevisionLastIntFlashParamStored;
     TDbVarInf tInf_NewVariable;
     TUint8 aau8Rng_NewVariable[7][2];
     TUint8 au8Def_NewVariable[7];
@@ -5467,6 +5475,8 @@ TDbNvParamGeneral_1 gDb_tNvParamGeneral_1 =
 TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1 =
 {
     {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,((TBoolean)0),0,0,((TBoolean)0),((TBoolean)0),((TBoolean)0)},{0,0,0,0,0,0}},{1,(void*)&gDb_catList[1],{(0L),0},0xA05A}},
+    0U,
+    0U,
     {12, 12, 12, 12, 12, 12, 12},
     GE_EEnum02_6,
     1
@@ -5552,6 +5562,12 @@ const TDbSetNvParamGeneral_1 gDb_ctSetNvParamGeneral_1=
 
 const TDbSetNvParamGeneral_1_1 gDb_ctSetNvParamGeneral_1_1=
 {
+    {0x5555, 9, TUINT32, 1},
+    {((TUint32)( 0)), ((TUint32)(4294967295U))},
+    0U,
+    {0x5555, 44, TUINT32, 1},
+    {((TUint32)( 0)), ((TUint32)(4294967295U))},
+    0U,
     {0xffff, 6, TUINT8, 7},
     {
         { ((TUint8)( 0)), ((TUint8)( 255)) },
@@ -5657,11 +5673,13 @@ const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1[8] =
     { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_5, (void*)&gDb_tNvParamGeneral_1.af32NewVariable_5[0], (void*)&gDb_ctSetNvParamGeneral_1.af32Def_NewVariable_5[0], (void*)&gDb_ctSetNvParamGeneral_1.aaf32Rng_NewVariable_5[0][0], 41, 22}
 };
 
-const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1_1[3] =
+const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1_1[5] =
 {
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable, (void*)&gDb_tNvParamGeneral_1_1.au8NewVariable[0], (void*)&gDb_ctSetNvParamGeneral_1_1.au8Def_NewVariable[0], (void*)&gDb_ctSetNvParamGeneral_1_1.aau8Rng_NewVariable[0][0], 1012, 0},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_4, (void*)&gDb_tNvParamGeneral_1_1.eNewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1_1.eDef_NewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1_1.aeRng_NewVariable_4[0], 1019, 7},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_5, (void*)&gDb_tNvParamGeneral_1_1.u8NewVariable_5, (void*)&gDb_ctSetNvParamGeneral_1_1.u8Def_NewVariable_5, (void*)&gDb_ctSetNvParamGeneral_1_1.au8Rng_NewVariable_5[0], 1021, 8}
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_CrcLastIntFlashParamStored, (void*)&gDb_tNvParamGeneral_1_1.u32CrcLastIntFlashParamStored, (void*)&gDb_ctSetNvParamGeneral_1_1.u32Def_CrcLastIntFlashParamStored, (void*)&gDb_ctSetNvParamGeneral_1_1.au32Rng_CrcLastIntFlashParamStored[0], 1012, 0},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_RevisionLastIntFlashParamStored, (void*)&gDb_tNvParamGeneral_1_1.u32RevisionLastIntFlashParamStored, (void*)&gDb_ctSetNvParamGeneral_1_1.u32Def_RevisionLastIntFlashParamStored, (void*)&gDb_ctSetNvParamGeneral_1_1.au32Rng_RevisionLastIntFlashParamStored[0], 1016, 1},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable, (void*)&gDb_tNvParamGeneral_1_1.au8NewVariable[0], (void*)&gDb_ctSetNvParamGeneral_1_1.au8Def_NewVariable[0], (void*)&gDb_ctSetNvParamGeneral_1_1.aau8Rng_NewVariable[0][0], 1020, 2},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_4, (void*)&gDb_tNvParamGeneral_1_1.eNewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1_1.eDef_NewVariable_4, (void*)&gDb_ctSetNvParamGeneral_1_1.aeRng_NewVariable_4[0], 1027, 9},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_5, (void*)&gDb_tNvParamGeneral_1_1.u8NewVariable_5, (void*)&gDb_ctSetNvParamGeneral_1_1.u8Def_NewVariable_5, (void*)&gDb_ctSetNvParamGeneral_1_1.au8Rng_NewVariable_5[0], 1029, 10}
 };
 
 const TDbVarTabRam gDb_catVarTabRamSharedParameters[6] =
@@ -5687,7 +5705,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,
     1,
-    4261503952U,
+    2804789281U,
     4,
     &gDb_catList[0]
 };
@@ -5773,10 +5791,10 @@ const TDbList gDb_catList[4] =
         DB_NVM_PAR,
         DB_NVMEM,
         1,
-        3,
-        9,
-        10,
-        76U,
+        5,
+        11,
+        18,
+        117U,
         0x00000000,
         &gDb_tNvParamGeneral_1_1.tListRoot,
 

@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        401009534
+//! @crc        2960661120
 //! @file       App_Db_Acc.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 20:32:22   HYDAC/HCP-CC
+//! @created    2026-12-05 20:50:23   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_ACC_H__
@@ -37,6 +37,8 @@ typedef struct
 typedef struct
 {
     TDbListRoot tListRoot;
+    TUint32 u32CrcLastIntFlashParamStored;                   //!< [[-]] Last applied DST CRC32
+    TUint32 u32RevisionLastIntFlashParamStored;              //!< [[-]] Last applied DST revision
     TUint8 u8NewVariable;                                    //!< [[custom]] 
     TUint8 u8NewVariable_1;                                  //!< [[custom]] 
     TUint8 u8NewVariable_2;                                  //!< [[custom]] 

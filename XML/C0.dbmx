@@ -2,10 +2,10 @@
 <MachineDataDBM xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.7</FileVersion>
-    <FileChecksum>19db2701b33eca648ab647abf3f5b7d01551b2f02c14305b16ec87b8a6927313</FileChecksum>
+    <FileChecksum>40d5e42caabf6821573933d2995ec07d0428248360f9b55ef822dd0f00a86d4f</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-05T19:32:23.8577259Z</Date>
+    <Date>2026-12-05T19:50:24.8349683Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -15,7 +15,7 @@
     <ID>C0</ID>
     <Number>0</Number>
     <Symbol>C0</Symbol>
-    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="17" />
+    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="18" />
   </EcuInfo>
   <MatchInfo>
     <CoreVersion>10.0.6.2</CoreVersion>
@@ -686,7 +686,7 @@
         <Variables>
           <Variable>
             <Id>f4180959-46cc-467a-9c39-548d8046e3fd</Id>
-            <Index>1</Index>
+            <Index>3</Index>
             <ComId>6</ComId>
             <Name>NewVariable</Name>
             <DisplayName>au8NewVariable</DisplayName>
@@ -754,7 +754,7 @@
           </Variable>
           <Variable>
             <Id>b437c391-cfe9-43ce-88cc-feec6b964bed</Id>
-            <Index>2</Index>
+            <Index>4</Index>
             <ComId>10</ComId>
             <Name>NewVariable_4</Name>
             <DisplayName>eNewVariable_4</DisplayName>
@@ -798,7 +798,7 @@
           </Variable>
           <Variable>
             <Id>f90c23bd-885e-438a-b582-7892a1ff2ab4</Id>
-            <Index>3</Index>
+            <Index>5</Index>
             <ComId>11</ComId>
             <Name>NewVariable_5</Name>
             <DisplayName>u8NewVariable_5</DisplayName>
@@ -836,6 +836,94 @@
               <AccessRight Name="PRODUCTION">RW</AccessRight>
               <AccessRight Name="DEALER">RW</AccessRight>
               <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>be7ec613-1872-4237-a3d9-57f5def1df29</Id>
+            <Index>1</Index>
+            <ComId>9</ComId>
+            <Name>CrcLastIntFlashParamStored</Name>
+            <DisplayName>u32CrcLastIntFlashParamStored</DisplayName>
+            <CodeName>u32CrcLastIntFlashParamStored</CodeName>
+            <VariableDescription>Last applied DST CRC32</VariableDescription>
+            <Type>U32TUINT32</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U32_MIN</Min>
+            <Max>U32_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>18f9f4ea-d9c5-4dfa-8c8a-746176079eeb</Id>
+            <Index>2</Index>
+            <ComId>44</ComId>
+            <Name>RevisionLastIntFlashParamStored</Name>
+            <DisplayName>u32RevisionLastIntFlashParamStored</DisplayName>
+            <CodeName>u32RevisionLastIntFlashParamStored</CodeName>
+            <VariableDescription>Last applied DST revision</VariableDescription>
+            <Type>U32TUINT32</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U32_MIN</Min>
+            <Max>U32_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
             </AccessRights>
             <Descriptions />
             <CustomFields />
@@ -1212,7 +1300,7 @@
         <Variables>
           <Variable>
             <Id>a867f5eb-2ba3-448e-9f4e-900198c720c4</Id>
-            <Index>1</Index>
+            <Index>3</Index>
             <ComId>19</ComId>
             <Name>NewVariable</Name>
             <DisplayName>u8NewVariable</DisplayName>
@@ -1256,7 +1344,7 @@
           </Variable>
           <Variable>
             <Id>400d20ca-f076-4337-98c2-7650abdebddc</Id>
-            <Index>2</Index>
+            <Index>4</Index>
             <ComId>20</ComId>
             <Name>NewVariable_1</Name>
             <DisplayName>u8NewVariable_1</DisplayName>
@@ -1300,7 +1388,7 @@
           </Variable>
           <Variable>
             <Id>ef4e4873-f4f7-43a6-a442-67e090278035</Id>
-            <Index>3</Index>
+            <Index>5</Index>
             <ComId>21</ComId>
             <Name>NewVariable_2</Name>
             <DisplayName>u8NewVariable_2</DisplayName>
@@ -1344,7 +1432,7 @@
           </Variable>
           <Variable>
             <Id>a5ff3b3b-4878-4d01-ae97-f4e3259cd92d</Id>
-            <Index>4</Index>
+            <Index>6</Index>
             <ComId>22</ComId>
             <Name>NewVariable_3</Name>
             <DisplayName>u8NewVariable_3</DisplayName>
@@ -1388,7 +1476,7 @@
           </Variable>
           <Variable>
             <Id>12fd25ac-28ee-483c-b799-4d160270e871</Id>
-            <Index>5</Index>
+            <Index>7</Index>
             <ComId>23</ComId>
             <Name>NewVariable_4</Name>
             <DisplayName>eNewVariable_4</DisplayName>
@@ -1432,7 +1520,7 @@
           </Variable>
           <Variable>
             <Id>b0904195-491c-4998-8fa3-0097f5201716</Id>
-            <Index>6</Index>
+            <Index>8</Index>
             <ComId>24</ComId>
             <Name>NewVariable_5</Name>
             <DisplayName>bi2NewVariable_5</DisplayName>
@@ -1476,7 +1564,7 @@
           </Variable>
           <Variable>
             <Id>e78a9676-f6ad-4a55-9174-5010c8e06600</Id>
-            <Index>7</Index>
+            <Index>9</Index>
             <ComId>25</ComId>
             <Name>NewVariable_6</Name>
             <DisplayName>u8NewVariable_6</DisplayName>
@@ -1520,7 +1608,7 @@
           </Variable>
           <Variable>
             <Id>c6cf346d-19fc-47fb-b8b5-dafb69fbf217</Id>
-            <Index>8</Index>
+            <Index>10</Index>
             <ComId>26</ComId>
             <Name>NewVariable_7</Name>
             <DisplayName>eNewVariable_7</DisplayName>
@@ -1558,6 +1646,94 @@
               <AccessRight Name="PRODUCTION">RW</AccessRight>
               <AccessRight Name="DEALER">RW</AccessRight>
               <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>d6beb458-1c97-4374-818f-ee44052ddde7</Id>
+            <Index>1</Index>
+            <ComId>45</ComId>
+            <Name>CrcLastIntFlashParamStored</Name>
+            <DisplayName>u32CrcLastIntFlashParamStored</DisplayName>
+            <CodeName>u32CrcLastIntFlashParamStored</CodeName>
+            <VariableDescription>Last applied DST CRC32</VariableDescription>
+            <Type>U32TUINT32</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U32_MIN</Min>
+            <Max>U32_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>20bb829f-d141-47e1-aea0-3969ae98af55</Id>
+            <Index>2</Index>
+            <ComId>46</ComId>
+            <Name>RevisionLastIntFlashParamStored</Name>
+            <DisplayName>u32RevisionLastIntFlashParamStored</DisplayName>
+            <CodeName>u32RevisionLastIntFlashParamStored</CodeName>
+            <VariableDescription>Last applied DST revision</VariableDescription>
+            <Type>U32TUINT32</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U32_MIN</Min>
+            <Max>U32_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
             </AccessRights>
             <Descriptions />
             <CustomFields />

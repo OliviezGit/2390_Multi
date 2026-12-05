@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        4065282964
+//! @crc        1698263132
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 20:32:22   HYDAC/HCP-CC
+//! @created    2026-12-05 20:50:23   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -35,6 +35,8 @@ TDbNvParamGeneral_1 gDb_tNvParamGeneral_1 =
 TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1 =
 {
     {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,FALSE,0,0,FALSE,FALSE,FALSE},{0,0,0,0,0,0}},{1,(TVoid*)&gDb_catList[1],{NULL,0},DB_STAMP}}, //!< tListRoot
+    0U,                                                     //!< u32CrcLastIntFlashParamStored
+    0U,                                                     //!< u32RevisionLastIntFlashParamStored
     {12, 12, 12, 12, 12, 12, 12},                           //!< au8NewVariable
     GE_EEnum02_6,                                           //!< eNewVariable_4
     1                                                       //!< u8NewVariable_5
@@ -120,6 +122,12 @@ const TDbSetNvParamGeneral_1 gDb_ctSetNvParamGeneral_1=
 
 const TDbSetNvParamGeneral_1_1 gDb_ctSetNvParamGeneral_1_1=
 {
+    {0x5555, 9, TUINT32, DB_VAR},                           //!< tInf_CrcLastIntFlashParamStored
+    {U32_MIN, U32_MAX},                                     //!< au32Rng_CrcLastIntFlashParamStored[2]
+    0U,                                                     //!< u32Def_CrcLastIntFlashParamStored
+    {0x5555, 44, TUINT32, DB_VAR},                          //!< tInf_RevisionLastIntFlashParamStored
+    {U32_MIN, U32_MAX},                                     //!< au32Rng_RevisionLastIntFlashParamStored[2]
+    0U,                                                     //!< u32Def_RevisionLastIntFlashParamStored
     {0xffff, 6, TUINT8, 7},                                 //!< tInf_NewVariable
     {
         { U8_MIN, U8_MAX },                                 //!< aau8Rng_NewVariable[0][2]
@@ -225,11 +233,13 @@ const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1[8] =
     { &gDb_ctSetNvParamGeneral_1.tInf_NewVariable_5, (TVoid*)&gDb_tNvParamGeneral_1.af32NewVariable_5[0], (TVoid*)&gDb_ctSetNvParamGeneral_1.af32Def_NewVariable_5[0], (TVoid*)&gDb_ctSetNvParamGeneral_1.aaf32Rng_NewVariable_5[0][0], 41, 22}
 };
 
-const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1_1[3] =
+const TDbVarTabNvm gDb_catVarTabNvParamGeneral_1_1[5] =
 {    //!< *cptInf *vpVal *cvpDataRang *cvpDataDef cu16Adr cu16ValuePos
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable, (TVoid*)&gDb_tNvParamGeneral_1_1.au8NewVariable[0], (TVoid*)&gDb_ctSetNvParamGeneral_1_1.au8Def_NewVariable[0], (TVoid*)&gDb_ctSetNvParamGeneral_1_1.aau8Rng_NewVariable[0][0], 1012, 0},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_4, (TVoid*)&gDb_tNvParamGeneral_1_1.eNewVariable_4, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.eDef_NewVariable_4, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.aeRng_NewVariable_4[0], 1019, 7},
-    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_5, (TVoid*)&gDb_tNvParamGeneral_1_1.u8NewVariable_5, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.u8Def_NewVariable_5, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.au8Rng_NewVariable_5[0], 1021, 8}
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_CrcLastIntFlashParamStored, (TVoid*)&gDb_tNvParamGeneral_1_1.u32CrcLastIntFlashParamStored, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.u32Def_CrcLastIntFlashParamStored, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.au32Rng_CrcLastIntFlashParamStored[0], 1012, 0},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_RevisionLastIntFlashParamStored, (TVoid*)&gDb_tNvParamGeneral_1_1.u32RevisionLastIntFlashParamStored, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.u32Def_RevisionLastIntFlashParamStored, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.au32Rng_RevisionLastIntFlashParamStored[0], 1016, 1},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable, (TVoid*)&gDb_tNvParamGeneral_1_1.au8NewVariable[0], (TVoid*)&gDb_ctSetNvParamGeneral_1_1.au8Def_NewVariable[0], (TVoid*)&gDb_ctSetNvParamGeneral_1_1.aau8Rng_NewVariable[0][0], 1020, 2},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_4, (TVoid*)&gDb_tNvParamGeneral_1_1.eNewVariable_4, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.eDef_NewVariable_4, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.aeRng_NewVariable_4[0], 1027, 9},
+    { &gDb_ctSetNvParamGeneral_1_1.tInf_NewVariable_5, (TVoid*)&gDb_tNvParamGeneral_1_1.u8NewVariable_5, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.u8Def_NewVariable_5, (TVoid*)&gDb_ctSetNvParamGeneral_1_1.au8Rng_NewVariable_5[0], 1029, 10}
 };
 
 const TDbVarTabRam gDb_catVarTabRamSharedParameters[6] =
@@ -255,7 +265,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,                                                      //u8VersMajor - [NUM] Database Versionnumber Major
     1,                                                      //u8VerMinor - [NUM] Database Versionnumber Minor
-    4261503952U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
+    2804789281U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
     4,                                                      //u8ListMax - [NUM] Count of Lists
     &gDb_catList[0]                                         //pctListTab - [STC] Pointer to the first list entry
 };
@@ -341,10 +351,10 @@ const TDbList gDb_catList[4] =
         DB_NVM_PAR,                                         //!< u8ListClass - [DEF] RAM/NVMEM
         DB_NVMEM,                                           //!< u8ListType  - [DEF] RAM/NVMEM
         1,                                                  //!< u8ListIdx - List Index
-        3,                                                  //!< u16VarMax - [NUM] Max Variable
-        9,                                                  //!< u16NumValues - [NUM] Number of addressable values in list(counting each array value)
-        10,                                                 //!< u16ShadowBytes - [NUM] need Shadow RAM in Byte
-        76U,                                                //!< u32Password - [NUM] DbList unique key
+        5,                                                  //!< u16VarMax - [NUM] Max Variable
+        11,                                                 //!< u16NumValues - [NUM] Number of addressable values in list(counting each array value)
+        18,                                                 //!< u16ShadowBytes - [NUM] need Shadow RAM in Byte
+        117U,                                               //!< u32Password - [NUM] DbList unique key
         ACC_APP_NA,                                         //!< u32AccessControl - [FLA] access control mask
         &gDb_tNvParamGeneral_1_1.tListRoot,                 //!< cptListRoot - [NUM] ListRoot
     //!< ** RAM General Setting
