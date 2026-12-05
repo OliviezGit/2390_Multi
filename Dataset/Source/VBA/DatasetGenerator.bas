@@ -39,7 +39,7 @@ End Type
 Public Sub CreateDataset()
     On Error GoTo Failed
     If RefreshCalibrationTablesIfNeeded() Then Exit Sub
-    MsgBox "Dataset generated:" & vbCrLf & GenerateDatasetFile(), vbInformation, ProjectName()
+    MsgBox "Dataset generated:" & vbCrLf & GenerateDatasetFile() & vbCrLf & "DatasetCalibration_App01.c" & vbCrLf & "DatasetCalibration_App02.c", vbInformation, ProjectName()
     Exit Sub
 Failed:
     MsgBox Err.Description, vbExclamation, "Dataset generator"
@@ -60,6 +60,7 @@ Public Function GenerateDatasetFile(Optional ByVal destination As String = "") A
     Dim pair() As Byte, identity() As Byte, block() As Byte
     Dim signatures(1 To 2, 1 To 1) As Variant
     Dim app As Long, item As Long, offset As Long, hexFile As String
+    Dim output As String, mapping01 As String, mapping02 As String
 
     Set files = CreateObject("Scripting.FileSystemObject")
     Set identification = ThisWorkbook.Worksheets("Identification")
@@ -106,12 +107,19 @@ Public Function GenerateDatasetFile(Optional ByVal destination As String = "") A
         hexFile = hexFile & BlockHex(apps(app).fdsAddress, block)
     Next app
 
-   If destination = "" Then
-    Dim output As String
-    output = ProjectRoot(files) & "\Dataset\Output"
-    If Not files.FolderExists(output) Then files.CreateFolder output
-    destination = output & "\DST." & ProjectName() & ".hex"
+    ' Render both mappings from the same validated project snapshot as the DST.
+    mapping01 = RenderMapping(apps, 0)
+    mapping02 = RenderMapping(apps, 1)
+    If destination = "" Then
+        output = ProjectRoot(files) & "\Dataset\Output"
+        If Not files.FolderExists(output) Then files.CreateFolder output
+        destination = output & "\DST." & ProjectName() & ".hex"
+    Else
+        destination = files.GetAbsolutePathName(destination)
+        output = files.GetParentFolderName(destination)
     End If
+    SaveHex files, files.BuildPath(output, "DatasetCalibration_App01.c"), mapping01
+    SaveHex files, files.BuildPath(output, "DatasetCalibration_App02.c"), mapping02
     SaveHex files, destination, hexFile & ":00000001FF" & vbLf
     ' Keep the metadata locked in Excel and allow the macro to refresh it.
     If identification.ProtectContents Then
@@ -123,16 +131,20 @@ End Function
 
 Public Function DatasetMapping(ByVal owner As Long) As String
     Dim apps(0 To 1) As CalibrationApp
-    Dim files As Object, row As Object, mapping As Object
+    Dim files As Object
+    If owner < 0 Or owner > 1 Then Fail "Unknown application owner."
+    Set files = CreateObject("Scripting.FileSystemObject")
+    LoadProject files, apps
+    DatasetMapping = RenderMapping(apps, owner)
+End Function
+
+Private Function RenderMapping(ByRef apps() As CalibrationApp, ByVal owner As Long) As String
+    Dim row As Object, mapping As Object
     Dim pointers As String, bounds As String, listVariable As String
     Dim lines As Collection, listIndex As Long, slot As Long
     Dim domains As Collection, domain As String, member As String, width As Long
     Dim allowed As Object, key As Variant, words As String, writer As String
     Set domains = New Collection
-
-    If owner < 0 Or owner > 1 Then Fail "Unknown application owner."
-    Set files = CreateObject("Scripting.FileSystemObject")
-    LoadProject files, apps
     For Each row In apps(owner).Rows
         If Len(pointers) > 0 Then
             pointers = pointers & "," & vbCrLf
@@ -227,7 +239,7 @@ Public Function DatasetMapping(ByVal owner As Long) As String
         lines.Add "    0U"
     End If
     lines.Add "};"
-    DatasetMapping = JoinLines(lines)
+    RenderMapping = JoinLines(lines)
 End Function
 
 Private Sub CopyMapping(ByVal owner As Long)
