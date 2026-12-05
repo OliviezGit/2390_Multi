@@ -41,11 +41,13 @@ SUB_CC_INCLUDES_SYSTEM = \
 
 SUB_CC_INCLUDES_APP_App01 = \
 -I$(ROOT_PATH)/src/apps/App01 \
--I$(ROOT_PATH)/src/apps/App01/AUTO_CEN_TTC2390
+-I$(ROOT_PATH)/src/apps/App01/AUTO_CEN_TTC2390 \
+-I$(ROOT_PATH)/src/apps/App01/Dataset
 
 SUB_CC_INCLUDES_APP_App02 = \
 -I$(ROOT_PATH)/src/apps/App02 \
--I$(ROOT_PATH)/src/apps/App02/AUTO_CEN_TTC2390
+-I$(ROOT_PATH)/src/apps/App02/AUTO_CEN_TTC2390 \
+-I$(ROOT_PATH)/src/apps/App02/Dataset
 
 SUB_LIB_EXT = \
 $(ROOT_PATH)/include/_lib/TTC2390/hw/core/CEN_TTC2390_HW_CoreBasStd.lib \
@@ -100,7 +102,11 @@ $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibRegistry.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcDmx.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcUds.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_Sil.obj \
-$(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_Ver.obj
+$(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_Ver.obj \
+$(OUT_PATH)/src/apps/App01/Dataset/Dataset.obj \
+$(OUT_PATH)/src/apps/App01/Dataset/DatasetApp.obj \
+$(OUT_PATH)/src/apps/App01/Dataset/DatasetCalibration.obj \
+$(OUT_PATH)/src/apps/App01/Dataset/ReadParametersIntFlash.obj
 
 SUB_OBJECTS_APP_App02 = \
 $(OUT_PATH)/src/apps/App02/AppCode.obj \
@@ -114,7 +120,11 @@ $(OUT_PATH)/src/apps/App02/AUTO_CEN_TTC2390/App_LibTab.obj \
 $(OUT_PATH)/src/apps/App02/AUTO_CEN_TTC2390/App_Pin.obj \
 $(OUT_PATH)/src/apps/App02/AUTO_CEN_TTC2390/Cfg_CBus.obj \
 $(OUT_PATH)/src/apps/App02/AUTO_CEN_TTC2390/Cfg_LibRegistry.obj \
-$(OUT_PATH)/src/apps/App02/AUTO_CEN_TTC2390/Cfg_Ver.obj
+$(OUT_PATH)/src/apps/App02/AUTO_CEN_TTC2390/Cfg_Ver.obj \
+$(OUT_PATH)/src/apps/App02/Dataset/Dataset.obj \
+$(OUT_PATH)/src/apps/App02/Dataset/DatasetApp.obj \
+$(OUT_PATH)/src/apps/App02/Dataset/DatasetCalibration.obj \
+$(OUT_PATH)/src/apps/App02/Dataset/ReadParametersIntFlash.obj
 
 SUB_LINT_GLOBAL = \
 -I$(LINT_PATH)\src \
@@ -167,6 +177,7 @@ SUB_LINT_SYSTEM = \
 SUB_LINT_APP_App01 = \
 -I$(LINT_PATH)\src\apps\App01 \
 -I$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390 \
+-I$(LINT_PATH)\src\apps\App01\Dataset \
 	$(LINT_PATH)\src\apps\App01\AppCode.c \
 	$(LINT_PATH)\src\apps\App01\AppMain.c \
 	$(LINT_PATH)\src\apps\App01\AppMem.c \
@@ -181,11 +192,16 @@ SUB_LINT_APP_App01 = \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_PtcDmx.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_PtcUds.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_Sil.c \
-	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_Ver.c
+	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_Ver.c \
+	$(LINT_PATH)\src\apps\App01\Dataset\Dataset.c \
+	$(LINT_PATH)\src\apps\App01\Dataset\DatasetApp.c \
+	$(LINT_PATH)\src\apps\App01\Dataset\DatasetCalibration.c \
+	$(LINT_PATH)\src\apps\App01\Dataset\ReadParametersIntFlash.c
 
 SUB_LINT_APP_App02 = \
 -I$(LINT_PATH)\src\apps\App02 \
 -I$(LINT_PATH)\src\apps\App02\AUTO_CEN_TTC2390 \
+-I$(LINT_PATH)\src\apps\App02\Dataset \
 	$(LINT_PATH)\src\apps\App02\AppCode.c \
 	$(LINT_PATH)\src\apps\App02\AppMain.c \
 	$(LINT_PATH)\src\apps\App02\AppMem.c \
@@ -197,4 +213,8 @@ SUB_LINT_APP_App02 = \
 	$(LINT_PATH)\src\apps\App02\AUTO_CEN_TTC2390\App_Pin.c \
 	$(LINT_PATH)\src\apps\App02\AUTO_CEN_TTC2390\Cfg_CBus.c \
 	$(LINT_PATH)\src\apps\App02\AUTO_CEN_TTC2390\Cfg_LibRegistry.c \
-	$(LINT_PATH)\src\apps\App02\AUTO_CEN_TTC2390\Cfg_Ver.c
+	$(LINT_PATH)\src\apps\App02\AUTO_CEN_TTC2390\Cfg_Ver.c \
+	$(LINT_PATH)\src\apps\App02\Dataset\Dataset.c \
+	$(LINT_PATH)\src\apps\App02\Dataset\DatasetApp.c \
+	$(LINT_PATH)\src\apps\App02\Dataset\DatasetCalibration.c \
+	$(LINT_PATH)\src\apps\App02\Dataset\ReadParametersIntFlash.c
