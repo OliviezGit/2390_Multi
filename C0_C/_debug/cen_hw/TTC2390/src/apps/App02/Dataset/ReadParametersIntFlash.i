@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
 #define _TTC_BUILD_DATE_HOUR_ 23
-#define _TTC_BUILD_DATE_MINUTE_ 10
+#define _TTC_BUILD_DATE_MINUTE_ 20
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5282,6 +5282,7 @@ typedef struct
     TUint32 u32Maximum;
     const TUint32 *pcu32Allowed;
     TUint16 u16AllowedCount;
+    TUint32 u32NativeSize;
     TDatasetValueWriter pfWrite;
 } TDatasetValueCfg;
 
@@ -5300,11 +5301,11 @@ typedef struct
     TUint32 u32Revision;
     TUint8 au8Pair[(32U)];
 } TDatasetBlockInfo;
-# 74 "src/apps/App02/Dataset/ReadParametersIntFlash.h"
+# 75 "src/apps/App02/Dataset/ReadParametersIntFlash.h"
 extern ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
     const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values,
     TUint16 *pu16InvalidRow);
-# 87 "src/apps/App02/Dataset/ReadParametersIntFlash.h"
+# 88 "src/apps/App02/Dataset/ReadParametersIntFlash.h"
 extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value);
 # 9 "src/apps/App02/Dataset/ReadParametersIntFlash.c" 2
 # 1 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h" 1 3
@@ -6047,7 +6048,13 @@ static ERetVal eDatasetCheckDiscrete(const TDatasetValueCfg *pctValue, TUint32 u
 {
     TUint32 u32Index;
     TBoolean boFound = ((TBoolean)0);
-    ERetVal eResult = eDatasetCheckValue(pctValue, u32Value);
+    ERetVal eResult;
+
+    if (pctValue->u32NativeSize != (TUint32)u8DatasetValueSize(pctValue->eType))
+    {
+        return R_PARAMETER;
+    }
+    eResult = eDatasetCheckValue(pctValue, u32Value);
 
     if (eResult != R_OKAY)
     {

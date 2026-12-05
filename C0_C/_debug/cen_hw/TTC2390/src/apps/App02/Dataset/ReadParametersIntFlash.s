@@ -607,387 +607,400 @@ eDatasetCheckDiscrete:
 .LVL83:
 	mov.aa	%a14, %SP
 .LCFI7:
-	mov.aa	%a13, %a4
+	mov.aa	%a12, %a4
 	mov	%d8, %d4
 .LVL84:
-	.loc 1 263 0
-	call	eDatasetCheckValue
-.LVL85:
 	.loc 1 265 0
-	jnz	%d2, .L71
-	.loc 1 269 0
-	ld.hu	%d11, [%a13] 16
-	jnz	%d11, .L72
-	.loc 1 271 0
-	ld.w	%d15, [%a13] 12
-	jnz	%d15, .L79
-	.loc 1 271 0 is_stmt 0 discriminator 1
-	ld.w	%d15, [%a13] 20
-	jz	%d15, .L80
-	.loc 1 271 0
-	mov	%d2, -12
+	ld.w	%d15, [%a4] 20
+	ld.bu	%d9, [%a4]0
+	mov	%d4, %d9
+.LVL85:
+	call	u8DatasetValueSize
 .LVL86:
-	ret
+	jne	%d15, %d2, .L78
+	.loc 1 269 0
+	mov.aa	%a4, %a12
+	mov	%d4, %d8
+	call	eDatasetCheckValue
 .LVL87:
-.L79:
+	.loc 1 271 0
+	jnz	%d2, .L71
+	.loc 1 275 0
+	ld.hu	%d11, [%a12] 16
+	jnz	%d11, .L72
+	.loc 1 277 0
+	ld.w	%d15, [%a12] 12
+	jnz	%d15, .L80
+	.loc 1 277 0 is_stmt 0 discriminator 1
+	ld.w	%d15, [%a12] 24
+	jz	%d15, .L81
+	.loc 1 277 0
 	mov	%d2, -12
 .LVL88:
 	ret
 .LVL89:
 .L80:
-	mov	%d2, 0
+	mov	%d2, -12
 .LVL90:
 	ret
 .LVL91:
-.L72:
-	.loc 1 273 0 is_stmt 1
-	ld.a	%a12, [%a13] 12
-	jz.a	%a12, .L81
-	.loc 1 273 0 is_stmt 0 discriminator 1
-	ld.w	%d15, [%a13] 20
-	jz	%d15, .L82
-	.loc 1 273 0 discriminator 2
-	ld.bu	%d15, [%a13]0
-	eq	%d15, %d15, 14
-	jnz	%d15, .L83
-	mov	%d12, 0
-	mov	%d9, 0
-	and	%d10, %d11, 7
-	jnz	%d10, .L129
-	j	.L74
+.L81:
+	mov	%d2, 0
 .LVL92:
+	ret
+.LVL93:
+.L72:
+	.loc 1 279 0 is_stmt 1
+	ld.a	%a13, [%a12] 12
+	jz.a	%a13, .L82
+	.loc 1 279 0 is_stmt 0 discriminator 1
+	ld.w	%d15, [%a12] 24
+	jz	%d15, .L83
+	.loc 1 279 0 discriminator 2
+	eq	%d9, %d9, 14
+	jnz	%d9, .L84
+	mov	%d12, 0
+	and	%d10, %d11, 7
+	jnz	%d10, .L130
+	j	.L74
+.LVL94:
 .L76:
 .LBB2:
-	.loc 1 282 0 is_stmt 1
-	addsc.a	%a15, %a12, %d9, 2
+	.loc 1 288 0 is_stmt 1
+	addsc.a	%a15, %a13, %d9, 2
 	ld.w	%d15, [%a15]0
-.LVL93:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+.LVL95:
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
-.LVL94:
-	jnz	%d2, .L84
-	.loc 1 287 0
+.LVL96:
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L75
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L75:
 .LBE2:
-	.loc 1 280 0 discriminator 2
+	.loc 1 286 0 discriminator 2
 	add	%d9, 1
-.LVL95:
+.LVL97:
 .LBB3:
-	.loc 1 282 0 discriminator 2
-	addsc.a	%a15, %a12, %d9, 2
+	.loc 1 288 0 discriminator 2
+	addsc.a	%a15, %a13, %d9, 2
 	ld.w	%d15, [%a15]0
-.LVL96:
-	.loc 1 283 0 discriminator 2
-	mov.aa	%a4, %a13
+.LVL98:
+	.loc 1 289 0 discriminator 2
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
-.LVL97:
-	jz	%d2, .L130
-	j	.L84
-.LVL98:
+.LVL99:
+	jz	%d2, .L131
+	j	.L85
+.LVL100:
 .L74:
 .LBE3:
-	.loc 1 280 0 discriminator 1
+	.loc 1 286 0 discriminator 1
 	jlt.u	%d9, %d11, .L76
-	.loc 1 292 0
-	jne	%d12, 1, .L86
+	.loc 1 298 0
+	jne	%d12, 1, .L87
 	mov	%d2, 0
 	ret
-.L86:
+.L87:
 	mov	%d2, -5
 	ret
-.LVL99:
-.L81:
-	.loc 1 275 0
-	mov	%d2, -12
-.LVL100:
-	ret
 .LVL101:
-.L82:
+.L78:
+	.loc 1 267 0
 	mov	%d2, -12
-.LVL102:
 	ret
+.LVL102:
+.L82:
+	.loc 1 281 0
+	mov	%d2, -12
 .LVL103:
+	ret
+.LVL104:
 .L83:
 	mov	%d2, -12
-.LVL104:
-	ret
 .LVL105:
-.L84:
-.LBB4:
-	.loc 1 285 0
-	mov	%d2, -12
+	ret
 .LVL106:
+.L84:
+	mov	%d2, -12
+.LVL107:
+	ret
+.LVL108:
+.L85:
+.LBB4:
+	.loc 1 291 0
+	mov	%d2, -12
+.LVL109:
 .L71:
 .LBE4:
-	.loc 1 293 0
+	.loc 1 299 0
 	ret
-.LVL107:
-.L129:
-.LBB5:
-	.loc 1 282 0
-	ld.w	%d15, [%a12]0
-.LVL108:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
-	mov	%d4, %d15
-	call	eDatasetCheckValue
-.LVL109:
-	jnz	%d2, .L84
-	.loc 1 287 0
-	jne	%d15, %d8, .L131
-	.loc 1 289 0
-	mov	%d12, 1
-.L131:
 .LVL110:
-.LBE5:
-	.loc 1 280 0
-	mov	%d9, 1
+.L130:
+.LBB5:
+	.loc 1 288 0
+	ld.w	%d15, [%a13]0
 .LVL111:
-	jeq	%d10, 1, .L74
-	jeq	%d10, 2, .L104
-	jeq	%d10, 3, .L101
-	jeq	%d10, 4, .L98
-	jeq	%d10, 5, .L95
-	jeq	%d10, 6, .L92
-.LBB6:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
-	ld.w	%d15, [%a15]0
-.LVL112:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
-.LVL113:
-	jnz	%d2, .L84
-	.loc 1 287 0
+.LVL112:
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L132
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L132:
-.LBE6:
-	.loc 1 280 0
-	add	%d9, 1
+.LVL113:
+.LBE5:
+	.loc 1 286 0
+	mov	%d9, 1
 .LVL114:
-.L92:
-.LBB7:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
+	jeq	%d10, 1, .L74
+	jeq	%d10, 2, .L105
+	jeq	%d10, 3, .L102
+	jeq	%d10, 4, .L99
+	jeq	%d10, 5, .L96
+	jeq	%d10, 6, .L93
+.LBB6:
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
 	ld.w	%d15, [%a15]0
 .LVL115:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
 .LVL116:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L133
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L133:
-.LBE7:
-	.loc 1 280 0
+.LBE6:
+	.loc 1 286 0
 	add	%d9, 1
 .LVL117:
-.L95:
-.LBB8:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
+.L93:
+.LBB7:
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
 	ld.w	%d15, [%a15]0
 .LVL118:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
 .LVL119:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L134
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L134:
-.LBE8:
-	.loc 1 280 0
+.LBE7:
+	.loc 1 286 0
 	add	%d9, 1
 .LVL120:
-.L98:
-.LBB9:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
+.L96:
+.LBB8:
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
 	ld.w	%d15, [%a15]0
 .LVL121:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
 .LVL122:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L135
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L135:
-.LBE9:
-	.loc 1 280 0
+.LBE8:
+	.loc 1 286 0
 	add	%d9, 1
 .LVL123:
-.L101:
-.LBB10:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
+.L99:
+.LBB9:
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
 	ld.w	%d15, [%a15]0
 .LVL124:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
 .LVL125:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L136
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L136:
-.LBE10:
-	.loc 1 280 0
+.LBE9:
+	.loc 1 286 0
 	add	%d9, 1
 .LVL126:
-.L104:
-.LBB11:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
+.L102:
+.LBB10:
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
 	ld.w	%d15, [%a15]0
 .LVL127:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
 .LVL128:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L137
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L137:
-.LBE11:
-	.loc 1 280 0
+.LBE10:
+	.loc 1 286 0
 	add	%d9, 1
 .LVL129:
-	j	.L74
-.L130:
-.LBB12:
-	.loc 1 287 0
-	jne	%d15, %d8, .L138
-	.loc 1 289 0
-	mov	%d12, 1
-.L138:
+.L105:
+.LBB11:
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
+	ld.w	%d15, [%a15]0
 .LVL130:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
-	ld.w	%d15, [%a15] 4
-.LVL131:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
+.LVL131:
+	jnz	%d2, .L85
+	.loc 1 293 0
+	jne	%d15, %d8, .L138
+	.loc 1 295 0
+	mov	%d12, 1
+.L138:
+.LBE11:
+	.loc 1 286 0
+	add	%d9, 1
 .LVL132:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	j	.L74
+.L131:
+.LBB12:
+	.loc 1 293 0
 	jne	%d15, %d8, .L139
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L139:
 .LVL133:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
-	ld.w	%d15, [%a15] 8
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
+	ld.w	%d15, [%a15] 4
 .LVL134:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
 .LVL135:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L140
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L140:
 .LVL136:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
-	ld.w	%d15, [%a15] 12
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
+	ld.w	%d15, [%a15] 8
 .LVL137:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
 .LVL138:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L141
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L141:
 .LVL139:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
-	ld.w	%d15, [%a15] 16
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
+	ld.w	%d15, [%a15] 12
 .LVL140:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
 .LVL141:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L142
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L142:
 .LVL142:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
-	ld.w	%d15, [%a15] 20
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
+	ld.w	%d15, [%a15] 16
 .LVL143:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
 .LVL144:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L143
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L143:
 .LVL145:
-	.loc 1 282 0
-	addsc.a	%a15, %a12, %d9, 2
-	ld.w	%d15, [%a15] 24
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
+	ld.w	%d15, [%a15] 20
 .LVL146:
-	.loc 1 283 0
-	mov.aa	%a4, %a13
+	.loc 1 289 0
+	mov.aa	%a4, %a12
 	mov	%d4, %d15
 	call	eDatasetCheckValue
 .LVL147:
-	jnz	%d2, .L84
-	.loc 1 287 0
+	jnz	%d2, .L85
+	.loc 1 293 0
 	jne	%d15, %d8, .L144
-	.loc 1 289 0
+	.loc 1 295 0
 	mov	%d12, 1
 .L144:
-.LBE12:
-	.loc 1 280 0
-	add	%d9, 7
 .LVL148:
+	.loc 1 288 0
+	addsc.a	%a15, %a13, %d9, 2
+	ld.w	%d15, [%a15] 24
+.LVL149:
+	.loc 1 289 0
+	mov.aa	%a4, %a12
+	mov	%d4, %d15
+	call	eDatasetCheckValue
+.LVL150:
+	jnz	%d2, .L85
+	.loc 1 293 0
+	jne	%d15, %d8, .L145
+	.loc 1 295 0
+	mov	%d12, 1
+.L145:
+.LBE12:
+	.loc 1 286 0
+	add	%d9, 7
+.LVL151:
 	j	.L74
 .LFE8:
 	.size	eDatasetCheckDiscrete, .-eDatasetCheckDiscrete
@@ -997,7 +1010,7 @@ eDatasetCheckDiscrete:
 vDatasetWriteValue:
 .LFB4:
 	.loc 1 123 0
-.LVL149:
+.LVL152:
 	mov.aa	%a14, %SP
 .LCFI8:
 	sub.a	%SP, 16
@@ -1005,48 +1018,48 @@ vDatasetWriteValue:
 	st.w	[%a14] -12, %d5
 	.loc 1 125 0
 	call	u8DatasetValueSize
-.LVL150:
-	jeq	%d2, 2, .L147
-	jeq	%d2, 4, .L148
-	jne	%d2, 1, .L145
+.LVL153:
+	jeq	%d2, 2, .L148
+	jeq	%d2, 4, .L149
+	jne	%d2, 1, .L146
 .LBB13:
 	.loc 1 129 0
 	ld.bu	%d15, [%a14] -12
 	mov.aa	%a5, %a14
-.LVL151:
+.LVL154:
 	st.b	[+%a5]-2, %d15
-.LVL152:
+.LVL155:
 	.loc 1 130 0
 	mov.aa	%a4, %a15
 	mov	%d4, 1
 	call	memcpy
-.LVL153:
+.LVL156:
 	ret
-.L147:
+.L148:
 .LBE13:
 .LBB14:
 	.loc 1 135 0
 	ld.hu	%d15, [%a14] -12
 	mov.aa	%a5, %a14
-.LVL154:
+.LVL157:
 	st.h	[+%a5]-2, %d15
-.LVL155:
+.LVL158:
 	.loc 1 136 0
 	mov.aa	%a4, %a15
 	mov	%d4, 2
 	call	memcpy
-.LVL156:
+.LVL159:
 	ret
-.L148:
+.L149:
 .LBE14:
 	.loc 1 141 0
 	mov.aa	%a4, %a15
 	lea	%a5, [%a14] -12
-.LVL157:
+.LVL160:
 	mov	%d4, 4
 	call	memcpy
-.LVL158:
-.L145:
+.LVL161:
+.L146:
 	ret
 .LFE4:
 	.size	vDatasetWriteValue, .-vDatasetWriteValue
@@ -1059,280 +1072,277 @@ vDatasetWriteValue:
 	.type	eReadParametersIntFlashDetailed, @function
 eReadParametersIntFlashDetailed:
 .LFB9:
-	.loc 1 299 0
-.LVL159:
+	.loc 1 305 0
+.LVL162:
 	mov.aa	%a14, %SP
 .LCFI9:
 	ld.a	%a13, [%a14]0
-	.loc 1 304 0
-	jz.a	%a13, .L151
-	.loc 1 304 0 is_stmt 0 discriminator 1
+	.loc 1 310 0
+	jz.a	%a13, .L152
+	.loc 1 310 0 is_stmt 0 discriminator 1
 	mov	%d15, 0
 	st.h	[%a13]0, %d15
-.L151:
-	.loc 1 306 0 is_stmt 1
+.L152:
+	.loc 1 312 0 is_stmt 1
 	mov.d	%d2, %a4
 	mov.d	%d3, %a5
 	eq	%d15, %d2, 0
 	or.eq	%d15, %d3, 0
-	jnz	%d15, .L159
-.LVL160:
-	.loc 1 306 0 is_stmt 0 discriminator 1
-	mov.d	%d2, %a6
-.LVL161:
-	mov.d	%d3, %a7
-.LVL162:
-	eq	%d15, %d2, 0
-	or.eq	%d15, %d3, 0
 	jnz	%d15, .L160
 .LVL163:
-	.loc 1 310 0 is_stmt 1
-	ld.w	%d15, [%a4] 8
-	jz	%d15, .L161
-	.loc 1 310 0 is_stmt 0 discriminator 1
-	ld.w	%d15, [%a4] 12
-	jz	%d15, .L162
-	.loc 1 316 0 is_stmt 1
-	mov	%d15, 4096
-	jne	%d4, %d15, .L163
-	.loc 1 316 0 is_stmt 0 discriminator 1
-	ld.bu	%d15, [%a4] 4
-	jge.u	%d15, 2, .L164
-	.loc 1 316 0 discriminator 2
-	ld.hu	%d15, [%a4] 6
-	jz	%d15, .L165
-	.loc 1 317 0 is_stmt 1
-	mov	%d2, 1001
+	.loc 1 312 0 is_stmt 0 discriminator 1
+	mov.d	%d2, %a6
 .LVL164:
-	jge.u	%d15, %d2, .L166
-	.loc 1 317 0 is_stmt 0 discriminator 1
+	mov.d	%d3, %a7
+.LVL165:
+	eq	%d15, %d2, 0
+	or.eq	%d15, %d3, 0
+	jnz	%d15, .L161
+.LVL166:
+	.loc 1 316 0 is_stmt 1
+	ld.w	%d15, [%a4] 8
+	jz	%d15, .L162
+	.loc 1 316 0 is_stmt 0 discriminator 1
+	ld.w	%d15, [%a4] 12
+	jz	%d15, .L163
+	.loc 1 322 0 is_stmt 1
+	mov	%d15, 4096
+	jne	%d4, %d15, .L164
+	.loc 1 322 0 is_stmt 0 discriminator 1
+	ld.bu	%d15, [%a4] 4
+	jge.u	%d15, 2, .L165
+	.loc 1 322 0 discriminator 2
+	ld.hu	%d15, [%a4] 6
+	jz	%d15, .L166
+	.loc 1 323 0 is_stmt 1
+	mov	%d2, 1001
+.LVL167:
+	jge.u	%d15, %d2, .L167
+	.loc 1 323 0 is_stmt 0 discriminator 1
 	ld.w	%d15, [%a4]0
-	jz	%d15, .L167
+	jz	%d15, .L168
 	mov.d	%d10, %a7
 	mov.d	%d13, %a6
 	mov.aa	%a15, %a5
 	mov.aa	%a12, %a4
-	.loc 1 321 0 is_stmt 1
+	.loc 1 327 0 is_stmt 1
 	mov.aa	%a4, %a5
-.LVL165:
-	call	boDatasetBlockEmpty
-.LVL166:
-	jeq	%d2, 1, .L168
-	.loc 1 327 0
-	mov.aa	%a4, %a15
-	call	u32ReadDatasetLe
-.LVL167:
-	mov	%d11, %d2
 .LVL168:
-	.loc 1 328 0
-	mov.aa	%a4, %a15
-	call	u32DatasetBlockCrc
+	call	boDatasetBlockEmpty
 .LVL169:
-	jne	%d2, %d11, .L169
-	.loc 1 332 0
-	lea	%a4, [%a15] 20
+	jeq	%d2, 1, .L169
+	.loc 1 333 0
+	mov.aa	%a4, %a15
 	call	u32ReadDatasetLe
 .LVL170:
-	mov	%d12, %d2
+	mov	%d11, %d2
 .LVL171:
-	.loc 1 333 0
+	.loc 1 334 0
+	mov.aa	%a4, %a15
+	call	u32DatasetBlockCrc
+.LVL172:
+	jne	%d2, %d11, .L170
+	.loc 1 338 0
+	lea	%a4, [%a15] 20
+	call	u32ReadDatasetLe
+.LVL173:
+	mov	%d12, %d2
+.LVL174:
+	.loc 1 339 0
 	lea	%a4, [%a15] 4
 	movh.a	%a5, hi:.LC0
 	lea	%a5, [%a5] lo:.LC0
 	mov	%d4, 4
 	call	memcmp
-.LVL172:
-	jnz	%d2, .L170
-	.loc 1 334 0
+.LVL175:
+	jnz	%d2, .L171
+	.loc 1 340 0
 	lea	%a4, [%a15] 8
 	call	u32ReadDatasetLe
-.LVL173:
-	jne	%d2, 2, .L171
-	.loc 1 335 0
+.LVL176:
+	jne	%d2, 2, .L172
+	.loc 1 341 0
 	lea	%a4, [%a15] 12
 	call	u32ReadDatasetLe
-.LVL174:
+.LVL177:
 	ld.bu	%d15, [%a12] 4
-	jne	%d2, %d15, .L172
-	.loc 1 336 0
+	jne	%d2, %d15, .L173
+	.loc 1 342 0
 	lea	%a4, [%a15] 16
 	call	u32ReadDatasetLe
-.LVL175:
+.LVL178:
 	ld.hu	%d15, [%a12] 6
-	jne	%d2, %d15, .L173
-	.loc 1 337 0
-	jz	%d12, .L174
-	.loc 1 338 0
+	jne	%d2, %d15, .L174
+	.loc 1 343 0
+	jz	%d12, .L175
+	.loc 1 344 0
 	lea	%a4, [%a15] 24
 	ld.a	%a5, [%a12] 8
 	mov	%d4, 32
 	call	memcmp
-.LVL176:
-	jnz	%d2, .L175
-	.loc 1 339 0
+.LVL179:
+	jnz	%d2, .L176
+	.loc 1 345 0
 	lea	%a4, [%a15] 88
 	call	u32ReadDatasetLe
-.LVL177:
+.LVL180:
 	ld.w	%d15, [%a12]0
-	jne	%d2, %d15, .L176
+	jne	%d2, %d15, .L177
 	mov	%d15, 0
 	ld.hu	%d8, [%a12] 6
 	and	%d9, %d8, 3
-	jnz	%d9, .L201
-	j	.L153
-.LVL178:
-.L156:
+	jnz	%d9, .L202
+	j	.L154
+.LVL181:
+.L157:
 .LBB15:
-	.loc 1 347 0
+	.loc 1 353 0
 	addi	%d3, %d15, 24
 	addsc.a	%a4, %a15, %d3, 2
 	call	u32ReadDatasetLe
-.LVL179:
-	.loc 1 348 0
+.LVL182:
+	.loc 1 354 0
 	ld.a	%a4, [%a12] 12
-	mul	%d4, %d15, 24
+	mul	%d4, %d15, 28
 	addsc.a	%a4, %a4, %d4, 0
 	mov	%d4, %d2
 	call	eDatasetCheckDiscrete
-.LVL180:
-	.loc 1 349 0
-	jz	%d2, .L154
-.LVL181:
-.L202:
-	.loc 1 351 0
+.LVL183:
+	.loc 1 355 0
+	jz	%d2, .L155
+.LVL184:
+.L203:
+	.loc 1 357 0
 	mov.d	%d4, %a13
 	ne	%d3, %d4, 0
 	and.eq	%d3, %d2, -5
-	jz	%d3, .L152
-	.loc 1 353 0
+	jz	%d3, .L153
+	.loc 1 359 0
 	add	%d15, 2
-.LVL182:
+.LVL185:
 	st.h	[%a13]0, %d15
-	.loc 1 355 0
+	.loc 1 361 0
 	ret
-.LVL183:
-.L154:
+.LVL186:
+.L155:
 .LBE15:
-	.loc 1 345 0 discriminator 2
+	.loc 1 351 0 discriminator 2
 	add	%d9, %d15, 1
 	mov	%d15, %d9
-.LVL184:
+.LVL187:
 .LBB16:
-	.loc 1 347 0 discriminator 2
+	.loc 1 353 0 discriminator 2
 	addi	%d3, %d9, 24
 	addsc.a	%a4, %a15, %d3, 2
 	call	u32ReadDatasetLe
-.LVL185:
-	.loc 1 348 0 discriminator 2
+.LVL188:
+	.loc 1 354 0 discriminator 2
 	ld.a	%a4, [%a12] 12
-	mul	%d3, %d9, 24
+	mul	%d3, %d9, 28
 	addsc.a	%a4, %a4, %d3, 0
 	mov	%d4, %d2
 	call	eDatasetCheckDiscrete
-.LVL186:
-	.loc 1 349 0 discriminator 2
-	jz	%d2, .L191
-	j	.L202
-.LVL187:
-.L153:
+.LVL189:
+	.loc 1 355 0 discriminator 2
+	jz	%d2, .L192
+	j	.L203
+.LVL190:
+.L154:
 .LBE16:
-	.loc 1 345 0 discriminator 1
-	jlt.u	%d15, %d8, .L156
-.L203:
-	.loc 1 360 0
+	.loc 1 351 0 discriminator 1
+	jlt.u	%d15, %d8, .L157
+.L204:
+	.loc 1 366 0
 	mov.a	%a2, %d13
 	st.w	[%a2]0, %d11
-	.loc 1 361 0
+	.loc 1 367 0
 	st.w	[%a2] 4, %d12
-	.loc 1 362 0
+	.loc 1 368 0
 	lea	%a4, [%a2] 8
 	lea	%a5, [%a15] 56
 	mov	%d4, 32
 	call	memcpy
-.LVL188:
-	.loc 1 363 0
+.LVL191:
+	.loc 1 369 0
 	mov	%d15, 0
-	j	.L157
-.LVL189:
-.L158:
-	.loc 1 365 0 discriminator 3
+	j	.L158
+.LVL192:
+.L159:
+	.loc 1 371 0 discriminator 3
 	mov.a	%a2, %d10
 	addsc.a	%a13, %a2, %d15, 2
 	addi	%d2, %d15, 24
 	addsc.a	%a4, %a15, %d2, 2
 	call	u32ReadDatasetLe
-.LVL190:
+.LVL193:
 	st.w	[%a13]0, %d2
-	.loc 1 363 0 discriminator 3
+	.loc 1 369 0 discriminator 3
 	add	%d15, 1
-.LVL191:
-.L157:
-	.loc 1 363 0 is_stmt 0 discriminator 1
+.LVL194:
+.L158:
+	.loc 1 369 0 is_stmt 0 discriminator 1
 	ld.hu	%d2, [%a12] 6
-	jlt.u	%d15, %d2, .L158
-	.loc 1 367 0 is_stmt 1
+	jlt.u	%d15, %d2, .L159
+	.loc 1 373 0 is_stmt 1
 	mov	%d2, 0
 	ret
-.LVL192:
-.L159:
-	.loc 1 308 0
-	mov	%d2, -40
-.LVL193:
-	ret
-.LVL194:
-.L160:
-	mov	%d2, -40
 .LVL195:
-	ret
+.L160:
+	.loc 1 314 0
+	mov	%d2, -40
 .LVL196:
-.L161:
-	.loc 1 312 0
-	mov	%d2, -40
+	ret
 .LVL197:
-	ret
-.LVL198:
-.L162:
+.L161:
 	mov	%d2, -40
+.LVL198:
+	ret
 .LVL199:
-	ret
+.L162:
+	.loc 1 318 0
+	mov	%d2, -40
 .LVL200:
-.L163:
-	.loc 1 319 0
-	mov	%d2, -12
+	ret
 .LVL201:
-	ret
+.L163:
+	mov	%d2, -40
 .LVL202:
-.L164:
-	mov	%d2, -12
-.LVL203:
 	ret
+.LVL203:
+.L164:
+	.loc 1 325 0
+	mov	%d2, -12
 .LVL204:
+	ret
+.LVL205:
 .L165:
 	mov	%d2, -12
-.LVL205:
+.LVL206:
 	ret
+.LVL207:
 .L166:
 	mov	%d2, -12
+.LVL208:
 	ret
 .L167:
 	mov	%d2, -12
 	ret
-.LVL206:
 .L168:
-	.loc 1 323 0
+	mov	%d2, -12
+	ret
+.LVL209:
+.L169:
+	.loc 1 329 0
 	mov	%d2, -11
 	ret
-.LVL207:
-.L169:
-	.loc 1 330 0
+.LVL210:
+.L170:
+	.loc 1 336 0
 	mov	%d2, -30
 	ret
-.LVL208:
-.L170:
-	.loc 1 341 0
-	mov	%d2, -25
-	ret
+.LVL211:
 .L171:
+	.loc 1 347 0
 	mov	%d2, -25
 	ret
 .L172:
@@ -1349,114 +1359,117 @@ eReadParametersIntFlashDetailed:
 	ret
 .L176:
 	mov	%d2, -25
-.L152:
-	.loc 1 368 0
 	ret
-.L201:
-.LVL209:
-	.loc 1 345 0
-	jz	%d8, .L203
+.L177:
+	mov	%d2, -25
+.L153:
+	.loc 1 374 0
+	ret
+.L202:
+.LVL212:
+	.loc 1 351 0
+	jz	%d8, .L204
 .LBB17:
-	.loc 1 347 0
+	.loc 1 353 0
 	lea	%a4, [%a15] 96
 	call	u32ReadDatasetLe
-.LVL210:
-	.loc 1 348 0
-	ld.a	%a4, [%a12] 12
-	mov	%d4, %d2
-	call	eDatasetCheckDiscrete
-.LVL211:
-	.loc 1 349 0
-	jnz	%d2, .L202
-.LBE17:
-	.loc 1 345 0
-	mov	%d15, 1
-.LVL212:
-	jeq	%d9, 1, .L153
-	jeq	%d9, 2, .L186
-.LBB18:
-	.loc 1 347 0
-	addi	%d3, %d15, 24
-	addsc.a	%a4, %a15, %d3, 2
-	call	u32ReadDatasetLe
 .LVL213:
-	.loc 1 348 0
+	.loc 1 354 0
 	ld.a	%a4, [%a12] 12
-	mul	%d3, %d15, 24
-	addsc.a	%a4, %a4, %d3, 0
 	mov	%d4, %d2
 	call	eDatasetCheckDiscrete
 .LVL214:
-	.loc 1 349 0
-	jnz	%d2, .L202
-.LBE18:
-	.loc 1 345 0
-	add	%d15, 1
+	.loc 1 355 0
+	jnz	%d2, .L203
+.LBE17:
+	.loc 1 351 0
+	mov	%d15, 1
 .LVL215:
-.L186:
-.LBB19:
-	.loc 1 347 0
+	jeq	%d9, 1, .L154
+	jeq	%d9, 2, .L187
+.LBB18:
+	.loc 1 353 0
 	addi	%d3, %d15, 24
 	addsc.a	%a4, %a15, %d3, 2
 	call	u32ReadDatasetLe
 .LVL216:
-	.loc 1 348 0
+	.loc 1 354 0
 	ld.a	%a4, [%a12] 12
-	mul	%d4, %d15, 24
-	addsc.a	%a4, %a4, %d4, 0
-	mov	%d4, %d2
-	call	eDatasetCheckDiscrete
-.LVL217:
-	.loc 1 349 0
-	jnz	%d2, .L202
-.LBE19:
-	.loc 1 345 0
-	add	%d15, 1
-.LVL218:
-	j	.L153
-.LVL219:
-.L191:
-	add	%d15, %d9, 1
-.LVL220:
-.LBB20:
-	.loc 1 347 0
-	addi	%d3, %d15, 24
-	addsc.a	%a4, %a15, %d3, 2
-	call	u32ReadDatasetLe
-.LVL221:
-	.loc 1 348 0
-	ld.a	%a4, [%a12] 12
-	mul	%d3, %d15, 24
+	mul	%d3, %d15, 28
 	addsc.a	%a4, %a4, %d3, 0
 	mov	%d4, %d2
 	call	eDatasetCheckDiscrete
+.LVL217:
+	.loc 1 355 0
+	jnz	%d2, .L203
+.LBE18:
+	.loc 1 351 0
+	add	%d15, 1
+.LVL218:
+.L187:
+.LBB19:
+	.loc 1 353 0
+	addi	%d3, %d15, 24
+	addsc.a	%a4, %a15, %d3, 2
+	call	u32ReadDatasetLe
+.LVL219:
+	.loc 1 354 0
+	ld.a	%a4, [%a12] 12
+	mul	%d4, %d15, 28
+	addsc.a	%a4, %a4, %d4, 0
+	mov	%d4, %d2
+	call	eDatasetCheckDiscrete
+.LVL220:
+	.loc 1 355 0
+	jnz	%d2, .L203
+.LBE19:
+	.loc 1 351 0
+	add	%d15, 1
+.LVL221:
+	j	.L154
 .LVL222:
-	.loc 1 349 0
-	jnz	%d2, .L202
-.LBE20:
-	.loc 1 345 0
-	add	%d15, %d9, 2
+.L192:
+	add	%d15, %d9, 1
 .LVL223:
-.LBB21:
-	.loc 1 347 0
+.LBB20:
+	.loc 1 353 0
 	addi	%d3, %d15, 24
 	addsc.a	%a4, %a15, %d3, 2
 	call	u32ReadDatasetLe
 .LVL224:
-	.loc 1 348 0
+	.loc 1 354 0
 	ld.a	%a4, [%a12] 12
-	mul	%d4, %d15, 24
-	addsc.a	%a4, %a4, %d4, 0
+	mul	%d3, %d15, 28
+	addsc.a	%a4, %a4, %d3, 0
 	mov	%d4, %d2
 	call	eDatasetCheckDiscrete
 .LVL225:
-	.loc 1 349 0
-	jnz	%d2, .L202
-.LBE21:
-	.loc 1 345 0
-	add	%d15, %d9, 3
+	.loc 1 355 0
+	jnz	%d2, .L203
+.LBE20:
+	.loc 1 351 0
+	add	%d15, %d9, 2
 .LVL226:
-	j	.L153
+.LBB21:
+	.loc 1 353 0
+	addi	%d3, %d15, 24
+	addsc.a	%a4, %a15, %d3, 2
+	call	u32ReadDatasetLe
+.LVL227:
+	.loc 1 354 0
+	ld.a	%a4, [%a12] 12
+	mul	%d4, %d15, 28
+	addsc.a	%a4, %a4, %d4, 0
+	mov	%d4, %d2
+	call	eDatasetCheckDiscrete
+.LVL228:
+	.loc 1 355 0
+	jnz	%d2, .L203
+.LBE21:
+	.loc 1 351 0
+	add	%d15, %d9, 3
+.LVL229:
+	j	.L154
 .LFE9:
 	.size	eReadParametersIntFlashDetailed, .-eReadParametersIntFlashDetailed
 .section .text.vDatasetWriteConfiguredValue,"ax",@progbits
@@ -1465,25 +1478,25 @@ eReadParametersIntFlashDetailed:
 	.type	vDatasetWriteConfiguredValue, @function
 vDatasetWriteConfiguredValue:
 .LFB10:
-	.loc 1 373 0
-.LVL227:
+	.loc 1 379 0
+.LVL230:
 	mov.aa	%a14, %SP
 .LCFI10:
 	mov	%d5, %d4
-	.loc 1 374 0
-	ld.a	%a15, [%a5] 20
-	jz.a	%a15, .L205
-	.loc 1 376 0
-	calli	%a15
-.LVL228:
-	ret
-.LVL229:
-.L205:
 	.loc 1 380 0
-	ld.bu	%d4, [%a5]0
-.LVL230:
-	call	vDatasetWriteValue
+	ld.a	%a15, [%a5] 24
+	jz.a	%a15, .L206
+	.loc 1 382 0
+	calli	%a15
 .LVL231:
+	ret
+.LVL232:
+.L206:
+	.loc 1 386 0
+	ld.bu	%d4, [%a5]0
+.LVL233:
+	call	vDatasetWriteValue
+.LVL234:
 	ret
 .LFE10:
 	.size	vDatasetWriteConfiguredValue, .-vDatasetWriteConfiguredValue
@@ -1644,7 +1657,7 @@ vDatasetWriteConfiguredValue:
 	.file 7 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x1520
+	.uaword	0x154a
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -2058,10 +2071,10 @@ vDatasetWriteConfiguredValue:
 	.uaword	0x62d
 	.byte	0
 	.uleb128 0xc
-	.byte	0x18
+	.byte	0x1c
 	.byte	0x5
 	.byte	0x1d
-	.uaword	0x8d7
+	.uaword	0x8ed
 	.uleb128 0xd
 	.string	"eType"
 	.byte	0x5
@@ -2084,7 +2097,7 @@ vDatasetWriteConfiguredValue:
 	.string	"pcu32Allowed"
 	.byte	0x5
 	.byte	0x22
-	.uaword	0x8d7
+	.uaword	0x8ed
 	.byte	0xc
 	.uleb128 0xd
 	.string	"u16AllowedCount"
@@ -2093,56 +2106,62 @@ vDatasetWriteConfiguredValue:
 	.uaword	0x5fb
 	.byte	0x10
 	.uleb128 0xd
-	.string	"pfWrite"
+	.string	"u32NativeSize"
 	.byte	0x5
 	.byte	0x24
-	.uaword	0x82b
+	.uaword	0x62d
 	.byte	0x14
+	.uleb128 0xd
+	.string	"pfWrite"
+	.byte	0x5
+	.byte	0x25
+	.uaword	0x82b
+	.byte	0x18
 	.byte	0
 	.uleb128 0x8
 	.byte	0x4
-	.uaword	0x8dd
+	.uaword	0x8f3
 	.uleb128 0x7
 	.uaword	0x62d
 	.uleb128 0x4
 	.string	"TDatasetValueCfg"
 	.byte	0x5
-	.byte	0x25
+	.byte	0x26
 	.uaword	0x85d
 	.uleb128 0xc
 	.byte	0x10
 	.byte	0x5
-	.byte	0x27
-	.uaword	0x962
+	.byte	0x28
+	.uaword	0x978
 	.uleb128 0xd
 	.string	"u32Compatibility"
 	.byte	0x5
-	.byte	0x29
+	.byte	0x2a
 	.uaword	0x62d
 	.byte	0
 	.uleb128 0xd
 	.string	"u8Owner"
 	.byte	0x5
-	.byte	0x2a
+	.byte	0x2b
 	.uaword	0x5de
 	.byte	0x4
 	.uleb128 0xd
 	.string	"u16Count"
 	.byte	0x5
-	.byte	0x2b
+	.byte	0x2c
 	.uaword	0x5fb
 	.byte	0x6
 	.uleb128 0xd
 	.string	"pcu8Schema"
 	.byte	0x5
-	.byte	0x2c
-	.uaword	0x962
+	.byte	0x2d
+	.uaword	0x978
 	.byte	0x8
 	.uleb128 0xd
 	.string	"pctValues"
 	.byte	0x5
-	.byte	0x2d
-	.uaword	0x968
+	.byte	0x2e
+	.uaword	0x97e
 	.byte	0xc
 	.byte	0
 	.uleb128 0x8
@@ -2150,41 +2169,41 @@ vDatasetWriteConfiguredValue:
 	.uaword	0x6c0
 	.uleb128 0x8
 	.byte	0x4
-	.uaword	0x96e
+	.uaword	0x984
 	.uleb128 0x7
-	.uaword	0x8e2
+	.uaword	0x8f8
 	.uleb128 0x4
 	.string	"TDatasetBlockCfg"
 	.byte	0x5
-	.byte	0x2e
-	.uaword	0x8fa
+	.byte	0x2f
+	.uaword	0x910
 	.uleb128 0xc
 	.byte	0x28
 	.byte	0x5
-	.byte	0x30
-	.uaword	0x9bc
+	.byte	0x31
+	.uaword	0x9d2
 	.uleb128 0xe
 	.uaword	.LASF0
 	.byte	0x5
-	.byte	0x32
+	.byte	0x33
 	.uaword	0x62d
 	.byte	0
 	.uleb128 0xe
 	.uaword	.LASF1
 	.byte	0x5
-	.byte	0x33
+	.byte	0x34
 	.uaword	0x62d
 	.byte	0x4
 	.uleb128 0xd
 	.string	"au8Pair"
 	.byte	0x5
-	.byte	0x34
-	.uaword	0x9bc
+	.byte	0x35
+	.uaword	0x9d2
 	.byte	0x8
 	.byte	0
 	.uleb128 0xf
 	.uaword	0x5de
-	.uaword	0x9cc
+	.uaword	0x9e2
 	.uleb128 0x10
 	.uaword	0x6b2
 	.byte	0x1f
@@ -2192,8 +2211,8 @@ vDatasetWriteConfiguredValue:
 	.uleb128 0x4
 	.string	"TDatasetBlockInfo"
 	.byte	0x5
-	.byte	0x35
-	.uaword	0x98b
+	.byte	0x36
+	.uaword	0x9a1
 	.uleb128 0x11
 	.string	"_Sizet"
 	.byte	0x6
@@ -2203,12 +2222,12 @@ vDatasetWriteConfiguredValue:
 	.string	"size_t"
 	.byte	0x7
 	.byte	0x18
-	.uaword	0x9e5
+	.uaword	0x9fb
 	.uleb128 0x2
 	.byte	0x1
 	.byte	0x1
 	.byte	0xd
-	.uaword	0xae5
+	.uaword	0xafb
 	.uleb128 0x3
 	.string	"DATASET_FORMAT_VERSION"
 	.sleb128 2
@@ -2248,12 +2267,12 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0xb20
+	.uaword	0xb36
 	.uleb128 0x13
 	.string	"pcu8Data"
 	.byte	0x1
 	.byte	0x20
-	.uaword	0x962
+	.uaword	0x978
 	.byte	0x1
 	.byte	0x64
 	.byte	0
@@ -2268,12 +2287,12 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0xb87
+	.uaword	0xb9d
 	.uleb128 0x14
 	.uaword	.LASF2
 	.byte	0x1
 	.byte	0x2c
-	.uaword	0x962
+	.uaword	0x978
 	.byte	0x1
 	.byte	0x64
 	.uleb128 0x15
@@ -2306,12 +2325,12 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0xbe1
+	.uaword	0xbf7
 	.uleb128 0x14
 	.uaword	.LASF2
 	.byte	0x1
 	.byte	0x4d
-	.uaword	0x962
+	.uaword	0x978
 	.byte	0x1
 	.byte	0x64
 	.uleb128 0x17
@@ -2340,7 +2359,7 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0xc1b
+	.uaword	0xc31
 	.uleb128 0x13
 	.string	"eType"
 	.byte	0x1
@@ -2360,7 +2379,7 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0xc71
+	.uaword	0xc87
 	.uleb128 0x13
 	.string	"u32Word"
 	.byte	0x1
@@ -2372,7 +2391,7 @@ vDatasetWriteConfiguredValue:
 	.string	"u32SignMask"
 	.byte	0x1
 	.byte	0x9c
-	.uaword	0x8dd
+	.uaword	0x8f3
 	.sleb128 -2147483648
 	.byte	0
 	.uleb128 0x12
@@ -2386,12 +2405,12 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0xd38
+	.uaword	0xd4e
 	.uleb128 0x19
 	.uaword	.LASF4
 	.byte	0x1
 	.byte	0xae
-	.uaword	0x968
+	.uaword	0x97e
 	.uaword	.LLST4
 	.uleb128 0x19
 	.uaword	.LASF5
@@ -2403,7 +2422,7 @@ vDatasetWriteConfiguredValue:
 	.string	"u32ExponentMask"
 	.byte	0x1
 	.byte	0xb0
-	.uaword	0x8dd
+	.uaword	0x8f3
 	.uaword	0x7f800000
 	.uleb128 0x16
 	.string	"u32Min"
@@ -2425,11 +2444,11 @@ vDatasetWriteConfiguredValue:
 	.uaword	.LLST8
 	.uleb128 0x1b
 	.uaword	.LVL33
-	.uaword	0xc1b
+	.uaword	0xc31
 	.uleb128 0x1c
 	.uaword	.LVL35
-	.uaword	0xc1b
-	.uaword	0xd27
+	.uaword	0xc31
+	.uaword	0xd3d
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2439,7 +2458,7 @@ vDatasetWriteConfiguredValue:
 	.byte	0
 	.uleb128 0x1e
 	.uaword	.LVL38
-	.uaword	0xc1b
+	.uaword	0xc31
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2459,12 +2478,12 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0xded
+	.uaword	0xe03
 	.uleb128 0x19
 	.uaword	.LASF4
 	.byte	0x1
 	.byte	0xd3
-	.uaword	0x968
+	.uaword	0x97e
 	.uaword	.LLST9
 	.uleb128 0x19
 	.uaword	.LASF5
@@ -2504,7 +2523,7 @@ vDatasetWriteConfiguredValue:
 	.uaword	.LLST15
 	.uleb128 0x1b
 	.uaword	.LVL63
-	.uaword	0xc71
+	.uaword	0xc87
 	.byte	0
 	.uleb128 0x1f
 	.string	"eDatasetCheckDiscrete"
@@ -2517,12 +2536,12 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x102d
+	.uaword	0x1057
 	.uleb128 0x20
 	.uaword	.LASF4
 	.byte	0x1
 	.uahalf	0x103
-	.uaword	0x968
+	.uaword	0x97e
 	.uaword	.LLST16
 	.uleb128 0x20
 	.uaword	.LASF5
@@ -2550,17 +2569,17 @@ vDatasetWriteConfiguredValue:
 	.uaword	.LLST20
 	.uleb128 0x23
 	.uaword	.Ldebug_ranges0+0
-	.uaword	0x1016
+	.uaword	0x102c
 	.uleb128 0x22
 	.string	"u32Allowed"
 	.byte	0x1
-	.uahalf	0x11a
-	.uaword	0x8dd
+	.uahalf	0x120
+	.uaword	0x8f3
 	.uaword	.LLST21
 	.uleb128 0x1c
-	.uaword	.LVL94
-	.uaword	0xd38
-	.uaword	0xead
+	.uaword	.LVL96
+	.uaword	0xd4e
+	.uaword	0xec3
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2571,13 +2590,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL97
-	.uaword	0xd38
-	.uaword	0xec7
+	.uaword	.LVL99
+	.uaword	0xd4e
+	.uaword	0xedd
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2588,13 +2607,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL109
-	.uaword	0xd38
-	.uaword	0xee1
+	.uaword	.LVL112
+	.uaword	0xd4e
+	.uaword	0xef7
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2605,30 +2624,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
-	.sleb128 0
-	.byte	0
-	.uleb128 0x1c
-	.uaword	.LVL113
-	.uaword	0xd38
-	.uaword	0xefb
-	.uleb128 0x1d
-	.byte	0x1
-	.byte	0x54
-	.byte	0x2
-	.byte	0x7f
-	.sleb128 0
-	.uleb128 0x1d
-	.byte	0x1
-	.byte	0x64
-	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL116
-	.uaword	0xd38
-	.uaword	0xf15
+	.uaword	0xd4e
+	.uaword	0xf11
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2639,13 +2641,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL119
-	.uaword	0xd38
-	.uaword	0xf2f
+	.uaword	0xd4e
+	.uaword	0xf2b
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2656,13 +2658,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL122
-	.uaword	0xd38
-	.uaword	0xf49
+	.uaword	0xd4e
+	.uaword	0xf45
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2673,13 +2675,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL125
-	.uaword	0xd38
-	.uaword	0xf63
+	.uaword	0xd4e
+	.uaword	0xf5f
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2690,13 +2692,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL128
-	.uaword	0xd38
-	.uaword	0xf7d
+	.uaword	0xd4e
+	.uaword	0xf79
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2707,13 +2709,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL132
-	.uaword	0xd38
-	.uaword	0xf97
+	.uaword	.LVL131
+	.uaword	0xd4e
+	.uaword	0xf93
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2724,13 +2726,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL135
-	.uaword	0xd38
-	.uaword	0xfb1
+	.uaword	0xd4e
+	.uaword	0xfad
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2741,13 +2743,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL138
-	.uaword	0xd38
-	.uaword	0xfcb
+	.uaword	0xd4e
+	.uaword	0xfc7
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2758,13 +2760,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL141
-	.uaword	0xd38
-	.uaword	0xfe5
+	.uaword	0xd4e
+	.uaword	0xfe1
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2775,13 +2777,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL144
-	.uaword	0xd38
-	.uaword	0xfff
+	.uaword	0xd4e
+	.uaword	0xffb
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2792,12 +2794,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
-	.uleb128 0x1e
+	.uleb128 0x1c
 	.uaword	.LVL147
-	.uaword	0xd38
+	.uaword	0xd4e
+	.uaword	0x1015
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2808,13 +2811,40 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
+	.sleb128 0
+	.byte	0
+	.uleb128 0x1e
+	.uaword	.LVL150
+	.uaword	0xd4e
+	.uleb128 0x1d
+	.byte	0x1
+	.byte	0x54
+	.byte	0x2
+	.byte	0x7f
+	.sleb128 0
+	.uleb128 0x1d
+	.byte	0x1
+	.byte	0x64
+	.byte	0x2
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.byte	0
+	.uleb128 0x1c
+	.uaword	.LVL86
+	.uaword	0xbf7
+	.uaword	0x1040
+	.uleb128 0x1d
+	.byte	0x1
+	.byte	0x54
+	.byte	0x2
+	.byte	0x79
+	.sleb128 0
+	.byte	0
 	.uleb128 0x1e
-	.uaword	.LVL85
-	.uaword	0xd38
+	.uaword	.LVL87
+	.uaword	0xd4e
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2825,7 +2855,7 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x64
 	.byte	0x2
-	.byte	0x8d
+	.byte	0x8c
 	.sleb128 0
 	.byte	0
 	.byte	0
@@ -2839,7 +2869,7 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x111e
+	.uaword	0x1148
 	.uleb128 0x19
 	.uaword	.LASF6
 	.byte	0x1
@@ -2861,7 +2891,7 @@ vDatasetWriteConfiguredValue:
 	.uleb128 0x26
 	.uaword	.LBB13
 	.uaword	.LBE13
-	.uaword	0x10bd
+	.uaword	0x10e7
 	.uleb128 0x17
 	.string	"u8Value"
 	.byte	0x1
@@ -2871,8 +2901,8 @@ vDatasetWriteConfiguredValue:
 	.byte	0x8e
 	.sleb128 -2
 	.uleb128 0x1e
-	.uaword	.LVL153
-	.uaword	0x14dd
+	.uaword	.LVL156
+	.uaword	0x1507
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2895,7 +2925,7 @@ vDatasetWriteConfiguredValue:
 	.uleb128 0x26
 	.uaword	.LBB14
 	.uaword	.LBE14
-	.uaword	0x10f9
+	.uaword	0x1123
 	.uleb128 0x17
 	.string	"u16Value"
 	.byte	0x1
@@ -2905,8 +2935,8 @@ vDatasetWriteConfiguredValue:
 	.byte	0x8e
 	.sleb128 -2
 	.uleb128 0x1e
-	.uaword	.LVL156
-	.uaword	0x14dd
+	.uaword	.LVL159
+	.uaword	0x1507
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2927,11 +2957,11 @@ vDatasetWriteConfiguredValue:
 	.byte	0
 	.byte	0
 	.uleb128 0x1b
-	.uaword	.LVL150
-	.uaword	0xbe1
+	.uaword	.LVL153
+	.uaword	0xbf7
 	.uleb128 0x1e
-	.uaword	.LVL158
-	.uaword	0x14dd
+	.uaword	.LVL161
+	.uaword	0x1507
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -2955,7 +2985,7 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.string	"eReadParametersIntFlashDetailed"
 	.byte	0x1
-	.uahalf	0x128
+	.uahalf	0x12e
 	.byte	0x1
 	.uaword	0x5a6
 	.uaword	.LFB9
@@ -2963,80 +2993,80 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x1434
+	.uaword	0x145e
 	.uleb128 0x28
 	.string	"pctCfg"
 	.byte	0x1
-	.uahalf	0x128
-	.uaword	0x1434
+	.uahalf	0x12e
+	.uaword	0x145e
 	.uaword	.LLST25
 	.uleb128 0x20
 	.uaword	.LASF2
 	.byte	0x1
-	.uahalf	0x129
-	.uaword	0x962
+	.uahalf	0x12f
+	.uaword	0x978
 	.uaword	.LLST26
 	.uleb128 0x28
 	.string	"u32Length"
 	.byte	0x1
-	.uahalf	0x129
+	.uahalf	0x12f
 	.uaword	0x62d
 	.uaword	.LLST27
 	.uleb128 0x28
 	.string	"ptInfo"
 	.byte	0x1
-	.uahalf	0x129
-	.uaword	0x143f
+	.uahalf	0x12f
+	.uaword	0x1469
 	.uaword	.LLST28
 	.uleb128 0x28
 	.string	"pu32Values"
 	.byte	0x1
-	.uahalf	0x129
-	.uaword	0x1445
+	.uahalf	0x12f
+	.uaword	0x146f
 	.uaword	.LLST29
 	.uleb128 0x28
 	.string	"pu16InvalidRow"
 	.byte	0x1
-	.uahalf	0x12a
-	.uaword	0x144b
+	.uahalf	0x130
+	.uaword	0x1475
 	.uaword	.LLST30
 	.uleb128 0x21
 	.uaword	.LASF0
 	.byte	0x1
-	.uahalf	0x12c
+	.uahalf	0x132
 	.uaword	0x62d
 	.uaword	.LLST31
 	.uleb128 0x21
 	.uaword	.LASF1
 	.byte	0x1
-	.uahalf	0x12d
+	.uahalf	0x133
 	.uaword	0x62d
 	.uaword	.LLST32
 	.uleb128 0x21
 	.uaword	.LASF3
 	.byte	0x1
-	.uahalf	0x12e
+	.uahalf	0x134
 	.uaword	0x62d
 	.uaword	.LLST33
 	.uleb128 0x23
 	.uaword	.Ldebug_ranges0+0x60
-	.uaword	0x1321
+	.uaword	0x134b
 	.uleb128 0x22
 	.string	"u32Word"
 	.byte	0x1
-	.uahalf	0x15b
-	.uaword	0x8dd
+	.uahalf	0x161
+	.uaword	0x8f3
 	.uaword	.LLST34
 	.uleb128 0x22
 	.string	"eResult"
 	.byte	0x1
-	.uahalf	0x15c
-	.uaword	0x1451
+	.uahalf	0x162
+	.uaword	0x147b
 	.uaword	.LLST35
 	.uleb128 0x1c
-	.uaword	.LVL179
-	.uaword	0xae5
-	.uaword	0x124f
+	.uaword	.LVL182
+	.uaword	0xafb
+	.uaword	0x1279
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3050,12 +3080,12 @@ vDatasetWriteConfiguredValue:
 	.byte	0x22
 	.byte	0
 	.uleb128 0x1b
-	.uaword	.LVL180
-	.uaword	0xded
+	.uaword	.LVL183
+	.uaword	0xe03
 	.uleb128 0x1c
-	.uaword	.LVL185
-	.uaword	0xae5
-	.uaword	0x1271
+	.uaword	.LVL188
+	.uaword	0xafb
+	.uaword	0x129b
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3069,12 +3099,12 @@ vDatasetWriteConfiguredValue:
 	.byte	0x22
 	.byte	0
 	.uleb128 0x1b
-	.uaword	.LVL186
-	.uaword	0xded
+	.uaword	.LVL189
+	.uaword	0xe03
 	.uleb128 0x1c
-	.uaword	.LVL210
-	.uaword	0xae5
-	.uaword	0x128f
+	.uaword	.LVL213
+	.uaword	0xafb
+	.uaword	0x12b9
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3083,31 +3113,12 @@ vDatasetWriteConfiguredValue:
 	.sleb128 96
 	.byte	0
 	.uleb128 0x1b
-	.uaword	.LVL211
-	.uaword	0xded
-	.uleb128 0x1c
-	.uaword	.LVL213
-	.uaword	0xae5
-	.uaword	0x12b1
-	.uleb128 0x1d
-	.byte	0x1
-	.byte	0x64
-	.byte	0x7
-	.byte	0x7f
-	.sleb128 24
-	.byte	0x32
-	.byte	0x24
-	.byte	0x8f
-	.sleb128 0
-	.byte	0x22
-	.byte	0
-	.uleb128 0x1b
 	.uaword	.LVL214
-	.uaword	0xded
+	.uaword	0xe03
 	.uleb128 0x1c
 	.uaword	.LVL216
-	.uaword	0xae5
-	.uaword	0x12d3
+	.uaword	0xafb
+	.uaword	0x12db
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3122,11 +3133,11 @@ vDatasetWriteConfiguredValue:
 	.byte	0
 	.uleb128 0x1b
 	.uaword	.LVL217
-	.uaword	0xded
+	.uaword	0xe03
 	.uleb128 0x1c
-	.uaword	.LVL221
-	.uaword	0xae5
-	.uaword	0x12f5
+	.uaword	.LVL219
+	.uaword	0xafb
+	.uaword	0x12fd
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3140,12 +3151,12 @@ vDatasetWriteConfiguredValue:
 	.byte	0x22
 	.byte	0
 	.uleb128 0x1b
-	.uaword	.LVL222
-	.uaword	0xded
+	.uaword	.LVL220
+	.uaword	0xe03
 	.uleb128 0x1c
 	.uaword	.LVL224
-	.uaword	0xae5
-	.uaword	0x1317
+	.uaword	0xafb
+	.uaword	0x131f
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3160,34 +3171,31 @@ vDatasetWriteConfiguredValue:
 	.byte	0
 	.uleb128 0x1b
 	.uaword	.LVL225
-	.uaword	0xded
-	.byte	0
+	.uaword	0xe03
 	.uleb128 0x1c
-	.uaword	.LVL166
-	.uaword	0xb87
-	.uaword	0x1335
+	.uaword	.LVL227
+	.uaword	0xafb
+	.uaword	0x1341
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
-	.byte	0x2
+	.byte	0x7
+	.byte	0x7f
+	.sleb128 24
+	.byte	0x32
+	.byte	0x24
 	.byte	0x8f
 	.sleb128 0
+	.byte	0x22
 	.byte	0
-	.uleb128 0x1c
-	.uaword	.LVL167
-	.uaword	0xae5
-	.uaword	0x1349
-	.uleb128 0x1d
-	.byte	0x1
-	.byte	0x64
-	.byte	0x2
-	.byte	0x8f
-	.sleb128 0
+	.uleb128 0x1b
+	.uaword	.LVL228
+	.uaword	0xe03
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL169
-	.uaword	0xb20
-	.uaword	0x135d
+	.uaword	0xb9d
+	.uaword	0x135f
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3197,8 +3205,30 @@ vDatasetWriteConfiguredValue:
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL170
-	.uaword	0xae5
-	.uaword	0x1371
+	.uaword	0xafb
+	.uaword	0x1373
+	.uleb128 0x1d
+	.byte	0x1
+	.byte	0x64
+	.byte	0x2
+	.byte	0x8f
+	.sleb128 0
+	.byte	0
+	.uleb128 0x1c
+	.uaword	.LVL172
+	.uaword	0xb36
+	.uaword	0x1387
+	.uleb128 0x1d
+	.byte	0x1
+	.byte	0x64
+	.byte	0x2
+	.byte	0x8f
+	.sleb128 0
+	.byte	0
+	.uleb128 0x1c
+	.uaword	.LVL173
+	.uaword	0xafb
+	.uaword	0x139b
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3207,9 +3237,9 @@ vDatasetWriteConfiguredValue:
 	.sleb128 20
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL172
-	.uaword	0x1502
-	.uaword	0x1393
+	.uaword	.LVL175
+	.uaword	0x152c
+	.uaword	0x13bd
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -3229,9 +3259,9 @@ vDatasetWriteConfiguredValue:
 	.sleb128 4
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL173
-	.uaword	0xae5
-	.uaword	0x13a7
+	.uaword	.LVL176
+	.uaword	0xafb
+	.uaword	0x13d1
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3240,9 +3270,9 @@ vDatasetWriteConfiguredValue:
 	.sleb128 8
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL174
-	.uaword	0xae5
-	.uaword	0x13bb
+	.uaword	.LVL177
+	.uaword	0xafb
+	.uaword	0x13e5
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3251,9 +3281,9 @@ vDatasetWriteConfiguredValue:
 	.sleb128 12
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL175
-	.uaword	0xae5
-	.uaword	0x13cf
+	.uaword	.LVL178
+	.uaword	0xafb
+	.uaword	0x13f9
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3262,9 +3292,9 @@ vDatasetWriteConfiguredValue:
 	.sleb128 16
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL176
-	.uaword	0x1502
-	.uaword	0x13e9
+	.uaword	.LVL179
+	.uaword	0x152c
+	.uaword	0x1413
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -3279,9 +3309,9 @@ vDatasetWriteConfiguredValue:
 	.sleb128 24
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL177
-	.uaword	0xae5
-	.uaword	0x13fe
+	.uaword	.LVL180
+	.uaword	0xafb
+	.uaword	0x1428
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3290,9 +3320,9 @@ vDatasetWriteConfiguredValue:
 	.sleb128 88
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL188
-	.uaword	0x14dd
-	.uaword	0x141e
+	.uaword	.LVL191
+	.uaword	0x1507
+	.uaword	0x1448
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -3313,8 +3343,8 @@ vDatasetWriteConfiguredValue:
 	.sleb128 8
 	.byte	0
 	.uleb128 0x1e
-	.uaword	.LVL190
-	.uaword	0xae5
+	.uaword	.LVL193
+	.uaword	0xafb
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x64
@@ -3330,12 +3360,12 @@ vDatasetWriteConfiguredValue:
 	.byte	0
 	.uleb128 0x8
 	.byte	0x4
-	.uaword	0x143a
+	.uaword	0x1464
 	.uleb128 0x7
-	.uaword	0x973
+	.uaword	0x989
 	.uleb128 0x8
 	.byte	0x4
-	.uaword	0x9cc
+	.uaword	0x9e2
 	.uleb128 0x8
 	.byte	0x4
 	.uaword	0x62d
@@ -3348,38 +3378,38 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.string	"vDatasetWriteConfiguredValue"
 	.byte	0x1
-	.uahalf	0x174
+	.uahalf	0x17a
 	.byte	0x1
 	.uaword	.LFB10
 	.uaword	.LFE10
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x14dd
+	.uaword	0x1507
 	.uleb128 0x20
 	.uaword	.LASF6
 	.byte	0x1
-	.uahalf	0x174
+	.uahalf	0x17a
 	.uaword	0x6be
 	.uaword	.LLST36
 	.uleb128 0x20
 	.uaword	.LASF4
 	.byte	0x1
-	.uahalf	0x174
-	.uaword	0x968
+	.uahalf	0x17a
+	.uaword	0x97e
 	.uaword	.LLST37
 	.uleb128 0x20
 	.uaword	.LASF5
 	.byte	0x1
-	.uahalf	0x174
+	.uahalf	0x17a
 	.uaword	0x62d
 	.uaword	.LLST38
 	.uleb128 0x2a
-	.uaword	.LVL228
+	.uaword	.LVL231
 	.byte	0x2
 	.byte	0x8f
 	.sleb128 0
-	.uaword	0x14d3
+	.uaword	0x14fd
 	.uleb128 0x1d
 	.byte	0x1
 	.byte	0x54
@@ -3396,8 +3426,8 @@ vDatasetWriteConfiguredValue:
 	.byte	0x64
 	.byte	0
 	.uleb128 0x1b
-	.uaword	.LVL231
-	.uaword	0x102d
+	.uaword	.LVL234
+	.uaword	0x1057
 	.byte	0
 	.uleb128 0x2b
 	.byte	0x1
@@ -3407,13 +3437,13 @@ vDatasetWriteConfiguredValue:
 	.byte	0x1
 	.uaword	0x6be
 	.byte	0x1
-	.uaword	0x1502
+	.uaword	0x152c
 	.uleb128 0xb
 	.uaword	0x6be
 	.uleb128 0xb
 	.uaword	0x7a5
 	.uleb128 0xb
-	.uaword	0x9f4
+	.uaword	0xa0a
 	.byte	0
 	.uleb128 0x2c
 	.byte	0x1
@@ -3428,7 +3458,7 @@ vDatasetWriteConfiguredValue:
 	.uleb128 0xb
 	.uaword	0x7a5
 	.uleb128 0xb
-	.uaword	0x9f4
+	.uaword	0xa0a
 	.byte	0
 	.byte	0
 .section .debug_abbrev,"",@progbits
@@ -4536,72 +4566,72 @@ vDatasetWriteConfiguredValue:
 	.uaword	0
 .LLST16:
 	.uaword	.LVL83
-	.uaword	.LVL85-1
+	.uaword	.LVL86-1
 	.uahalf	0x1
 	.byte	0x64
-	.uaword	.LVL85-1
+	.uaword	.LVL86-1
 	.uaword	.LFE8
 	.uahalf	0x1
-	.byte	0x6d
+	.byte	0x6c
 	.uaword	0
 	.uaword	0
 .LLST17:
 	.uaword	.LVL83
-	.uaword	.LVL85-1
+	.uaword	.LVL85
 	.uahalf	0x1
 	.byte	0x54
-	.uaword	.LVL85-1
+	.uaword	.LVL85
 	.uaword	.LFE8
 	.uahalf	0x1
 	.byte	0x58
 	.uaword	0
 	.uaword	0
 .LLST18:
-	.uaword	.LVL92
-	.uaword	.LVL99
+	.uaword	.LVL94
+	.uaword	.LVL101
 	.uahalf	0x1
 	.byte	0x59
-	.uaword	.LVL111
-	.uaword	.LVL130
-	.uahalf	0x1
-	.byte	0x59
-	.uaword	.LVL130
+	.uaword	.LVL114
 	.uaword	.LVL133
+	.uahalf	0x1
+	.byte	0x59
+	.uaword	.LVL133
+	.uaword	.LVL136
 	.uahalf	0x3
 	.byte	0x79
 	.sleb128 1
 	.byte	0x9f
-	.uaword	.LVL133
 	.uaword	.LVL136
+	.uaword	.LVL139
 	.uahalf	0x3
 	.byte	0x79
 	.sleb128 2
 	.byte	0x9f
-	.uaword	.LVL136
 	.uaword	.LVL139
+	.uaword	.LVL142
 	.uahalf	0x3
 	.byte	0x79
 	.sleb128 3
 	.byte	0x9f
-	.uaword	.LVL139
 	.uaword	.LVL142
+	.uaword	.LVL145
 	.uahalf	0x3
 	.byte	0x79
 	.sleb128 4
 	.byte	0x9f
-	.uaword	.LVL142
 	.uaword	.LVL145
+	.uaword	.LVL148
 	.uahalf	0x3
 	.byte	0x79
 	.sleb128 5
 	.byte	0x9f
-	.uaword	.LVL145
 	.uaword	.LVL148
+	.uaword	.LVL151
 	.uahalf	0x3
 	.byte	0x79
 	.sleb128 6
 	.byte	0x9f
-	.uaword	.LVL148
+	.uaword	.LVL151
 	.uaword	.LFE8
 	.uahalf	0x1
 	.byte	0x59
@@ -4609,27 +4639,23 @@ vDatasetWriteConfiguredValue:
 	.uaword	0
 .LLST19:
 	.uaword	.LVL84
-	.uaword	.LVL92
+	.uaword	.LVL94
 	.uahalf	0x2
 	.byte	0x30
 	.byte	0x9f
-	.uaword	.LVL99
-	.uaword	.LVL105
+	.uaword	.LVL101
+	.uaword	.LVL108
 	.uahalf	0x2
 	.byte	0x30
 	.byte	0x9f
-	.uaword	.LVL107
 	.uaword	.LVL110
+	.uaword	.LVL113
 	.uahalf	0x2
 	.byte	0x30
 	.byte	0x9f
 	.uaword	0
 	.uaword	0
 .LLST20:
-	.uaword	.LVL85
-	.uaword	.LVL86
-	.uahalf	0x1
-	.byte	0x52
 	.uaword	.LVL87
 	.uaword	.LVL88
 	.uahalf	0x1
@@ -4642,56 +4668,60 @@ vDatasetWriteConfiguredValue:
 	.uaword	.LVL92
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL99
-	.uaword	.LVL100
+	.uaword	.LVL93
+	.uaword	.LVL94
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL101
 	.uaword	.LVL102
-	.uahalf	0x1
-	.byte	0x52
 	.uaword	.LVL103
-	.uaword	.LVL104
 	.uahalf	0x1
 	.byte	0x52
+	.uaword	.LVL104
+	.uaword	.LVL105
+	.uahalf	0x1
+	.byte	0x52
+	.uaword	.LVL106
 	.uaword	.LVL107
-	.uaword	.LVL109-1
+	.uahalf	0x1
+	.byte	0x52
+	.uaword	.LVL110
+	.uaword	.LVL112-1
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	0
 	.uaword	0
 .LLST21:
-	.uaword	.LVL93
-	.uaword	.LVL98
-	.uahalf	0x1
-	.byte	0x5f
-	.uaword	.LVL105
-	.uaword	.LVL106
+	.uaword	.LVL95
+	.uaword	.LVL100
 	.uahalf	0x1
 	.byte	0x5f
 	.uaword	.LVL108
+	.uaword	.LVL109
+	.uahalf	0x1
+	.byte	0x5f
+	.uaword	.LVL111
 	.uaword	.LFE8
 	.uahalf	0x1
 	.byte	0x5f
 	.uaword	0
 	.uaword	0
 .LLST22:
-	.uaword	.LVL149
-	.uaword	.LVL150-1
+	.uaword	.LVL152
+	.uaword	.LVL153-1
 	.uahalf	0x1
 	.byte	0x64
-	.uaword	.LVL150-1
+	.uaword	.LVL153-1
 	.uaword	.LFE4
 	.uahalf	0x1
 	.byte	0x6f
 	.uaword	0
 	.uaword	0
 .LLST23:
-	.uaword	.LVL149
-	.uaword	.LVL150-1
+	.uaword	.LVL152
+	.uaword	.LVL153-1
 	.uahalf	0x1
 	.byte	0x54
-	.uaword	.LVL150-1
+	.uaword	.LVL153-1
 	.uaword	.LFE4
 	.uahalf	0x4
 	.byte	0xf3
@@ -4701,25 +4731,10 @@ vDatasetWriteConfiguredValue:
 	.uaword	0
 	.uaword	0
 .LLST24:
-	.uaword	.LVL149
-	.uaword	.LVL150-1
+	.uaword	.LVL152
+	.uaword	.LVL153-1
 	.uahalf	0x1
 	.byte	0x55
-	.uaword	.LVL150-1
-	.uaword	.LVL151
-	.uahalf	0x2
-	.byte	0x8e
-	.sleb128 -12
-	.uaword	.LVL151
-	.uaword	.LVL152
-	.uahalf	0x2
-	.byte	0x85
-	.sleb128 -12
-	.uaword	.LVL152
-	.uaword	.LVL153-1
-	.uahalf	0x2
-	.byte	0x85
-	.sleb128 -10
 	.uaword	.LVL153-1
 	.uaword	.LVL154
 	.uahalf	0x2
@@ -4741,11 +4756,26 @@ vDatasetWriteConfiguredValue:
 	.byte	0x8e
 	.sleb128 -12
 	.uaword	.LVL157
-	.uaword	.LVL158-1
+	.uaword	.LVL158
+	.uahalf	0x2
+	.byte	0x85
+	.sleb128 -12
+	.uaword	.LVL158
+	.uaword	.LVL159-1
+	.uahalf	0x2
+	.byte	0x85
+	.sleb128 -10
+	.uaword	.LVL159-1
+	.uaword	.LVL160
+	.uahalf	0x2
+	.byte	0x8e
+	.sleb128 -12
+	.uaword	.LVL160
+	.uaword	.LVL161-1
 	.uahalf	0x2
 	.byte	0x85
 	.sleb128 0
-	.uaword	.LVL158-1
+	.uaword	.LVL161-1
 	.uaword	.LFE4
 	.uahalf	0x2
 	.byte	0x8e
@@ -4753,84 +4783,84 @@ vDatasetWriteConfiguredValue:
 	.uaword	0
 	.uaword	0
 .LLST25:
-	.uaword	.LVL159
-	.uaword	.LVL160
+	.uaword	.LVL162
+	.uaword	.LVL163
 	.uahalf	0x1
 	.byte	0x64
-	.uaword	.LVL160
-	.uaword	.LVL161
+	.uaword	.LVL163
+	.uaword	.LVL164
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL161
-	.uaword	.LVL165
+	.uaword	.LVL164
+	.uaword	.LVL168
 	.uahalf	0x1
 	.byte	0x64
-	.uaword	.LVL165
-	.uaword	.LVL192
+	.uaword	.LVL168
+	.uaword	.LVL195
 	.uahalf	0x1
 	.byte	0x6c
-	.uaword	.LVL192
-	.uaword	.LVL193
+	.uaword	.LVL195
+	.uaword	.LVL196
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL193
-	.uaword	.LVL206
+	.uaword	.LVL196
+	.uaword	.LVL209
 	.uahalf	0x1
 	.byte	0x64
-	.uaword	.LVL206
+	.uaword	.LVL209
 	.uaword	.LFE9
 	.uahalf	0x1
 	.byte	0x6c
 	.uaword	0
 	.uaword	0
 .LLST26:
-	.uaword	.LVL159
-	.uaword	.LVL160
+	.uaword	.LVL162
+	.uaword	.LVL163
 	.uahalf	0x1
 	.byte	0x65
-	.uaword	.LVL160
-	.uaword	.LVL162
+	.uaword	.LVL163
+	.uaword	.LVL165
 	.uahalf	0x1
 	.byte	0x53
-	.uaword	.LVL162
-	.uaword	.LVL166-1
+	.uaword	.LVL165
+	.uaword	.LVL169-1
 	.uahalf	0x1
 	.byte	0x65
-	.uaword	.LVL166-1
-	.uaword	.LVL192
+	.uaword	.LVL169-1
+	.uaword	.LVL195
 	.uahalf	0x1
 	.byte	0x6f
-	.uaword	.LVL192
-	.uaword	.LVL194
+	.uaword	.LVL195
+	.uaword	.LVL197
 	.uahalf	0x1
 	.byte	0x53
-	.uaword	.LVL194
-	.uaword	.LVL206
+	.uaword	.LVL197
+	.uaword	.LVL209
 	.uahalf	0x1
 	.byte	0x65
-	.uaword	.LVL206
+	.uaword	.LVL209
 	.uaword	.LFE9
 	.uahalf	0x1
 	.byte	0x6f
 	.uaword	0
 	.uaword	0
 .LLST27:
-	.uaword	.LVL159
-	.uaword	.LVL166-1
+	.uaword	.LVL162
+	.uaword	.LVL169-1
 	.uahalf	0x1
 	.byte	0x54
-	.uaword	.LVL166-1
-	.uaword	.LVL192
+	.uaword	.LVL169-1
+	.uaword	.LVL195
 	.uahalf	0x4
 	.byte	0xf3
 	.uleb128 0x1
 	.byte	0x54
 	.byte	0x9f
-	.uaword	.LVL192
-	.uaword	.LVL206
+	.uaword	.LVL195
+	.uaword	.LVL209
 	.uahalf	0x1
 	.byte	0x54
-	.uaword	.LVL206
+	.uaword	.LVL209
 	.uaword	.LFE9
 	.uahalf	0x4
 	.byte	0xf3
@@ -4840,118 +4870,118 @@ vDatasetWriteConfiguredValue:
 	.uaword	0
 	.uaword	0
 .LLST28:
-	.uaword	.LVL159
-	.uaword	.LVL163
+	.uaword	.LVL162
+	.uaword	.LVL166
 	.uahalf	0x1
 	.byte	0x66
-	.uaword	.LVL163
-	.uaword	.LVL164
+	.uaword	.LVL166
+	.uaword	.LVL167
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL164
-	.uaword	.LVL166-1
+	.uaword	.LVL167
+	.uaword	.LVL169-1
 	.uahalf	0x1
 	.byte	0x66
-	.uaword	.LVL166-1
-	.uaword	.LVL192
+	.uaword	.LVL169-1
+	.uaword	.LVL195
 	.uahalf	0x1
 	.byte	0x5d
-	.uaword	.LVL192
-	.uaword	.LVL194
-	.uahalf	0x1
-	.byte	0x66
-	.uaword	.LVL194
 	.uaword	.LVL195
-	.uahalf	0x1
-	.byte	0x52
-	.uaword	.LVL195
-	.uaword	.LVL196
-	.uahalf	0x1
-	.byte	0x66
-	.uaword	.LVL196
 	.uaword	.LVL197
 	.uahalf	0x1
-	.byte	0x52
+	.byte	0x66
 	.uaword	.LVL197
 	.uaword	.LVL198
 	.uahalf	0x1
-	.byte	0x66
+	.byte	0x52
 	.uaword	.LVL198
 	.uaword	.LVL199
 	.uahalf	0x1
-	.byte	0x52
+	.byte	0x66
 	.uaword	.LVL199
 	.uaword	.LVL200
 	.uahalf	0x1
-	.byte	0x66
+	.byte	0x52
 	.uaword	.LVL200
 	.uaword	.LVL201
 	.uahalf	0x1
-	.byte	0x52
+	.byte	0x66
 	.uaword	.LVL201
 	.uaword	.LVL202
 	.uahalf	0x1
-	.byte	0x66
+	.byte	0x52
 	.uaword	.LVL202
 	.uaword	.LVL203
 	.uahalf	0x1
-	.byte	0x52
+	.byte	0x66
 	.uaword	.LVL203
 	.uaword	.LVL204
 	.uahalf	0x1
-	.byte	0x66
+	.byte	0x52
 	.uaword	.LVL204
 	.uaword	.LVL205
 	.uahalf	0x1
-	.byte	0x52
+	.byte	0x66
 	.uaword	.LVL205
 	.uaword	.LVL206
 	.uahalf	0x1
-	.byte	0x66
+	.byte	0x52
 	.uaword	.LVL206
+	.uaword	.LVL207
+	.uahalf	0x1
+	.byte	0x66
+	.uaword	.LVL207
+	.uaword	.LVL208
+	.uahalf	0x1
+	.byte	0x52
+	.uaword	.LVL208
+	.uaword	.LVL209
+	.uahalf	0x1
+	.byte	0x66
+	.uaword	.LVL209
 	.uaword	.LFE9
 	.uahalf	0x1
 	.byte	0x5d
 	.uaword	0
 	.uaword	0
 .LLST29:
-	.uaword	.LVL159
-	.uaword	.LVL163
+	.uaword	.LVL162
+	.uaword	.LVL166
 	.uahalf	0x1
 	.byte	0x67
-	.uaword	.LVL163
-	.uaword	.LVL166-1
+	.uaword	.LVL166
+	.uaword	.LVL169-1
 	.uahalf	0x1
 	.byte	0x53
-	.uaword	.LVL166-1
-	.uaword	.LVL192
+	.uaword	.LVL169-1
+	.uaword	.LVL195
 	.uahalf	0x1
 	.byte	0x5a
-	.uaword	.LVL192
-	.uaword	.LVL194
+	.uaword	.LVL195
+	.uaword	.LVL197
 	.uahalf	0x1
 	.byte	0x67
-	.uaword	.LVL194
-	.uaword	.LVL206
+	.uaword	.LVL197
+	.uaword	.LVL209
 	.uahalf	0x1
 	.byte	0x53
-	.uaword	.LVL206
+	.uaword	.LVL209
 	.uaword	.LFE9
 	.uahalf	0x1
 	.byte	0x5a
 	.uaword	0
 	.uaword	0
 .LLST30:
-	.uaword	.LVL159
-	.uaword	.LVL192
+	.uaword	.LVL162
+	.uaword	.LVL195
 	.uahalf	0x2
 	.byte	0x91
 	.sleb128 0
-	.uaword	.LVL192
-	.uaword	.LVL206
+	.uaword	.LVL195
+	.uaword	.LVL209
 	.uahalf	0x1
 	.byte	0x6d
-	.uaword	.LVL206
+	.uaword	.LVL209
 	.uaword	.LFE9
 	.uahalf	0x2
 	.byte	0x91
@@ -4959,92 +4989,88 @@ vDatasetWriteConfiguredValue:
 	.uaword	0
 	.uaword	0
 .LLST31:
-	.uaword	.LVL168
-	.uaword	.LVL169-1
+	.uaword	.LVL171
+	.uaword	.LVL172-1
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL169-1
-	.uaword	.LVL192
+	.uaword	.LVL172-1
+	.uaword	.LVL195
 	.uahalf	0x1
 	.byte	0x5b
-	.uaword	.LVL207
+	.uaword	.LVL210
 	.uaword	.LFE9
 	.uahalf	0x1
 	.byte	0x5b
 	.uaword	0
 	.uaword	0
 .LLST32:
-	.uaword	.LVL171
-	.uaword	.LVL172-1
+	.uaword	.LVL174
+	.uaword	.LVL175-1
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL172-1
-	.uaword	.LVL192
+	.uaword	.LVL175-1
+	.uaword	.LVL195
 	.uahalf	0x1
 	.byte	0x5c
-	.uaword	.LVL208
+	.uaword	.LVL211
 	.uaword	.LFE9
 	.uahalf	0x1
 	.byte	0x5c
 	.uaword	0
 	.uaword	0
 .LLST33:
-	.uaword	.LVL178
-	.uaword	.LVL182
+	.uaword	.LVL181
+	.uaword	.LVL185
 	.uahalf	0x1
 	.byte	0x5f
-	.uaword	.LVL182
-	.uaword	.LVL183
+	.uaword	.LVL185
+	.uaword	.LVL186
 	.uahalf	0x3
 	.byte	0x7f
 	.sleb128 -2
 	.byte	0x9f
-	.uaword	.LVL183
-	.uaword	.LVL184
+	.uaword	.LVL186
+	.uaword	.LVL187
 	.uahalf	0x1
 	.byte	0x5f
-	.uaword	.LVL184
 	.uaword	.LVL187
+	.uaword	.LVL190
 	.uahalf	0x1
 	.byte	0x59
-	.uaword	.LVL187
-	.uaword	.LVL188
+	.uaword	.LVL190
+	.uaword	.LVL191
 	.uahalf	0x1
 	.byte	0x5f
-	.uaword	.LVL188
-	.uaword	.LVL189
+	.uaword	.LVL191
+	.uaword	.LVL192
 	.uahalf	0x2
 	.byte	0x30
 	.byte	0x9f
-	.uaword	.LVL189
 	.uaword	.LVL192
+	.uaword	.LVL195
 	.uahalf	0x1
 	.byte	0x5f
-	.uaword	.LVL209
-	.uaword	.LVL219
+	.uaword	.LVL212
+	.uaword	.LVL222
 	.uahalf	0x1
 	.byte	0x5f
-	.uaword	.LVL219
-	.uaword	.LVL220
+	.uaword	.LVL222
+	.uaword	.LVL223
 	.uahalf	0x1
 	.byte	0x59
-	.uaword	.LVL220
+	.uaword	.LVL223
 	.uaword	.LFE9
 	.uahalf	0x1
 	.byte	0x5f
 	.uaword	0
 	.uaword	0
 .LLST34:
-	.uaword	.LVL179
-	.uaword	.LVL180-1
+	.uaword	.LVL182
+	.uaword	.LVL183-1
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL185
-	.uaword	.LVL186-1
-	.uahalf	0x1
-	.byte	0x52
-	.uaword	.LVL210
-	.uaword	.LVL211-1
+	.uaword	.LVL188
+	.uaword	.LVL189-1
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	.LVL213
@@ -5055,68 +5081,72 @@ vDatasetWriteConfiguredValue:
 	.uaword	.LVL217-1
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL221
-	.uaword	.LVL222-1
+	.uaword	.LVL219
+	.uaword	.LVL220-1
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	.LVL224
 	.uaword	.LVL225-1
 	.uahalf	0x1
 	.byte	0x52
+	.uaword	.LVL227
+	.uaword	.LVL228-1
+	.uahalf	0x1
+	.byte	0x52
 	.uaword	0
 	.uaword	0
 .LLST35:
-	.uaword	.LVL180
-	.uaword	.LVL181
-	.uahalf	0x1
-	.byte	0x52
 	.uaword	.LVL183
-	.uaword	.LVL185-1
+	.uaword	.LVL184
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	.LVL186
-	.uaword	.LVL187
+	.uaword	.LVL188-1
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL211
-	.uaword	.LVL213-1
+	.uaword	.LVL189
+	.uaword	.LVL190
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	.LVL214
-	.uaword	.LVL215
+	.uaword	.LVL216-1
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	.LVL217
-	.uaword	.LVL221-1
+	.uaword	.LVL218
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL222
+	.uaword	.LVL220
 	.uaword	.LVL224-1
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	.LVL225
+	.uaword	.LVL227-1
+	.uahalf	0x1
+	.byte	0x52
+	.uaword	.LVL228
 	.uaword	.LFE9
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	0
 	.uaword	0
 .LLST36:
-	.uaword	.LVL227
-	.uaword	.LVL228-1
+	.uaword	.LVL230
+	.uaword	.LVL231-1
 	.uahalf	0x1
 	.byte	0x64
-	.uaword	.LVL228-1
-	.uaword	.LVL229
+	.uaword	.LVL231-1
+	.uaword	.LVL232
 	.uahalf	0x4
 	.byte	0xf3
 	.uleb128 0x1
 	.byte	0x64
 	.byte	0x9f
-	.uaword	.LVL229
-	.uaword	.LVL231-1
+	.uaword	.LVL232
+	.uaword	.LVL234-1
 	.uahalf	0x1
 	.byte	0x64
-	.uaword	.LVL231-1
+	.uaword	.LVL234-1
 	.uaword	.LFE10
 	.uahalf	0x4
 	.byte	0xf3
@@ -5126,22 +5156,22 @@ vDatasetWriteConfiguredValue:
 	.uaword	0
 	.uaword	0
 .LLST37:
-	.uaword	.LVL227
-	.uaword	.LVL228-1
+	.uaword	.LVL230
+	.uaword	.LVL231-1
 	.uahalf	0x1
 	.byte	0x65
-	.uaword	.LVL228-1
-	.uaword	.LVL229
+	.uaword	.LVL231-1
+	.uaword	.LVL232
 	.uahalf	0x4
 	.byte	0xf3
 	.uleb128 0x1
 	.byte	0x65
 	.byte	0x9f
-	.uaword	.LVL229
-	.uaword	.LVL231-1
+	.uaword	.LVL232
+	.uaword	.LVL234-1
 	.uahalf	0x1
 	.byte	0x65
-	.uaword	.LVL231-1
+	.uaword	.LVL234-1
 	.uaword	.LFE10
 	.uahalf	0x4
 	.byte	0xf3
@@ -5151,26 +5181,26 @@ vDatasetWriteConfiguredValue:
 	.uaword	0
 	.uaword	0
 .LLST38:
-	.uaword	.LVL227
-	.uaword	.LVL228-1
+	.uaword	.LVL230
+	.uaword	.LVL231-1
 	.uahalf	0x1
 	.byte	0x54
-	.uaword	.LVL228-1
-	.uaword	.LVL229
+	.uaword	.LVL231-1
+	.uaword	.LVL232
 	.uahalf	0x4
 	.byte	0xf3
 	.uleb128 0x1
 	.byte	0x54
 	.byte	0x9f
-	.uaword	.LVL229
-	.uaword	.LVL230
+	.uaword	.LVL232
+	.uaword	.LVL233
 	.uahalf	0x1
 	.byte	0x54
-	.uaword	.LVL230
-	.uaword	.LVL231-1
+	.uaword	.LVL233
+	.uaword	.LVL234-1
 	.uahalf	0x1
 	.byte	0x55
-	.uaword	.LVL231-1
+	.uaword	.LVL234-1
 	.uaword	.LFE10
 	.uahalf	0x4
 	.byte	0xf3
@@ -6025,7 +6055,7 @@ vDatasetWriteConfiguredValue:
 	.string	"_TTC_BUILD_DATE_HOUR_ 23"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 10"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 20"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

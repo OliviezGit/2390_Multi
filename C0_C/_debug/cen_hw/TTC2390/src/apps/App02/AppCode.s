@@ -467,7 +467,7 @@ vAppTestEnd:
 	.file 8 "./include/basic/ItfBasOut.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x14ec
+	.uaword	0x14e7
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -1666,7 +1666,7 @@ vAppTestEnd:
 	.sleb128 -108
 	.uleb128 0x15
 	.uaword	.LVL1
-	.uaword	0x13ab
+	.uaword	0x13aa
 	.uaword	0x117b
 	.uleb128 0x16
 	.byte	0x1
@@ -1677,7 +1677,7 @@ vAppTestEnd:
 	.byte	0
 	.uleb128 0x17
 	.uaword	.LVL2
-	.uaword	0x13d9
+	.uaword	0x13d8
 	.uleb128 0x16
 	.byte	0x1
 	.byte	0x54
@@ -1718,7 +1718,7 @@ vAppTestEnd:
 	.uaword	.LLST0
 	.uleb128 0x15
 	.uaword	.LVL5
-	.uaword	0x1419
+	.uaword	0x1418
 	.uaword	0x11e9
 	.uleb128 0x16
 	.byte	0x1
@@ -1729,13 +1729,13 @@ vAppTestEnd:
 	.byte	0
 	.uleb128 0x12
 	.uaword	.LVL6
-	.uaword	0x1431
+	.uaword	0x1430
 	.uleb128 0x12
 	.uaword	.LVL7
-	.uaword	0x144b
+	.uaword	0x144a
 	.uleb128 0x15
 	.uaword	.LVL8
-	.uaword	0x1419
+	.uaword	0x1418
 	.uaword	0x1219
 	.uleb128 0x16
 	.byte	0x1
@@ -1753,7 +1753,7 @@ vAppTestEnd:
 	.byte	0
 	.uleb128 0x15
 	.uaword	.LVL9
-	.uaword	0x1419
+	.uaword	0x1418
 	.uaword	0x1237
 	.uleb128 0x16
 	.byte	0x1
@@ -1771,7 +1771,7 @@ vAppTestEnd:
 	.byte	0
 	.uleb128 0x15
 	.uaword	.LVL10
-	.uaword	0x1419
+	.uaword	0x1418
 	.uaword	0x1255
 	.uleb128 0x16
 	.byte	0x1
@@ -1789,7 +1789,7 @@ vAppTestEnd:
 	.byte	0
 	.uleb128 0x15
 	.uaword	.LVL11
-	.uaword	0x1419
+	.uaword	0x1418
 	.uaword	0x1273
 	.uleb128 0x16
 	.byte	0x1
@@ -1807,7 +1807,7 @@ vAppTestEnd:
 	.byte	0
 	.uleb128 0x17
 	.uaword	.LVL12
-	.uaword	0x1419
+	.uaword	0x1418
 	.uleb128 0x16
 	.byte	0x1
 	.byte	0x64
@@ -1834,7 +1834,7 @@ vAppTestEnd:
 	.uaword	0x12cb
 	.uleb128 0x15
 	.uaword	.LVL13
-	.uaword	0x1465
+	.uaword	0x1464
 	.uaword	0x12c1
 	.uleb128 0x16
 	.byte	0x1
@@ -1844,7 +1844,7 @@ vAppTestEnd:
 	.byte	0
 	.uleb128 0x12
 	.uaword	.LVL14
-	.uaword	0x1486
+	.uaword	0x1485
 	.byte	0
 	.uleb128 0x13
 	.byte	0x1
@@ -1872,10 +1872,10 @@ vAppTestEnd:
 	.uaword	.LLST2
 	.uleb128 0x12
 	.uaword	.LVL16
-	.uaword	0x149d
+	.uaword	0x149b
 	.uleb128 0x12
 	.uaword	.LVL17
-	.uaword	0x14b3
+	.uaword	0x14b0
 	.byte	0
 	.uleb128 0xd
 	.byte	0x4
@@ -1910,7 +1910,7 @@ vAppTestEnd:
 	.uaword	.LLST4
 	.uleb128 0x12
 	.uaword	.LVL19
-	.uaword	0x14d0
+	.uaword	0x14cc
 	.byte	0
 	.uleb128 0xf
 	.byte	0x1
@@ -1927,7 +1927,7 @@ vAppTestEnd:
 	.byte	0x1
 	.string	"eDatasetAppStartUp"
 	.byte	0x6
-	.uahalf	0x11f
+	.byte	0xd8
 	.byte	0x1
 	.uaword	0x5fa
 	.byte	0x1
@@ -1939,9 +1939,9 @@ vAppTestEnd:
 	.byte	0x1
 	.uaword	0x5fa
 	.byte	0x1
-	.uaword	0x13d3
+	.uaword	0x13d2
 	.uleb128 0x1c
-	.uaword	0x13d3
+	.uaword	0x13d2
 	.byte	0
 	.uleb128 0xd
 	.byte	0x4
@@ -1954,11 +1954,11 @@ vAppTestEnd:
 	.byte	0x1
 	.uaword	0x5fa
 	.byte	0x1
-	.uaword	0x1413
+	.uaword	0x1412
 	.uleb128 0x1c
 	.uaword	0x106d
 	.uleb128 0x1c
-	.uaword	0x1413
+	.uaword	0x1412
 	.uleb128 0x1c
 	.uaword	0x686
 	.byte	0
@@ -1972,12 +1972,12 @@ vAppTestEnd:
 	.byte	0x75
 	.byte	0x1
 	.byte	0x1
-	.uaword	0x1431
+	.uaword	0x1430
 	.uleb128 0x1c
 	.uaword	0x106d
 	.uleb128 0x1e
 	.byte	0
-	.uleb128 0x1f
+	.uleb128 0x1a
 	.byte	0x1
 	.string	"cpchCoreEcuType"
 	.byte	0x7
@@ -1985,7 +1985,7 @@ vAppTestEnd:
 	.byte	0x1
 	.uaword	0x106d
 	.byte	0x1
-	.uleb128 0x1f
+	.uleb128 0x1a
 	.byte	0x1
 	.string	"cpchCoreEnvType"
 	.byte	0x7
@@ -2000,29 +2000,29 @@ vAppTestEnd:
 	.byte	0xf8
 	.byte	0x1
 	.byte	0x1
-	.uaword	0x1486
+	.uaword	0x1485
 	.uleb128 0x1c
 	.uaword	0x627
 	.byte	0
-	.uleb128 0x20
+	.uleb128 0x1f
 	.byte	0x1
 	.string	"vDatasetAppInit"
 	.byte	0x6
-	.uahalf	0x121
+	.byte	0xda
 	.byte	0x1
 	.byte	0x1
-	.uleb128 0x20
+	.uleb128 0x1f
 	.byte	0x1
 	.string	"vDatasetAppRun"
 	.byte	0x6
-	.uahalf	0x123
+	.byte	0xdc
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x1a
 	.byte	0x1
 	.string	"boDatasetAppReady"
 	.byte	0x6
-	.uahalf	0x12b
+	.byte	0xe4
 	.byte	0x1
 	.uaword	0x627
 	.byte	0x1
@@ -2030,7 +2030,7 @@ vAppTestEnd:
 	.byte	0x1
 	.string	"eDatasetAppShutDown"
 	.byte	0x6
-	.uahalf	0x128
+	.byte	0xe1
 	.byte	0x1
 	.uaword	0x5fa
 	.byte	0x1
@@ -2404,7 +2404,7 @@ vAppTestEnd:
 	.uleb128 0x3a
 	.uleb128 0xb
 	.uleb128 0x3b
-	.uleb128 0x5
+	.uleb128 0xb
 	.uleb128 0x27
 	.uleb128 0xc
 	.uleb128 0x49
@@ -2476,25 +2476,6 @@ vAppTestEnd:
 	.uleb128 0xb
 	.uleb128 0x3b
 	.uleb128 0xb
-	.uleb128 0x27
-	.uleb128 0xc
-	.uleb128 0x49
-	.uleb128 0x13
-	.uleb128 0x3c
-	.uleb128 0xc
-	.byte	0
-	.byte	0
-	.uleb128 0x20
-	.uleb128 0x2e
-	.byte	0
-	.uleb128 0x3f
-	.uleb128 0xc
-	.uleb128 0x3
-	.uleb128 0x8
-	.uleb128 0x3a
-	.uleb128 0xb
-	.uleb128 0x3b
-	.uleb128 0x5
 	.uleb128 0x27
 	.uleb128 0xc
 	.uleb128 0x3c
@@ -3377,7 +3358,7 @@ vAppTestEnd:
 	.string	"_TTC_BUILD_DATE_HOUR_ 23"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 10"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 20"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -5904,31 +5885,16 @@ vAppTestEnd:
 	.uleb128 0x18
 	.string	"DATASET_PAIR_SIZE (32U)"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.Dataset.h.20.cade11f66830ebaddd582bc8b60cf1d5,comdat
+.section .debug_macro,"G",@progbits,wm4.Dataset.h.17.180d70eaa91da6cb73c57393819d1d2e,comdat
 .Ldebug_macro34:
 	.uahalf	0x4
 	.byte	0
 	.byte	0x1
-	.uleb128 0x14
+	.uleb128 0x11
 	.string	"DATASET_LIFECYCLE_TIMEOUT_MS (1000UL)"
 	.byte	0x1
-	.uleb128 0x17
+	.uleb128 0x14
 	.string	"DATASET_LIFECYCLE_FALLBACK_MS (2000UL)"
-	.byte	0x1
-	.uleb128 0x1a
-	.string	"DATASET_TRAP_LOCK_FDS0 (0x01U)"
-	.byte	0x1
-	.uleb128 0x1c
-	.string	"DATASET_TRAP_LOCK_FDS1 (0x02U)"
-	.byte	0x1
-	.uleb128 0x1f
-	.string	"DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)"
-	.byte	0x1
-	.uleb128 0x20
-	.string	"DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)"
-	.byte	0x1
-	.uleb128 0x21
-	.string	"DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)E_TTC_TRAP_C4_T6_DIE)"
 	.byte	0
 .section .debug_line,"",@progbits
 .Ldebug_line0:
