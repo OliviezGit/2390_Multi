@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        385213680
+//! @crc        401009534
 //! @file       App_Db_Acc.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:31:50   HYDAC/HCP-CC
+//! @created    2026-12-05 19:40:13   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_ACC_H__
@@ -47,9 +47,23 @@ typedef struct
     EEEnum02 eNewVariable_7;                                 //!< [[custom]] 
 }TDbNvParamGeneral_2_2;
 
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TBoolean boDatasetValid;                                 //!< [[-]] Local dataset validity
+    TUint32 u32DatasetVersion;                               //!< [[-]] Local dataset revision
+    TUint8 au8DatasetPairSHA256_1[16];                       //!< [[-]] Dataset pair SHA256 bytes 0-15
+    TUint8 au8DatasetPairSHA256_2[16];                       //!< [[-]] Dataset pair SHA256 bytes 16-31
+    TUint8 u8DatasetStatus;                                  //!< [[-]] Etat bloc App02 (EDatasetStatus)
+    TUint8 u8DatasetSyncState;                               //!< [[-]] Etat synchro paire (EDatasetSyncState)
+    TUint8 u8DatasetLifecycleRequest;                        //!< [[-]] Annonce App02: 0=NONE 1=SHUTDOWN
+    TUint8 u8DatasetLifecycleAck;                            //!< [[-]] Acquit App02 annonce App01 (0..2)
+}TDbRamDatasetStatusApp02;
+
 //extern List Access ----------------------------------------------------------------------------
 
 extern TDbNvParamGeneral_2 gDbSync_tNvParamGeneral_2;
 extern TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2;
+extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
 
 #endif

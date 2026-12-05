@@ -2,10 +2,10 @@
 <MachineDataDBM xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.7</FileVersion>
-    <FileChecksum>aee7380e7574947fa137f4f2ba5412ab33eda434bee8a527d11e425e8e09feab</FileChecksum>
+    <FileChecksum>e017a3db93e6bf5af22f3a70bce28ea409640f5df3c1144eb3c0788e4f2f2915</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-05T18:31:51.2623088Z</Date>
+    <Date>2026-12-05T18:40:14.1431238Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -15,7 +15,7 @@
     <ID>C0</ID>
     <Number>0</Number>
     <Symbol>C0</Symbol>
-    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="9" />
+    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="10" />
   </EcuInfo>
   <MatchInfo>
     <CoreVersion>10.0.6.2</CoreVersion>
@@ -212,52 +212,8 @@
       <ListPar>
         <Variables>
           <Variable>
-            <Id>97e849c3-0364-46ce-b334-f6653eda41d1</Id>
-            <Index>1</Index>
-            <ComId>0</ComId>
-            <Name>NewVariable</Name>
-            <DisplayName>u8NewVariable</DisplayName>
-            <CodeName>u8NewVariable</CodeName>
-            <VariableDescription />
-            <Type>U8TUINT8</Type>
-            <Kind>VAR</Kind>
-            <Dimension>1</Dimension>
-            <UnitEcu>[custom]</UnitEcu>
-            <NvmemAdr>0</NvmemAdr>
-            <Min>U8_MIN</Min>
-            <Max>U8_MAX</Max>
-            <ServiceToolOffset>0</ServiceToolOffset>
-            <ServiceToolFactor>1</ServiceToolFactor>
-            <ServiceToolUnit>[-]</ServiceToolUnit>
-            <MachineFunction>FUNC_NONE</MachineFunction>
-            <Assembly>ASM_NONE</Assembly>
-            <Component>COMP_NONE</Component>
-            <DefaultDatasets>
-              <DefaultDataset Index="0">
-                <DefaultValues>
-                  <DefaultValue Index="0">
-                    <Value>11</Value>
-                    <ServiceToolDescriptions />
-                  </DefaultValue>
-                </DefaultValues>
-              </DefaultDataset>
-            </DefaultDatasets>
-            <AccessRights>
-              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
-              <AccessRight Name="ENGINEERING">RW</AccessRight>
-              <AccessRight Name="INTEGRATION">RW</AccessRight>
-              <AccessRight Name="OEM">RW</AccessRight>
-              <AccessRight Name="SERVICE">RW</AccessRight>
-              <AccessRight Name="PRODUCTION">RW</AccessRight>
-              <AccessRight Name="DEALER">RW</AccessRight>
-              <AccessRight Name="CUSTOMER">RW</AccessRight>
-            </AccessRights>
-            <Descriptions />
-            <CustomFields />
-          </Variable>
-          <Variable>
             <Id>9d2afe6c-ef05-4d09-a991-4499d0204c6e</Id>
-            <Index>2</Index>
+            <Index>4</Index>
             <ComId>1</ComId>
             <Name>NewVariable_1</Name>
             <DisplayName>u8NewVariable_1</DisplayName>
@@ -301,7 +257,7 @@
           </Variable>
           <Variable>
             <Id>656bb3f6-45c2-43ca-8f13-d90ba0598043</Id>
-            <Index>3</Index>
+            <Index>5</Index>
             <ComId>2</ComId>
             <Name>NewVariable_2</Name>
             <DisplayName>u8NewVariable_2</DisplayName>
@@ -345,7 +301,7 @@
           </Variable>
           <Variable>
             <Id>f33d59b1-b0e9-4ea7-8300-701160b20539</Id>
-            <Index>4</Index>
+            <Index>6</Index>
             <ComId>3</ComId>
             <Name>NewVariable_3</Name>
             <DisplayName>u8NewVariable_3</DisplayName>
@@ -389,7 +345,7 @@
           </Variable>
           <Variable>
             <Id>3e52cd6f-8dd4-4686-af2a-2c1bea760121</Id>
-            <Index>5</Index>
+            <Index>7</Index>
             <ComId>4</ComId>
             <Name>NewVariable_4</Name>
             <DisplayName>eNewVariable_4</DisplayName>
@@ -433,7 +389,7 @@
           </Variable>
           <Variable>
             <Id>8a762f40-e8ea-4614-8c58-ff98b5ed8e52</Id>
-            <Index>6</Index>
+            <Index>8</Index>
             <ComId>5</ComId>
             <Name>NewVariable_5</Name>
             <DisplayName>af32NewVariable_5</DisplayName>
@@ -485,6 +441,198 @@
                   </DefaultValue>
                   <DefaultValue Index="7">
                     <Value>11</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>ba51c953-4445-496a-91a2-5646c86aad98</Id>
+            <Index>1</Index>
+            <ComId>41</ComId>
+            <Name>CrcLastIntFlashParamStored</Name>
+            <DisplayName>u32CrcLastIntFlashParamStored</DisplayName>
+            <CodeName>u32CrcLastIntFlashParamStored</CodeName>
+            <VariableDescription>Last applied DST CRC32</VariableDescription>
+            <Type>U32TUINT32</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U32_MIN</Min>
+            <Max>U32_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>81a37120-7583-4ed4-a503-1b320050a4ec</Id>
+            <Index>2</Index>
+            <ComId>42</ComId>
+            <Name>RevisionLastIntFlashParamStored</Name>
+            <DisplayName>u32RevisionLastIntFlashParamStored</DisplayName>
+            <CodeName>u32RevisionLastIntFlashParamStored</CodeName>
+            <VariableDescription>Last applied DST revision</VariableDescription>
+            <Type>U32TUINT32</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U32_MIN</Min>
+            <Max>U32_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>34a26ba1-3654-4488-9d10-df7dba7edb19</Id>
+            <Index>3</Index>
+            <ComId>43</ComId>
+            <Name>DST_Arquus_Pn</Name>
+            <DisplayName>au8DST_Arquus_Pn</DisplayName>
+            <CodeName>au8DST_Arquus_Pn</CodeName>
+            <VariableDescription>DataSet PartNumber (Set by dst hex file at download)</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>ARR</Kind>
+            <Dimension>16</Dimension>
+            <UnitEcu>[PN]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
+                    <Value>1</Value>
                     <ServiceToolDescriptions />
                   </DefaultValue>
                 </DefaultValues>
@@ -2034,7 +2182,11 @@
           <RamMode>SINGLE</RamMode>
           <RamCrcProtectionActive>false</RamCrcProtectionActive>
           <MainApplication>App01</MainApplication>
-          <ReadOnlyApplications />
+          <ReadOnlyApplications>
+            <ReadOnlyApplication>
+              <Name>App02</Name>
+            </ReadOnlyApplication>
+          </ReadOnlyApplications>
           <SoftwareModule>SWMain</SoftwareModule>
           <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>
           <LoadDefaultSetNumberIfErrorFound>1</LoadDefaultSetNumberIfErrorFound>
@@ -2099,16 +2251,16 @@
             <Index>2</Index>
             <ComId>34</ComId>
             <Name>DatasetVersion</Name>
-            <DisplayName>i32DatasetVersion</DisplayName>
-            <CodeName>i32DatasetVersion</CodeName>
+            <DisplayName>u32DatasetVersion</DisplayName>
+            <CodeName>u32DatasetVersion</CodeName>
             <VariableDescription>Local dataset revision</VariableDescription>
-            <Type>I32TINT32</Type>
+            <Type>U32TUINT32</Type>
             <Kind>VAR</Kind>
             <Dimension>1</Dimension>
             <UnitEcu>[-]</UnitEcu>
             <NvmemAdr>0</NvmemAdr>
-            <Min>I32_MIN</Min>
-            <Max>I32_MAX</Max>
+            <Min>U32_MIN</Min>
+            <Max>U32_MAX</Max>
             <ServiceToolOffset>0</ServiceToolOffset>
             <ServiceToolFactor>1</ServiceToolFactor>
             <ServiceToolUnit>[-]</ServiceToolUnit>
@@ -2143,12 +2295,12 @@
             <Index>3</Index>
             <ComId>35</ComId>
             <Name>DatasetPairSHA256_1</Name>
-            <DisplayName>u8DatasetPairSHA256_1</DisplayName>
-            <CodeName>u8DatasetPairSHA256_1</CodeName>
+            <DisplayName>au8DatasetPairSHA256_1</DisplayName>
+            <CodeName>au8DatasetPairSHA256_1</CodeName>
             <VariableDescription>Dataset pair SHA256 bytes 0-15</VariableDescription>
             <Type>U8TUINT8</Type>
-            <Kind>VAR</Kind>
-            <Dimension>1</Dimension>
+            <Kind>ARR</Kind>
+            <Dimension>16</Dimension>
             <UnitEcu>[-]</UnitEcu>
             <NvmemAdr>0</NvmemAdr>
             <Min>U8_MIN</Min>
@@ -2163,6 +2315,66 @@
               <DefaultDataset Index="0">
                 <DefaultValues>
                   <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
                     <Value>0</Value>
                     <ServiceToolDescriptions />
                   </DefaultValue>
@@ -2187,12 +2399,12 @@
             <Index>4</Index>
             <ComId>36</ComId>
             <Name>DatasetPairSHA256_2</Name>
-            <DisplayName>u8DatasetPairSHA256_2</DisplayName>
-            <CodeName>u8DatasetPairSHA256_2</CodeName>
+            <DisplayName>au8DatasetPairSHA256_2</DisplayName>
+            <CodeName>au8DatasetPairSHA256_2</CodeName>
             <VariableDescription>Dataset pair SHA256 bytes 16-31</VariableDescription>
             <Type>U8TUINT8</Type>
-            <Kind>VAR</Kind>
-            <Dimension>1</Dimension>
+            <Kind>ARR</Kind>
+            <Dimension>16</Dimension>
             <UnitEcu>[-]</UnitEcu>
             <NvmemAdr>0</NvmemAdr>
             <Min>U8_MIN</Min>
@@ -2207,6 +2419,66 @@
               <DefaultDataset Index="0">
                 <DefaultValues>
                   <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
                     <Value>0</Value>
                     <ServiceToolDescriptions />
                   </DefaultValue>
@@ -2410,8 +2682,12 @@
           <Class>DB_RAM_ECU</Class>
           <RamMode>SINGLE</RamMode>
           <RamCrcProtectionActive>false</RamCrcProtectionActive>
-          <MainApplication>App01</MainApplication>
-          <ReadOnlyApplications />
+          <MainApplication>App02</MainApplication>
+          <ReadOnlyApplications>
+            <ReadOnlyApplication>
+              <Name>App01</Name>
+            </ReadOnlyApplication>
+          </ReadOnlyApplications>
           <SoftwareModule>SWMain</SoftwareModule>
           <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>
           <LoadDefaultSetNumberIfErrorFound>1</LoadDefaultSetNumberIfErrorFound>

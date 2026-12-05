@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        2857413400
+//! @crc        1285582759
 //! @file       App_Db_Acc.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:31:50   HYDAC/HCP-CC
+//! @created    2026-12-05 19:40:13   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -47,15 +47,32 @@ TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2 =
 
 static TDbNvParamGeneral_2_2 m_tNvParamGeneral_2_2_Cache;
 
+TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02 =
+{
+    {DB_LIST_DFLT,{{{0, 0, 0, 0, 0, 0}, {0, 0}}, {0, FALSE, 0, 0, FALSE, FALSE, FALSE}, {0, 0, 0, 0, 0, 0}},{2, NULL, {NULL, 0}, DB_STAMP}}, // tListRoot
+    FALSE,                                                  //!< boDatasetValid
+    0U,                                                     //!< u32DatasetVersion
+    {0, 0, 0, 0, 0, 0, 0, 0, 
+    0, 0, 0, 0, 0, 0, 0, 0},                                //!< au8DatasetPairSHA256_1
+    {0, 0, 0, 0, 0, 0, 0, 0, 
+    0, 0, 0, 0, 0, 0, 0, 0},                                //!< au8DatasetPairSHA256_2
+    0,                                                      //!< u8DatasetStatus
+    0,                                                      //!< u8DatasetSyncState
+    0,                                                      //!< u8DatasetLifecycleRequest
+    0                                                       //!< u8DatasetLifecycleAck
+};
+
+static TDbRamDatasetStatusApp02 m_tRamDatasetStatusApp02_Cache;
+
 // Database Synchronization ----------------------------------------------------------------------
 
 const TDbSyncRoot gDb_ctSyncRoot =
 {
-    2,                                                      // u8ListMax - [NUM] Count of synchronization lists
+    3,                                                      // u8ListMax - [NUM] Count of synchronization lists
     gDb_catSyncList                                         // pctStart - [STC] Pointer to the first list entry
 };
 
-const TDbSyncItem gDb_catSyncList[2] =
+const TDbSyncItem gDb_catSyncList[3] =
 {
     {
         {
@@ -79,4 +96,15 @@ const TDbSyncItem gDb_catSyncList[2] =
         sizeof (TDbNvParamGeneral_2_2),                      // u32ItemSize - [NUM] Size of the database list in bytes
         DB_SYNC_MANUAL                                       // eSyncMode - [ENU] Mode of synchronization
     },
+    {
+        {
+            2,                                               // u8ListId - [ro][ENU] Index in the source database lists list
+            APP_APP02,                                       // u32Master - [ro][ENU] Application identifier of the database owner
+            ACC_APP_ALL,                                     // u32Acl - [ro][FLA] Bit mask of apps that is granted access to the source database list
+        },
+        (TDbRamDatasetStatusApp02 *const)&gDbSync_tRamDatasetStatusApp02,// cpvItem - [STC] Pointer to own database list
+        (TDbRamDatasetStatusApp02 *const)&m_tRamDatasetStatusApp02_Cache,// cpvCache - [STC] Pointer to database list cache
+        sizeof (TDbRamDatasetStatusApp02),                   // u32ItemSize - [NUM] Size of the database list in bytes
+        DB_SYNC_MANUAL                                       // eSyncMode - [ENU] Mode of synchronization
+    }
 };

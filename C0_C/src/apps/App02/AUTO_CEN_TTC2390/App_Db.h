@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        2017014015
+//! @crc        1800128562
 //! @file       App_Db.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:31:50   HYDAC/HCP-CC
+//! @created    2026-12-05 19:40:13   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_H__
@@ -45,6 +45,19 @@ typedef struct
     TUint8 u8NewVariable_6;                                  //!< [[custom]] 
     EEEnum02 eNewVariable_7;                                 //!< [[custom]] 
 }TDbNvParamGeneral_2_2;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TBoolean boDatasetValid;                                 //!< [[-]] Local dataset validity
+    TUint32 u32DatasetVersion;                               //!< [[-]] Local dataset revision
+    TUint8 au8DatasetPairSHA256_1[16];                       //!< [[-]] Dataset pair SHA256 bytes 0-15
+    TUint8 au8DatasetPairSHA256_2[16];                       //!< [[-]] Dataset pair SHA256 bytes 16-31
+    TUint8 u8DatasetStatus;                                  //!< [[-]] Etat bloc App02 (EDatasetStatus)
+    TUint8 u8DatasetSyncState;                               //!< [[-]] Etat synchro paire (EDatasetSyncState)
+    TUint8 u8DatasetLifecycleRequest;                        //!< [[-]] Annonce App02: 0=NONE 1=SHUTDOWN
+    TUint8 u8DatasetLifecycleAck;                            //!< [[-]] Acquit App02 annonce App01 (0..2)
+}TDbRamDatasetStatusApp02;
 
 // constant values -------------------------------------------------------------------------------
 
@@ -101,8 +114,37 @@ typedef struct
     EEEnum02 eDef_NewVariable_7;
 }TDbSetNvParamGeneral_2_2;
 
+typedef struct
+{
+    TDbVarInf  tInf_DatasetValid;
+    TBoolean aboRng_DatasetValid[2];
+    TBoolean boDef_DatasetValid;
+    TDbVarInf  tInf_DatasetVersion;
+    TUint32 au32Rng_DatasetVersion[2];
+    TUint32 u32Def_DatasetVersion;
+    TDbVarInf  tInf_DatasetPairSHA256_1;
+    TUint8 aau8Rng_DatasetPairSHA256_1[16][2];
+    TUint8 au8Def_DatasetPairSHA256_1[16];
+    TDbVarInf  tInf_DatasetPairSHA256_2;
+    TUint8 aau8Rng_DatasetPairSHA256_2[16][2];
+    TUint8 au8Def_DatasetPairSHA256_2[16];
+    TDbVarInf  tInf_DatasetStatus;
+    TUint8 au8Rng_DatasetStatus[2];
+    TUint8 u8Def_DatasetStatus;
+    TDbVarInf  tInf_DatasetSyncState;
+    TUint8 au8Rng_DatasetSyncState[2];
+    TUint8 u8Def_DatasetSyncState;
+    TDbVarInf  tInf_DatasetLifecycleRequest;
+    TUint8 au8Rng_DatasetLifecycleRequest[2];
+    TUint8 u8Def_DatasetLifecycleRequest;
+    TDbVarInf  tInf_DatasetLifecycleAck;
+    TUint8 au8Rng_DatasetLifecycleAck[2];
+    TUint8 u8Def_DatasetLifecycleAck;
+}TDbSetRamDatasetStatusApp02;
+
 //extern List Access ----------------------------------------------------------------------------
 extern TDbNvParamGeneral_2 gDb_tNvParamGeneral_2;
 extern TDbNvParamGeneral_2_2 gDb_tNvParamGeneral_2_2;
+extern TDbRamDatasetStatusApp02 gDb_tRamDatasetStatusApp02;
 
 #endif // __APP_DB_H__
