@@ -247,3 +247,11 @@ Dernier état Git contrôlé avant cet ajout : 06c4ad8, export C0.dbmx 8195c721 
 ## 11. Export automatique des mappings C
 
 `CreateDataset` génère `DST.<projet>.hex`, `DatasetCalibration_App01.c` et `DatasetCalibration_App02.c` dans `Dataset/Output/` (ou dans le dossier du DST si une destination personnalisée est utilisée). Les deux mappings sont préparés à partir du même instantané PDT que le HEX et utilisent la même fonction de rendu que les boutons de copie. Les fichiers sont remplacés individuellement après écriture complète, sans suffixe de version. En cas d'erreur d'écriture, ne pas utiliser les sorties partielles : relancer une génération complète. La compilation et l'exécution VBA sous Excel restent à vérifier.
+
+## 12. Portage applicatif C — 2390_Multi
+
+Les fichiers `Dataset/Output/DatasetCalibration_App01.c` et `_App02.c` sont copies sans modification dans `C0_C/src/apps/App01/Dataset/DatasetCalibration.c` et `App02/Dataset/DatasetCalibration.c`. Les deux applications compilent chacune une copie identique du lecteur et des fonctions communes de BMS_MultiC (`4b1afc8`), adaptees au contrat BMSD v2 et aux callbacks des enums. Le code `AppCode.c` appelle les hooks aux phases MATCH natives et bloque le metier tant que la paire n'est pas valide et les listes confirmees. Les retours de lecture et la premiere ligne Excel invalide alimentent `RamReturnValues` d'App01. Les timeouts utilisent la periode de tache native.
+
+Aucune dependance au BRBL, UDS, DM1 BMS ou au BSP TTC2038 n'est introduite. Le verrou ECC est prudent : le CPU local est lu depuis `gApp_tCfg`, un DIE sur un autre CPU verrouille le bloc distant, meme si ce CPU est un coeur systeme. Le premier trap et son reset ne sont pas evites. Le record est conserve pour le debugger; aucun DID ni SPN n'est ajoute. Le cycle K15 et ses acquittements sont conserves; le soft reset UDS coordonne n'est pas expose dans ce projet.
+
+Le portage conserve les ecritures de listes et la confirmation de requete NvMem de la reference. La compatibilite de `RamCrcProtectionActive=true` doit etre qualifiee sur cible, sans modifier manuellement le code genere. La compilation MATCH et les tests banc sont obligatoires avant programmation. Les anciens HEX/MAP/ELF ne prouvent pas la compilation de ce nouveau code.

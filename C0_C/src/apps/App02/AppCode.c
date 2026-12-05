@@ -25,6 +25,7 @@
 
 #include <ItfAppCode.h>           // interface to the MATCH phases
 #include <AppCode.h>              // custom includes
+#include "Dataset/Dataset.h"
 
 //--------------------------------------------------------------------------------------------------
 // Define global variables here
@@ -119,7 +120,7 @@ ERetVal eAppPreStart( TVoid )
 //--------------------------------------------------------------------------------------------------
 ERetVal eAppStartUp( TVoid )
 {
-    return R_OKAY;
+    return eDatasetAppStartUp();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -173,6 +174,7 @@ ERetVal eAppInit( TVoid )
 {
     // Turn on the engine time. Enable time tracking for error lists.
     vCoreSetEngineOn(TRUE);
+    vDatasetAppInit();
     return R_OKAY;
 }
 
@@ -191,7 +193,12 @@ TVoid vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
     AVOID_WARRNING(ptCoreInp);
     AVOID_WARRNING(ptCoreOut);
 
-    // Start here with the application code
+    vDatasetAppRun();
+    if (boDatasetAppReady() != TRUE)
+    {
+        return;
+    }
+    // Business code may consume calibration only below this gate.
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -211,7 +218,7 @@ ERetVal eAppShutDown( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
     AVOID_WARRNING(ptCoreInp);
     AVOID_WARRNING(ptCoreOut);
 
-    return R_OKAY;
+    return eDatasetAppShutDown();
 }
 
 //--------------------------------------------------------------------------------------------------
