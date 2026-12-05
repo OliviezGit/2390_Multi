@@ -271,7 +271,7 @@ gDb_ctRoot:
 	.byte	2
 	.byte	1
 	.zero	2
-	.word	-1490178015
+	.word	-516377255
 	.byte	4
 	.zero	3
 	.word	gDb_catList
@@ -739,11 +739,11 @@ gDb_ctSetNvParamGeneral_1:
 	.zero	1
 	.short	-1
 	.short	4
-	.byte	11
+	.byte	10
 	.byte	1
-	.short	0
+	.short	-2
 	.short	3
-	.short	0
+	.short	-2
 	.short	-1
 	.short	5
 	.byte	14
@@ -1003,7 +1003,7 @@ gDb_tNvParamGeneral_1:
 	.byte	11
 	.byte	11
 	.zero	1
-	.short	0
+	.short	-2
 	.zero	2
 	.word	1093664768
 	.word	1093664768
@@ -3147,19 +3147,19 @@ gDb_tNvParamGeneral_1:
 	.uaword	0x265a
 	.uleb128 0x7
 	.string	"GE_EEnum01_0"
-	.sleb128 0
+	.sleb128 -2
 	.uleb128 0x7
 	.string	"GE_EEnum01_1"
-	.sleb128 1
+	.sleb128 -1
 	.uleb128 0x7
 	.string	"GE_EEnum01_2"
-	.sleb128 2
+	.sleb128 0
 	.uleb128 0x7
 	.string	"GE_EEnum01_3"
 	.sleb128 3
 	.uleb128 0x7
 	.string	"GE_EEENUM01_16BIT"
-	.sleb128 32767
+	.sleb128 -32768
 	.byte	0
 	.uleb128 0x2
 	.string	"EEEnum01"
@@ -5118,7 +5118,7 @@ gDb_tNvParamGeneral_1:
 	.string	"_TTC_BUILD_DATE_HOUR_ 23"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 20"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 57"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -6380,7 +6380,7 @@ gDb_tNvParamGeneral_1:
 	.uleb128 0x140
 	.string	"VAR_NA 0"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.App_DefEnu.h.16.4450efe46bfa6e41d58927c6510bfd6a,comdat
+.section .debug_macro,"G",@progbits,wm4.App_DefEnu.h.16.47fedda58011f2f0b49d2f956bc13d8e,comdat
 .Ldebug_macro16:
 	.uahalf	0x4
 	.byte	0
@@ -6392,7 +6392,7 @@ gDb_tNvParamGeneral_1:
 	.string	"GU32_PARAM_DATASET_ID ((TUint32) 51)"
 	.byte	0x1
 	.uleb128 0x2e
-	.string	"EEENUM01_TYPE TUINT16"
+	.string	"EEENUM01_TYPE TINT16"
 	.byte	0x1
 	.uleb128 0x2f
 	.string	"EEENUM02_TYPE TUINT16"

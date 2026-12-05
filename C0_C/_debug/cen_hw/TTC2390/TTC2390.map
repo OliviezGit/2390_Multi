@@ -926,7 +926,7 @@ Discarded input sections
                 0x0000000000000000        0x8 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
  wm4.ItfCoreCanSigRec.h.72.231884eea86759f878bc3b64af8cfd85
                 0x0000000000000000        0x8 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- wm4.App_DefEnu.h.16.4450efe46bfa6e41d58927c6510bfd6a
+ wm4.App_DefEnu.h.16.47fedda58011f2f0b49d2f956bc13d8e
                 0x0000000000000000        0x8 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
  wm4.App_ErrBitPos.h.16.03d396da0cf9232e32ccbf75af59a3a3
                 0x0000000000000000        0x8 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
@@ -1026,7 +1026,7 @@ Discarded input sections
                 0x0000000000000000        0x8 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
  wm4.ItfCoreCanSigRec.h.72.231884eea86759f878bc3b64af8cfd85
                 0x0000000000000000        0x8 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
- wm4.App_DefEnu.h.16.4450efe46bfa6e41d58927c6510bfd6a
+ wm4.App_DefEnu.h.16.47fedda58011f2f0b49d2f956bc13d8e
                 0x0000000000000000        0x8 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
  wm4.ItfBloSil.h.20.a331f57c333bbaa5530b6b4850450099
                 0x0000000000000000        0x8 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
@@ -1087,7 +1087,7 @@ Discarded input sections
  .debug_macro   0x0000000000000000       0x2f _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
  .debug_macro   0x0000000000000000      0x148 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
  .debug_macro   0x0000000000000000       0xe1 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
- .debug_macro   0x0000000000000000       0x6f _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
+ .debug_macro   0x0000000000000000       0x6e _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
  .debug_macro   0x0000000000000000       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
  .debug_macro   0x0000000000000000       0xd6 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
  .debug_macro   0x0000000000000000       0x4e _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
@@ -3847,7 +3847,7 @@ Discarded input sections
 
 Linker version: GNU ld version (GNU Binutils) 2.20 (TriCore) using BFD version (GNU Binutils) 2.20 (v2.3), Tool Version v2.7
 Name of linker executable: c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/bin/ld.exe
-Date of link run: Sat Dec 05 23:20:23 2026
+Date of link run: Sat Dec 05 23:57:56 2026
 Name of linker map file: _debug/cen_hw/TTC2390/TTC2390.map
 
 >>> Symbols (global (S = g) and static (S = l); sorted by address)
@@ -33288,204 +33288,204 @@ LOAD c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162/c
  *(.debug_pubnames)
 
 .debug_info     memory region -> *default*
-                0x0000000000000000    0x9e3c2
+                0x0000000000000000    0x9e46a
  *(.debug_info)
- .debug_info    0x0000000000000000    0x2c8ae _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_info    0x000000000002c8ae    0x2165e _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
- .debug_info    0x000000000004df0c       0x7c ./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/bsp/libTtc2390Bsp.a(BspCrt0asm.o)
- .debug_info    0x000000000004df88       0x8c ./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/lib/libTtc2390.a(UtilMemCpy.o)
- .debug_info    0x000000000004e014       0x8d ./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/lib/libTtc2390.a(UtilMemMove.o)
- .debug_info    0x000000000004e0a1       0x8c ./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/lib/libTtc2390.a(UtilMemSet.o)
- .debug_info    0x000000000004e12d      0x5bd _debug/cen_hw/TTC2390/src/system/system.lib(Sys_BloAcc.obj)
- .debug_info    0x000000000004e6ea      0x97f _debug/cen_hw/TTC2390/src/system/system.lib(Sys_CanAcc.obj)
- .debug_info    0x000000000004f069      0xb02 _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Ecu.obj)
- .debug_info    0x000000000004fb6b     0x10dc _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Pin.obj)
- .debug_info    0x0000000000050c47      0x4a9 _debug/cen_hw/TTC2390/src/system/system.lib(Sys_PtcAcc.obj)
- .debug_info    0x00000000000510f0      0xfb7 _debug/cen_hw/TTC2390/src/system/system.lib(AppTaskCfg.obj)
- .debug_info    0x00000000000520a7      0x331 _debug/cen_hw/TTC2390/src/system/system.lib(SysBsp.obj)
- .debug_info    0x00000000000523d8      0x3c8 _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
- .debug_info    0x00000000000527a0    0x1bbc8 ./include/_lib/TTC2390/hw/core/CEN_TTC2390_HW_MasterLib.lib
- .debug_info    0x000000000006e368      0x331 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fixunsdfsi.o)
- .debug_info    0x000000000006e699      0x37f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fixsfdi.o)
- .debug_info    0x000000000006ea18      0x364 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fixdfdi.o)
- .debug_info    0x000000000006ed7c      0x37d c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fixunssfdi.o)
- .debug_info    0x000000000006f0f9      0x35a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fixunsdfdi.o)
- .debug_info    0x000000000006f453      0x369 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_floatdisf.o)
- .debug_info    0x000000000006f7bc      0x568 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_sf_to_df.o)
- .debug_info    0x000000000006fd24      0x84b c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_addsub_df.o)
- .debug_info    0x000000000007056f      0x7ad c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_mul_df.o)
- .debug_info    0x0000000000070d1c      0x6cc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_div_df.o)
- .debug_info    0x00000000000713e8      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_eq_df.o)
- .debug_info    0x00000000000719bb      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_ne_df.o)
- .debug_info    0x0000000000071f8e      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_gt_df.o)
- .debug_info    0x0000000000072561      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_ge_df.o)
- .debug_info    0x0000000000072b34      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_lt_df.o)
- .debug_info    0x0000000000073107      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_le_df.o)
- .debug_info    0x00000000000736da      0x502 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_si_to_df.o)
- .debug_info    0x0000000000073bdc      0x598 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_df_to_si.o)
- .debug_info    0x0000000000074174      0x49f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_make_df.o)
- .debug_info    0x0000000000074613      0x579 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_df_to_sf.o)
- .debug_info    0x0000000000074b8c      0x3d1 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_thenan_df.o)
- .debug_info    0x0000000000074f5d      0x4e6 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_usi_to_df.o)
- .debug_info    0x0000000000075443      0x35b c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(divdi3.o)
- .debug_info    0x000000000007579e      0x334 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(moddi3.o)
- .debug_info    0x0000000000075ad2      0x3b3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(udivdi3.o)
- .debug_info    0x0000000000075e85       0xb4 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_ashldi3.o)
- .debug_info    0x0000000000075f39       0xb4 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_lshrdi3.o)
- .debug_info    0x0000000000075fed      0x4f4 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_unpack_sf.o)
- .debug_info    0x00000000000764e1      0x4a0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_make_sf.o)
- .debug_info    0x0000000000076981      0x583 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_pack_df.o)
- .debug_info    0x0000000000076f04      0x4fe c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_unpack_df.o)
- .debug_info    0x0000000000077402      0x498 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fpcmp_parts_df.o)
- .debug_info    0x000000000007789a      0x3f5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(udiv6432.o)
- .debug_info    0x0000000000077c8f      0x57b c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_pack_sf.o)
- .debug_info    0x000000000007820a      0x280 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(abort.o)
- .debug_info    0x000000000007848a      0x3df c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(acos.o)
- .debug_info    0x0000000000078869      0x405 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(acosf.o)
- .debug_info    0x0000000000078c6e      0x3e0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(asin.o)
- .debug_info    0x000000000007904e      0x406 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(asinf.o)
- .debug_info    0x0000000000079454      0x35b c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(atan.o)
- .debug_info    0x00000000000797af      0x395 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(atan2.o)
- .debug_info    0x0000000000079b44      0x392 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(atan2f.o)
- .debug_info    0x0000000000079ed6      0x353 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(atanf.o)
- .debug_info    0x000000000007a229      0x384 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(cbrt.o)
- .debug_info    0x000000000007a5ad      0x388 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(cbrtf.o)
- .debug_info    0x000000000007a935      0x2d8 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ceil.o)
- .debug_info    0x000000000007ac0d      0x2dc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ceilf.o)
- .debug_info    0x000000000007aee9      0x2bd c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(cos.o)
- .debug_info    0x000000000007b1a6      0x2bb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(cosf.o)
- .debug_info    0x000000000007b461      0x2bb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(cosh.o)
- .debug_info    0x000000000007b71c      0x2c5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(coshf.o)
- .debug_info    0x000000000007b9e1      0x47c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(exit.o)
- .debug_info    0x000000000007be5d      0x337 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(exp.o)
- .debug_info    0x000000000007c194      0x347 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(expf.o)
- .debug_info    0x000000000007c4db      0x33c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fabsf.o)
- .debug_info    0x000000000007c817      0x2da c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(floor.o)
- .debug_info    0x000000000007caf1      0x2de c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(floorf.o)
- .debug_info    0x000000000007cdcf      0x49a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fmod.o)
- .debug_info    0x000000000007d269      0x4a0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fmodf.o)
- .debug_info    0x000000000007d709      0x326 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(free.o)
- .debug_info    0x000000000007da2f      0x2bd c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(log.o)
- .debug_info    0x000000000007dcec      0x2c1 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(log10.o)
- .debug_info    0x000000000007dfad      0x2bf c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(log10f.o)
- .debug_info    0x000000000007e26c      0x2bb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(logf.o)
- .debug_info    0x000000000007e527      0x40c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(malloc.o)
- .debug_info    0x000000000007e933      0x329 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(modf.o)
- .debug_info    0x000000000007ec5c      0x32d c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(modff.o)
- .debug_info    0x000000000007ef89      0x301 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(nan.o)
- .debug_info    0x000000000007f28a      0x304 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(nanf.o)
- .debug_info    0x000000000007f58e      0xb2a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(pow.o)
- .debug_info    0x00000000000800b8      0xa80 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(powf.o)
- .debug_info    0x0000000000080b38      0x5af c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(raise.o)
- .debug_info    0x00000000000810e7      0x325 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(round.o)
- .debug_info    0x000000000008140c      0x328 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(roundf.o)
- .debug_info    0x0000000000081734      0x2b5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(signal.o)
- .debug_info    0x00000000000819e9      0x2bd c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sin.o)
- .debug_info    0x0000000000081ca6      0x2bb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sinf.o)
- .debug_info    0x0000000000081f61      0x2bb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sinh.o)
- .debug_info    0x000000000008221c      0x2c5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sinhf.o)
- .debug_info    0x00000000000824e1      0x47f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(snprintf.o)
- .debug_info    0x0000000000082960      0x42c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sprintf.o)
- .debug_info    0x0000000000082d8c      0x401 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sqrt.o)
- .debug_info    0x000000000008318d      0x406 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sqrtf.o)
- .debug_info    0x0000000000083593      0x273 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strcat.o)
- .debug_info    0x0000000000083806      0x270 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strchr.o)
- .debug_info    0x0000000000083a76      0x260 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strcmp.o)
- .debug_info    0x0000000000083cd6      0x273 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strcpy.o)
- .debug_info    0x0000000000083f49      0x27c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strlen.o)
- .debug_info    0x00000000000841c5      0x29f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strncat.o)
- .debug_info    0x0000000000084464      0x28c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strncmp.o)
- .debug_info    0x00000000000846f0      0x29d c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strncpy.o)
- .debug_info    0x000000000008498d      0x4dc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(tan.o)
- .debug_info    0x0000000000084e69      0x4d0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(tanf.o)
- .debug_info    0x0000000000085339      0x501 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(tanh.o)
- .debug_info    0x000000000008583a      0x4ce c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(tanhf.o)
- .debug_info    0x0000000000085d08      0x47f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(vsnprint.o)
- .debug_info    0x0000000000086187      0x436 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xatan.o)
- .debug_info    0x00000000000865bd      0x416 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xcosh.o)
- .debug_info    0x00000000000869d3      0x38e c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xdint.o)
- .debug_info    0x0000000000086d61      0x3e9 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xdscale.o)
- .debug_info    0x000000000008714a      0x2eb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xdtest.o)
- .debug_info    0x0000000000087435      0x341 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xdunscal.o)
- .debug_info    0x0000000000087776      0x268 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xexit.o)
- .debug_info    0x00000000000879de      0x53c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xexp.o)
- .debug_info    0x0000000000087f1a      0x401 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfatan.o)
- .debug_info    0x000000000008831b      0x429 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfcosh.o)
- .debug_info    0x0000000000088744      0x390 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfdint.o)
- .debug_info    0x0000000000088ad4      0x3f1 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfdscale.o)
- .debug_info    0x0000000000088ec5      0x2ed c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfdtest.o)
- .debug_info    0x00000000000891b2      0x343 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfdunsca.o)
- .debug_info    0x00000000000894f5      0x2dc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xferaise.o)
- .debug_info    0x00000000000897d1      0x517 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfexp.o)
- .debug_info    0x0000000000089ce8      0x526 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfiles.o)
- .debug_info    0x000000000008a20e      0x565 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xflog.o)
- .debug_info    0x000000000008a773     0x107a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfprec.o)
- .debug_info    0x000000000008b7ed      0x9d0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfquad.o)
- .debug_info    0x000000000008c1bd      0x415 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfsin.o)
- .debug_info    0x000000000008c5d2      0x4cb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfsinh.o)
- .debug_info    0x000000000008ca9d      0x361 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfvalues.o)
- .debug_info    0x000000000008cdfe      0x2ae c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xgetmem.o)
- .debug_info    0x000000000008d0ac      0x5b8 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xlog.o)
- .debug_info    0x000000000008d664     0x10a3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xprec.o)
- .debug_info    0x000000000008e707      0x869 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xprintf.o)
- .debug_info    0x000000000008ef70      0x847 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xputfld.o)
- .debug_info    0x000000000008f7b7      0x6b3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xputstr.o)
- .debug_info    0x000000000008fe6a      0x5b8 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xputtxt.o)
- .debug_info    0x0000000000090422      0x9ed c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xquad.o)
- .debug_info    0x0000000000090e0f      0x457 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xsin.o)
- .debug_info    0x0000000000091266      0x4d8 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xsinh.o)
- .debug_info    0x000000000009173e      0x398 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xstate.o)
- .debug_info    0x0000000000091ad6      0x4e8 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xstoul.o)
- .debug_info    0x0000000000091fbe      0x316 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xtolotab.o)
- .debug_info    0x00000000000922d4      0x2f9 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xvacopy.o)
- .debug_info    0x00000000000925cd      0x36f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xvalues.o)
- .debug_info    0x000000000009293c      0x58c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xwctomb.o)
- .debug_info    0x0000000000092ec8      0x29c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strnlen_s.o)
- .debug_info    0x0000000000093164      0x70d c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfail_s.o)
- .debug_info    0x0000000000093871      0x2bd c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(errno.o)
- .debug_info    0x0000000000093b2e      0x297 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(feraiseexcept.o)
- .debug_info    0x0000000000093dc5      0x4cc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fputc.o)
- .debug_info    0x0000000000094291      0x5e4 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fputs.o)
- .debug_info    0x0000000000094875      0x333 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ldexp.o)
- .debug_info    0x0000000000094ba8      0x337 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ldexpf.o)
- .debug_info    0x0000000000094edf      0x2ba c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(memchr.o)
- .debug_info    0x0000000000095199      0x280 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strrchr.o)
- .debug_info    0x0000000000095419      0x30d c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xctype.o)
- .debug_info    0x0000000000095726      0x2fa c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xdnorm.o)
- .debug_info    0x0000000000095a20      0x2fc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfdnorm.o)
- .debug_info    0x0000000000095d1c      0x4ff c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfwprep.o)
- .debug_info    0x000000000009621b      0x9a0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xldtob.o)
- .debug_info    0x0000000000096bbb      0x2fb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xldunsca.o)
- .debug_info    0x0000000000096eb6      0x56b c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xlitob.o)
- .debug_info    0x0000000000097421     0x10b7 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xlprec.o)
- .debug_info    0x00000000000984d8      0x361 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xlvalues.o)
- .debug_info    0x0000000000098839      0x530 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xmbtowc.o)
- .debug_info    0x0000000000098d69      0x314 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xwcstate.o)
- .debug_info    0x000000000009907d      0x66c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fclose.o)
- .debug_info    0x00000000000996e9      0x511 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fflush.o)
- .debug_info    0x0000000000099bfa      0x337 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ldexpl.o)
- .debug_info    0x0000000000099f31      0x2b1 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ldiv.o)
- .debug_info    0x000000000009a1e2      0x406 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sqrtl.o)
- .debug_info    0x000000000009a5e8      0x2db c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xatexit.o)
- .debug_info    0x000000000009a8c3      0x53a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfofind.o)
- .debug_info    0x000000000009adfd      0x8af c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xgenld.o)
- .debug_info    0x000000000009b6ac      0x2e5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xldint.o)
- .debug_info    0x000000000009b991      0x2f2 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xldscale.o)
- .debug_info    0x000000000009bc83      0x2d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xldtest.o)
- .debug_info    0x000000000009bf56      0x2ae c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(div.o)
- .debug_info    0x000000000009c204      0x554 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(localeco.o)
- .debug_info    0x000000000009c758      0x1c5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_close.o)
- .debug_info    0x000000000009c91d      0x1b5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_virtio.o)
- .debug_info    0x000000000009cad2      0x295 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_write.o)
- .debug_info    0x000000000009cd67      0x3db c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(wdtcon.o)
- .debug_info    0x000000000009d142      0x27a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(libos_exit.o)
- .debug_info    0x000000000009d3bc      0x308 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(libos_sbrk.o)
- .debug_info    0x000000000009d6c4      0x28e c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_remove.o)
- .debug_info    0x000000000009d952      0x230 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_rmdir.o)
- .debug_info    0x000000000009db82      0x2b4 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(libos_errno.o)
- .debug_info    0x000000000009de36      0x1da c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_unlink.o)
- .debug_info    0x000000000009e010      0x338 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(umoddi3.o)
- .debug_info    0x000000000009e348       0x7a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162/crtn.o
+ .debug_info    0x0000000000000000    0x2c8f4 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_info    0x000000000002c8f4    0x216c0 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
+ .debug_info    0x000000000004dfb4       0x7c ./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/bsp/libTtc2390Bsp.a(BspCrt0asm.o)
+ .debug_info    0x000000000004e030       0x8c ./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/lib/libTtc2390.a(UtilMemCpy.o)
+ .debug_info    0x000000000004e0bc       0x8d ./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/lib/libTtc2390.a(UtilMemMove.o)
+ .debug_info    0x000000000004e149       0x8c ./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/lib/libTtc2390.a(UtilMemSet.o)
+ .debug_info    0x000000000004e1d5      0x5bd _debug/cen_hw/TTC2390/src/system/system.lib(Sys_BloAcc.obj)
+ .debug_info    0x000000000004e792      0x97f _debug/cen_hw/TTC2390/src/system/system.lib(Sys_CanAcc.obj)
+ .debug_info    0x000000000004f111      0xb02 _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Ecu.obj)
+ .debug_info    0x000000000004fc13     0x10dc _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Pin.obj)
+ .debug_info    0x0000000000050cef      0x4a9 _debug/cen_hw/TTC2390/src/system/system.lib(Sys_PtcAcc.obj)
+ .debug_info    0x0000000000051198      0xfb7 _debug/cen_hw/TTC2390/src/system/system.lib(AppTaskCfg.obj)
+ .debug_info    0x000000000005214f      0x331 _debug/cen_hw/TTC2390/src/system/system.lib(SysBsp.obj)
+ .debug_info    0x0000000000052480      0x3c8 _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
+ .debug_info    0x0000000000052848    0x1bbc8 ./include/_lib/TTC2390/hw/core/CEN_TTC2390_HW_MasterLib.lib
+ .debug_info    0x000000000006e410      0x331 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fixunsdfsi.o)
+ .debug_info    0x000000000006e741      0x37f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fixsfdi.o)
+ .debug_info    0x000000000006eac0      0x364 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fixdfdi.o)
+ .debug_info    0x000000000006ee24      0x37d c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fixunssfdi.o)
+ .debug_info    0x000000000006f1a1      0x35a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fixunsdfdi.o)
+ .debug_info    0x000000000006f4fb      0x369 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_floatdisf.o)
+ .debug_info    0x000000000006f864      0x568 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_sf_to_df.o)
+ .debug_info    0x000000000006fdcc      0x84b c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_addsub_df.o)
+ .debug_info    0x0000000000070617      0x7ad c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_mul_df.o)
+ .debug_info    0x0000000000070dc4      0x6cc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_div_df.o)
+ .debug_info    0x0000000000071490      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_eq_df.o)
+ .debug_info    0x0000000000071a63      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_ne_df.o)
+ .debug_info    0x0000000000072036      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_gt_df.o)
+ .debug_info    0x0000000000072609      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_ge_df.o)
+ .debug_info    0x0000000000072bdc      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_lt_df.o)
+ .debug_info    0x00000000000731af      0x5d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_le_df.o)
+ .debug_info    0x0000000000073782      0x502 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_si_to_df.o)
+ .debug_info    0x0000000000073c84      0x598 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_df_to_si.o)
+ .debug_info    0x000000000007421c      0x49f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_make_df.o)
+ .debug_info    0x00000000000746bb      0x579 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_df_to_sf.o)
+ .debug_info    0x0000000000074c34      0x3d1 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_thenan_df.o)
+ .debug_info    0x0000000000075005      0x4e6 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_usi_to_df.o)
+ .debug_info    0x00000000000754eb      0x35b c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(divdi3.o)
+ .debug_info    0x0000000000075846      0x334 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(moddi3.o)
+ .debug_info    0x0000000000075b7a      0x3b3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(udivdi3.o)
+ .debug_info    0x0000000000075f2d       0xb4 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_ashldi3.o)
+ .debug_info    0x0000000000075fe1       0xb4 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_lshrdi3.o)
+ .debug_info    0x0000000000076095      0x4f4 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_unpack_sf.o)
+ .debug_info    0x0000000000076589      0x4a0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_make_sf.o)
+ .debug_info    0x0000000000076a29      0x583 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_pack_df.o)
+ .debug_info    0x0000000000076fac      0x4fe c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_unpack_df.o)
+ .debug_info    0x00000000000774aa      0x498 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_fpcmp_parts_df.o)
+ .debug_info    0x0000000000077942      0x3f5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(udiv6432.o)
+ .debug_info    0x0000000000077d37      0x57b c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(_pack_sf.o)
+ .debug_info    0x00000000000782b2      0x280 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(abort.o)
+ .debug_info    0x0000000000078532      0x3df c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(acos.o)
+ .debug_info    0x0000000000078911      0x405 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(acosf.o)
+ .debug_info    0x0000000000078d16      0x3e0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(asin.o)
+ .debug_info    0x00000000000790f6      0x406 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(asinf.o)
+ .debug_info    0x00000000000794fc      0x35b c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(atan.o)
+ .debug_info    0x0000000000079857      0x395 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(atan2.o)
+ .debug_info    0x0000000000079bec      0x392 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(atan2f.o)
+ .debug_info    0x0000000000079f7e      0x353 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(atanf.o)
+ .debug_info    0x000000000007a2d1      0x384 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(cbrt.o)
+ .debug_info    0x000000000007a655      0x388 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(cbrtf.o)
+ .debug_info    0x000000000007a9dd      0x2d8 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ceil.o)
+ .debug_info    0x000000000007acb5      0x2dc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ceilf.o)
+ .debug_info    0x000000000007af91      0x2bd c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(cos.o)
+ .debug_info    0x000000000007b24e      0x2bb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(cosf.o)
+ .debug_info    0x000000000007b509      0x2bb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(cosh.o)
+ .debug_info    0x000000000007b7c4      0x2c5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(coshf.o)
+ .debug_info    0x000000000007ba89      0x47c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(exit.o)
+ .debug_info    0x000000000007bf05      0x337 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(exp.o)
+ .debug_info    0x000000000007c23c      0x347 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(expf.o)
+ .debug_info    0x000000000007c583      0x33c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fabsf.o)
+ .debug_info    0x000000000007c8bf      0x2da c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(floor.o)
+ .debug_info    0x000000000007cb99      0x2de c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(floorf.o)
+ .debug_info    0x000000000007ce77      0x49a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fmod.o)
+ .debug_info    0x000000000007d311      0x4a0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fmodf.o)
+ .debug_info    0x000000000007d7b1      0x326 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(free.o)
+ .debug_info    0x000000000007dad7      0x2bd c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(log.o)
+ .debug_info    0x000000000007dd94      0x2c1 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(log10.o)
+ .debug_info    0x000000000007e055      0x2bf c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(log10f.o)
+ .debug_info    0x000000000007e314      0x2bb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(logf.o)
+ .debug_info    0x000000000007e5cf      0x40c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(malloc.o)
+ .debug_info    0x000000000007e9db      0x329 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(modf.o)
+ .debug_info    0x000000000007ed04      0x32d c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(modff.o)
+ .debug_info    0x000000000007f031      0x301 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(nan.o)
+ .debug_info    0x000000000007f332      0x304 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(nanf.o)
+ .debug_info    0x000000000007f636      0xb2a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(pow.o)
+ .debug_info    0x0000000000080160      0xa80 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(powf.o)
+ .debug_info    0x0000000000080be0      0x5af c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(raise.o)
+ .debug_info    0x000000000008118f      0x325 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(round.o)
+ .debug_info    0x00000000000814b4      0x328 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(roundf.o)
+ .debug_info    0x00000000000817dc      0x2b5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(signal.o)
+ .debug_info    0x0000000000081a91      0x2bd c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sin.o)
+ .debug_info    0x0000000000081d4e      0x2bb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sinf.o)
+ .debug_info    0x0000000000082009      0x2bb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sinh.o)
+ .debug_info    0x00000000000822c4      0x2c5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sinhf.o)
+ .debug_info    0x0000000000082589      0x47f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(snprintf.o)
+ .debug_info    0x0000000000082a08      0x42c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sprintf.o)
+ .debug_info    0x0000000000082e34      0x401 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sqrt.o)
+ .debug_info    0x0000000000083235      0x406 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sqrtf.o)
+ .debug_info    0x000000000008363b      0x273 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strcat.o)
+ .debug_info    0x00000000000838ae      0x270 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strchr.o)
+ .debug_info    0x0000000000083b1e      0x260 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strcmp.o)
+ .debug_info    0x0000000000083d7e      0x273 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strcpy.o)
+ .debug_info    0x0000000000083ff1      0x27c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strlen.o)
+ .debug_info    0x000000000008426d      0x29f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strncat.o)
+ .debug_info    0x000000000008450c      0x28c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strncmp.o)
+ .debug_info    0x0000000000084798      0x29d c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strncpy.o)
+ .debug_info    0x0000000000084a35      0x4dc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(tan.o)
+ .debug_info    0x0000000000084f11      0x4d0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(tanf.o)
+ .debug_info    0x00000000000853e1      0x501 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(tanh.o)
+ .debug_info    0x00000000000858e2      0x4ce c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(tanhf.o)
+ .debug_info    0x0000000000085db0      0x47f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(vsnprint.o)
+ .debug_info    0x000000000008622f      0x436 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xatan.o)
+ .debug_info    0x0000000000086665      0x416 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xcosh.o)
+ .debug_info    0x0000000000086a7b      0x38e c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xdint.o)
+ .debug_info    0x0000000000086e09      0x3e9 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xdscale.o)
+ .debug_info    0x00000000000871f2      0x2eb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xdtest.o)
+ .debug_info    0x00000000000874dd      0x341 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xdunscal.o)
+ .debug_info    0x000000000008781e      0x268 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xexit.o)
+ .debug_info    0x0000000000087a86      0x53c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xexp.o)
+ .debug_info    0x0000000000087fc2      0x401 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfatan.o)
+ .debug_info    0x00000000000883c3      0x429 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfcosh.o)
+ .debug_info    0x00000000000887ec      0x390 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfdint.o)
+ .debug_info    0x0000000000088b7c      0x3f1 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfdscale.o)
+ .debug_info    0x0000000000088f6d      0x2ed c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfdtest.o)
+ .debug_info    0x000000000008925a      0x343 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfdunsca.o)
+ .debug_info    0x000000000008959d      0x2dc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xferaise.o)
+ .debug_info    0x0000000000089879      0x517 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfexp.o)
+ .debug_info    0x0000000000089d90      0x526 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfiles.o)
+ .debug_info    0x000000000008a2b6      0x565 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xflog.o)
+ .debug_info    0x000000000008a81b     0x107a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfprec.o)
+ .debug_info    0x000000000008b895      0x9d0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfquad.o)
+ .debug_info    0x000000000008c265      0x415 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfsin.o)
+ .debug_info    0x000000000008c67a      0x4cb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfsinh.o)
+ .debug_info    0x000000000008cb45      0x361 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfvalues.o)
+ .debug_info    0x000000000008cea6      0x2ae c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xgetmem.o)
+ .debug_info    0x000000000008d154      0x5b8 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xlog.o)
+ .debug_info    0x000000000008d70c     0x10a3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xprec.o)
+ .debug_info    0x000000000008e7af      0x869 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xprintf.o)
+ .debug_info    0x000000000008f018      0x847 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xputfld.o)
+ .debug_info    0x000000000008f85f      0x6b3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xputstr.o)
+ .debug_info    0x000000000008ff12      0x5b8 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xputtxt.o)
+ .debug_info    0x00000000000904ca      0x9ed c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xquad.o)
+ .debug_info    0x0000000000090eb7      0x457 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xsin.o)
+ .debug_info    0x000000000009130e      0x4d8 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xsinh.o)
+ .debug_info    0x00000000000917e6      0x398 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xstate.o)
+ .debug_info    0x0000000000091b7e      0x4e8 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xstoul.o)
+ .debug_info    0x0000000000092066      0x316 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xtolotab.o)
+ .debug_info    0x000000000009237c      0x2f9 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xvacopy.o)
+ .debug_info    0x0000000000092675      0x36f c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xvalues.o)
+ .debug_info    0x00000000000929e4      0x58c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xwctomb.o)
+ .debug_info    0x0000000000092f70      0x29c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strnlen_s.o)
+ .debug_info    0x000000000009320c      0x70d c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfail_s.o)
+ .debug_info    0x0000000000093919      0x2bd c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(errno.o)
+ .debug_info    0x0000000000093bd6      0x297 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(feraiseexcept.o)
+ .debug_info    0x0000000000093e6d      0x4cc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fputc.o)
+ .debug_info    0x0000000000094339      0x5e4 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fputs.o)
+ .debug_info    0x000000000009491d      0x333 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ldexp.o)
+ .debug_info    0x0000000000094c50      0x337 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ldexpf.o)
+ .debug_info    0x0000000000094f87      0x2ba c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(memchr.o)
+ .debug_info    0x0000000000095241      0x280 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(strrchr.o)
+ .debug_info    0x00000000000954c1      0x30d c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xctype.o)
+ .debug_info    0x00000000000957ce      0x2fa c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xdnorm.o)
+ .debug_info    0x0000000000095ac8      0x2fc c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfdnorm.o)
+ .debug_info    0x0000000000095dc4      0x4ff c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfwprep.o)
+ .debug_info    0x00000000000962c3      0x9a0 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xldtob.o)
+ .debug_info    0x0000000000096c63      0x2fb c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xldunsca.o)
+ .debug_info    0x0000000000096f5e      0x56b c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xlitob.o)
+ .debug_info    0x00000000000974c9     0x10b7 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xlprec.o)
+ .debug_info    0x0000000000098580      0x361 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xlvalues.o)
+ .debug_info    0x00000000000988e1      0x530 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xmbtowc.o)
+ .debug_info    0x0000000000098e11      0x314 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xwcstate.o)
+ .debug_info    0x0000000000099125      0x66c c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fclose.o)
+ .debug_info    0x0000000000099791      0x511 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(fflush.o)
+ .debug_info    0x0000000000099ca2      0x337 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ldexpl.o)
+ .debug_info    0x0000000000099fd9      0x2b1 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(ldiv.o)
+ .debug_info    0x000000000009a28a      0x406 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(sqrtl.o)
+ .debug_info    0x000000000009a690      0x2db c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xatexit.o)
+ .debug_info    0x000000000009a96b      0x53a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xfofind.o)
+ .debug_info    0x000000000009aea5      0x8af c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xgenld.o)
+ .debug_info    0x000000000009b754      0x2e5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xldint.o)
+ .debug_info    0x000000000009ba39      0x2f2 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xldscale.o)
+ .debug_info    0x000000000009bd2b      0x2d3 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(xldtest.o)
+ .debug_info    0x000000000009bffe      0x2ae c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(div.o)
+ .debug_info    0x000000000009c2ac      0x554 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libdnk_c.a(localeco.o)
+ .debug_info    0x000000000009c800      0x1c5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_close.o)
+ .debug_info    0x000000000009c9c5      0x1b5 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_virtio.o)
+ .debug_info    0x000000000009cb7a      0x295 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_write.o)
+ .debug_info    0x000000000009ce0f      0x3db c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(wdtcon.o)
+ .debug_info    0x000000000009d1ea      0x27a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(libos_exit.o)
+ .debug_info    0x000000000009d464      0x308 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(libos_sbrk.o)
+ .debug_info    0x000000000009d76c      0x28e c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_remove.o)
+ .debug_info    0x000000000009d9fa      0x230 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_rmdir.o)
+ .debug_info    0x000000000009dc2a      0x2b4 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(libos_errno.o)
+ .debug_info    0x000000000009dede      0x1da c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/lib/tc162\libos.a(vio_unlink.o)
+ .debug_info    0x000000000009e0b8      0x338 c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162\libgcc.a(umoddi3.o)
+ .debug_info    0x000000000009e3f0       0x7a c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162/crtn.o
 
 .debug_abbrev   memory region -> *default*
                 0x0000000000000000     0xed55
@@ -34808,7 +34808,7 @@ LOAD c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162/c
 OUTPUT(_debug/cen_hw/TTC2390/TTC2390.elf elf32-tricore)
 
 .debug_macro    memory region -> *default*
-                0x0000000000000000    0x5c8c6
+                0x0000000000000000    0x5c8c5
  .debug_macro   0x0000000000000000    0x27bce _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
  .debug_macro   0x0000000000027bce       0xbe _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
  .debug_macro   0x0000000000027c8c      0x704 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
@@ -34833,47 +34833,47 @@ OUTPUT(_debug/cen_hw/TTC2390/TTC2390.elf elf32-tricore)
  .debug_macro   0x000000000002a900       0x2f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
  .debug_macro   0x000000000002a92f      0x148 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
  .debug_macro   0x000000000002aa77       0xe1 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002ab58       0x6f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002abc7      0x213 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002adda       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002ae17       0xd6 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002aeed       0x4e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002af3b       0x64 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002af9f       0x5c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002affb      0x4e3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002b4de       0x30 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002b50e       0x29 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002b537       0xad _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002b5e4       0x67 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002b64b       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002b688      0x13d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002b7c5      0xa1b _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c1e0       0xf3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c2d3       0xea _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c3bd       0x7b _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c438      0x1f3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c62b      0x137 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c762       0x66 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c7c8       0xc4 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c88c       0x9c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c928       0x3c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c964       0x56 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c9ba       0x2f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002c9e9       0x28 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002ca11    0x1fa3a _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
- .debug_macro   0x000000000004c44b       0x55 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
- .debug_macro   0x000000000004c4a0     0x1d5f _debug/cen_hw/TTC2390/src/system/system.lib(Sys_BloAcc.obj)
- .debug_macro   0x000000000004e1ff       0x7b _debug/cen_hw/TTC2390/src/system/system.lib(Sys_BloAcc.obj)
- .debug_macro   0x000000000004e27a     0x1ddd _debug/cen_hw/TTC2390/src/system/system.lib(Sys_CanAcc.obj)
- .debug_macro   0x0000000000050057     0x1def _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Ecu.obj)
- .debug_macro   0x0000000000051e46     0x1dc8 _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Pin.obj)
- .debug_macro   0x0000000000053c0e     0x1d5f _debug/cen_hw/TTC2390/src/system/system.lib(Sys_PtcAcc.obj)
- .debug_macro   0x000000000005596d     0x1e06 _debug/cen_hw/TTC2390/src/system/system.lib(AppTaskCfg.obj)
- .debug_macro   0x0000000000057773      0xf6d _debug/cen_hw/TTC2390/src/system/system.lib(AppTaskCfg.obj)
- .debug_macro   0x00000000000586e0     0x1d42 _debug/cen_hw/TTC2390/src/system/system.lib(SysBsp.obj)
- .debug_macro   0x000000000005a422     0x1dcf _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
- .debug_macro   0x000000000005c1f1      0x56b _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
- .debug_macro   0x000000000005c75c      0x16a _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
+ .debug_macro   0x000000000002ab58       0x6e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002abc6      0x213 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002add9       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002ae16       0xd6 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002aeec       0x4e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002af3a       0x64 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002af9e       0x5c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002affa      0x4e3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002b4dd       0x30 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002b50d       0x29 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002b536       0xad _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002b5e3       0x67 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002b64a       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002b687      0x13d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002b7c4      0xa1b _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c1df       0xf3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c2d2       0xea _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c3bc       0x7b _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c437      0x1f3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c62a      0x137 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c761       0x66 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c7c7       0xc4 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c88b       0x9c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c927       0x3c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c963       0x56 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c9b9       0x2f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002c9e8       0x28 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002ca10    0x1fa3a _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
+ .debug_macro   0x000000000004c44a       0x55 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
+ .debug_macro   0x000000000004c49f     0x1d5f _debug/cen_hw/TTC2390/src/system/system.lib(Sys_BloAcc.obj)
+ .debug_macro   0x000000000004e1fe       0x7b _debug/cen_hw/TTC2390/src/system/system.lib(Sys_BloAcc.obj)
+ .debug_macro   0x000000000004e279     0x1ddd _debug/cen_hw/TTC2390/src/system/system.lib(Sys_CanAcc.obj)
+ .debug_macro   0x0000000000050056     0x1def _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Ecu.obj)
+ .debug_macro   0x0000000000051e45     0x1dc8 _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Pin.obj)
+ .debug_macro   0x0000000000053c0d     0x1d5f _debug/cen_hw/TTC2390/src/system/system.lib(Sys_PtcAcc.obj)
+ .debug_macro   0x000000000005596c     0x1e06 _debug/cen_hw/TTC2390/src/system/system.lib(AppTaskCfg.obj)
+ .debug_macro   0x0000000000057772      0xf6d _debug/cen_hw/TTC2390/src/system/system.lib(AppTaskCfg.obj)
+ .debug_macro   0x00000000000586df     0x1d42 _debug/cen_hw/TTC2390/src/system/system.lib(SysBsp.obj)
+ .debug_macro   0x000000000005a421     0x1dcf _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
+ .debug_macro   0x000000000005c1f0      0x56b _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
+ .debug_macro   0x000000000005c75b      0x16a _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
 
 Cross Reference Table
 

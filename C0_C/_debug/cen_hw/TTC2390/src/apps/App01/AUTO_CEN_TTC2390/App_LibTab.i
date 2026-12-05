@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
 #define _TTC_BUILD_DATE_HOUR_ 23
-#define _TTC_BUILD_DATE_MINUTE_ 20
+#define _TTC_BUILD_DATE_MINUTE_ 57
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5831,11 +5831,11 @@ enum
 
 
 typedef enum {
-    GE_EEnum01_0 = 0,
-    GE_EEnum01_1 = 1,
-    GE_EEnum01_2 = 2,
+    GE_EEnum01_0 = -2,
+    GE_EEnum01_1 = -1,
+    GE_EEnum01_2 = 0,
     GE_EEnum01_3 = 3,
-    GE_EEENUM01_16BIT = ((TUint16)( 65535))/2
+    GE_EEENUM01_16BIT = ((TInt16)(-32768))
 } EEEnum01;
 
 typedef enum {
@@ -5850,7 +5850,7 @@ typedef enum {
 } EEEnum02;
 
 
-#define EEENUM01_TYPE TUINT16
+#define EEENUM01_TYPE TINT16
 #define EEENUM02_TYPE TUINT16
 # 22 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db.h" 2
 

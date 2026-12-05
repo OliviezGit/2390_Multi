@@ -261,7 +261,7 @@ g_u16EnuStdTypMax:
 	.file 15 "./include/core/ItfCoreLib.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x230a
+	.uaword	0x2318
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -510,6 +510,11 @@ g_u16EnuStdTypMax:
 	.byte	0x2
 	.byte	0x7
 	.string	"short unsigned int"
+	.uleb128 0x4
+	.string	"TInt16"
+	.byte	0x3
+	.byte	0xaa
+	.uaword	0x63d
 	.uleb128 0x5
 	.byte	0x2
 	.byte	0x5
@@ -554,7 +559,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x4
 	.byte	0x17
-	.uaword	0x845
+	.uaword	0x853
 	.uleb128 0x3
 	.string	"STD_STU_HCP_INP"
 	.sleb128 200
@@ -632,7 +637,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x5
 	.byte	0x14
-	.uaword	0x869
+	.uaword	0x877
 	.uleb128 0x3
 	.string	"BLO_LIB_MAX"
 	.sleb128 0
@@ -644,7 +649,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x5
 	.byte	0x1f
-	.uaword	0x93c
+	.uaword	0x94a
 	.uleb128 0x3
 	.string	"SIG_DBO"
 	.sleb128 0
@@ -701,12 +706,12 @@ g_u16EnuStdTypMax:
 	.string	"ESigTyp"
 	.byte	0x5
 	.byte	0x34
-	.uaword	0x869
+	.uaword	0x877
 	.uleb128 0x2
 	.byte	0x1
 	.byte	0x6
 	.byte	0x12
-	.uaword	0xad8
+	.uaword	0xae6
 	.uleb128 0x3
 	.string	"_PINTYP_NA"
 	.sleb128 0
@@ -793,7 +798,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x6
 	.byte	0x34
-	.uaword	0x12c3
+	.uaword	0x12d1
 	.uleb128 0x3
 	.string	"_ADC_DIN_D"
 	.sleb128 1
@@ -1129,7 +1134,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x6
 	.byte	0xc3
-	.uaword	0x14d9
+	.uaword	0x14e7
 	.uleb128 0x3
 	.string	"_DAC_DOU_D"
 	.sleb128 0
@@ -1213,7 +1218,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x6
 	.byte	0xf9
-	.uaword	0x1796
+	.uaword	0x17a4
 	.uleb128 0x3
 	.string	"_PINSTA_OK"
 	.sleb128 0
@@ -1315,7 +1320,7 @@ g_u16EnuStdTypMax:
 	.byte	0x2
 	.byte	0x6
 	.uahalf	0x11e
-	.uaword	0x18c3
+	.uaword	0x18d1
 	.uleb128 0x3
 	.string	"_CAN_RATE_5K"
 	.sleb128 5
@@ -1372,7 +1377,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x7
 	.byte	0x35
-	.uaword	0x1906
+	.uaword	0x1914
 	.uleb128 0x3
 	.string	"CAN_BUS0"
 	.sleb128 0
@@ -1393,7 +1398,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x7
 	.byte	0x73
-	.uaword	0x1b5a
+	.uaword	0x1b68
 	.uleb128 0x3
 	.string	"IDX_00"
 	.sleb128 0
@@ -1594,7 +1599,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x7
 	.uahalf	0x11a
-	.uaword	0x1ba0
+	.uaword	0x1bae
 	.uleb128 0x3
 	.string	"PINSUPPLY_NA"
 	.sleb128 0
@@ -1612,7 +1617,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x8
 	.byte	0x24
-	.uaword	0x1c44
+	.uaword	0x1c52
 	.uleb128 0x3
 	.string	"PINRES_NA"
 	.sleb128 0
@@ -1642,7 +1647,7 @@ g_u16EnuStdTypMax:
 	.byte	0x28
 	.byte	0x9
 	.byte	0x21
-	.uaword	0x1caf
+	.uaword	0x1cbd
 	.uleb128 0x8
 	.string	"u8Major"
 	.byte	0x9
@@ -1671,32 +1676,32 @@ g_u16EnuStdTypMax:
 	.string	"achDate"
 	.byte	0x9
 	.byte	0x27
-	.uaword	0x1caf
+	.uaword	0x1cbd
 	.byte	0x6
 	.uleb128 0x8
 	.string	"achTime"
 	.byte	0x9
 	.byte	0x28
-	.uaword	0x1caf
+	.uaword	0x1cbd
 	.byte	0x17
 	.byte	0
 	.uleb128 0x9
 	.uaword	0x5b7
-	.uaword	0x1cbf
+	.uaword	0x1ccd
 	.uleb128 0xa
-	.uaword	0x6b2
+	.uaword	0x6c0
 	.byte	0x10
 	.byte	0
 	.uleb128 0x4
 	.string	"TVerChapCom"
 	.byte	0x9
 	.byte	0x29
-	.uaword	0x1c44
+	.uaword	0x1c52
 	.uleb128 0x2
 	.byte	0x1
 	.byte	0xa
 	.byte	0x33
-	.uaword	0x1d43
+	.uaword	0x1d51
 	.uleb128 0x3
 	.string	"ERR_CAT0_NOT"
 	.sleb128 0
@@ -1721,31 +1726,31 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xb
 	.byte	0x1
-	.uaword	0x1d49
+	.uaword	0x1d57
 	.uleb128 0xc
 	.byte	0x4
-	.uaword	0x1d4f
+	.uaword	0x1d5d
 	.uleb128 0xd
-	.uaword	0x1cbf
+	.uaword	0x1ccd
 	.uleb128 0xc
 	.byte	0x4
-	.uaword	0x1d43
+	.uaword	0x1d51
 	.uleb128 0xb
 	.byte	0x1
 	.uaword	0x5dd
 	.uleb128 0xc
 	.byte	0x4
-	.uaword	0x1d5a
+	.uaword	0x1d68
 	.uleb128 0xc
 	.byte	0x4
-	.uaword	0x1d6c
+	.uaword	0x1d7a
 	.uleb128 0xd
 	.uaword	0x5b7
 	.uleb128 0x2
 	.byte	0x1
 	.byte	0xb
 	.byte	0x2b
-	.uaword	0x1edd
+	.uaword	0x1eeb
 	.uleb128 0x3
 	.string	"DM_CBUS_OFF"
 	.sleb128 0
@@ -1802,7 +1807,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0xc
 	.byte	0x29
-	.uaword	0x1f5c
+	.uaword	0x1f6a
 	.uleb128 0x3
 	.string	"DM_CBUF_SOVERF"
 	.sleb128 0
@@ -1826,7 +1831,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0xd
 	.byte	0x18
-	.uaword	0x1fe2
+	.uaword	0x1ff0
 	.uleb128 0x3
 	.string	"DM_CSND_BOVERF"
 	.sleb128 0
@@ -1853,7 +1858,7 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0xe
 	.byte	0x18
-	.uaword	0x20bb
+	.uaword	0x20c9
 	.uleb128 0x3
 	.string	"DM_CRCV_TIMEOUT"
 	.sleb128 0
@@ -1899,11 +1904,11 @@ g_u16EnuStdTypMax:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x227d
+	.uaword	0x228b
 	.uleb128 0xf
 	.uaword	.LVL0
-	.uaword	0x22dd
-	.uaword	0x20f8
+	.uaword	0x22eb
+	.uaword	0x2106
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -1918,8 +1923,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL1
-	.uaword	0x22dd
-	.uaword	0x2114
+	.uaword	0x22eb
+	.uaword	0x2122
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -1934,8 +1939,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL2
-	.uaword	0x22dd
-	.uaword	0x2130
+	.uaword	0x22eb
+	.uaword	0x213e
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -1950,8 +1955,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL3
-	.uaword	0x22dd
-	.uaword	0x214c
+	.uaword	0x22eb
+	.uaword	0x215a
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -1966,8 +1971,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL4
-	.uaword	0x22dd
-	.uaword	0x2168
+	.uaword	0x22eb
+	.uaword	0x2176
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -1982,8 +1987,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL5
-	.uaword	0x22dd
-	.uaword	0x2184
+	.uaword	0x22eb
+	.uaword	0x2192
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -1998,8 +2003,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL6
-	.uaword	0x22dd
-	.uaword	0x21a0
+	.uaword	0x22eb
+	.uaword	0x21ae
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -2014,8 +2019,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL7
-	.uaword	0x22dd
-	.uaword	0x21bc
+	.uaword	0x22eb
+	.uaword	0x21ca
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -2030,8 +2035,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL8
-	.uaword	0x22dd
-	.uaword	0x21d8
+	.uaword	0x22eb
+	.uaword	0x21e6
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -2046,8 +2051,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL9
-	.uaword	0x22dd
-	.uaword	0x21f4
+	.uaword	0x22eb
+	.uaword	0x2202
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -2062,8 +2067,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL10
-	.uaword	0x22dd
-	.uaword	0x2210
+	.uaword	0x22eb
+	.uaword	0x221e
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -2078,8 +2083,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL11
-	.uaword	0x22dd
-	.uaword	0x222c
+	.uaword	0x22eb
+	.uaword	0x223a
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -2094,8 +2099,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL12
-	.uaword	0x22dd
-	.uaword	0x2248
+	.uaword	0x22eb
+	.uaword	0x2256
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -2110,8 +2115,8 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0xf
 	.uaword	.LVL13
-	.uaword	0x22dd
-	.uaword	0x2264
+	.uaword	0x22eb
+	.uaword	0x2272
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -2126,7 +2131,7 @@ g_u16EnuStdTypMax:
 	.byte	0
 	.uleb128 0x11
 	.uaword	.LVL14
-	.uaword	0x22dd
+	.uaword	0x22eb
 	.uleb128 0x10
 	.byte	0x1
 	.byte	0x54
@@ -2176,13 +2181,13 @@ g_u16EnuStdTypMax:
 	.uaword	0x5a8
 	.byte	0x1
 	.uleb128 0x14
-	.uaword	0x1d66
+	.uaword	0x1d74
 	.uleb128 0x14
-	.uaword	0x93c
+	.uaword	0x94a
 	.uleb128 0x14
-	.uaword	0x1d54
+	.uaword	0x1d62
 	.uleb128 0x14
-	.uaword	0x1d60
+	.uaword	0x1d6e
 	.byte	0
 	.byte	0
 .section .debug_abbrev,"",@progbits
@@ -3204,7 +3209,7 @@ g_u16EnuStdTypMax:
 	.string	"_TTC_BUILD_DATE_HOUR_ 23"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 20"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 57"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -4793,7 +4798,7 @@ g_u16EnuStdTypMax:
 	.uleb128 0x56
 	.string	"CRCMUX_UNDEF I16_MAX"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.App_DefEnu.h.16.4450efe46bfa6e41d58927c6510bfd6a,comdat
+.section .debug_macro,"G",@progbits,wm4.App_DefEnu.h.16.47fedda58011f2f0b49d2f956bc13d8e,comdat
 .Ldebug_macro18:
 	.uahalf	0x4
 	.byte	0
@@ -4805,7 +4810,7 @@ g_u16EnuStdTypMax:
 	.string	"GU32_PARAM_DATASET_ID ((TUint32) 51)"
 	.byte	0x1
 	.uleb128 0x2e
-	.string	"EEENUM01_TYPE TUINT16"
+	.string	"EEENUM01_TYPE TINT16"
 	.byte	0x1
 	.uleb128 0x2f
 	.string	"EEENUM02_TYPE TUINT16"

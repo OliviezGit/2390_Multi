@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        67731420
+//! @crc        4080781704
 //! @file       App_DefEnu.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 22:26:47   HYDAC/HCP-CC
+//! @created    2026-12-05 23:57:19   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DEFENU_H__
@@ -24,11 +24,11 @@
 
 //!< ENUM-TYPES
 typedef enum {
-    GE_EEnum01_0                                                        = 0,                            //!< EEnum01_0 = 0
-    GE_EEnum01_1                                                        = 1,                            //!< EEnum01_1 = 1
-    GE_EEnum01_2                                                        = 2,                            //!< EEnum01_2 = 2
+    GE_EEnum01_0                                                        = -2,                           //!< EEnum01_0 = 0
+    GE_EEnum01_1                                                        = -1,                           //!< EEnum01_1 = 1
+    GE_EEnum01_2                                                        = 0,                            //!< EEnum01_2 = 2
     GE_EEnum01_3                                                        = 3,                            //!< EEnum01_3 = 3
-    GE_EEENUM01_16BIT                                                   = U16_MAX/2                     //!< 16-Bit-Define -> always use 16-bit (I16_MAX => 0x7FFF)
+    GE_EEENUM01_16BIT                                                   = I16_MIN                       //!< 16-Bit-Define -> always use 16-bit ( I16_MIN => 0x8000)
 } EEEnum01; //!< EEnum01 
 
 typedef enum {
@@ -43,7 +43,7 @@ typedef enum {
 } EEEnum02; //!< EEnum02 
 
 //!< DB-ENUM-TYPES
-#define EEENUM01_TYPE TUINT16
+#define EEENUM01_TYPE TINT16
 #define EEENUM02_TYPE TUINT16
 
 #endif // __APP_DEFENU_H__
