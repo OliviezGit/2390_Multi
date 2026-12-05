@@ -2,7 +2,7 @@ FormatVersion=5.0
 Title=ServiceBus
 
 // @DESCRIPTION  Bus for Machine Servicing
-// @CREATED      2026-12-04 17:44:06 HYDAC/PdtCodeBuilder
+// @CREATED      2026-12-05 18:54:56 HYDAC/PdtCodeBuilder
 // @CODEBUILDER  4.1.1 (Build: 015)
 // @PDT          2.12.102.42
 // @PROJECTVER   0.0.0
@@ -22,6 +22,8 @@ enum ETUINT8(249="Limit", 254="Error", 255="Undef")
 enum ETINT16(32761="Limit", 32766="Error", 32767="Undef")
 enum ETUINT16(65529="Limit", 65534="Error", 65535="Undef")
 enum ETINT32(2147483641="Limit", 2147483646="Error", 2147483647="Undef")
+enum EEENUM01(0="GE_EEnum01_0",1="GE_EEnum01_1",2="GE_EEnum01_2",3="GE_EEnum01_3")
+enum EEENUM02(0="GE_EEnum02_0",1="GE_EEnum02_1",2="GE_EEnum02_2",3="GE_EEnum02_3",4="GE_EEnum02_4",5="GE_EEnum02_5",6="GE_EEnum02_6")
 
 
 {SEND} //-------------------------------------------------------

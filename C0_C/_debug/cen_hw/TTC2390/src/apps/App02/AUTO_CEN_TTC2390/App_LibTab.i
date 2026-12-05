@@ -1,5 +1,5 @@
 # 1 "src/apps/App02/AUTO_CEN_TTC2390/App_LibTab.c"
-# 1 "C:\\Match\\Projects\\2390_Multi\\C0_C//"
+# 1 "C:\\MATCH\\Projects\\2390_Multi\\C0_C//"
 # 1 "<built-in>"
 #define __STDC__ 1
 #define __STDC_VERSION__ 199901L
@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 4
+#define _TTC_BUILD_DATE_DAY_ 5
 #define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 30
+#define _TTC_BUILD_DATE_MINUTE_ 56
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5795,6 +5795,41 @@ enum
 # 1 "./src/apps/App02/AUTO_CEN_TTC2390/App_Db.h" 1
 # 16 "./src/apps/App02/AUTO_CEN_TTC2390/App_Db.h"
 #define __APP_DB_H__ 
+
+
+
+
+# 1 "./src/apps/App02/AUTO_CEN_TTC2390/App_DefEnu.h" 1
+# 16 "./src/apps/App02/AUTO_CEN_TTC2390/App_DefEnu.h"
+#define __APP_DEFENU_H__ 
+
+
+
+
+
+typedef enum {
+    GE_EEnum01_0 = 0,
+    GE_EEnum01_1 = 1,
+    GE_EEnum01_2 = 2,
+    GE_EEnum01_3 = 3,
+    GE_EEENUM01_16BIT = ((TUint16)( 65535))/2
+} EEEnum01;
+
+typedef enum {
+    GE_EEnum02_0 = 0,
+    GE_EEnum02_1 = 1,
+    GE_EEnum02_2 = 2,
+    GE_EEnum02_3 = 3,
+    GE_EEnum02_4 = 4,
+    GE_EEnum02_5 = 5,
+    GE_EEnum02_6 = 6,
+    GE_EEENUM02_16BIT = ((TUint16)( 65535))/2
+} EEEnum02;
+
+
+#define EEENUM01_TYPE TUINT16
+#define EEENUM02_TYPE TUINT16
+# 22 "./src/apps/App02/AUTO_CEN_TTC2390/App_Db.h" 2
 # 18 "./include/library/standard/ItfBloFla.h" 2
 
 
@@ -9340,6 +9375,26 @@ typedef enum {
 # 37 "./include/core/ItfCoreAllObj.h" 2
 # 20 "./src/apps/App02/AUTO_CEN_TTC2390/App_LibTab.h" 2
 
+# 1 "./src/apps/App02/AUTO_CEN_TTC2390/App_Db_Acc.h" 1
+# 16 "./src/apps/App02/AUTO_CEN_TTC2390/App_Db_Acc.h"
+#define __APP_DB_ACC_H__ 
+# 25 "./src/apps/App02/AUTO_CEN_TTC2390/App_Db_Acc.h"
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8NewVariable;
+    TUint8 u8NewVariable_1;
+    TUint8 u8NewVariable_2;
+    TUint8 u8NewVariable_3;
+    EEEnum01 eNewVariable_4;
+    TFloat32 af32NewVariable_5[8];
+}TDbNvParamGeneral_1;
+
+
+
+extern TDbNvParamGeneral_1 gDbSync_tNvParamGeneral_1;
+# 22 "./src/apps/App02/AUTO_CEN_TTC2390/App_LibTab.h" 2
+
 
 
 void vAppAutoLibTable( void );
@@ -9356,10 +9411,10 @@ TCoreInp gCore_tInp;
 TCoreOut gCore_tOut;
 TBloCBus gCBus_tCAN_BUS0;
 
-#define OBJ_TAB_MAX 6
+#define OBJ_TAB_MAX 7
 
-TObjTab g_atObjTab[6];
-TUint16 g_u16ObjTabMax = 6;
+TObjTab g_atObjTab[7];
+TUint16 g_u16ObjTabMax = 7;
 
 void vAppAutoLibTable( void )
 {
@@ -9367,18 +9422,21 @@ void vAppAutoLibTable( void )
     g_atObjTab[0].u16Type = (TUint16)STD_BLO_CBUS;
     g_atObjTab[0].pvBloAdr = &gCBus_tCAN_BUS0;
 
-    g_atObjTab[1].u16Type = (TUint16)STD_STU_VER;
-    g_atObjTab[1].pvBloAdr = (void*)&gVer_tInf;
+    g_atObjTab[1].u16Type = (TUint16)STD_STU_DB_SYNC;
+    g_atObjTab[1].pvBloAdr = (void*)&gDb_ctSyncRoot;
 
-    g_atObjTab[2].u16Type = (TUint16)STD_STU_PIN;
-    g_atObjTab[2].pvBloAdr = (void*)&gPinInfo_ctAppPin;
+    g_atObjTab[2].u16Type = (TUint16)STD_STU_VER;
+    g_atObjTab[2].pvBloAdr = (void*)&gVer_tInf;
 
-    g_atObjTab[3].u16Type = (TUint16)STD_STU_APP;
-    g_atObjTab[3].pvBloAdr = (void*)&gApp_tCfg;
+    g_atObjTab[3].u16Type = (TUint16)STD_STU_PIN;
+    g_atObjTab[3].pvBloAdr = (void*)&gPinInfo_ctAppPin;
 
-    g_atObjTab[4].u16Type = (TUint16)STD_STU_HCP_OUT;
-    g_atObjTab[4].pvBloAdr = (void*)&gCore_tOut;
+    g_atObjTab[4].u16Type = (TUint16)STD_STU_APP;
+    g_atObjTab[4].pvBloAdr = (void*)&gApp_tCfg;
 
-    g_atObjTab[5].u16Type = (TUint16)STD_STU_HCP_INP;
-    g_atObjTab[5].pvBloAdr = (void*)&gCore_tInp;
+    g_atObjTab[5].u16Type = (TUint16)STD_STU_HCP_OUT;
+    g_atObjTab[5].pvBloAdr = (void*)&gCore_tOut;
+
+    g_atObjTab[6].u16Type = (TUint16)STD_STU_HCP_INP;
+    g_atObjTab[6].pvBloAdr = (void*)&gCore_tInp;
 }

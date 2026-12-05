@@ -2,10 +2,10 @@
 <MachineDataErrorList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.1</FileVersion>
-    <FileChecksum>5746101b0aa7b8f97ab9cf0490b2ed2fd86fb5954fa586e2bedd60a9047bdf14</FileChecksum>
+    <FileChecksum>04c0ac6675d0b22a75c0f9cc20c5d27fefea8bbd82ef81288020c2adedacad04</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-04T16:44:08.4648678Z</Date>
+    <Date>2026-12-05T17:54:58.2041867Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -3054,6 +3054,218 @@
         <Application>App02</Application>
         <BlockType>ERRSAF_APP</BlockType>
         <BlockName>ErrApp_02</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>1056</Spn>
+      <CodeDescription>DB Nv Load Error</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_DB_NVM_LOAD</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR_LIST</BlockType>
+        <BlockName>NvParamGeneral_1</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>1057</Spn>
+      <CodeDescription>DB Nv Store Error</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_DB_NVM_STORE</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR_LIST</BlockType>
+        <BlockName>NvParamGeneral_1</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>1058</Spn>
+      <CodeDescription>DB Nv Load Error</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_DB_NVM_LOAD</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR_LIST</BlockType>
+        <BlockName>NvParamGeneral_1_1</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>1059</Spn>
+      <CodeDescription>DB Nv Store Error</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_DB_NVM_STORE</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR_LIST</BlockType>
+        <BlockName>NvParamGeneral_1_1</BlockName>
       </DetectionMethod>
       <AccessLevels>
         <Ide>CL1</Ide>
