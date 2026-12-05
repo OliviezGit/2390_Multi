@@ -304,7 +304,7 @@ TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision
 }
 
 /** @details NONE rearme la detection ; les valeurs inconnues et la retrogradation sont ignorees. */
-TBoolean boDatasetLifecycleAccept(EDatasetLifecycle *pePeerHandled, TUint8 u8Request)
+static TBoolean boDatasetLifecycleAccept(EDatasetLifecycle *pePeerHandled, TUint8 u8Request)
 {
     // Sans marqueur, aucune annonce ne peut declencher d'arret.
     if (pePeerHandled == NULL)

@@ -119,7 +119,7 @@ static TUint8 u8DatasetValueSize(EVarTyp eType)
 }
 
 /** @details Copy the native byte representation without aliasing the generated field. */
-TVoid vDatasetWriteValue(TVoid *pvDestination, EVarTyp eType, TUint32 u32Value)
+static TVoid vDatasetWriteValue(TVoid *pvDestination, EVarTyp eType, TUint32 u32Value)
 {
     // Use a width-matched temporary so the numerical low bits are kept before copying.
     switch (u8DatasetValueSize(eType))
@@ -367,11 +367,6 @@ ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
     return R_OKAY;
 }
 
-ERetVal eReadParametersIntFlash(const TDatasetBlockCfg *pctCfg,
-    const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values)
-{
-    return eReadParametersIntFlashDetailed(pctCfg, pcu8Block, u32Length, ptInfo, pu32Values, NULL);
-}
 
 /** @details The generated mapping checks field width at compile time. */
 TVoid vDatasetWriteConfiguredValue(TVoid *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value)

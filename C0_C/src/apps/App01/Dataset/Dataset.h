@@ -26,8 +26,6 @@
 #define DATASET_TRAP_LOCK_FDS0 (0x01U)
 //! Verrou de trap : lecture du bloc App02 inhibee jusqu'au prochain demarrage C.
 #define DATASET_TRAP_LOCK_FDS1 (0x02U)
-//! Taille en octets du DID 0xFD10 au8EcuTrapInfo (C0.dbmx, liste RamEcuDiagnostic).
-#define DATASET_TRAP_INFO_SIZE (20U)
 #if defined(COMPILER_SWITCH_TAR_HW)
 //! En HW, valeurs prises directement dans EMatchTrapType et ETtcTrapType (ItfBoardCenTtc2xxxAll.h).
 #define DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)             //!< Aucun trap enregistre.
@@ -53,6 +51,9 @@ typedef enum
     DATASET_STORE_ERROR
 } EDatasetStatus;
 
+// Shared protocol: each owner uses a subset of the states.
+//lint -esym(756, EDatasetSyncState)
+//lint -esym(769, DATASET_SYNC_TIMEOUT, DATASET_SYNC_INVALID, DATASET_SYNC_VERSION)
 typedef enum
 {
     DATASET_SYNC_WAIT = 0,
@@ -80,6 +81,11 @@ typedef enum
 } EDatasetExchangeStep;
 
 //! Resultat de la lecture du trap record MATCH, publie dans l'octet 1 du DID 0xFD10.
+// Trap record is owned by App01; shared header also serves App02.
+//lint -esym(756, EDatasetTrapRead, TDatasetTrapRecord)
+//lint -esym(769, DATASET_TRAP_NOT_READ, DATASET_TRAP_EMPTY, DATASET_TRAP_RECORD, DATASET_TRAP_READ_FAILED)
+//lint -esym(755, DATASET_TRAP_LOCK_FDS0, DATASET_TRAP_LOCK_FDS1, DATASET_TRAP_TYPE_NONE, DATASET_TRAP_TYPE_UNKNOWN, DATASET_TRAP_TTC_C4_T6_DIE)
+//lint -esym(759, vDatasetAppTrapCheck)
 typedef enum
 {
     DATASET_TRAP_NOT_READ = 0,      //!< Record pas encore lu depuis le demarrage C.
@@ -104,6 +110,8 @@ typedef struct
     const TDatasetListCfg *pctLists; //!< Lists in block order, with persistent identity fields.
     TUint16 u16ListCount;           //!< Number of owner lists in pctLists.
     TVoid * const *cppvParameters;  //!< Native parameter addresses in block order.
+    // Reserved for the optional identification service, populated by the mapping.
+    //lint -esym(768, TDatasetCfg::pcu8PartNumber, TDatasetCfg::u16PartNumberSize)
     const TUint8 *pcu8PartNumber;    //!< Configured DST part number used by DID F182 on App01.
     TUint16 u16PartNumberSize;      //!< Size of the part number in bytes, zero if absent.
 } TDatasetCfg;
@@ -207,7 +215,7 @@ extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32R
 //! @pre Appele uniquement apres un retour R_OKAY de eDatasetSync.
 //! @note NONE rearme la detection. Une valeur hors plage ne modifie rien. WARM_RESET n'est
 //!       jamais retrograde en SHUTDOWN : un redemarrage deja traite ne peut pas etre perdu.
-extern TBoolean boDatasetLifecycleAccept(EDatasetLifecycle *pePeerHandled, TUint8 u8Request);
+
 
 //! @brief Indique si la perte d'autorisation doit armer le verrou Dataset.
 //! @param[in] boWasReady Autorisation du cycle precedent.
@@ -274,7 +282,7 @@ extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
 //!          efface : seul un demarrage C (RAM effacee) le remet a zero. Le dernier resultat
 //!          et le dernier record R_OKAY alimentent le DID 0xFD10.
 //! @pre App01 uniquement, avant AppInit (eAppPreStart) ; non reentrante.
-extern TVoid vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pctRecord);
+
 //! @brief Lit une fois par demarrage C le trap record MATCH (App01).
 //! @details En HW, appelle eCoreGetEcuTrapInfo, qui efface le record. Sur PC, l'API
 //!          n'existe pas : le resultat R_EMPTY est applique.
@@ -298,6 +306,6 @@ extern ERetVal eDatasetAppShutDown(TVoid);
 extern TBoolean boDatasetAppReady(TVoid);
 //! @brief Indique si un nouveau $11 $03 peut ouvrir un echange de redemarrage (App01).
 //! @retval FALSE Un echange de cycle de vie precedent n'est pas clos.
-extern TBoolean boDatasetAppWarmResetAllowed(TVoid);
+
 
 #endif /* DATASET_H */

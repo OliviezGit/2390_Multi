@@ -255,3 +255,7 @@ Les fichiers `Dataset/Output/DatasetCalibration_App01.c` et `_App02.c` sont copi
 Aucune dependance au BRBL, UDS, DM1 BMS ou au BSP TTC2038 n'est introduite. Le verrou ECC est prudent : le CPU local est lu depuis `gApp_tCfg`, un DIE sur un autre CPU verrouille le bloc distant, meme si ce CPU est un coeur systeme. Le premier trap et son reset ne sont pas evites. Le record est conserve pour le debugger; aucun DID ni SPN n'est ajoute. Le cycle K15 et ses acquittements sont conserves; le soft reset UDS coordonne n'est pas expose dans ce projet.
 
 Le portage conserve les ecritures de listes et la confirmation de requete NvMem de la reference. La compatibilite de `RamCrcProtectionActive=true` doit etre qualifiee sur cible, sans modifier manuellement le code genere. La compilation MATCH et les tests banc sont obligatoires avant programmation. Les anciens HEX/MAP/ELF ne prouvent pas la compilation de ce nouveau code.
+
+## 13. Correction PC-lint 9.00L
+
+Le rapport App01 est traite par annotations locales des assertions de taille (506/866/751), conservation explicite des variables de trap pour le debugger (551), separation des constantes de taille (849), reduction de visibilite des fonctions internes et justification des champs/protocoles partages. Aucun controle global n'est desactive. Les mappings Output et applicatifs sont synchronises. Le XLSM doit encore etre synchronise avec les annotations du generateur avant toute regeneration. Relancer Lint sur les deux applications : aucun resultat de qualification n'est revendique avant execution.

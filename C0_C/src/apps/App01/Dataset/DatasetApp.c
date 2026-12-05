@@ -44,6 +44,8 @@ static TDatasetLifecycle m_tLife;      //!< Echange de cycle de vie avec App02.
 // Seul le demarrage C (K30, watchdog, reset apres trap) efface ces variables de trap.
 static TBoolean m_boTrapReadOnce = FALSE;
 static TUint8 m_u8TrapLock = 0U;       //!< FDS inhibees (DATASET_TRAP_LOCK_*), jamais effacees.
+// Debugger-only evidence intentionally retained after destructive MATCH trap-record read.
+//lint -esym(551, m_u8TrapRead, m_tTrapRecord)
 static volatile TUint8 m_u8TrapRead;   //!< Resultat trap, observable au debugger.
 static volatile TDatasetTrapRecord m_tTrapRecord; //!< Dernier record R_OKAY pour le debugger.
 
@@ -53,7 +55,7 @@ static volatile TDatasetTrapRecord m_tTrapRecord; //!< Dernier record R_OKAY pou
  * @details Le classement n'utilise que des valeurs numeriques portables afin d'etre teste
  *          sur PC. eTrapOrigin est conserve mais n'est pas un critere (point ouvert O1).
  */
-TVoid vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pctRecord)
+static TVoid vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pctRecord)
 {
     // R_EMPTY : aucun nouveau trap. Un verrou deja pose reste actif (pose seulement).
     if (eResult == R_EMPTY)
@@ -364,12 +366,6 @@ ERetVal eDatasetAppShutDown(TVoid)
     return R_OKAY;
 }
 
-/** @details Refuse un nouveau $11 $03 tant qu'un echange de cycle de vie n'est pas clos. */
-TBoolean boDatasetAppWarmResetAllowed(TVoid)
-{
-    // Hors IDLE, un acquittement encore present serait confondu avec la nouvelle demande.
-    return (m_tLife.eStep == DATASET_EXCHANGE_IDLE) ? TRUE : FALSE;
-}
 
 /** @details Retourne le droit d'utiliser la calibration pour le cycle courant d'App01. */
 TBoolean boDatasetAppReady(TVoid)

@@ -17,9 +17,11 @@ enum
     DATASET_HEADER_SIZE = 96,           //!< [bytes] Offset of the first parameter.
     DATASET_SLOT_SIZE = 4,              //!< [bytes] Encoded word per scalar or array element.
     DATASET_SCHEMA_SIZE = 32,           //!< [octets] Empreinte de schema.
-    DATASET_PAIR_SIZE = 32,             //!< [octets] Empreinte de paire.
     DATASET_MAX_PARAMETERS = (DATASET_BLOCK_SIZE - DATASET_HEADER_SIZE) / DATASET_SLOT_SIZE
 };
+
+// Pair and schema have equal width but independent protocol meanings.
+#define DATASET_PAIR_SIZE (32U)
 
 /* MODULE STRUCTURES ============================================================================== */
 typedef TVoid (*TDatasetValueWriter)(TVoid *pvDestination, TUint32 u32Value);
@@ -67,8 +69,6 @@ typedef struct
 //! @retval R_RANGE Une valeur est hors de sa plage PDT ou de son domaine enum.
 //! @pre Les buffers d'entree et de sortie ne se chevauchent pas.
 //! @note Appele pendant l'initialisation locale. Les sorties sont propres a la tache.
-extern ERetVal eReadParametersIntFlash(const TDatasetBlockCfg *pctCfg,
-    const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values);
 
 //! @brief As above, additionally return the first invalid Excel row (zero on other errors).
 extern ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
@@ -81,7 +81,6 @@ extern ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
 //! @param[in] u32Value Validated encoded word, with IEEE 754 bits for F32.
 //! @pre The mapped object has the declared native MATCH type and the word already passed validation.
 //! @warning Do not use this byte-copy function for a generated C enum. Use a typed mapping assignment after validating its ABI.
-extern TVoid vDatasetWriteValue(TVoid *pvDestination, EVarTyp eType, TUint32 u32Value);
 
 //! @brief Write a validated slot using the generated enum writer or native byte-copy path.
 //! @pre pctValue and destination are valid and the complete block passed validation.
