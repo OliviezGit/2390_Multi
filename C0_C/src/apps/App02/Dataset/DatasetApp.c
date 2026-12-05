@@ -161,7 +161,11 @@ static TVoid vDatasetReceive(TBoolean boShutdown)
     if (m_boRevoked == TRUE)
     {
         // Le verrou interdit toujours d'exploiter la publication.
-        m_eSyncState = DATASET_SYNC_INVALID;
+        // Preserve the initiating timeout or identity mismatch for diagnosis.
+        if ((m_eSyncState != DATASET_SYNC_TIMEOUT) && (m_eSyncState != DATASET_SYNC_VERSION))
+        {
+            m_eSyncState = DATASET_SYNC_INVALID;
+        }
         return;
     }
     if (eResult != R_OKAY)
@@ -240,7 +244,10 @@ TVoid vDatasetAppRun(TVoid)
     {
         // Ne pas reprendre le traitement a la suite d'un simple retour de publication.
         m_boRevoked = TRUE;
-        m_eSyncState = DATASET_SYNC_INVALID;
+        if ((m_eSyncState != DATASET_SYNC_TIMEOUT) && (m_eSyncState != DATASET_SYNC_VERSION))
+        {
+            m_eSyncState = DATASET_SYNC_INVALID;
+        }
     }
     vDatasetPublish();
     if (m_boRestartRequested == TRUE)

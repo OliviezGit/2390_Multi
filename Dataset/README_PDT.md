@@ -259,3 +259,9 @@ Le portage conserve les ecritures de listes et la confirmation de requete NvMem 
 ## 13. Correction PC-lint 9.00L
 
 Le rapport App01 est traite par annotations locales des assertions de taille (506/866/751), conservation explicite des variables de trap pour le debugger (551), separation des constantes de taille (849), reduction de visibilite des fonctions internes et justification des champs/protocoles partages. Aucun controle global n'est desactive. Les mappings Output et applicatifs sont synchronises. Le XLSM doit encore etre synchronise avec les annotations du generateur avant toute regeneration. Relancer Lint sur les deux applications : aucun resultat de qualification n'est revendique avant execution.
+
+## 14. Diagnostic Dataset natif (PDT abf2eac)
+
+App01 pilote les 17 DM des quatre blocs ERR par symboles MATCH, sans SPN en dur. App02 publie ses etats existants. Les erreurs de retour et timeouts sont surveilles meme avant autorisation; App02 conserve la cause initiale timeout/version apres perte. Le trap local utilise la partition MATCH; la partition distante est actuellement CPU2 d'apres App02/App_Cfg.c et doit etre revalidee lors d'un changement de cible. Un trap d'un autre CPU n'est pas attribue a App02. Le premier trap physique reste possible. Aucun DID ni BRBL specifique BMS n'est ajoute.
+
+Relectures statiques : interfaces PDT (17 symboles, 4 objets), format BMSD v2 et types, stockage par liste et confirmation native, transitions de synchronisation et publication des defauts. Qualification encore requise : RAM CRC active, interruption NvMem/Fast K15, PC-lint, build MATCH, banc DM1. Le XLSM n'a pas encore les annotations Lint des mappings; ne pas regenerer avant synchronisation.

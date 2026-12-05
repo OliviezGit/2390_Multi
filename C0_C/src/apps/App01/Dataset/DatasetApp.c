@@ -12,7 +12,7 @@
  *           d'autorisation en Run arme le verrou m_boRevoked.
  *           Recuperation apres trap ECC (docs/Design_Trap_ECC_FDS.md) : eAppPreStart lit le
  *           trap record MATCH. Un trap C4/T6 DIE inhibe la lecture locale ou distante jusqu'au prochain demarrage C.
- *           Aucun DID ou DTC specifique BMS n'est importe.
+ *           Les 17 DM natifs PDT sont pilotes dans App01; aucun SPN code en dur.
  *           Le premier trap et son reset ne sont pas evites : seule leur repetition l'est.
  */
 
@@ -20,12 +20,15 @@
 #include "Dataset.h"
 #include <App_Db.h>
 #include <App_Db_Acc.h>
+#include <App_ErrBitPos.h>
+#include <App_LibTab.h>
+#include <ItfBloErr.h>
 #include <ItfCoreApp.h>
 #include <string.h>
 
 /* LOCAL DEFINES =================================================================================== */
 // Reprend le budget existant de 200 appels programmes de la tache App01.
-enum { DATASET_RETURN_TIMEOUT_MS = 2000 };
+enum { DATASET_RETURN_TIMEOUT_MS = 2000, DATASET_PEER_CPU = 2 }; // App02 generated App_Cfg.c; review on target change.
 
 
 /* LOCAL VARIABLE DEFINITIONS ===================================================================== */
@@ -37,6 +40,8 @@ static TUint8 m_u8PeerSync;
 static TBoolean m_boSyncConfigured;
 static TBoolean m_boPeerMatched;
 static TBoolean m_boPeerReady;
+static TBoolean m_boReturnTimeout;
+static TBoolean m_boReturnInvalid;
 static TBoolean m_boReady;
 // Les variables suivantes survivent au Soft Reset et au Fast T15 MATCH (RAM conservee).
 static TBoolean m_boRevoked;           //!< Verrou de perte accidentelle en Run.
@@ -78,17 +83,18 @@ static TVoid vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pct
     {
         return;
     }
-    // The local CPU comes from the actual MATCH application configuration.
-    // Without a native remote placement query, any nonlocal DIE conservatively
-    // inhibits App02. This covers CPU2 and other target placements without a
-    // hardcoded core number; a system-core DIE may also inhibit the peer.
+    // Classify only the two configured application cores.
     if (pctRecord->u8Core == gApp_tCfg.tSetting.u8Partition)
     {
         m_u8TrapLock |= (TUint8)DATASET_TRAP_LOCK_FDS0;
     }
-    else
+    else if (pctRecord->u8Core == (TUint8)DATASET_PEER_CPU)
     {
         m_u8TrapLock |= (TUint8)DATASET_TRAP_LOCK_FDS1;
+    }
+    else
+    {
+        // A system core is not an application Dataset owner.
     }
 }
 
@@ -113,7 +119,7 @@ TVoid vDatasetAppTrapCheck(TVoid)
     (TVoid)memset(&tInfo, 0, sizeof(tInfo));
     eResult = eCoreGetEcuTrapInfo(&tStatus, &tInfo);
     // Valeurs MATCH recopiees sans interpretation ; les registres restent bruts.
-    // DEADD, DSTR et DATR sont exposes par le DID 0xFD10 pour l'analyse atelier uniquement.
+    // DEADD, DSTR et DATR restent disponibles au debugger.
     // Pour un DIE asynchrone, DEADD n'est pas necessairement l'adresse de l'acces fautif.
     tRecord.u32Deadd = tInfo.u32AddrOfAccess;
     tRecord.u32Dstr = tInfo.uDstr.u32UnsignedAccess;
@@ -215,6 +221,8 @@ TVoid vDatasetAppInit(TVoid)
     m_u8PeerSync = (TUint8)DATASET_SYNC_WAIT;
     m_boPeerMatched = FALSE;
     m_boPeerReady = FALSE;
+    m_boReturnTimeout = FALSE;
+    m_boReturnInvalid = FALSE;
     m_boReady = FALSE;
     if ((m_u8TrapLock & DATASET_TRAP_LOCK_FDS0) != 0U)
     {
@@ -256,12 +264,15 @@ static TVoid vDatasetReceive(TBoolean boShutdown)
     }
     if ((eResult != R_BUSY) && (eResult != R_OKAY))
     {
+        m_boReturnInvalid = TRUE;
         m_u16Age = u16MaxCalls;
     }
     if (eResult == R_OKAY)
     {
         // Les champs ne sont lus qu'apres la fin d'une copie MATCH effectivement nouvelle.
         m_u16Age = 0U;
+        m_boReturnTimeout = FALSE;
+        m_boReturnInvalid = FALSE;
         eStepBefore = m_tLife.eStep;
         (TVoid)boDatasetLifecycleTrack(&m_tLife, gDbSync_tRamDatasetStatusApp02.u8DatasetLifecycleRequest,
             gDbSync_tRamDatasetStatusApp02.u8DatasetLifecycleAck, boShutdown);
@@ -286,6 +297,7 @@ static TVoid vDatasetReceive(TBoolean boShutdown)
     }
     if (m_u16Age >= u16MaxCalls)
     {
+        m_boReturnTimeout = (m_boReturnInvalid == FALSE) ? TRUE : FALSE;
         m_boPeerMatched = FALSE;
         m_boPeerReady = FALSE;
     }
@@ -297,6 +309,52 @@ static TVoid vDatasetReceive(TBoolean boShutdown)
  * @details Publie l'acceptation maitre, puis attend la confirmation finale d'App02.
  *          Un echange de cycle de vie non clos interdit toute nouvelle autorisation.
  */
+/** Report current Dataset states through native MATCH ERR objects. */
+static TVoid vDatasetReport(TVoid)
+{
+    const TUint8 eLocal = (TUint8)m_tDataset.eStatus;
+    const TUint8 ePeer = ((m_u8TrapLock & DATASET_TRAP_LOCK_FDS1) != 0U)
+        ? (TUint8)DATASET_READ_ERROR : m_u8PeerStatus;
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, DM_APP01_DST_MISSING,
+        (eLocal == (TUint8)DATASET_MISSING) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, DM_APP01_DST_READ,
+        (eLocal == (TUint8)DATASET_READ_ERROR) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, DM_APP01_DST_CRC,
+        (eLocal == (TUint8)DATASET_CRC_ERROR) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, DM_APP01_DST_COMPAT,
+        (eLocal == (TUint8)DATASET_COMPAT_ERROR) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, DM_APP01_DST_RANGE,
+        (eLocal == (TUint8)DATASET_RANGE_ERROR) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_InvalidApp01Err, DM_APP01_DST_STORE,
+        (eLocal == (TUint8)DATASET_STORE_ERROR) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, DM_APP02_DST_MISSING,
+        (ePeer == (TUint8)DATASET_MISSING) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, DM_APP02_DST_READ,
+        (ePeer == (TUint8)DATASET_READ_ERROR) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, DM_APP02_DST_CRC,
+        (ePeer == (TUint8)DATASET_CRC_ERROR) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, DM_APP02_DST_COMPAT,
+        (ePeer == (TUint8)DATASET_COMPAT_ERROR) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, DM_APP02_DST_RANGE,
+        (ePeer == (TUint8)DATASET_RANGE_ERROR) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, DM_APP02_DST_STORE,
+        (ePeer == (TUint8)DATASET_STORE_ERROR) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_Bank2_InvalidApp02Err, DM_APP02_DST_SYNC_TIMEOUT,
+        ((m_boReturnTimeout == TRUE) || (m_u8PeerSync == (TUint8)DATASET_SYNC_TIMEOUT)) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_Bank2_InvalidApp02Err, DM_APP02_DST_SYNC_INVALID,
+        ((m_boReturnInvalid == TRUE) || (m_u8PeerSync == (TUint8)DATASET_SYNC_INVALID) || (m_boRevoked == TRUE)) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tDST_Bank2_InvalidApp02Err, DM_APP02_DST_SYNC_VERSION,
+        (m_u8PeerSync == (TUint8)DATASET_SYNC_VERSION) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tSYS_TrapApp01Err, DM_APP01_TRAP_DETECTED,
+        ((m_u8TrapLock & DATASET_TRAP_LOCK_FDS0) != 0U) ? TRUE : FALSE);
+    vBloErrSetInpBit(&gErr_tSYS_TrapApp01Err, DM_APP02_TRAP_DETECTED,
+        ((m_u8TrapLock & DATASET_TRAP_LOCK_FDS1) != 0U) ? TRUE : FALSE);
+    (TVoid)eBloErr(&gErr_tDST_InvalidApp01Err);
+    (TVoid)eBloErr(&gErr_tDST_Bank1_InvalidApp02Err);
+    (TVoid)eBloErr(&gErr_tDST_Bank2_InvalidApp02Err);
+    (TVoid)eBloErr(&gErr_tSYS_TrapApp01Err);
+}
+
 TVoid vDatasetAppRun(TVoid)
 {
     const TBoolean boWasReady = m_boReady;
@@ -331,6 +389,7 @@ TVoid vDatasetAppRun(TVoid)
     vDatasetPublish(boCandidate,
         ((boCandidate == TRUE) && (m_tDataset.boReady == TRUE)) ? TRUE : FALSE);
     gDb_tRamReturnValues.boIntFlashParamCopied = m_tDataset.boReady;
+    vDatasetReport();
 }
 
 /**
