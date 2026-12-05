@@ -2,10 +2,10 @@
 <MachineDataDBM xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.7</FileVersion>
-    <FileChecksum>cdc59d900e41ef2ba2f92d9afe4d99e48f4302da6f517bf1efccbfe2420b58d0</FileChecksum>
+    <FileChecksum>01cd1a6b046dea6f95ab09cc7ee6ec58635c9b90feb33ceda38ad26555da6ee5</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-05T18:51:56.232701Z</Date>
+    <Date>2026-12-05T18:57:55.3641197Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -15,7 +15,7 @@
     <ID>C0</ID>
     <Number>0</Number>
     <Symbol>C0</Symbol>
-    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="11" />
+    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="12" />
   </EcuInfo>
   <MatchInfo>
     <CoreVersion>10.0.6.2</CoreVersion>
@@ -1195,9 +1195,9 @@
           <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>
           <LoadDefaultSetNumberIfErrorFound>1</LoadDefaultSetNumberIfErrorFound>
           <LoadDefaultIfParamIdxChanged>true</LoadDefaultIfParamIdxChanged>
-          <LoadFlashSetIfFlashParamIndexChanged>true</LoadFlashSetIfFlashParamIndexChanged>
-          <LoadFlashSetIfErrorFound>true</LoadFlashSetIfErrorFound>
-          <LoadDefaultIfFlashSettingChanged>true</LoadDefaultIfFlashSettingChanged>
+          <LoadFlashSetIfFlashParamIndexChanged>false</LoadFlashSetIfFlashParamIndexChanged>
+          <LoadFlashSetIfErrorFound>false</LoadFlashSetIfErrorFound>
+          <LoadDefaultIfFlashSettingChanged>false</LoadDefaultIfFlashSettingChanged>
           <VersionIndexDefaultValueNumber>0</VersionIndexDefaultValueNumber>
           <ParamIndexDefaultSetNumber>1</ParamIndexDefaultSetNumber>
           <MirroredOnEcus />
@@ -1205,7 +1205,7 @@
           <StartAddress NumberFormat="DECIMAL">2000</StartAddress>
           <StartAddressBackup NumberFormat="DECIMAL">0</StartAddressBackup>
           <NvmListMode>SINGLE</NvmListMode>
-          <NvmCrcProtectionActive>false</NvmCrcProtectionActive>
+          <NvmCrcProtectionActive>true</NvmCrcProtectionActive>
         </HeaderPar>
       </ListPar>
       <ListPar>

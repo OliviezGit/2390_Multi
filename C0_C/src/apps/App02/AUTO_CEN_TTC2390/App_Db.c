@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3770324406
+//! @crc        1372787028
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:51:55   HYDAC/HCP-CC
+//! @created    2026-12-05 19:57:54   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -221,7 +221,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,                                                      //u8VersMajor - [NUM] Database Versionnumber Major
     1,                                                      //u8VerMinor - [NUM] Database Versionnumber Minor
-    2412396821U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
+    553420374U,                                             //u32DbmCheckNo - [NUM] Database Check-Number
     3,                                                      //u8ListMax - [NUM] Count of Lists
     &gDb_catList[0]                                         //pctListTab - [STC] Pointer to the first list entry
 };
@@ -253,12 +253,12 @@ const TDbList gDb_catList[3] =
         0,                                                  //!< u16NvmFlashParamIdx;      - [NUM] Flash Param Idx for the Flash Sets
         1,                                                  //!< u8NvmLoadDfltSetChaParIdx - [NUM] Dflt Param Idx has change - load that default set
         1,                                                  //!< u8NvmLoadDfltSetFoundErr  - [NUM] List Error is there - load that default set
-        TRUE,                                               //!< boNvmLoadFlashChaParIdx   - [NUM] Flash Param Idx has change - load that Flash Setting
-        TRUE,                                               //!< boNvmLoadFlashFoundErr    - [NUM] List Error is there - load that Flash Setting
-        TRUE,                                               //!< boNvmLoadFlashChaFlaSet   - [NUM] Flash Setting has change - load that Flash Setting
+        FALSE,                                              //!< boNvmLoadFlashChaParIdx   - [NUM] Flash Param Idx has change - load that Flash Setting
+        FALSE,                                              //!< boNvmLoadFlashFoundErr    - [NUM] List Error is there - load that Flash Setting
+        FALSE,                                              //!< boNvmLoadFlashChaFlaSet   - [NUM] Flash Setting has change - load that Flash Setting
         TRUE,                                               //!< boNvmValueRangeCheck   - [NUM] List Range Check
         DB_SINGLE,                                          //!< u8NvmNvmListMode - [DEF] Single/Double
-        FALSE,                                              //!< boNvmCrc - [DEF] with CRC
+        TRUE,                                               //!< boNvmCrc - [DEF] with CRC
         2000,                                               //!< u16NvmAutoStartAdr - [NUM] Autostart Adr
         0,                                                  //!< u16NvmDoubleStartAdr - [NUM] - List Double Start Adr
     //!< ** Error (RAM/NvMem)
