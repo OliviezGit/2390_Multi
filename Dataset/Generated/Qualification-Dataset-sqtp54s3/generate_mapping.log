@@ -1,3 +1,0 @@
-COMMAND: C:\Python313\python.exe Dataset/GenerateDataset.py code --output-dir C:\Match\Projects\BMS_MultiC\Dataset\Generated\Mapping
-Generated C mapping and shared publication; no calibration values embedded.
-PROTOTYPE ONLY: not native MATCH FDS; do not program target.

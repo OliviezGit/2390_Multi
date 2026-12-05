@@ -1,1 +1,0 @@
-Direct PFlash read: physical erased/ECC/MPU behavior unqualified. APDB/MPU/UDS not qualified. Never program these images.
