@@ -84,6 +84,22 @@ Dans le tableau, Dimension=1 pour VAR ; pour ARR, saisir la dimension indiquée.
 
 **Décision projet :** les quatre demi-tableaux SHA256 sont initialisés à 0 (16 octets chacun), plutôt qu'à 1 comme dans l'ancien BMS. DatasetValid=FALSE au démarrage ; aucune signature initiale ne constitue une preuve de validité. DatasetVersion App01=0, App02=U32_UNDEF. Les droits d'accès outil des marqueurs internes doivent rester en lecture seule lorsque l'architecture l'exige ; ne pas exposer leur écriture comme une calibration utilisateur.
 
+### 3.1 Protection des marqueurs internes contre les écritures diagnostic
+
+Dans les propriétés des variables PDT, configurer les droits d'accès Service Tool en **RO (Read Only)** pour les huit niveaux IDE_DEVELOPMENT, ENGINEERING, INTEGRATION, OEM, SERVICE, PRODUCTION, DEALER et CUSTOMER.
+
+| DB | Variable | Accès diagnostic |
+|---|---|---|
+| NvParamGeneral_1 | CrcLastIntFlashParamStored | RO à tous les niveaux |
+| NvParamGeneral_1 | RevisionLastIntFlashParamStored | RO à tous les niveaux |
+| NvParamGeneral_1 | DST_Arquus_Pn | RO à tous les niveaux |
+| NvParamGeneral_2 | CrcLastIntFlashParamStored | RO à tous les niveaux |
+| NvParamGeneral_2 | RevisionLastIntFlashParamStored | RO à tous les niveaux |
+
+Ne pas modifier les droits des paramètres métier. Cette protection concerne les écritures diagnostic, pas les écritures internes du logiciel embarqué. Ne pas confondre avec les droits de lecture interapplications de la DB.
+
+Contrôle dans C0.dbmx : chaque élément AccessRight des cinq variables doit valoir RO. Le VBA refuse notamment le marqueur CRC accessible en écriture avec le message `u32CrcLastIntFlashParamStored must be protected from diagnostic writes.` Après modification, exporter le PDT, régénérer MATCH et relancer CreateDataset.
+
 ## 4. Définition PARAM_DATASET_ID
 
 Créer une définition MATCH dans **les deux applications** :
@@ -137,6 +153,7 @@ La génération DST/MSW complète, le mapping C, le portage du module Dataset, l
 - [ ] Les droits de lecture interapplications des deux DB de synchronisation sont corrects.
 - [ ] Les quatre tableaux SHA256 font 16 octets chacun et démarrent à 0.
 - [ ] DatasetValid démarre à FALSE sur les deux applications.
+- [ ] Les cinq marqueurs NvMem internes sont RO pour les huit niveaux d'accès diagnostic.
 - [ ] Les deux GU32_PARAM_DATASET_ID sont générés et identiques à Identification!B7.
 - [ ] Le code MATCH est régénéré, compilé, avec adresses NvMem contrôlées.
 - [ ] AppTaskCfg.c et MAP concordent ; les régions FDS sont valides et non chevauchantes.
