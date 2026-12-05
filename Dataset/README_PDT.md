@@ -153,6 +153,24 @@ Le projet contient quatre paramètres énumérés (EEENUM01 et EEENUM02) et un p
 
 État : prise en charge à développer et à valider ; seule l'erreur sur EEENUM01 a été observée dans Excel. La compatibilité de TBIT2 reste à tester. Aucun changement de type dans le PDT n'est demandé.
 
+### 6.2 Audit du contrat VBA / C (types MATCH)
+
+Audit statique du lecteur de référence BMS_MultiC au commit [4b1afc8](https://github.com/OliviezGit/BMS_MultiC/commit/4b1afc8443086b589656504229be726897adf97b), fichiers App01/App02 Dataset/ReadParametersIntFlash.c et .h (identiques), et des headers MATCH de 2390_Multi au commit 5e666a7.
+
+| Types natifs EVarTyp | Taille native utilisée par le lecteur C | Encodage DST |
+|---|---:|---|
+| TBOOLEAN, TBIT2 à TBIT7, TCHAR, TINT8, TUINT8 | 1 | slot U32 little endian |
+| TINT16, TUINT16 | 2 | slot U32 little endian |
+| TINT32, TUINT32, TFLOAT32 | 4 | slot U32 little endian |
+
+Les 15 types natifs EVarTyp (0..14) sont déjà traités par u8DatasetValueSize, eDatasetCheckValue et vDatasetWriteValue. Les entiers signés sont étendus sur 32 bits, les F32 conservent leurs bits IEEE 754 (NaN/inf rejetés). TCHAR : le lecteur admet -127..127, tandis que les constantes PDT CH_MIN/CH_MAX observées valent 0/127 ; appliquer les bornes PDT et vérifier la représentation cible. Les typedefs 64 bits existent dans ItfTypes.h mais leur disponibilité dans le PDT calibration n'est pas établie ; ne pas tronquer de valeurs 64 bits dans le format v2.
+
+Le format BMSD v2 est conservé : 4096 octets, en-tête de 96 octets, 1000 slots maximum de 4 octets. VAR = un slot ; ARR = un slot par élément.
+
+Énumérations personnalisées : le PDT définit leur Datatype et leurs EnumValue, mais le header généré déclare de vrais types C enum (EEEnum01, EEEnum02). Vérifier la taille de chaque champ généré (sizeof, assertion de compilation) avant la copie ; ne pas déduire la taille ABI du seul Datatype XML. Le lecteur actuel ne valide que les bornes, pas l'appartenance aux valeurs discrètes d'une enum. Extension proposée : table optionnelle de mots autorisés et nombre d'éléments dans TDatasetValueCfg, générés automatiquement par le VBA, contrôle d'appartenance avant publication, empreinte de schéma incluant le type et les valeurs autorisées. Aucun changement de format physique nécessaire si la représentation tient sur 32 bits. Les types natifs gardent leur fonctionnement actuel.
+
+Validation à réaliser : toutes les familles natives, bornes et dépassements, tableaux, enums avec trous/valeurs négatives/alias, noms identiques dans différentes applications, refus des symboles inconnus, taille réelle des enums sur PC et TTC2390, cohérence des empreintes et absence de modification RAM lors d'un rejet. Cet audit ne constitue pas un test compilé ; le portage C et la correction VBA ne sont pas encore réalisés.
+
 ## 7. Checklist de conformité
 
 - [ ] Les deux applications possèdent les 22 variables structurelles réparties conformément au tableau.
