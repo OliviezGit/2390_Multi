@@ -1,0 +1,157 @@
+# Configuration du PDT MATCH pour le Dataset
+
+## 1. Objet et périmètre
+
+Procédure de mise en conformité d'un projet MATCH avec le générateur VBA `Dataset/Calibration.2390_Multi.xlsm` et l'architecture Dataset de référence BMS_MultiC. Elle couvre exclusivement la calibration, les marqueurs NvMem, la validation locale et la synchronisation des deux applications. Elle exclut le métier BMS, LIN IBS, UDS, BRBL, identification ECU et diagnostic trap (traités séparément).
+
+- Aucun script de migration externe, aucun BSP spécifique.
+- Les fichiers générés MATCH ne doivent pas être édités manuellement : modifier le PDT, exporter puis régénérer.
+- Conserver les paramètres métier propres à chaque projet, sans importer ceux de BMS_MultiC.
+- Cette procédure concerne le générateur actuel à deux applications App01/App02, sur deux CPU distincts.
+
+## 2. Créer/configurer les DB
+
+| DB | Type | Classe | Main Application | Read Only Applications | Variables structurelles |
+|---|---|---|---|---|---:|
+| NvParamGeneral_1 | DB_NVM | DB_NVM_PAR | App01 | App02 si besoin métier (présent sur 2390_Multi) | 3 |
+| NvParamGeneral_2 | DB_NVM | DB_NVM_PAR | App02 | App01 si besoin métier (présent sur 2390_Multi) | 2 |
+| RamSharedParameters | DB_RAM | DB_RAM_ECU | App01 | App02 | 6 |
+| RamDatasetStatusApp02 | DB_RAM | DB_RAM_ECU | App02 | App01 | 8 |
+| RamReturnValues | DB_RAM | DB_RAM_ECU | App01 | aucune | 3 |
+
+Total : **22 variables structurelles** (5 NvMem + 17 RAM). Les DB supplémentaires de calibration ne doivent pas contenir de doublons des marqueurs structurels.
+
+### 2.1 Nommage des listes de calibration
+
+| Propriétaire | Nom de base | Exemples de listes supplémentaires |
+|---|---|---|
+| App01 | NvParamGeneral_1 | NvParamGeneral_1_1, NvParamGeneral_1_aplifrt |
+| App02 | NvParamGeneral_2 | NvParamGeneral_2_1, NvParamGeneral_2_2 |
+
+Règle VBA : `^<baseName>(_[A-Za-z0-9_]+)?$`. Le propriétaire doit correspondre à l'application. Les listes sont ordonnées par leurs indices PDT natifs ; conserver des indices cohérents et distincts. Les deux marqueurs CRC/révision sont créés une seule fois par application, dans la liste de base. Le part number DST de 16 octets appartient à App01 uniquement. Ne pas dupliquer ces variables dans les listes suffixées.
+
+### 2.2 Propriétés de toutes les listes NvMem de calibration
+
+| Libellé PDT / propriété | Valeur |
+|---|---|
+| SoftwareModule | SWMain |
+| NvmListMode / Backup List Enabled | SINGLE / décoché |
+| CRC Protection Active / NvmCrcProtectionActive | true / coché |
+| RamMode | SINGLE |
+| RamCrcProtectionActive | false dans la référence ; écart true toléré provisoirement sur NvParamGeneral_2 (option non exposée dans la fenêtre PDT observée) |
+| ActiveDefaultDataSet | 1 |
+| Load Default if param-index changed / LoadDefaultIfParamIdxChanged | true / coché |
+| Load Flash set if Flash parameter index changed [DEF] / LoadFlashSetIfFlashParamIndexChanged | false / décoché |
+| Load Flash set if error found [DEF] / LoadFlashSetIfErrorFound | false / décoché |
+| Load Flash Set if Flash setting changed [DEF] / LoadDefaultIfFlashSettingChanged | false / décoché |
+
+Les trois options de chargement automatique Flash sont désactivées pour reproduire le fonctionnement BMS_MultiC : le module Dataset assure la validation et l'application. Leur désactivation ne remplace pas l'implémentation du module embarqué.
+
+Adresses NvMem de 2390_Multi (décimal) : 0, 1000, 2000, 3000 pour NvParamGeneral_1, NvParamGeneral_1_1, NvParamGeneral_2 et NvParamGeneral_2_2. Ce sont les valeurs du projet, **pas des adresses génériques imposées**. Vérifier la taille réelle, les métadonnées et l'absence de chevauchement après génération MATCH.
+
+### 2.3 Propriétés des DB RAM
+
+DB_RAM / DB_RAM_ECU, SWMain, SINGLE, RamCrcProtectionActive=false, ActiveDefaultDataSet=1. Les propriétaires et accès interapplications sont obligatoires pour la synchronisation ; chaque application écrit sa DB locale et lit celle de l'autre. RamReturnValues est locale à App01. Les options de chargement des DB RAM restent celles de la référence (true).
+
+## 3. Variables à créer dans le PDT
+
+Dans le tableau, Dimension=1 pour VAR ; pour ARR, saisir la dimension indiquée. La valeur Default Dataset [1] d'un tableau s'applique à tous les éléments. Les unités indiquées sont celles de la référence ; les variantes [custom], [-] et [PN] constatées ne sont pas un écart bloquant. Les limites symboliques peuvent apparaître sous VAR_MIN / VAR_MAX dans l'interface PDT. Les noms et types générés doivent rester conformes.
+
+| DB | Code Description | Variable Name | Datatype | Category | Dimension | Unit | Min. | Max. | Default Dataset [1] |
+|---|---|---|---|---|---:|---|---|---|---|
+| NvParamGeneral_1 | Last applied DST CRC32 | CrcLastIntFlashParamStored | TUINT32 | VAR | 1 | [custom] | U32_MIN | U32_MAX | 0 |
+| NvParamGeneral_1 | Last applied DST revision | RevisionLastIntFlashParamStored | TUINT32 | VAR | 1 | [custom] | U32_MIN | U32_MAX | 0 |
+| NvParamGeneral_1 | DataSet PartNumber (Set by dst hex file at download) | DST_Arquus_Pn | TUINT8 | ARR | 16 | [custom] | U8_MIN | U8_MAX | 1 |
+| NvParamGeneral_2 | Last applied DST CRC32 | CrcLastIntFlashParamStored | TUINT32 | VAR | 1 | [custom] | U32_MIN | U32_MAX | 0 |
+| NvParamGeneral_2 | Last applied DST revision | RevisionLastIntFlashParamStored | TUINT32 | VAR | 1 | [custom] | U32_MIN | U32_MAX | 0 |
+| RamSharedParameters | Local dataset validity | DatasetValid | TBOOLEAN | VAR | 1 | [-] | FALSE | TRUE | FALSE |
+| RamSharedParameters | Local dataset revision | DatasetVersion | TUINT32 | VAR | 1 | [-] | U32_MIN | U32_MAX | 0 |
+| RamSharedParameters | Dataset pair SHA256 bytes 0-15 | DatasetPairSHA256_1 | TUINT8 | ARR | 16 | [-] | U8_MIN | U8_MAX | 0 |
+| RamSharedParameters | Dataset pair SHA256 bytes 16-31 | DatasetPairSHA256_2 | TUINT8 | ARR | 16 | [-] | U8_MIN | U8_MAX | 0 |
+| RamSharedParameters | Annonce App01: 0=NONE 1=SHUTDOWN 2=WARM | DatasetLifecycleRequest | TUINT8 | VAR | 1 | [custom] | U8_MIN | U8_MAX | 0 |
+| RamSharedParameters | Acquit App01 annonce App02 (0..1) | DatasetLifecycleAck | TUINT8 | VAR | 1 | [custom] | U8_MIN | U8_MAX | 0 |
+| RamDatasetStatusApp02 | Local dataset validity | DatasetValid | TBOOLEAN | VAR | 1 | [-] | FALSE | TRUE | FALSE |
+| RamDatasetStatusApp02 | Local dataset revision | DatasetVersion | TUINT32 | VAR | 1 | [-] | U32_MIN | U32_MAX | U32_UNDEF |
+| RamDatasetStatusApp02 | Dataset pair SHA256 bytes 0-15 | DatasetPairSHA256_1 | TUINT8 | ARR | 16 | [-] | U8_MIN | U8_MAX | 0 |
+| RamDatasetStatusApp02 | Dataset pair SHA256 bytes 16-31 | DatasetPairSHA256_2 | TUINT8 | ARR | 16 | [-] | U8_MIN | U8_MAX | 0 |
+| RamDatasetStatusApp02 | Etat bloc App02 (EDatasetStatus) | DatasetStatus | TUINT8 | VAR | 1 | [-] | U8_MIN | U8_MAX | 0 |
+| RamDatasetStatusApp02 | Etat synchro paire (EDatasetSyncState) | DatasetSyncState | TUINT8 | VAR | 1 | [-] | U8_MIN | U8_MAX | 0 |
+| RamDatasetStatusApp02 | Annonce App02: 0=NONE 1=SHUTDOWN | DatasetLifecycleRequest | TUINT8 | VAR | 1 | [custom] | U8_MIN | U8_MAX | 0 |
+| RamDatasetStatusApp02 | Acquit App02 annonce App01 (0..2) | DatasetLifecycleAck | TUINT8 | VAR | 1 | [custom] | U8_MIN | U8_MAX | 0 |
+| RamReturnValues | Return value of the function eReadParametersIntFlash | RetValReadParameters | TINT16 | VAR | 1 | [-] | I16_MIN | I16_MAX | I16_UNDEF |
+| RamReturnValues | Index (from Excel table) of the first parameter whose buffer value is invalid (0 = no invalid value) | IndexParamValueInvalid | TUINT16 | VAR | 1 | [-] | U16_MIN | U16_MAX | 0 |
+| RamReturnValues | Dataset parameters copied to RAM | IntFlashParamCopied | TBOOLEAN | VAR | 1 | [-] | FALSE | TRUE | FALSE |
+
+**Décision projet :** les quatre demi-tableaux SHA256 sont initialisés à 0 (16 octets chacun), plutôt qu'à 1 comme dans l'ancien BMS. DatasetValid=FALSE au démarrage ; aucune signature initiale ne constitue une preuve de validité. DatasetVersion App01=0, App02=U32_UNDEF. Les droits d'accès outil des marqueurs internes doivent rester en lecture seule lorsque l'architecture l'exige ; ne pas exposer leur écriture comme une calibration utilisateur.
+
+## 4. Définition PARAM_DATASET_ID
+
+Créer une définition MATCH dans **les deux applications** :
+
+| Application | Nom | Datatype | Valeur pour 2390_Multi |
+|---|---|---|---:|
+| App01 | PARAM_DATASET_ID | TUINT32 | 51 |
+| App02 | PARAM_DATASET_ID | TUINT32 | 51 |
+
+Après génération, les fichiers `C0_C/src/apps/App01/AUTO_CEN_TTC2390/App_DefEnu.h` et `C0_C/src/apps/App02/AUTO_CEN_TTC2390/App_DefEnu.h` doivent chacun contenir l'équivalent de :
+
+```c
+#define GU32_PARAM_DATASET_ID ((TUint32) 51)
+```
+
+Le VBA actuel recherche GU32_PARAM_DATASET_ID ; GU16_PARAM_DATASET_ID n'est pas compatible avec ce contrôle. Aligner la cellule Identification!B7 du XLSM sur 51. La valeur 51 est une décision propre à 2390_Multi, pas une constante universelle. Ne pas modifier les fichiers générés pour contourner cette vérification.
+
+## 5. Générer et vérifier les fichiers MATCH
+
+1. Sauvegarder le PDT, exporter `XML/C0.dbmx`, régénérer le code des applications.
+2. Compiler le build matériel MATCH et vérifier l'absence d'erreurs.
+3. Vérifier les définitions générées des deux applications, les DB et leurs implantations NvMem.
+4. Conserver le fichier natif `C0_C/src/system/AUTO_TASKS/AppTaskCfg.c` et le MAP sous `C0_C/_debug/cen_hw/<ECU_TYPE>/<ECU_TYPE>.map`. Le générateur exige un seul MAP matériel valide ; supprimer les ambiguïtés de build.
+5. Le produit est détecté depuis le nom du dossier racine du projet. Le calculateur est détecté à partir du package hardware MATCH dans le MAP, et non d'une constante Excel. La configuration CPU source et les régions applicatives liées dans le MAP doivent concorder.
+6. Pour 2390_Multi, la configuration observée est :
+
+| Application | CPU | Région application | FDS candidat | Adresse | Taille secteur |
+|---|---:|---|---|---|---|
+| App01 | 0 | pflash_app0 | pflash_fds0 | 0x802FC000 | 16 Kio |
+| App02 | 2 | pflash_app2 | pflash_fds2 | 0x808FC000 | 16 Kio |
+
+Ces adresses sont lues dans le MAP ; ne pas les coder en dur dans le VBA. La convention retenue est FDS par emplacement applicatif ; le futur code embarqué doit respecter cette convention. Le bloc Dataset actuel fait 4096 octets, distinct de la capacité totale du secteur FDS.
+
+## 6. Vérification du classeur XLSM
+
+1. Ouvrir `Dataset/Calibration.2390_Multi.xlsm` dans Excel, activer les macros et compiler VBAProject (Alt+F11, Débogage > Compiler).
+2. Contrôler Identification : product=2390_Multi, ECU_TYPE=TTC2390, CPU et FDS des deux applications conformes au MAP.
+3. Renseigner la révision et vérifier PARAM_DATASET_ID=51 dans B7.
+4. Cliquer sur CreateDataset ; vérifier l'import des quatre listes NvMem et les données de calibration, les valeurs par défaut et limites, les signatures de schéma/pairage et l'absence de doublons des marqueurs.
+5. Vérifier `Dataset/Output/DST.2390_Multi.hex` : checksum Intel HEX, deux blocs aux bonnes adresses, aucun chevauchement avec MSW, aucun octet hors des plages prévues.
+6. Utiliser CopyApp01Mapping et CopyApp02Mapping pour préparer les mappings C. Contrôler les adresses, les variables et la compatibilité avec le module embarqué avant intégration.
+7. Le MSW doit être construit à partir du build matériel natif et ne doit pas recouvrir les FDS. Ne pas supposer que sa génération automatique depuis le XLSM est déjà implémentée.
+
+La génération DST/MSW complète, le mapping C, le portage du module Dataset, la synchronisation à l'exécution et les essais PC/banc sont des validations distinctes. Ne pas programmer un nouveau DST sur le calculateur avant validation de sa compatibilité avec le logiciel embarqué.
+
+## 7. Checklist de conformité
+
+- [ ] Les deux applications possèdent les 22 variables structurelles réparties conformément au tableau.
+- [ ] Les listes de calibration appartiennent aux bons propriétaires, sans doublons structurels.
+- [ ] Les CRC NvMem sont actifs et les trois options Load Flash désactivées sur toutes les listes de calibration.
+- [ ] Les droits de lecture interapplications des deux DB de synchronisation sont corrects.
+- [ ] Les quatre tableaux SHA256 font 16 octets chacun et démarrent à 0.
+- [ ] DatasetValid démarre à FALSE sur les deux applications.
+- [ ] Les deux GU32_PARAM_DATASET_ID sont générés et identiques à Identification!B7.
+- [ ] Le code MATCH est régénéré, compilé, avec adresses NvMem contrôlées.
+- [ ] AppTaskCfg.c et MAP concordent ; les régions FDS sont valides et non chevauchantes.
+- [ ] Le VBA compile et génère le DST correctement ; les mappings C sont vérifiés.
+- [ ] Le module Dataset embarqué est intégré et validé avant programmation/essais.
+
+## 8. État de référence lors de la rédaction (2026-12-05)
+
+- Projet : commit [0c20444](https://github.com/OliviezGit/2390_Multi/commit/0c20444b671c88324d2078d18127009adaa4eb84), export [C0.dbmx](https://github.com/OliviezGit/2390_Multi/blob/0c20444b671c88324d2078d18127009adaa4eb84/XML/C0.dbmx), blob `8195c721d8870e08f4bb09367b213e6e55adc15b`.
+- Référence BMS_MultiC : `XML/C0.dbmx`, blob `6894a2b067f9a2c87b68df5284231a97d500291a`.
+- Comparaison des 22 variables (nom, type, catégorie, dimension, limites, valeur initiale, code généré attendu) : aucun écart détecté dans le périmètre contrôlé.
+- Définitions générées observées :
+  - App01 : `#define GU16_PARAM_DATASET_ID                                           ((TUint16) 51)                  //!<`
+  - App02 : `#define GU16_PARAM_DATASET_ID                                           ((TUint16) 51)                  //!<`
+- Affectations observées : App01 → CPU0, App02 → CPU2.
+- Régions FDS observées : pflash_fds0 0x00000000802fc000 0x0000000000004000 ; pflash_fds2 0x00000000808fc000 0x0000000000004000.
+- Le CRC RAM interne de NvParamGeneral_2 est toléré provisoirement ; la compatibilité des accès générés doit être confirmée lors du portage C.
+- L'état du XLSM et la compilation/exécution VBA sous Excel ne sont pas revalidés par cette rédaction. Aucun test matériel ni programmation n'est effectué.
