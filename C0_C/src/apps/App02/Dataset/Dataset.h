@@ -53,7 +53,7 @@ typedef enum
 
 // Shared protocol: each owner uses a subset of the states.
 //lint -esym(756, EDatasetSyncState)
-//lint -esym(769, DATASET_SYNC_TIMEOUT, DATASET_SYNC_INVALID, DATASET_SYNC_VERSION)
+//lint -esym(769, EDatasetSyncState::DATASET_SYNC_TIMEOUT, EDatasetSyncState::DATASET_SYNC_INVALID, EDatasetSyncState::DATASET_SYNC_VERSION)
 typedef enum
 {
     DATASET_SYNC_WAIT = 0,
@@ -83,7 +83,7 @@ typedef enum
 //! Resultat de la lecture du trap record MATCH, publie dans l'octet 1 du DID 0xFD10.
 // Trap record is owned by App01; shared header also serves App02.
 //lint -esym(756, EDatasetTrapRead, TDatasetTrapRecord)
-//lint -esym(769, DATASET_TRAP_NOT_READ, DATASET_TRAP_EMPTY, DATASET_TRAP_RECORD, DATASET_TRAP_READ_FAILED)
+//lint -esym(769, EDatasetTrapRead::DATASET_TRAP_NOT_READ, EDatasetTrapRead::DATASET_TRAP_EMPTY, EDatasetTrapRead::DATASET_TRAP_RECORD, EDatasetTrapRead::DATASET_TRAP_READ_FAILED)
 //lint -esym(755, DATASET_TRAP_LOCK_FDS0, DATASET_TRAP_LOCK_FDS1, DATASET_TRAP_TYPE_NONE, DATASET_TRAP_TYPE_UNKNOWN, DATASET_TRAP_TTC_C4_T6_DIE)
 //lint -esym(759, vDatasetAppTrapCheck)
 typedef enum
