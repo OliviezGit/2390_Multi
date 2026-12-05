@@ -13,7 +13,7 @@
  *           Recuperation apres trap ECC (docs/Design_Trap_ECC_FDS.md) : eAppPreStart lit le
  *           trap record MATCH. Un trap C4/T6 DIE inhibe la lecture locale ou distante jusqu'au prochain demarrage C.
  *           Les 17 DM natifs PDT sont pilotes dans App01; aucun SPN code en dur.
- *           Le premier trap et son reset ne sont pas evites : seule leur repetition l'est.
+ *           Le premier trap et son reset ne sont pas evites ; la recuperation reste a qualifier sur cible.
  */
 
 /* INCLUDES ======================================================================================== */
@@ -47,10 +47,11 @@ static TBoolean m_boReady;
 static TBoolean m_boRevoked;           //!< Verrou de perte accidentelle en Run.
 static TDatasetLifecycle m_tLife;      //!< Echange de cycle de vie avec App02.
 // Seul le demarrage C (K30, watchdog, reset apres trap) efface ces variables de trap.
+#if defined(COMPILER_SWITCH_TAR_HW)
 static TBoolean m_boTrapReadOnce = FALSE;
+#endif
 static TUint8 m_u8TrapLock = 0U;       //!< FDS inhibees (DATASET_TRAP_LOCK_*), jamais effacees.
 // Debugger-only evidence intentionally retained after destructive MATCH trap-record read.
-//lint -esym(551, m_u8TrapRead, m_tTrapRecord)
 static volatile TUint8 m_u8TrapRead;   //!< Resultat trap, observable au debugger.
 static volatile TDatasetTrapRecord m_tTrapRecord; //!< Dernier record R_OKAY pour le debugger.
 

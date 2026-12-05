@@ -52,8 +52,6 @@ typedef enum
 } EDatasetStatus;
 
 // Shared protocol: each owner uses a subset of the states.
-//lint -esym(756, EDatasetSyncState)
-//lint -esym(769, EDatasetSyncState::DATASET_SYNC_TIMEOUT, EDatasetSyncState::DATASET_SYNC_INVALID, EDatasetSyncState::DATASET_SYNC_VERSION)
 typedef enum
 {
     DATASET_SYNC_WAIT = 0,
@@ -80,14 +78,8 @@ typedef enum
     DATASET_EXCHANGE_CLOSING        //!< Annonce retiree, retour de l'acquittement a NONE attendu.
 } EDatasetExchangeStep;
 
-//! Resultat de la lecture du trap record MATCH, publie dans l'octet 1 du DID 0xFD10.
+//! Resultat de la lecture du trap record MATCH, conserve pour le debugger.
 // Trap record is owned by App01; shared header also serves App02.
-//lint -esym(756, EDatasetTrapRead, TDatasetTrapRecord)
-//lint -esym(769, EDatasetTrapRead::DATASET_TRAP_NOT_READ, EDatasetTrapRead::DATASET_TRAP_EMPTY, EDatasetTrapRead::DATASET_TRAP_RECORD, EDatasetTrapRead::DATASET_TRAP_READ_FAILED)
-//lint -esym(755, DATASET_TRAP_LOCK_FDS0, DATASET_TRAP_LOCK_FDS1, DATASET_TRAP_TYPE_NONE, DATASET_TRAP_TYPE_UNKNOWN, DATASET_TRAP_TTC_C4_T6_DIE)
-//lint -esym(759, vDatasetAppTrapCheck)
-//lint -esym(757, vDatasetAppTrapCheck)
-//lint -esym(768, TDatasetTrapRecord::u32Deadd, TDatasetTrapRecord::u32Dstr, TDatasetTrapRecord::u32Datr, TDatasetTrapRecord::u8Type, TDatasetTrapRecord::u8Origin, TDatasetTrapRecord::u8Core, TDatasetTrapRecord::u8Tcn, TDatasetTrapRecord::u8Tin, TDatasetTrapRecord::u8TtcTrap)
 typedef enum
 {
     DATASET_TRAP_NOT_READ = 0,      //!< Record pas encore lu depuis le demarrage C.
@@ -113,7 +105,6 @@ typedef struct
     TUint16 u16ListCount;           //!< Number of owner lists in pctLists.
     TVoid * const *cppvParameters;  //!< Native parameter addresses in block order.
     // Reserved for the optional identification service, populated by the mapping.
-    //lint -esym(768, TDatasetCfg::pcu8PartNumber, TDatasetCfg::u16PartNumberSize)
     const TUint8 *pcu8PartNumber;    //!< Configured DST part number used by DID F182 on App01.
     TUint16 u16PartNumberSize;      //!< Size of the part number in bytes, zero if absent.
 } TDatasetCfg;
@@ -279,10 +270,10 @@ extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
 //! @brief Classe le resultat d'une lecture du trap record et pose au besoin le verrou FDS.
 //! @param[in] eResult Code retourne par eCoreGetEcuTrapInfo (R_OKAY, R_EMPTY ou autre).
 //! @param[in] pctRecord Record converti, lu seulement si eResult vaut R_OKAY ; NULL accepte.
-//! @details Un trap DIE detaille sur le CPU local verrouille App01 ; tout autre CPU
-//!          verrouille prudemment App02 faute d'une affectation distante native accessible. Le verrou n'est jamais
+//! @details Un trap DIE detaille sur le CPU local verrouille App01 ; le CPU configure
+//!          d'App02 verrouille App02, les autres CPU ne sont pas attribues. Le verrou n'est jamais
 //!          efface : seul un demarrage C (RAM effacee) le remet a zero. Le dernier resultat
-//!          et le dernier record R_OKAY alimentent le DID 0xFD10.
+//!          et le dernier record R_OKAY sont conserves pour le debugger.
 //! @pre App01 uniquement, avant AppInit (eAppPreStart) ; non reentrante.
 
 //! @brief Lit une fois par demarrage C le trap record MATCH (App01).

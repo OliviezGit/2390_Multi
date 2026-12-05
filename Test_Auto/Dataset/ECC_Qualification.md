@@ -1,5 +1,9 @@
 # TTC2038 — Bilan de qualification ECC / DST (2026-12-03)
 
+> Résultats historiques BMS_MultiC sur TTC2038 uniquement. Ils ne qualifient pas
+> TTC2390 ni l'image actuelle : DST-REQ-51 et DST-REQ-52 restent ouvertes pour
+> cette cible jusqu'à la disponibilité de preuves matérielles associées à l'image.
+
 Classification : **BENCH_ONLY — qualification fonctionnelle**, non homologation Safety.
 Logiciel embarqué inchangé par les scripts de vérification. La qualification
 vise la récupération après trap, non une prévention du premier trap. La note

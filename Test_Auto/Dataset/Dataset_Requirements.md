@@ -1,6 +1,8 @@
-# TTC2038 — Exigences Dataset / référence V6
+# TTC2xxx — Exigences Dataset / référence V6
 
 Reprise du plan générique V5 du 4 décembre 2026. Identifiants documentaires, non exigences contractuelles approuvées. Les DID, DTC, adresses, niveaux et valeurs de BMS_MultiC restent spécifiques à son profil. Le mot paire désigne les deux blocs de calibration propriétaires cohérents par révision, identité de livraison et acquittement ; leurs valeurs peuvent différer.
+
+**DST-REQ-51 et DST-REQ-52 restent ouvertes pour TTC2390** jusqu'à l'obtention et à la revue de preuves matérielles liées à cette image. La qualification TTC2038 ne constitue pas une preuve TTC2390.
 
 | ID | Exigence |
 |---|---|

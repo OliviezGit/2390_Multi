@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
 #define _TTC_BUILD_DATE_HOUR_ 23
-#define _TTC_BUILD_DATE_MINUTE_ 3
+#define _TTC_BUILD_DATE_MINUTE_ 10
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5979,8 +5979,6 @@ typedef enum
 } EDatasetStatus;
 
 
-
-
 typedef enum
 {
     DATASET_SYNC_WAIT = 0,
@@ -6006,7 +6004,9 @@ typedef enum
     DATASET_EXCHANGE_ACKED,
     DATASET_EXCHANGE_CLOSING
 } EDatasetExchangeStep;
-# 91 "src/apps/App01/Dataset/Dataset.h"
+
+
+
 typedef enum
 {
     DATASET_TRAP_NOT_READ = 0,
@@ -6031,7 +6031,6 @@ typedef struct
     const TDatasetListCfg *pctLists;
     TUint16 u16ListCount;
     void * const *cppvParameters;
-
 
     const TUint8 *pcu8PartNumber;
     TUint16 u16PartNumberSize;
@@ -6100,7 +6099,7 @@ extern const TDatasetCfg g_ctDatasetCfg;
 
 
 extern void vDatasetInit(TDataset *ptDataset, const TDatasetCfg *pctCfg);
-# 192 "src/apps/App01/Dataset/Dataset.h"
+# 183 "src/apps/App01/Dataset/Dataset.h"
 extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
@@ -6110,10 +6109,10 @@ extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
 extern ERetVal eDatasetSync(TDatasetSync *ptSync);
-# 209 "src/apps/App01/Dataset/Dataset.h"
+# 200 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
-# 227 "src/apps/App01/Dataset/Dataset.h"
+# 218 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLossLatched(TBoolean boWasReady, TBoolean boReady, TBoolean boAnnounced);
 
 
@@ -6132,10 +6131,10 @@ extern void vDatasetLifecycleInit(TDatasetLifecycle *ptLife);
 
 
 extern EDatasetLifecycle eDatasetLifecyclePublished(const TDatasetLifecycle *pctLife);
-# 254 "src/apps/App01/Dataset/Dataset.h"
+# 245 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleOpen(TDatasetLifecycle *ptLife, EDatasetLifecycle eRequest,
     TBoolean boPublishedValid);
-# 267 "src/apps/App01/Dataset/Dataset.h"
+# 258 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8PeerRequest,
     TUint8 u8PeerAck, TBoolean boShutdown);
 
@@ -6147,7 +6146,7 @@ extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8Peer
 extern ERetVal eDatasetLifecycleWait(TDatasetLifecycle *ptLife);
 
 extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
-# 292 "src/apps/App01/Dataset/Dataset.h"
+# 283 "src/apps/App01/Dataset/Dataset.h"
 extern void vDatasetAppTrapCheck(void);
 
 
@@ -11143,9 +11142,10 @@ static TBoolean m_boReady;
 static TBoolean m_boRevoked;
 static TDatasetLifecycle m_tLife;
 
-static TBoolean m_boTrapReadOnce = ((TBoolean)0);
-static TUint8 m_u8TrapLock = 0U;
 
+static TBoolean m_boTrapReadOnce = ((TBoolean)0);
+
+static TUint8 m_u8TrapLock = 0U;
 
 static volatile TUint8 m_u8TrapRead;
 static volatile TDatasetTrapRecord m_tTrapRecord;
@@ -11247,7 +11247,7 @@ static void vDatasetPublishLifecycle(void)
     gDb_tRamSharedParameters.u8DatasetLifecycleRequest = (TUint8)eDatasetLifecyclePublished(&m_tLife);
     gDb_tRamSharedParameters.u8DatasetLifecycleAck = (TUint8)m_tLife.ePeerHandled;
 }
-# 163 "src/apps/App01/Dataset/DatasetApp.c"
+# 164 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetPublish(TBoolean boCandidate, TBoolean boApplied)
 {
     const TUint32 u32Revision = (boCandidate == ((TBoolean)1)) ? m_tDataset.tBlock.u32Revision : 0U;
@@ -11328,7 +11328,7 @@ void vDatasetAppInit(void)
     gDb_tRamReturnValues.u16IndexParamValueInvalid = m_tDataset.u16InvalidRow;
     gDb_tRamReturnValues.boIntFlashParamCopied = ((TBoolean)0);
 }
-# 254 "src/apps/App01/Dataset/DatasetApp.c"
+# 255 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetReceive(TBoolean boShutdown)
 {
     const ERetVal eResult = (m_boSyncConfigured == ((TBoolean)1)) ? eDatasetSync(&m_tSync) : R_CONFIG;
@@ -11380,7 +11380,7 @@ static void vDatasetReceive(TBoolean boShutdown)
         m_boPeerReady = ((TBoolean)0);
     }
 }
-# 313 "src/apps/App01/Dataset/DatasetApp.c"
+# 314 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetReport(void)
 {
     const TUint8 eLocal = (TUint8)m_tDataset.eStatus;
@@ -11462,7 +11462,7 @@ void vDatasetAppRun(void)
     gDb_tRamReturnValues.boIntFlashParamCopied = m_tDataset.boReady;
     vDatasetReport();
 }
-# 403 "src/apps/App01/Dataset/DatasetApp.c"
+# 404 "src/apps/App01/Dataset/DatasetApp.c"
 ERetVal eDatasetAppShutDown(void)
 {
 

@@ -1935,14 +1935,14 @@ vAppTestEnd:
 	.byte	0x1
 	.string	"vDatasetAppTrapCheck"
 	.byte	0x6
-	.uahalf	0x124
+	.uahalf	0x11b
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x1a
 	.byte	0x1
 	.string	"eDatasetAppStartUp"
 	.byte	0x6
-	.uahalf	0x128
+	.uahalf	0x11f
 	.byte	0x1
 	.uaword	0x5fa
 	.byte	0x1
@@ -2023,21 +2023,21 @@ vAppTestEnd:
 	.byte	0x1
 	.string	"vDatasetAppInit"
 	.byte	0x6
-	.uahalf	0x12a
+	.uahalf	0x121
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x19
 	.byte	0x1
 	.string	"vDatasetAppRun"
 	.byte	0x6
-	.uahalf	0x12c
+	.uahalf	0x123
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x1a
 	.byte	0x1
 	.string	"boDatasetAppReady"
 	.byte	0x6
-	.uahalf	0x134
+	.uahalf	0x12b
 	.byte	0x1
 	.uaword	0x627
 	.byte	0x1
@@ -2045,7 +2045,7 @@ vAppTestEnd:
 	.byte	0x1
 	.string	"eDatasetAppShutDown"
 	.byte	0x6
-	.uahalf	0x131
+	.uahalf	0x128
 	.byte	0x1
 	.uaword	0x5fa
 	.byte	0x1
@@ -3367,7 +3367,7 @@ vAppTestEnd:
 	.string	"_TTC_BUILD_DATE_HOUR_ 23"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 3"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 10"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

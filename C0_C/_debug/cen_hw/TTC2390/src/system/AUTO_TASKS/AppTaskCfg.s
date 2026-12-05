@@ -2053,7 +2053,7 @@ g_ctTaskListCore0:
 	.string	"_TTC_BUILD_DATE_HOUR_ 23"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 3"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 10"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
