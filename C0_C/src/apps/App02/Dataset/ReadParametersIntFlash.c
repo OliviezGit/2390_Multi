@@ -260,7 +260,13 @@ static ERetVal eDatasetCheckDiscrete(const TDatasetValueCfg *pctValue, TUint32 u
 {
     TUint32 u32Index;
     TBoolean boFound = FALSE;
-    ERetVal eResult = eDatasetCheckValue(pctValue, u32Value);
+    ERetVal eResult;
+
+    if (pctValue->u32NativeSize != (TUint32)u8DatasetValueSize(pctValue->eType))
+    {
+        return R_PARAMETER;
+    }
+    eResult = eDatasetCheckValue(pctValue, u32Value);
 
     if (eResult != R_OKAY)
     {

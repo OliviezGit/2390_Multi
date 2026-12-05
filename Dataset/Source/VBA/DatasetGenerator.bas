@@ -142,7 +142,7 @@ Private Function RenderMapping(ByRef apps() As CalibrationApp, ByVal owner As Lo
     Dim row As Object, mapping As Object
     Dim pointers As String, bounds As String, listVariable As String
     Dim lines As Collection, listIndex As Long, slot As Long
-    Dim domains As Collection, domain As String, member As String, width As Long
+    Dim domains As Collection, domain As String, member As String, sizeMember As String
     Dim allowed As Object, key As Variant, words As String, writer As String
     Set domains = New Collection
     For Each row In apps(owner).Rows
@@ -151,8 +151,8 @@ Private Function RenderMapping(ByRef apps() As CalibrationApp, ByVal owner As Lo
             bounds = bounds & "," & vbCrLf
         End If
         member = "gDb_t" & row("list") & "." & row("cname")
-        width = NativeWidth(CStr(row("nativeType")))
-        domains.Add "typedef char TDatasetSlotSize" & slot & "[(sizeof(" & member & ") == " & width & "U) ? 1 : -1];"
+        sizeMember = member
+        If Right$(sizeMember, 1) = "]" Then sizeMember = Left$(sizeMember, InStrRev(sizeMember, "[") - 1) & "[0]"
         domain = "NULL, 0U"
         writer = "NULL"
         Set allowed = row("allowed")
@@ -176,7 +176,7 @@ Private Function RenderMapping(ByRef apps() As CalibrationApp, ByVal owner As Lo
             domains.Add "}"
         End If
         bounds = bounds & "    {" & row("nativeType") & ", " & WordLiteral(row("minimum")) & ", " _
-            & WordLiteral(row("maximum")) & ", " & domain & ", " & writer & "}"
+            & WordLiteral(row("maximum")) & ", " & domain & ", sizeof(" & sizeMember & "), " & writer & "}"
         pointers = pointers & "    &" & member
         slot = slot + 1
     Next row
@@ -195,9 +195,9 @@ Private Function RenderMapping(ByRef apps() As CalibrationApp, ByVal owner As Lo
     lines.Add "/* LOCAL VARIABLE DEFINITIONS ===================================================================== */"
     lines.Add "static const TUint8 m_cau8Schema[] = { " & ByteString(apps(owner).Signature, True) & " };"
     lines.Add ""
-    lines.Add "// Verify native field width and use typed assignments for C enums."
+    lines.Add "// Typed assignments for C enums; actual field widths are validated by the reader."
     lines.Add JoinLines(domains)
-    lines.Add "// Each slot stores type, bounds, optional enum domain and typed writer."
+    lines.Add "// Each slot stores type, bounds, enum domain, actual C width and typed writer."
     lines.Add "static const TDatasetValueCfg m_catValues[] ="
     lines.Add "{"
     lines.Add bounds
@@ -230,14 +230,7 @@ Private Function RenderMapping(ByRef apps() As CalibrationApp, ByVal owner As Lo
     lines.Add "    0x" & HexAddress(apps(owner).fdsAddress) & "UL,"
     lines.Add "    m_catLists,"
     lines.Add "    (TUint16)(sizeof(m_catLists) / sizeof(m_catLists[0])),"
-    lines.Add "    m_capvParameters,"
-    If Len(apps(owner).PartNumber) > 0 Then
-        lines.Add "    " & apps(owner).PartNumber & ","
-        lines.Add "    (TUint16)sizeof(" & apps(owner).PartNumber & ")"
-    Else
-        lines.Add "    NULL,"
-        lines.Add "    0U"
-    End If
+    lines.Add "    m_capvParameters"
     lines.Add "};"
     RenderMapping = JoinLines(lines)
 End Function

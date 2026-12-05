@@ -31,11 +31,6 @@
 #define DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)             //!< Aucun trap enregistre.
 #define DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)       //!< Trap sans information detaillee.
 #define DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)E_TTC_TRAP_C4_T6_DIE)   //!< Data Memory Integrity Error.
-#else
-//! Sur PC, l'API de trap n'existe pas : copies des valeurs MATCH V_01_04 pour les tests CUnit.
-#define DATASET_TRAP_TYPE_NONE ((TUint8)0U)         //!< TRAP_TYPE_NONE.
-#define DATASET_TRAP_TYPE_UNKNOWN ((TUint8)13U)     //!< TRAP_TYPE_UNKNOWN.
-#define DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)27U)    //!< E_TTC_TRAP_C4_T6_DIE.
 #endif
 
 /* MODULE ENUMS ==================================================================================== */
@@ -78,16 +73,6 @@ typedef enum
     DATASET_EXCHANGE_CLOSING        //!< Annonce retiree, retour de l'acquittement a NONE attendu.
 } EDatasetExchangeStep;
 
-//! Resultat de la lecture du trap record MATCH, conserve pour le debugger.
-// Trap record is owned by App01; shared header also serves App02.
-typedef enum
-{
-    DATASET_TRAP_NOT_READ = 0,      //!< Record pas encore lu depuis le demarrage C.
-    DATASET_TRAP_EMPTY = 1,         //!< R_EMPTY : aucun trap enregistre.
-    DATASET_TRAP_RECORD = 2,        //!< R_OKAY : record lu et efface par MATCH.
-    DATASET_TRAP_READ_FAILED = 3    //!< Autre code de retour : record inexploitable.
-} EDatasetTrapRead;
-
 /* MODULE STRUCTURES ============================================================================== */
 typedef struct
 {
@@ -104,9 +89,6 @@ typedef struct
     const TDatasetListCfg *pctLists; //!< Lists in block order, with persistent identity fields.
     TUint16 u16ListCount;           //!< Number of owner lists in pctLists.
     TVoid * const *cppvParameters;  //!< Native parameter addresses in block order.
-    // Reserved for the optional identification service, populated by the mapping.
-    const TUint8 *pcu8PartNumber;    //!< Configured DST part number used by DID F182 on App01.
-    TUint16 u16PartNumberSize;      //!< Size of the part number in bytes, zero if absent.
 } TDatasetCfg;
 
 typedef struct
@@ -147,21 +129,6 @@ typedef struct
     TBoolean boWaitDone;            //!< Attente du Shutdown courant terminee.
 } TDatasetLifecycle;
 
-//! Copie portable du trap record MATCH (TTrapStatus et TTrapInfoType n'existent qu'en HW).
-//! Les champs U8 reprennent les valeurs numeriques des enumerations MATCH sans conversion.
-typedef struct
-{
-    TUint32 u32Deadd;               //!< TTrapInfoType.u32AddrOfAccess (registre DEADD).
-    TUint32 u32Dstr;                //!< TTrapInfoType.uDstr.u32UnsignedAccess (registre DSTR).
-    TUint32 u32Datr;                //!< TTrapInfoType.uDatr.u32UnsignedAccess (registre DATR).
-    TUint8 u8Type;                  //!< TTrapStatus.eTrapType (EMatchTrapType).
-    TUint8 u8Origin;                //!< TTrapStatus.eTrapOrigin (EMatchTrapOrigin).
-    TUint8 u8Core;                  //!< TTrapStatus.u8Core : coeur ayant subi le trap.
-    TUint8 u8Tcn;                   //!< TTrapInfoType.u8Tcn : classe materielle du trap.
-    TUint8 u8Tin;                   //!< TTrapInfoType.u8Tin : identifiant materiel du trap.
-    TUint8 u8TtcTrap;               //!< TTrapInfoType.eTtcTrap (ETtcTrapType).
-} TDatasetTrapRecord;
-
 /* GLOBAL VARIABLES DECLARATIONS ================================================================== */
 extern const TDatasetCfg g_ctDatasetCfg;  //!< Mapping genere a partir de C0.dbmx, dans chaque App.
 
@@ -199,16 +166,6 @@ extern ERetVal eDatasetSync(TDatasetSync *ptSync);
 //! @pre La copie distante a termine sa synchronisation MATCH.
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
-
-//! @brief Prend en compte une annonce de cycle de vie lue chez le pair.
-//! @param[in,out] pePeerHandled Derniere annonce prise en compte, conservee en RAM.
-//! @param[in] u8Request Annonce brute lue dans une copie MATCH fraiche.
-//! @retval TRUE Nouvelle annonce SHUTDOWN ou WARM_RESET a traiter une seule fois.
-//! @retval FALSE Aucune annonce, annonce deja traitee, valeur hors plage ou pointeur NULL.
-//! @pre Appele uniquement apres un retour R_OKAY de eDatasetSync.
-//! @note NONE rearme la detection. Une valeur hors plage ne modifie rien. WARM_RESET n'est
-//!       jamais retrograde en SHUTDOWN : un redemarrage deja traite ne peut pas etre perdu.
-
 
 //! @brief Indique si la perte d'autorisation doit armer le verrou Dataset.
 //! @param[in] boWasReady Autorisation du cycle precedent.
@@ -267,15 +224,6 @@ extern ERetVal eDatasetLifecycleWait(TDatasetLifecycle *ptLife);
 //! @brief Convert a timeout to a bounded number of native application cycles.
 extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
 
-//! @brief Classe le resultat d'une lecture du trap record et pose au besoin le verrou FDS.
-//! @param[in] eResult Code retourne par eCoreGetEcuTrapInfo (R_OKAY, R_EMPTY ou autre).
-//! @param[in] pctRecord Record converti, lu seulement si eResult vaut R_OKAY ; NULL accepte.
-//! @details Un trap DIE detaille sur le CPU local verrouille App01 ; le CPU configure
-//!          d'App02 verrouille App02, les autres CPU ne sont pas attribues. Le verrou n'est jamais
-//!          efface : seul un demarrage C (RAM effacee) le remet a zero. Le dernier resultat
-//!          et le dernier record R_OKAY sont conserves pour le debugger.
-//! @pre App01 uniquement, avant AppInit (eAppPreStart) ; non reentrante.
-
 //! @brief Lit une fois par demarrage C le trap record MATCH (App01).
 //! @details En HW, appelle eCoreGetEcuTrapInfo, qui efface le record. Sur PC, l'API
 //!          n'existe pas : le resultat R_EMPTY est applique.
@@ -297,8 +245,4 @@ extern ERetVal eDatasetAppShutDown(TVoid);
 //! @brief Indique si le code metier peut utiliser la calibration.
 //! @return TRUE une fois les conditions de la tache proprietaire confirmees.
 extern TBoolean boDatasetAppReady(TVoid);
-//! @brief Indique si un nouveau $11 $03 peut ouvrir un echange de redemarrage (App01).
-//! @retval FALSE Un echange de cycle de vie precedent n'est pas clos.
-
-
 #endif /* DATASET_H */

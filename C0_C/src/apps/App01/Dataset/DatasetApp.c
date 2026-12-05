@@ -36,7 +36,7 @@ static TDataset m_tDataset;
 static TDatasetSync m_tSync;
 static TUint16 m_u16Age;
 static TUint8 m_u8PeerStatus;
-static TUint8 m_u8PeerSync;
+static EDatasetSyncState m_ePeerSync;
 static TBoolean m_boSyncConfigured;
 static TBoolean m_boPeerMatched;
 static TBoolean m_boPeerReady;
@@ -48,96 +48,61 @@ static TBoolean m_boRevoked;           //!< Verrou de perte accidentelle en Run.
 static TDatasetLifecycle m_tLife;      //!< Echange de cycle de vie avec App02.
 // Seul le demarrage C (K30, watchdog, reset apres trap) efface ces variables de trap.
 #if defined(COMPILER_SWITCH_TAR_HW)
-static TBoolean m_boTrapReadOnce = FALSE;
+// Native records remain observable in the debugger. Their retained type, CPU and
+// TTC trap determine the actual lock; no synthetic diagnostic reads.
+static TTrapStatus m_tTrapStatus;
+static TTrapInfoType m_tTrapInfo;
+typedef enum
+{
+    DATASET_TRAP_NOT_READ = 0,
+    DATASET_TRAP_EMPTY,
+    DATASET_TRAP_RECORD,
+    DATASET_TRAP_READ_FAILED
+} EDatasetTrapRead;
+static EDatasetTrapRead m_eTrapRead = DATASET_TRAP_NOT_READ;
 #endif
-static TUint8 m_u8TrapLock = 0U;       //!< FDS inhibees (DATASET_TRAP_LOCK_*), jamais effacees.
-// Debugger-only evidence intentionally retained after destructive MATCH trap-record read.
-static volatile TUint8 m_u8TrapRead;   //!< Resultat trap, observable au debugger.
-static volatile TDatasetTrapRecord m_tTrapRecord; //!< Dernier record R_OKAY pour le debugger.
+static TUint8 m_u8TrapLock = 0U;
 
 /* SOURCE CODE ===================================================================================== */
 
-/**
- * @details Le classement n'utilise que des valeurs numeriques portables afin d'etre teste
- *          sur PC. eTrapOrigin est conserve mais n'est pas un critere (point ouvert O1).
- */
-static TVoid vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pctRecord)
-{
-    // R_EMPTY : aucun nouveau trap. Un verrou deja pose reste actif (pose seulement).
-    if (eResult == R_EMPTY)
-    {
-        m_u8TrapRead = (TUint8)DATASET_TRAP_EMPTY;
-        return;
-    }
-    // Un echec du diagnostic ne doit pas bloquer le Dataset : statut seul, aucun verrou.
-    if ((eResult != R_OKAY) || (pctRecord == NULL))
-    {
-        m_u8TrapRead = (TUint8)DATASET_TRAP_READ_FAILED;
-        return;
-    }
-    // Le record est efface par MATCH a la lecture : la copie est la seule trace restante.
-    m_u8TrapRead = (TUint8)DATASET_TRAP_RECORD;
-    m_tTrapRecord = *pctRecord;
-    // Seul un trap DIE detaille est attribue a la FDS du coeur qui l'a subi.
-    if ((pctRecord->u8Type == DATASET_TRAP_TYPE_NONE) || (pctRecord->u8Type == DATASET_TRAP_TYPE_UNKNOWN)
-        || (pctRecord->u8TtcTrap != DATASET_TRAP_TTC_C4_T6_DIE))
-    {
-        return;
-    }
-    // Classify only the two configured application cores.
-    if (pctRecord->u8Core == gApp_tCfg.tSetting.u8Partition)
-    {
-        m_u8TrapLock |= (TUint8)DATASET_TRAP_LOCK_FDS0;
-    }
-    else if (pctRecord->u8Core == (TUint8)DATASET_PEER_CPU)
-    {
-        m_u8TrapLock |= (TUint8)DATASET_TRAP_LOCK_FDS1;
-    }
-    else
-    {
-        // A system core is not an application Dataset owner.
-    }
-}
-
-/**
- * @details La conversion vers TDatasetTrapRecord isole les types MATCH propres au HW. Les
- *          structures sont mises a zero : un retour R_EMPTY ne laisse aucune valeur indefinie.
- */
+/** Read the native MATCH trap record exactly once per C startup. */
 TVoid vDatasetAppTrapCheck(TVoid)
 {
 #if defined(COMPILER_SWITCH_TAR_HW)
-    TTrapStatus tStatus;
-    TTrapInfoType tInfo;
-    TDatasetTrapRecord tRecord;
     ERetVal eResult;
-
-    if (m_boTrapReadOnce == TRUE) { return; }
-    m_boTrapReadOnce = TRUE;
-    // Lecture unique par demarrage : MATCH efface le record a la lecture.
-    // Mise a zero prealable : sur R_EMPTY ou erreur, MATCH peut ne rien ecrire et la
-    // conversion ci-dessous ne doit pas propager de valeurs de pile indefinies.
-    (TVoid)memset(&tStatus, 0, sizeof(tStatus));
-    (TVoid)memset(&tInfo, 0, sizeof(tInfo));
-    eResult = eCoreGetEcuTrapInfo(&tStatus, &tInfo);
-    // Valeurs MATCH recopiees sans interpretation ; les registres restent bruts.
-    // DEADD, DSTR et DATR restent disponibles au debugger.
-    // Pour un DIE asynchrone, DEADD n'est pas necessairement l'adresse de l'acces fautif.
-    tRecord.u32Deadd = tInfo.u32AddrOfAccess;
-    tRecord.u32Dstr = tInfo.uDstr.u32UnsignedAccess;
-    tRecord.u32Datr = tInfo.uDatr.u32UnsignedAccess;
-    // Enumerations MATCH reduites sur 8 bits, comme les constantes DATASET_TRAP_* comparees
-    // par la classification : la conversion est identique des deux cotes.
-    tRecord.u8Type = (TUint8)tStatus.eTrapType;
-    tRecord.u8Origin = (TUint8)tStatus.eTrapOrigin;
-    tRecord.u8Core = tStatus.u8Core;
-    tRecord.u8Tcn = tInfo.u8Tcn;
-    tRecord.u8Tin = tInfo.u8Tin;
-    tRecord.u8TtcTrap = (TUint8)tInfo.eTtcTrap;
-    // Classification et verrouillage communs HW/PC, testes unitairement.
-    vDatasetAppTrapApply(eResult, &tRecord);
-#else
-    // Simulation PC : l'API de trap n'existe pas, aucun record n'est disponible.
-    vDatasetAppTrapApply(R_EMPTY, NULL);
+    if (m_eTrapRead != DATASET_TRAP_NOT_READ) { return; }
+    (TVoid)memset(&m_tTrapStatus, 0, sizeof(m_tTrapStatus));
+    (TVoid)memset(&m_tTrapInfo, 0, sizeof(m_tTrapInfo));
+    eResult = eCoreGetEcuTrapInfo(&m_tTrapStatus, &m_tTrapInfo);
+    if (eResult == R_EMPTY)
+    {
+        m_eTrapRead = DATASET_TRAP_EMPTY;
+    }
+    else if (eResult != R_OKAY)
+    {
+        m_eTrapRead = DATASET_TRAP_READ_FAILED;
+    }
+    else
+    {
+        m_eTrapRead = DATASET_TRAP_RECORD;
+        if (((TUint8)m_tTrapStatus.eTrapType != DATASET_TRAP_TYPE_NONE)
+            && ((TUint8)m_tTrapStatus.eTrapType != DATASET_TRAP_TYPE_UNKNOWN)
+            && ((TUint8)m_tTrapInfo.eTtcTrap == DATASET_TRAP_TTC_C4_T6_DIE))
+        {
+            if (m_tTrapStatus.u8Core == gApp_tCfg.tSetting.u8Partition)
+            {
+                m_u8TrapLock |= (TUint8)DATASET_TRAP_LOCK_FDS0;
+            }
+            else if (m_tTrapStatus.u8Core == (TUint8)DATASET_PEER_CPU)
+            {
+                m_u8TrapLock |= (TUint8)DATASET_TRAP_LOCK_FDS1;
+            }
+            else
+            {
+                // A system core is not an application Dataset owner.
+            }
+        }
+    }
 #endif
 }
 
@@ -219,7 +184,7 @@ TVoid vDatasetAppInit(TVoid)
     // Le verrou de perte en Run reste en RAM pendant un Soft Reset ou un Fast T15.
     m_u16Age = 0U;
     m_u8PeerStatus = (TUint8)DATASET_UNCHECKED;
-    m_u8PeerSync = (TUint8)DATASET_SYNC_WAIT;
+    m_ePeerSync = DATASET_SYNC_WAIT;
     m_boPeerMatched = FALSE;
     m_boPeerReady = FALSE;
     m_boReturnTimeout = FALSE;
@@ -284,11 +249,12 @@ static TVoid vDatasetReceive(TBoolean boShutdown)
             m_boRevoked = FALSE;
         }
         m_u8PeerStatus = gDbSync_tRamDatasetStatusApp02.u8DatasetStatus;
-        m_u8PeerSync = gDbSync_tRamDatasetStatusApp02.u8DatasetSyncState;
+        m_ePeerSync = (gDbSync_tRamDatasetStatusApp02.u8DatasetSyncState <= (TUint8)DATASET_SYNC_VERSION)
+            ? (EDatasetSyncState)gDbSync_tRamDatasetStatusApp02.u8DatasetSyncState : DATASET_SYNC_INVALID;
         // Une annonce d'App02 en cours interdit d'exploiter sa publication.
         m_boPeerMatched = ((m_tLife.ePeerHandled == DATASET_LIFECYCLE_NONE)
             && (m_u8PeerStatus == (TUint8)DATASET_VALID)
-            && (m_u8PeerSync == (TUint8)DATASET_SYNC_OK)
+            && (m_ePeerSync == DATASET_SYNC_OK)
             && (boDatasetMatches(&m_tDataset.tBlock, gDbSync_tRamDatasetStatusApp02.u32DatasetVersion,
                 gDbSync_tRamDatasetStatusApp02.au8DatasetPairSHA256_1,
                 gDbSync_tRamDatasetStatusApp02.au8DatasetPairSHA256_2) == TRUE)) ? TRUE : FALSE;
@@ -341,11 +307,11 @@ static TVoid vDatasetReport(TVoid)
     vBloErrSetInpBit(&gErr_tDST_Bank1_InvalidApp02Err, DM_APP02_DST_STORE,
         (ePeer == (TUint8)DATASET_STORE_ERROR) ? TRUE : FALSE);
     vBloErrSetInpBit(&gErr_tDST_Bank2_InvalidApp02Err, DM_APP02_DST_SYNC_TIMEOUT,
-        ((m_boReturnTimeout == TRUE) || (m_u8PeerSync == (TUint8)DATASET_SYNC_TIMEOUT)) ? TRUE : FALSE);
+        ((m_boReturnTimeout == TRUE) || (m_ePeerSync == DATASET_SYNC_TIMEOUT)) ? TRUE : FALSE);
     vBloErrSetInpBit(&gErr_tDST_Bank2_InvalidApp02Err, DM_APP02_DST_SYNC_INVALID,
-        ((m_boReturnInvalid == TRUE) || (m_u8PeerSync == (TUint8)DATASET_SYNC_INVALID) || (m_boRevoked == TRUE)) ? TRUE : FALSE);
+        ((m_boReturnInvalid == TRUE) || (m_ePeerSync == DATASET_SYNC_INVALID) || (m_boRevoked == TRUE)) ? TRUE : FALSE);
     vBloErrSetInpBit(&gErr_tDST_Bank2_InvalidApp02Err, DM_APP02_DST_SYNC_VERSION,
-        (m_u8PeerSync == (TUint8)DATASET_SYNC_VERSION) ? TRUE : FALSE);
+        (m_ePeerSync == DATASET_SYNC_VERSION) ? TRUE : FALSE);
     vBloErrSetInpBit(&gErr_tSYS_TrapApp01Err, DM_APP01_TRAP_DETECTED,
         ((m_u8TrapLock & DATASET_TRAP_LOCK_FDS0) != 0U) ? TRUE : FALSE);
     vBloErrSetInpBit(&gErr_tSYS_TrapApp01Err, DM_APP02_TRAP_DETECTED,

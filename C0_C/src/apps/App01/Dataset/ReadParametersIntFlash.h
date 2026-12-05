@@ -33,6 +33,7 @@ typedef struct
     TUint32 u32Maximum;                 //!< Upper bound encoded as a slot word.
     const TUint32 *pcu32Allowed;         //!< NULL for native range-only values; discrete enum slot words otherwise.
     TUint16 u16AllowedCount;             //!< Zero for native types; number of allowed enum words otherwise.
+    TUint32 u32NativeSize;              //!< Actual generated C field size, checked before any write.
     TDatasetValueWriter pfWrite;          //!< NULL for native types; generated typed assignment for enums.
 } TDatasetValueCfg;
 
