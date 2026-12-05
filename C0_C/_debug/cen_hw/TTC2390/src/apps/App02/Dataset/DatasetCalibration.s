@@ -167,7 +167,7 @@ m_catValues:
 	.word	0
 	.byte	10
 	.zero	3
-	.word	0
+	.word	-2
 	.word	3
 	.word	m_cau32Enum9
 	.short	4
@@ -216,46 +216,46 @@ m_cau32Enum12:
 	.type	m_cau32Enum9, @object
 	.size	m_cau32Enum9, 16
 m_cau32Enum9:
+	.word	-2
+	.word	-1
 	.word	0
-	.word	1
-	.word	2
 	.word	3
 .section .rodata.a1,"a",@progbits
 	.type	m_cau8Schema, @object
 	.size	m_cau8Schema, 32
 m_cau8Schema:
-	.byte	100
-	.byte	52
-	.byte	89
-	.byte	14
-	.byte	-77
-	.byte	40
-	.byte	32
-	.byte	-121
-	.byte	77
-	.byte	14
-	.byte	-14
-	.byte	-69
-	.byte	-99
-	.byte	78
-	.byte	81
-	.byte	-117
-	.byte	-100
-	.byte	66
-	.byte	66
-	.byte	-61
-	.byte	-127
-	.byte	-81
-	.byte	76
-	.byte	64
-	.byte	120
-	.byte	-5
-	.byte	122
-	.byte	-91
-	.byte	21
+	.byte	75
+	.byte	30
+	.byte	-120
+	.byte	90
+	.byte	5
+	.byte	104
+	.byte	-41
+	.byte	73
+	.byte	65
+	.byte	-7
+	.byte	22
+	.byte	-32
+	.byte	-92
+	.byte	-96
+	.byte	-20
+	.byte	54
+	.byte	96
+	.byte	-98
+	.byte	22
+	.byte	-54
 	.byte	24
-	.byte	-30
-	.byte	-2
+	.byte	-31
+	.byte	88
+	.byte	84
+	.byte	70
+	.byte	-35
+	.byte	-99
+	.byte	20
+	.byte	42
+	.byte	109
+	.byte	-104
+	.byte	53
 .section .debug_frame,"",@progbits
 .Lframe0:
 	.uaword	.LECIE0-.LSCIE0
@@ -3481,7 +3481,7 @@ m_cau8Schema:
 	.string	"_TTC_BUILD_DATE_HOUR_ 0"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 1"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 5"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

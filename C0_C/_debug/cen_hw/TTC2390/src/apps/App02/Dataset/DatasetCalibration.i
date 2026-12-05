@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 6
 #define _TTC_BUILD_DATE_HOUR_ 0
-#define _TTC_BUILD_DATE_MINUTE_ 1
+#define _TTC_BUILD_DATE_MINUTE_ 5
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6297,10 +6297,10 @@ extern TBoolean boDatasetAppReady(void);
 # 10 "src/apps/App02/Dataset/DatasetCalibration.c" 2
 
 
-static const TUint8 m_cau8Schema[] = { 0x64U, 0x34U, 0x59U, 0x0EU, 0xB3U, 0x28U, 0x20U, 0x87U, 0x4DU, 0x0EU, 0xF2U, 0xBBU, 0x9DU, 0x4EU, 0x51U, 0x8BU, 0x9CU, 0x42U, 0x42U, 0xC3U, 0x81U, 0xAFU, 0x4CU, 0x40U, 0x78U, 0xFBU, 0x7AU, 0xA5U, 0x15U, 0x18U, 0xE2U, 0xFEU };
+static const TUint8 m_cau8Schema[] = { 0x4BU, 0x1EU, 0x88U, 0x5AU, 0x05U, 0x68U, 0xD7U, 0x49U, 0x41U, 0xF9U, 0x16U, 0xE0U, 0xA4U, 0xA0U, 0xECU, 0x36U, 0x60U, 0x9EU, 0x16U, 0xCAU, 0x18U, 0xE1U, 0x58U, 0x54U, 0x46U, 0xDDU, 0x9DU, 0x14U, 0x2AU, 0x6DU, 0x98U, 0x35U };
 
 
-static const TUint32 m_cau32Enum9[] = { 0x00000000UL, 0x00000001UL, 0x00000002UL, 0x00000003UL };
+static const TUint32 m_cau32Enum9[] = { 0xFFFFFFFEUL, 0xFFFFFFFFUL, 0x00000000UL, 0x00000003UL };
 static void vDatasetWriteEnum9(void *pvDestination, TUint32 u32Value)
 {
     const TInt32 s32Value = (u32Value <= 0x7FFFFFFFUL) ? (TInt32)u32Value : (-1 - (TInt32)(0xFFFFFFFFUL - u32Value));
@@ -6325,7 +6325,7 @@ static const TDatasetValueCfg m_catValues[] =
     {TUINT8, 0x00000000UL, 0x000000FFUL, (0L), 0U, sizeof(gDb_tNvParamGeneral_2_2.u8NewVariable_1), (0L)},
     {TUINT8, 0x00000000UL, 0x000000FFUL, (0L), 0U, sizeof(gDb_tNvParamGeneral_2_2.u8NewVariable_2), (0L)},
     {TUINT8, 0x00000000UL, 0x000000FFUL, (0L), 0U, sizeof(gDb_tNvParamGeneral_2_2.u8NewVariable_3), (0L)},
-    {TINT16, 0x00000000UL, 0x00000003UL, m_cau32Enum9, 4U, sizeof(gDb_tNvParamGeneral_2_2.eNewVariable_4), vDatasetWriteEnum9},
+    {TINT16, 0xFFFFFFFEUL, 0x00000003UL, m_cau32Enum9, 4U, sizeof(gDb_tNvParamGeneral_2_2.eNewVariable_4), vDatasetWriteEnum9},
     {TBIT2, 0x00000000UL, 0x00000003UL, (0L), 0U, sizeof(gDb_tNvParamGeneral_2_2.bi2NewVariable_5), (0L)},
     {TUINT8, 0x00000000UL, 0x000000FFUL, (0L), 0U, sizeof(gDb_tNvParamGeneral_2_2.u8NewVariable_6), (0L)},
     {TINT16, 0x00000000UL, 0x00000006UL, m_cau32Enum12, 7U, sizeof(gDb_tNvParamGeneral_2_2.eNewVariable_7), vDatasetWriteEnum12}

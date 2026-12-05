@@ -2759,7 +2759,7 @@ gPtc_tUdsPtcUdsCfg:
 	.string	"_TTC_BUILD_DATE_HOUR_ 0"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 1"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 5"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

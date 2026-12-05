@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 6
 #define _TTC_BUILD_DATE_HOUR_ 0
-#define _TTC_BUILD_DATE_MINUTE_ 1
+#define _TTC_BUILD_DATE_MINUTE_ 5
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6333,10 +6333,10 @@ extern TBoolean boDatasetAppReady(void);
 # 10 "src/apps/App01/Dataset/DatasetCalibration.c" 2
 
 
-static const TUint8 m_cau8Schema[] = { 0x4CU, 0x51U, 0x4DU, 0x41U, 0x5AU, 0x85U, 0x23U, 0xDEU, 0x28U, 0x3DU, 0xF0U, 0x0FU, 0xE8U, 0x3EU, 0x4AU, 0xA8U, 0x39U, 0xDFU, 0xE8U, 0x05U, 0x69U, 0x0EU, 0x3BU, 0x18U, 0x00U, 0xC9U, 0x63U, 0xBAU, 0x89U, 0x9DU, 0x47U, 0xEDU };
+static const TUint8 m_cau8Schema[] = { 0x66U, 0xD0U, 0xEEU, 0x49U, 0x00U, 0x09U, 0xC8U, 0xF4U, 0x60U, 0xBBU, 0x39U, 0xADU, 0x01U, 0x20U, 0xFBU, 0x52U, 0xE5U, 0x95U, 0xD9U, 0xF9U, 0x67U, 0xD1U, 0x13U, 0xEDU, 0x63U, 0x5BU, 0x66U, 0xE5U, 0x2FU, 0x94U, 0xD1U, 0x3AU };
 
 
-static const TUint32 m_cau32Enum19[] = { 0x00000000UL, 0x00000001UL, 0x00000002UL, 0x00000003UL };
+static const TUint32 m_cau32Enum19[] = { 0xFFFFFFFEUL, 0xFFFFFFFFUL, 0x00000000UL, 0x00000003UL };
 static void vDatasetWriteEnum19(void *pvDestination, TUint32 u32Value)
 {
     const TInt32 s32Value = (u32Value <= 0x7FFFFFFFUL) ? (TInt32)u32Value : (-1 - (TInt32)(0xFFFFFFFFUL - u32Value));
@@ -6371,7 +6371,7 @@ static const TDatasetValueCfg m_catValues[] =
     {TUINT8, 0x00000000UL, 0x000000FFUL, (0L), 0U, sizeof(gDb_tNvParamGeneral_1.u8NewVariable_1), (0L)},
     {TUINT8, 0x00000000UL, 0x000000FFUL, (0L), 0U, sizeof(gDb_tNvParamGeneral_1.u8NewVariable_2), (0L)},
     {TUINT8, 0x00000000UL, 0x000000FFUL, (0L), 0U, sizeof(gDb_tNvParamGeneral_1.u8NewVariable_3), (0L)},
-    {TINT16, 0x00000000UL, 0x00000003UL, m_cau32Enum19, 4U, sizeof(gDb_tNvParamGeneral_1.eNewVariable_4), vDatasetWriteEnum19},
+    {TINT16, 0xFFFFFFFEUL, 0x00000003UL, m_cau32Enum19, 4U, sizeof(gDb_tNvParamGeneral_1.eNewVariable_4), vDatasetWriteEnum19},
     {TFLOAT32, 0xFF7FFFFDUL, 0x7F7FFFFDUL, (0L), 0U, sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[0]), (0L)},
     {TFLOAT32, 0xFF7FFFFDUL, 0x7F7FFFFDUL, (0L), 0U, sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[0]), (0L)},
     {TFLOAT32, 0xFF7FFFFDUL, 0x7F7FFFFDUL, (0L), 0U, sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[0]), (0L)},
