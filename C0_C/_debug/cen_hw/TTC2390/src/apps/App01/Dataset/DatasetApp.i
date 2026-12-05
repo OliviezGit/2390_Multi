@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
 #define _TTC_BUILD_DATE_HOUR_ 21
-#define _TTC_BUILD_DATE_MINUTE_ 53
+#define _TTC_BUILD_DATE_MINUTE_ 57
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5903,9 +5903,11 @@ enum
     DATASET_HEADER_SIZE = 96,
     DATASET_SLOT_SIZE = 4,
     DATASET_SCHEMA_SIZE = 32,
-    DATASET_PAIR_SIZE = 32,
     DATASET_MAX_PARAMETERS = (DATASET_BLOCK_SIZE - DATASET_HEADER_SIZE) / DATASET_SLOT_SIZE
 };
+
+
+#define DATASET_PAIR_SIZE (32U)
 
 
 typedef void (*TDatasetValueWriter)(void *pvDestination, TUint32 u32Value);
@@ -5933,27 +5935,13 @@ typedef struct
 {
     TUint32 u32Crc;
     TUint32 u32Revision;
-    TUint8 au8Pair[DATASET_PAIR_SIZE];
+    TUint8 au8Pair[(32U)];
 } TDatasetBlockInfo;
-# 70 "src/apps/App01/Dataset/ReadParametersIntFlash.h"
-extern ERetVal eReadParametersIntFlash(const TDatasetBlockCfg *pctCfg,
-    const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values);
-
-
+# 74 "src/apps/App01/Dataset/ReadParametersIntFlash.h"
 extern ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
     const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values,
     TUint16 *pu16InvalidRow);
-
-
-
-
-
-
-
-extern void vDatasetWriteValue(void *pvDestination, EVarTyp eType, TUint32 u32Value);
-
-
-
+# 87 "src/apps/App01/Dataset/ReadParametersIntFlash.h"
 extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value);
 # 13 "src/apps/App01/Dataset/Dataset.h" 2
 
@@ -5973,13 +5961,11 @@ extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValu
 
 #define DATASET_TRAP_LOCK_FDS1 (0x02U)
 
-#define DATASET_TRAP_INFO_SIZE (20U)
-
 
 #define DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)
 #define DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)
 #define DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)E_TTC_TRAP_C4_T6_DIE)
-# 44 "src/apps/App01/Dataset/Dataset.h"
+# 42 "src/apps/App01/Dataset/Dataset.h"
 typedef enum
 {
     DATASET_UNCHECKED = 0,
@@ -5991,6 +5977,9 @@ typedef enum
     DATASET_RANGE_ERROR,
     DATASET_STORE_ERROR
 } EDatasetStatus;
+
+
+
 
 typedef enum
 {
@@ -6019,6 +6008,11 @@ typedef enum
 } EDatasetExchangeStep;
 
 
+
+
+
+
+
 typedef enum
 {
     DATASET_TRAP_NOT_READ = 0,
@@ -6043,6 +6037,8 @@ typedef struct
     const TDatasetListCfg *pctLists;
     TUint16 u16ListCount;
     void * const *cppvParameters;
+
+
     const TUint8 *pcu8PartNumber;
     TUint16 u16PartNumberSize;
 } TDatasetCfg;
@@ -6110,7 +6106,7 @@ extern const TDatasetCfg g_ctDatasetCfg;
 
 
 extern void vDatasetInit(TDataset *ptDataset, const TDatasetCfg *pctCfg);
-# 182 "src/apps/App01/Dataset/Dataset.h"
+# 190 "src/apps/App01/Dataset/Dataset.h"
 extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
@@ -6120,17 +6116,10 @@ extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
 extern ERetVal eDatasetSync(TDatasetSync *ptSync);
-# 199 "src/apps/App01/Dataset/Dataset.h"
+# 207 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
-# 210 "src/apps/App01/Dataset/Dataset.h"
-extern TBoolean boDatasetLifecycleAccept(EDatasetLifecycle *pePeerHandled, TUint8 u8Request);
-
-
-
-
-
-
+# 225 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLossLatched(TBoolean boWasReady, TBoolean boReady, TBoolean boAnnounced);
 
 
@@ -6149,10 +6138,10 @@ extern void vDatasetLifecycleInit(TDatasetLifecycle *ptLife);
 
 
 extern EDatasetLifecycle eDatasetLifecyclePublished(const TDatasetLifecycle *pctLife);
-# 244 "src/apps/App01/Dataset/Dataset.h"
+# 252 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleOpen(TDatasetLifecycle *ptLife, EDatasetLifecycle eRequest,
     TBoolean boPublishedValid);
-# 257 "src/apps/App01/Dataset/Dataset.h"
+# 265 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8PeerRequest,
     TUint8 u8PeerAck, TBoolean boShutdown);
 
@@ -6164,12 +6153,7 @@ extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8Peer
 extern ERetVal eDatasetLifecycleWait(TDatasetLifecycle *ptLife);
 
 extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
-# 277 "src/apps/App01/Dataset/Dataset.h"
-extern void vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pctRecord);
-
-
-
-
+# 290 "src/apps/App01/Dataset/Dataset.h"
 extern void vDatasetAppTrapCheck(void);
 
 
@@ -6187,9 +6171,6 @@ extern ERetVal eDatasetAppShutDown(void);
 
 
 extern TBoolean boDatasetAppReady(void);
-
-
-extern TBoolean boDatasetAppWarmResetAllowed(void);
 # 21 "src/apps/App01/Dataset/DatasetApp.c" 2
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db.h"
@@ -6950,6 +6931,8 @@ static TDatasetLifecycle m_tLife;
 
 static TBoolean m_boTrapReadOnce = ((TBoolean)0);
 static TUint8 m_u8TrapLock = 0U;
+
+
 static volatile TUint8 m_u8TrapRead;
 static volatile TDatasetTrapRecord m_tTrapRecord;
 
@@ -6959,7 +6942,7 @@ static volatile TDatasetTrapRecord m_tTrapRecord;
 
 
 
-void vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pctRecord)
+static void vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pctRecord)
 {
 
     if (eResult == R_EMPTY)
@@ -7049,11 +7032,11 @@ static void vDatasetPublishLifecycle(void)
     gDb_tRamSharedParameters.u8DatasetLifecycleRequest = (TUint8)eDatasetLifecyclePublished(&m_tLife);
     gDb_tRamSharedParameters.u8DatasetLifecycleAck = (TUint8)m_tLife.ePeerHandled;
 }
-# 155 "src/apps/App01/Dataset/DatasetApp.c"
+# 157 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetPublish(TBoolean boCandidate, TBoolean boApplied)
 {
     const TUint32 u32Revision = (boCandidate == ((TBoolean)1)) ? m_tDataset.tBlock.u32Revision : 0U;
-    const TUint32 u32Half = DATASET_PAIR_SIZE / 2U;
+    const TUint32 u32Half = (32U) / 2U;
 
     vDatasetPublishLifecycle();
     if ((gDb_tRamSharedParameters.u32DatasetVersion == u32Revision)
@@ -7128,7 +7111,7 @@ void vDatasetAppInit(void)
     gDb_tRamReturnValues.u16IndexParamValueInvalid = m_tDataset.u16InvalidRow;
     gDb_tRamReturnValues.boIntFlashParamCopied = ((TBoolean)0);
 }
-# 244 "src/apps/App01/Dataset/DatasetApp.c"
+# 246 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetReceive(TBoolean boShutdown)
 {
     const ERetVal eResult = (m_boSyncConfigured == ((TBoolean)1)) ? eDatasetSync(&m_tSync) : R_CONFIG;
@@ -7218,7 +7201,7 @@ void vDatasetAppRun(void)
         ((boCandidate == ((TBoolean)1)) && (m_tDataset.boReady == ((TBoolean)1))) ? ((TBoolean)1) : ((TBoolean)0));
     gDb_tRamReturnValues.boIntFlashParamCopied = m_tDataset.boReady;
 }
-# 342 "src/apps/App01/Dataset/DatasetApp.c"
+# 344 "src/apps/App01/Dataset/DatasetApp.c"
 ERetVal eDatasetAppShutDown(void)
 {
 
@@ -7244,12 +7227,6 @@ ERetVal eDatasetAppShutDown(void)
     return R_OKAY;
 }
 
-
-TBoolean boDatasetAppWarmResetAllowed(void)
-{
-
-    return (m_tLife.eStep == DATASET_EXCHANGE_IDLE) ? ((TBoolean)1) : ((TBoolean)0);
-}
 
 
 TBoolean boDatasetAppReady(void)

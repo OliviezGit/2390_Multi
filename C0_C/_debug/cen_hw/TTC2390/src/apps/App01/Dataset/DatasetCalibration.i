@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 5
 #define _TTC_BUILD_DATE_HOUR_ 21
-#define _TTC_BUILD_DATE_MINUTE_ 53
+#define _TTC_BUILD_DATE_MINUTE_ 57
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6085,9 +6085,11 @@ enum
     DATASET_HEADER_SIZE = 96,
     DATASET_SLOT_SIZE = 4,
     DATASET_SCHEMA_SIZE = 32,
-    DATASET_PAIR_SIZE = 32,
     DATASET_MAX_PARAMETERS = (DATASET_BLOCK_SIZE - DATASET_HEADER_SIZE) / DATASET_SLOT_SIZE
 };
+
+
+#define DATASET_PAIR_SIZE (32U)
 
 
 typedef void (*TDatasetValueWriter)(void *pvDestination, TUint32 u32Value);
@@ -6115,27 +6117,13 @@ typedef struct
 {
     TUint32 u32Crc;
     TUint32 u32Revision;
-    TUint8 au8Pair[DATASET_PAIR_SIZE];
+    TUint8 au8Pair[(32U)];
 } TDatasetBlockInfo;
-# 70 "src/apps/App01/Dataset/ReadParametersIntFlash.h"
-extern ERetVal eReadParametersIntFlash(const TDatasetBlockCfg *pctCfg,
-    const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values);
-
-
+# 74 "src/apps/App01/Dataset/ReadParametersIntFlash.h"
 extern ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
     const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values,
     TUint16 *pu16InvalidRow);
-
-
-
-
-
-
-
-extern void vDatasetWriteValue(void *pvDestination, EVarTyp eType, TUint32 u32Value);
-
-
-
+# 87 "src/apps/App01/Dataset/ReadParametersIntFlash.h"
 extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value);
 # 13 "src/apps/App01/Dataset/Dataset.h" 2
 
@@ -6155,13 +6143,11 @@ extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValu
 
 #define DATASET_TRAP_LOCK_FDS1 (0x02U)
 
-#define DATASET_TRAP_INFO_SIZE (20U)
-
 
 #define DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)
 #define DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)
 #define DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)E_TTC_TRAP_C4_T6_DIE)
-# 44 "src/apps/App01/Dataset/Dataset.h"
+# 42 "src/apps/App01/Dataset/Dataset.h"
 typedef enum
 {
     DATASET_UNCHECKED = 0,
@@ -6173,6 +6159,9 @@ typedef enum
     DATASET_RANGE_ERROR,
     DATASET_STORE_ERROR
 } EDatasetStatus;
+
+
+
 
 typedef enum
 {
@@ -6201,6 +6190,11 @@ typedef enum
 } EDatasetExchangeStep;
 
 
+
+
+
+
+
 typedef enum
 {
     DATASET_TRAP_NOT_READ = 0,
@@ -6225,6 +6219,8 @@ typedef struct
     const TDatasetListCfg *pctLists;
     TUint16 u16ListCount;
     void * const *cppvParameters;
+
+
     const TUint8 *pcu8PartNumber;
     TUint16 u16PartNumberSize;
 } TDatasetCfg;
@@ -6292,7 +6288,7 @@ extern const TDatasetCfg g_ctDatasetCfg;
 
 
 extern void vDatasetInit(TDataset *ptDataset, const TDatasetCfg *pctCfg);
-# 182 "src/apps/App01/Dataset/Dataset.h"
+# 190 "src/apps/App01/Dataset/Dataset.h"
 extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
@@ -6302,17 +6298,10 @@ extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
 extern ERetVal eDatasetSync(TDatasetSync *ptSync);
-# 199 "src/apps/App01/Dataset/Dataset.h"
+# 207 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
-# 210 "src/apps/App01/Dataset/Dataset.h"
-extern TBoolean boDatasetLifecycleAccept(EDatasetLifecycle *pePeerHandled, TUint8 u8Request);
-
-
-
-
-
-
+# 225 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLossLatched(TBoolean boWasReady, TBoolean boReady, TBoolean boAnnounced);
 
 
@@ -6331,10 +6320,10 @@ extern void vDatasetLifecycleInit(TDatasetLifecycle *ptLife);
 
 
 extern EDatasetLifecycle eDatasetLifecyclePublished(const TDatasetLifecycle *pctLife);
-# 244 "src/apps/App01/Dataset/Dataset.h"
+# 252 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleOpen(TDatasetLifecycle *ptLife, EDatasetLifecycle eRequest,
     TBoolean boPublishedValid);
-# 257 "src/apps/App01/Dataset/Dataset.h"
+# 265 "src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8PeerRequest,
     TUint8 u8PeerAck, TBoolean boShutdown);
 
@@ -6346,12 +6335,7 @@ extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8Peer
 extern ERetVal eDatasetLifecycleWait(TDatasetLifecycle *ptLife);
 
 extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
-# 277 "src/apps/App01/Dataset/Dataset.h"
-extern void vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pctRecord);
-
-
-
-
+# 290 "src/apps/App01/Dataset/Dataset.h"
 extern void vDatasetAppTrapCheck(void);
 
 
@@ -6369,34 +6353,71 @@ extern ERetVal eDatasetAppShutDown(void);
 
 
 extern TBoolean boDatasetAppReady(void);
-
-
-extern TBoolean boDatasetAppWarmResetAllowed(void);
 # 10 "src/apps/App01/Dataset/DatasetCalibration.c" 2
 
 
 static const TUint8 m_cau8Schema[] = { 0x4CU, 0x51U, 0x4DU, 0x41U, 0x5AU, 0x85U, 0x23U, 0xDEU, 0x28U, 0x3DU, 0xF0U, 0x0FU, 0xE8U, 0x3EU, 0x4AU, 0xA8U, 0x39U, 0xDFU, 0xE8U, 0x05U, 0x69U, 0x0EU, 0x3BU, 0x18U, 0x00U, 0xC9U, 0x63U, 0xBAU, 0x89U, 0x9DU, 0x47U, 0xEDU };
 
 
+
+
 typedef char TDatasetSlotSize0[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[0]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize1[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[1]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize2[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[2]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize3[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[3]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize4[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[4]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize5[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[5]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize6[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[6]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize7[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[7]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize8[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[8]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize9[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[9]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize10[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[10]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize11[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[11]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize12[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[12]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize13[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[13]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize14[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[14]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize15[(sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn[15]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize16[(sizeof(gDb_tNvParamGeneral_1.u8NewVariable_1) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize17[(sizeof(gDb_tNvParamGeneral_1.u8NewVariable_2) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize18[(sizeof(gDb_tNvParamGeneral_1.u8NewVariable_3) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize19[(sizeof(gDb_tNvParamGeneral_1.eNewVariable_4) == 2U) ? 1 : -1];
 static const TUint32 m_cau32Enum19[] = { 0x00000000UL, 0x00000001UL, 0x00000002UL, 0x00000003UL };
 static void vDatasetWriteEnum19(void *pvDestination, TUint32 u32Value)
@@ -6404,21 +6425,53 @@ static void vDatasetWriteEnum19(void *pvDestination, TUint32 u32Value)
     const TInt32 s32Value = (u32Value <= 0x7FFFFFFFUL) ? (TInt32)u32Value : (-1 - (TInt32)(0xFFFFFFFFUL - u32Value));
     *(EEEnum01 *)pvDestination = (EEEnum01)s32Value;
 }
+
+
 typedef char TDatasetSlotSize20[(sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[0]) == 4U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize21[(sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[1]) == 4U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize22[(sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[2]) == 4U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize23[(sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[3]) == 4U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize24[(sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[4]) == 4U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize25[(sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[5]) == 4U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize26[(sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[6]) == 4U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize27[(sizeof(gDb_tNvParamGeneral_1.af32NewVariable_5[7]) == 4U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize28[(sizeof(gDb_tNvParamGeneral_1_1.au8NewVariable[0]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize29[(sizeof(gDb_tNvParamGeneral_1_1.au8NewVariable[1]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize30[(sizeof(gDb_tNvParamGeneral_1_1.au8NewVariable[2]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize31[(sizeof(gDb_tNvParamGeneral_1_1.au8NewVariable[3]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize32[(sizeof(gDb_tNvParamGeneral_1_1.au8NewVariable[4]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize33[(sizeof(gDb_tNvParamGeneral_1_1.au8NewVariable[5]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize34[(sizeof(gDb_tNvParamGeneral_1_1.au8NewVariable[6]) == 1U) ? 1 : -1];
+
+
 typedef char TDatasetSlotSize35[(sizeof(gDb_tNvParamGeneral_1_1.eNewVariable_4) == 2U) ? 1 : -1];
 static const TUint32 m_cau32Enum35[] = { 0x00000000UL, 0x00000001UL, 0x00000002UL, 0x00000003UL, 0x00000004UL, 0x00000005UL, 0x00000006UL };
 static void vDatasetWriteEnum35(void *pvDestination, TUint32 u32Value)
@@ -6426,6 +6479,8 @@ static void vDatasetWriteEnum35(void *pvDestination, TUint32 u32Value)
     const TInt32 s32Value = (u32Value <= 0x7FFFFFFFUL) ? (TInt32)u32Value : (-1 - (TInt32)(0xFFFFFFFFUL - u32Value));
     *(EEEnum02 *)pvDestination = (EEEnum02)s32Value;
 }
+
+
 typedef char TDatasetSlotSize36[(sizeof(gDb_tNvParamGeneral_1_1.u8NewVariable_5) == 1U) ? 1 : -1];
 
 

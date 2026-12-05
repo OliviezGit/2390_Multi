@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        2053079090
+//! @crc        3874461456
 //! @file       App_LibTab.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 20:50:23   HYDAC/HCP-CC
+//! @created    2026-12-05 22:26:47   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_LIBTAB_H__
@@ -28,6 +28,14 @@ TVoid vAppAutoLibTable( TVoid );
 // BLOCKs
 extern        TBloCBus gCBus_tCAN_BUS0;
 extern const TCBusCfg gCBus_ctCfg_CAN_BUS0;
+extern        TBloErr gErr_tDST_InvalidApp01Err;
+extern const TErrCfg gErr_ctCfg_DST_InvalidApp01Err;
+extern        TBloErr gErr_tDST_Bank1_InvalidApp02Err;
+extern const TErrCfg gErr_ctCfg_DST_Bank1_InvalidApp02Err;
+extern        TBloErr gErr_tDST_Bank2_InvalidApp02Err;
+extern const TErrCfg gErr_ctCfg_DST_Bank2_InvalidApp02Err;
+extern        TBloErr gErr_tSYS_TrapApp01Err;
+extern const TErrCfg gErr_ctCfg_SYS_TrapApp01Err;
 extern        TBloSil gSil_tEcu0_Safety;
 extern const TSilCfg gSil_ctCfg_Ecu0_Safety;
 extern        TBloSil gSil_tEcu1_Safety;
