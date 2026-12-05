@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        572010598
+//! @crc        3708807356
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 20:06:22   HYDAC/HCP-CC
+//! @created    2026-12-05 20:32:22   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -62,10 +62,10 @@ TDbRamDatasetStatusApp02 gDb_tRamDatasetStatusApp02 =
 
 const TDbSetNvParamGeneral_2 gDb_ctSetNvParamGeneral_2=
 {
-    {0xffff, 12, TUINT32, DB_VAR},                          //!< tInf_CrcLastIntFlashParamStored
+    {0x5555, 12, TUINT32, DB_VAR},                          //!< tInf_CrcLastIntFlashParamStored
     {U32_MIN, U32_MAX},                                     //!< au32Rng_CrcLastIntFlashParamStored[2]
     0U,                                                     //!< u32Def_CrcLastIntFlashParamStored
-    {0xffff, 13, TUINT32, DB_VAR},                          //!< tInf_RevisionLastIntFlashParamStored
+    {0x5555, 13, TUINT32, DB_VAR},                          //!< tInf_RevisionLastIntFlashParamStored
     {U32_MIN, U32_MAX},                                     //!< au32Rng_RevisionLastIntFlashParamStored[2]
     0U,                                                     //!< u32Def_RevisionLastIntFlashParamStored
     {0xffff, 14, TUINT8, DB_VAR},                           //!< tInf_NewVariable_2
@@ -221,7 +221,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,                                                      //u8VersMajor - [NUM] Database Versionnumber Major
     1,                                                      //u8VerMinor - [NUM] Database Versionnumber Minor
-    323042650U,                                             //u32DbmCheckNo - [NUM] Database Check-Number
+    741443531U,                                             //u32DbmCheckNo - [NUM] Database Check-Number
     3,                                                      //u8ListMax - [NUM] Count of Lists
     &gDb_catList[0]                                         //pctListTab - [STC] Pointer to the first list entry
 };

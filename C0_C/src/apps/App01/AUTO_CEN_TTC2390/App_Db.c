@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        2345238901
+//! @crc        4065282964
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 20:06:22   HYDAC/HCP-CC
+//! @created    2026-12-05 20:32:22   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -65,13 +65,13 @@ TDbRamReturnValues gDb_tRamReturnValues =
 
 const TDbSetNvParamGeneral_1 gDb_ctSetNvParamGeneral_1=
 {
-    {0xffff, 41, TUINT32, DB_VAR},                          //!< tInf_CrcLastIntFlashParamStored
+    {0x5555, 41, TUINT32, DB_VAR},                          //!< tInf_CrcLastIntFlashParamStored
     {U32_MIN, U32_MAX},                                     //!< au32Rng_CrcLastIntFlashParamStored[2]
     0U,                                                     //!< u32Def_CrcLastIntFlashParamStored
-    {0xffff, 42, TUINT32, DB_VAR},                          //!< tInf_RevisionLastIntFlashParamStored
+    {0x5555, 42, TUINT32, DB_VAR},                          //!< tInf_RevisionLastIntFlashParamStored
     {U32_MIN, U32_MAX},                                     //!< au32Rng_RevisionLastIntFlashParamStored[2]
     0U,                                                     //!< u32Def_RevisionLastIntFlashParamStored
-    {0xffff, 43, TUINT8, 16},                               //!< tInf_DST_Arquus_Pn
+    {0x5555, 43, TUINT8, 16},                               //!< tInf_DST_Arquus_Pn
     {
         { U8_MIN, U8_MAX },                                 //!< aau8Rng_DST_Arquus_Pn[0][2]
         { U8_MIN, U8_MAX },                                 //!< aau8Rng_DST_Arquus_Pn[1][2]
@@ -255,7 +255,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,                                                      //u8VersMajor - [NUM] Database Versionnumber Major
     1,                                                      //u8VerMinor - [NUM] Database Versionnumber Minor
-    611547656U,                                             //u32DbmCheckNo - [NUM] Database Check-Number
+    4261503952U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
     4,                                                      //u8ListMax - [NUM] Count of Lists
     &gDb_catList[0]                                         //pctListTab - [STC] Pointer to the first list entry
 };

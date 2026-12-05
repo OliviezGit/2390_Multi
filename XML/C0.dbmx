@@ -2,10 +2,10 @@
 <MachineDataDBM xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.7</FileVersion>
-    <FileChecksum>91f2c90ebe0a2f883684cd946bbbb1d59566c9c82ea27452b257ef9db2d5de8b</FileChecksum>
+    <FileChecksum>19db2701b33eca648ab647abf3f5b7d01551b2f02c14305b16ec87b8a6927313</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-05T19:06:23.3928392Z</Date>
+    <Date>2026-12-05T19:32:23.8577259Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -15,7 +15,7 @@
     <ID>C0</ID>
     <Number>0</Number>
     <Symbol>C0</Symbol>
-    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="15" />
+    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="17" />
   </EcuInfo>
   <MatchInfo>
     <CoreVersion>10.0.6.2</CoreVersion>
@@ -491,14 +491,14 @@
               </DefaultDataset>
             </DefaultDatasets>
             <AccessRights>
-              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
-              <AccessRight Name="ENGINEERING">RW</AccessRight>
-              <AccessRight Name="INTEGRATION">RW</AccessRight>
-              <AccessRight Name="OEM">RW</AccessRight>
-              <AccessRight Name="SERVICE">RW</AccessRight>
-              <AccessRight Name="PRODUCTION">RW</AccessRight>
-              <AccessRight Name="DEALER">RW</AccessRight>
-              <AccessRight Name="CUSTOMER">RW</AccessRight>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
             </AccessRights>
             <Descriptions />
             <CustomFields />
@@ -535,14 +535,14 @@
               </DefaultDataset>
             </DefaultDatasets>
             <AccessRights>
-              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
-              <AccessRight Name="ENGINEERING">RW</AccessRight>
-              <AccessRight Name="INTEGRATION">RW</AccessRight>
-              <AccessRight Name="OEM">RW</AccessRight>
-              <AccessRight Name="SERVICE">RW</AccessRight>
-              <AccessRight Name="PRODUCTION">RW</AccessRight>
-              <AccessRight Name="DEALER">RW</AccessRight>
-              <AccessRight Name="CUSTOMER">RW</AccessRight>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
             </AccessRights>
             <Descriptions />
             <CustomFields />
@@ -639,14 +639,14 @@
               </DefaultDataset>
             </DefaultDatasets>
             <AccessRights>
-              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
-              <AccessRight Name="ENGINEERING">RW</AccessRight>
-              <AccessRight Name="INTEGRATION">RW</AccessRight>
-              <AccessRight Name="OEM">RW</AccessRight>
-              <AccessRight Name="SERVICE">RW</AccessRight>
-              <AccessRight Name="PRODUCTION">RW</AccessRight>
-              <AccessRight Name="DEALER">RW</AccessRight>
-              <AccessRight Name="CUSTOMER">RW</AccessRight>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
             </AccessRights>
             <Descriptions />
             <CustomFields />
@@ -901,14 +901,14 @@
               </DefaultDataset>
             </DefaultDatasets>
             <AccessRights>
-              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
-              <AccessRight Name="ENGINEERING">RW</AccessRight>
-              <AccessRight Name="INTEGRATION">RW</AccessRight>
-              <AccessRight Name="OEM">RW</AccessRight>
-              <AccessRight Name="SERVICE">RW</AccessRight>
-              <AccessRight Name="PRODUCTION">RW</AccessRight>
-              <AccessRight Name="DEALER">RW</AccessRight>
-              <AccessRight Name="CUSTOMER">RW</AccessRight>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
             </AccessRights>
             <Descriptions />
             <CustomFields />
@@ -945,14 +945,14 @@
               </DefaultDataset>
             </DefaultDatasets>
             <AccessRights>
-              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
-              <AccessRight Name="ENGINEERING">RW</AccessRight>
-              <AccessRight Name="INTEGRATION">RW</AccessRight>
-              <AccessRight Name="OEM">RW</AccessRight>
-              <AccessRight Name="SERVICE">RW</AccessRight>
-              <AccessRight Name="PRODUCTION">RW</AccessRight>
-              <AccessRight Name="DEALER">RW</AccessRight>
-              <AccessRight Name="CUSTOMER">RW</AccessRight>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
             </AccessRights>
             <Descriptions />
             <CustomFields />
