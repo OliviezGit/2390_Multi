@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        4076468431
+//! @crc        2756996722
 //! @file       App_Db.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:40:13   HYDAC/HCP-CC
+//! @created    2026-12-05 19:51:55   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_H__
@@ -38,9 +38,6 @@ typedef struct
 {
     TDbListRoot tListRoot;
     TUint8 au8NewVariable[7];                                //!< [[custom]] 
-    TUint32 u32CrcLastIntFlashParamStored;                   //!< [[-]] Last applied DST CRC32
-    TUint32 u32RevisionLastIntFlashParamStored;              //!< [[-]] Last applied DST revision
-    TUint8 au8DST_Arquus_Pn[16];                             //!< [[PN]] DataSet PartNumber (Set by dst hex file at download)
     EEEnum02 eNewVariable_4;                                 //!< [[custom]] 
     TUint8 u8NewVariable_5;                                  //!< [[custom]] 
 }TDbNvParamGeneral_1_1;
@@ -91,15 +88,6 @@ typedef struct
     TDbVarInf  tInf_NewVariable;
     TUint8 aau8Rng_NewVariable[7][2];
     TUint8 au8Def_NewVariable[7];
-    TDbVarInf  tInf_CrcLastIntFlashParamStored;
-    TUint32 au32Rng_CrcLastIntFlashParamStored[2];
-    TUint32 u32Def_CrcLastIntFlashParamStored;
-    TDbVarInf  tInf_RevisionLastIntFlashParamStored;
-    TUint32 au32Rng_RevisionLastIntFlashParamStored[2];
-    TUint32 u32Def_RevisionLastIntFlashParamStored;
-    TDbVarInf  tInf_DST_Arquus_Pn;
-    TUint8 aau8Rng_DST_Arquus_Pn[16][2];
-    TUint8 au8Def_DST_Arquus_Pn[16];
     TDbVarInf  tInf_NewVariable_4;
     EEEnum02 aeRng_NewVariable_4[2];
     EEEnum02 eDef_NewVariable_4;

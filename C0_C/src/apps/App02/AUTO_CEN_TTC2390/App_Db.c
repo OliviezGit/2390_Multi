@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        4170620086
+//! @crc        3770324406
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:40:13   HYDAC/HCP-CC
+//! @created    2026-12-05 19:51:55   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -221,7 +221,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,                                                      //u8VersMajor - [NUM] Database Versionnumber Major
     1,                                                      //u8VerMinor - [NUM] Database Versionnumber Minor
-    2925058423U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
+    2412396821U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
     3,                                                      //u8ListMax - [NUM] Count of Lists
     &gDb_catList[0]                                         //pctListTab - [STC] Pointer to the first list entry
 };
@@ -258,7 +258,7 @@ const TDbList gDb_catList[3] =
         TRUE,                                               //!< boNvmLoadFlashChaFlaSet   - [NUM] Flash Setting has change - load that Flash Setting
         TRUE,                                               //!< boNvmValueRangeCheck   - [NUM] List Range Check
         DB_SINGLE,                                          //!< u8NvmNvmListMode - [DEF] Single/Double
-        TRUE,                                               //!< boNvmCrc - [DEF] with CRC
+        FALSE,                                              //!< boNvmCrc - [DEF] with CRC
         2000,                                               //!< u16NvmAutoStartAdr - [NUM] Autostart Adr
         0,                                                  //!< u16NvmDoubleStartAdr - [NUM] - List Double Start Adr
     //!< ** Error (RAM/NvMem)

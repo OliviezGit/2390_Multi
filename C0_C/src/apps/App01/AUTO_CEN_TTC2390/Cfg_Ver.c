@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        2993095890
+//! @crc        2364559141
 //! @file       Cfg_Ver.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -11,7 +11,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 19:40:13   HYDAC/HCP-CC
+//! @created    2026-12-05 19:51:55   HYDAC/HCP-CC
 //**************************************************************************************************
 
 // INCLUDES ========================================================================================
@@ -36,7 +36,7 @@ TVerInf gVer_tInf =
     "Demo Machine",                                         //achVehSalesName        - Vehicle Sales Name / Verkaufsbezeichnung (z.B: Zero Emission 803)  
     "0",                                                    //achVehSerNo            - Vehicle Serial Number / Fahrgestellnummer                          
     "05.12.2026",                                           //achVehProdDate         - Production Date / Produktionsdatum                                 
-    "19:40:12",                                             //achVehProdTime         - Production Time / Produktionszeit                                  
+    "19:51:55",                                             //achVehProdTime         - Production Time / Produktionszeit                                  
     "20 km/h",                                              //achVehMaxSpeed         - Vehicle Maximum Speed / Maximale Fahrgeschwindigkeit               
     "Production Code",                                      //achVehProdCode         - Complete Production Code / Vollstaendiger Produktionskode
     "425-01",                                               //achVehProdType         - SAP Product Type Customer / SAP Produkttyp Kunde    
@@ -68,9 +68,9 @@ TVerInf gVer_tInf =
         0,                                                  //u8Index                - Software Version Index
         0,                                                  //u8DbParIdx             - Database Parameter Index
         0,                                                  //u8FlaParIdx            - Factory Flash Data Index
-        10,                                                 //u16DevStp              - Software Development Step    
+        11,                                                 //u16DevStp              - Software Development Step    
         "05.12.2026",                                       //achDate[10+1]          - Creation Date - eg: '01.01.2011'
-        "19:40:12"                                          //achTime[8+1]           - Creation Time - eg: '00:00:00'
+        "19:51:55"                                          //achTime[8+1]           - Creation Time - eg: '00:00:00'
     },
     {   // Software Hcp-Bios Version Information
         0xFF,                                               //u8Major                - Major Software Version Number
