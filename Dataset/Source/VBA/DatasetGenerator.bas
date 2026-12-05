@@ -339,7 +339,7 @@ Private Sub LoadList(ByVal list As Object, ByVal ids As Object, ByVal types As O
     Dim ordered As Collection, defaults As Object, defaultValue As Object, positions As Object
     Dim permission As Object, row As Object
     Dim code As String, dataType As String, kind As String, json As String, listName As String
-    Dim nativeType As String, enumCType As String, enumSchema As String, shared As String
+    Dim nativeType As String, enumCType As String, enumSchema As String, readOnlyApps As String
     Dim symbols As Object, allowed As Object, enumDef As Object, enumInfo As Object, peer As Object
     Dim key As Variant, word As Double
     Dim index As Double, comId As Double, listIndex As Double, flashIndex As Double
@@ -355,8 +355,8 @@ Private Sub LoadList(ByVal list As Object, ByVal ids As Object, ByVal types As O
         Fail "Expected a CRC-protected NvMem parameter list owned by " & app.name & ": " & listName & "."
     End If
     For Each peer In header.SelectNodes("ReadOnlyApplications/ReadOnlyApplication/Name")
-        If Len(shared) > 0 Then shared = shared & ", "
-        shared = shared & peer.Text
+        If Len(readOnlyApps) > 0 Then readOnlyApps = readOnlyApps & ", "
+        readOnlyApps = readOnlyApps & peer.Text
     Next peer
     listIndex = Unsigned(Field(header, "Index"), listName & " index")
     flashIndex = Unsigned(Field(header, "VersionIndexDataFlashValues"), listName & " flash index")
@@ -455,7 +455,7 @@ Private Sub LoadList(ByVal list As Object, ByVal ids As Object, ByVal types As O
                 row.Add "defaultText", Field(defaultValue, "Value")
                 row.Add "unit", Field(variable, "UnitEcu")
                 row.Add "description", Field(variable, "VariableDescription")
-                row.Add "shared", shared
+                row.Add "shared", readOnlyApps
                 row.Add "enumCType", enumCType
                 row.Add "constants", types
                 row.Add "symbols", symbols
