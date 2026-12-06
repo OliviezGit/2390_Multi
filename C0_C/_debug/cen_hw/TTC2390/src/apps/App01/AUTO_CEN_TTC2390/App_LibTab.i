@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 6
-#define _TTC_BUILD_DATE_HOUR_ 17
-#define _TTC_BUILD_DATE_MINUTE_ 20
+#define _TTC_BUILD_DATE_HOUR_ 18
+#define _TTC_BUILD_DATE_MINUTE_ 45
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5917,6 +5917,12 @@ typedef struct
     TUint16 u16DataLenBRBL;
 }TDbRam_ReleaseInfo;
 
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 au8EcuTrapInfo[20];
+}TDbRamEcuDiagnostic;
+
 
 
 typedef struct
@@ -6050,12 +6056,20 @@ typedef struct
     TUint16 u16Def_DataLenBRBL;
 }TDbSetRam_ReleaseInfo;
 
+typedef struct
+{
+    TDbVarInf tInf_EcuTrapInfo;
+    TUint8 aau8Rng_EcuTrapInfo[20][2];
+    TUint8 au8Def_EcuTrapInfo[20];
+}TDbSetRamEcuDiagnostic;
+
 
 extern TDbNvParamGeneral_1 gDb_tNvParamGeneral_1;
 extern TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1;
 extern TDbRamSharedParameters gDb_tRamSharedParameters;
 extern TDbRamReturnValues gDb_tRamReturnValues;
 extern TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo;
+extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 # 18 "./include/library/standard/ItfBloFla.h" 2
 
 

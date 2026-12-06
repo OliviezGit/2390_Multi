@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3328718977
+//! @crc        3951169473
 //! @file       App_Db.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-06 13:36:43   HYDAC/HCP-CC
+//! @created    2026-12-06 18:44:46   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_H__
@@ -82,6 +82,12 @@ typedef struct
     TUint16 u16DataLenBL;                                    //!< [[-]] Bootloader identification data length
     TUint16 u16DataLenBRBL;                                  //!< [[-]] BRBL identification data length
 }TDbRam_ReleaseInfo;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 au8EcuTrapInfo[20];                               //!< [[-]] Last ECU trap information DID 0xFD10
+}TDbRamEcuDiagnostic;
 
 // constant values -------------------------------------------------------------------------------
 
@@ -216,11 +222,19 @@ typedef struct
     TUint16 u16Def_DataLenBRBL;
 }TDbSetRam_ReleaseInfo;
 
+typedef struct
+{
+    TDbVarInf  tInf_EcuTrapInfo;
+    TUint8 aau8Rng_EcuTrapInfo[20][2];
+    TUint8 au8Def_EcuTrapInfo[20];
+}TDbSetRamEcuDiagnostic;
+
 //extern List Access ----------------------------------------------------------------------------
 extern TDbNvParamGeneral_1 gDb_tNvParamGeneral_1;
 extern TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1;
 extern TDbRamSharedParameters gDb_tRamSharedParameters;
 extern TDbRamReturnValues gDb_tRamReturnValues;
 extern TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo;
+extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 
 #endif // __APP_DB_H__

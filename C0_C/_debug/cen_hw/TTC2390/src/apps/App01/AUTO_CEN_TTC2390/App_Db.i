@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 6
-#define _TTC_BUILD_DATE_HOUR_ 17
-#define _TTC_BUILD_DATE_MINUTE_ 20
+#define _TTC_BUILD_DATE_HOUR_ 18
+#define _TTC_BUILD_DATE_MINUTE_ 45
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5366,6 +5366,12 @@ typedef struct
     TUint16 u16DataLenBRBL;
 }TDbRam_ReleaseInfo;
 
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 au8EcuTrapInfo[20];
+}TDbRamEcuDiagnostic;
+
 
 
 typedef struct
@@ -5499,12 +5505,20 @@ typedef struct
     TUint16 u16Def_DataLenBRBL;
 }TDbSetRam_ReleaseInfo;
 
+typedef struct
+{
+    TDbVarInf tInf_EcuTrapInfo;
+    TUint8 aau8Rng_EcuTrapInfo[20][2];
+    TUint8 au8Def_EcuTrapInfo[20];
+}TDbSetRamEcuDiagnostic;
+
 
 extern TDbNvParamGeneral_1 gDb_tNvParamGeneral_1;
 extern TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1;
 extern TDbRamSharedParameters gDb_tRamSharedParameters;
 extern TDbRamReturnValues gDb_tRamReturnValues;
 extern TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo;
+extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 # 17 "src/apps/App01/AUTO_CEN_TTC2390/App_Db.c" 2
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_AppAcc.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_AppAcc.h"
@@ -5604,6 +5618,14 @@ TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo =
     0,
     0,
     0
+};
+
+TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic =
+{
+    {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,((TBoolean)0),0,0,((TBoolean)0),((TBoolean)0),((TBoolean)0)},{0,0,0,0,0,0}},{5,(void*)&gDb_catList[5],{(0L),0},0xA05A}},
+    {0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0}
 };
 
 
@@ -6006,6 +6028,36 @@ const TDbSetRam_ReleaseInfo gDb_ctSetRam_ReleaseInfo=
     0
 };
 
+const TDbSetRamEcuDiagnostic gDb_ctSetRamEcuDiagnostic=
+{
+    {0x5555, 64784, TUINT8, 20},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0}
+};
+
 
 
 
@@ -6066,20 +6118,25 @@ const TDbVarTabRam gDb_catVarTabRam_ReleaseInfo[15] =
     { &gDb_ctSetRam_ReleaseInfo.tInf_DataLenBRBL, (void*)&gDb_tRam_ReleaseInfo.u16DataLenBRBL, (void*)&gDb_ctSetRam_ReleaseInfo.u16Def_DataLenBRBL, (void*)&gDb_ctSetRam_ReleaseInfo.au16Rng_DataLenBRBL[0]}
 };
 
+const TDbVarTabRam gDb_catVarTabRamEcuDiagnostic[1] =
+{
+    { &gDb_ctSetRamEcuDiagnostic.tInf_EcuTrapInfo, (void*)&gDb_tRamEcuDiagnostic.au8EcuTrapInfo[0], (void*)&gDb_ctSetRamEcuDiagnostic.au8Def_EcuTrapInfo[0], (void*)&gDb_ctSetRamEcuDiagnostic.aau8Rng_EcuTrapInfo[0][0]}
+};
+
 
 
 const TDbRoot gDb_ctRoot =
 {
     2,
     1,
-    3025192748U,
-    5,
+    3898015063U,
+    6,
     &gDb_catList[0]
 };
 
 
 
-const TDbList gDb_catList[5] =
+const TDbList gDb_catList[6] =
 {
     {
 
@@ -6379,6 +6436,77 @@ const TDbList gDb_catList[5] =
         &gDb_tRam_ReleaseInfo.tListRoot,
 
         &gDb_catVarTabRam_ReleaseInfo[0],
+        0,
+        ((TBoolean)0),
+
+        (0L),
+        1,
+        0,
+        0,
+        1,
+        1,
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        0,
+        ((TBoolean)0),
+        0,
+        0,
+
+        {
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            }
+        }
+    },
+    {
+
+        "RamEcuDiagnostic",
+        DB_RAM_ECU,
+        DB_RAM,
+        5,
+        1,
+        20,
+        20,
+        29U,
+        0x00000000,
+        &gDb_tRamEcuDiagnostic.tListRoot,
+
+        &gDb_catVarTabRamEcuDiagnostic[0],
         0,
         ((TBoolean)0),
 

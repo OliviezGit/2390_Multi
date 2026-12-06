@@ -2640,14 +2640,14 @@ m_cau8Schema:
 	.uleb128 0x15
 	.string	"gDb_tNvParamGeneral_1"
 	.byte	0xa
-	.byte	0xdc
+	.byte	0xe9
 	.uaword	0x1dfa
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x15
 	.string	"gDb_tNvParamGeneral_1_1"
 	.byte	0xa
-	.byte	0xdd
+	.byte	0xea
 	.uaword	0x1e8d
 	.byte	0x1
 	.byte	0x1
@@ -3715,10 +3715,10 @@ m_cau8Schema:
 	.string	"_TTC_BUILD_DATE_DAY_ 6"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 17"
+	.string	"_TTC_BUILD_DATE_HOUR_ 18"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 20"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 45"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
