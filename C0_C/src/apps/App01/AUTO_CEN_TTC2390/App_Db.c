@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3367798109
+//! @crc        1904552768
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 23:57:19   HYDAC/HCP-CC
+//! @created    2026-12-06 13:36:43   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -61,6 +61,39 @@ TDbRamReturnValues gDb_tRamReturnValues =
     I16_UNDEF,                                              //!< i16RetValReadParameters
     0,                                                      //!< u16IndexParamValueInvalid
     FALSE                                                   //!< boIntFlashParamCopied
+};
+
+TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo =
+{
+    {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,FALSE,0,0,FALSE,FALSE,FALSE},{0,0,0,0,0,0}},{4,(TVoid*)&gDb_catList[4],{NULL,0},DB_STAMP}}, //!< tListRoot
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1},                                   //!< au8TTC_ECU_ProdCode
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1},                                   //!< au8TTC_ECU_Serial_Number
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8TTC_ECU_BootLoaderDateVersion
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Ecu_Mnemonic
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Ecu_Hardware_PN
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Ecu_BL_PN
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Ecu_Brbl_PN
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8APDB_ApplicationDateVersion
+    {67, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Ecu_MSW_PN
+    U16_MAX,                                                //!< u16UdsResponseCodeReadDIDHard
+    U16_MAX,                                                //!< u16UdsResponseCodeReadDIDBL
+    U16_MAX,                                                //!< u16UdsResponseCodeReadDIDBRBL
+    0,                                                      //!< u16DataLenHardware
+    0,                                                      //!< u16DataLenBL
+    0                                                       //!< u16DataLenBRBL
 };
 
 //List Set-Struct---------------------------------------------------------------------------------
@@ -218,6 +251,251 @@ const TDbSetRamReturnValues gDb_ctSetRamReturnValues=
     FALSE                                                   //!< boDef_IntFlashParamCopied
 };
 
+const TDbSetRam_ReleaseInfo gDb_ctSetRam_ReleaseInfo=
+{
+    {0x5555, 64768, TUINT8, 31},                            //!< tInf_TTC_ECU_ProdCode
+    {
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[0][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[1][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[2][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[3][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[4][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[5][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[6][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[7][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[8][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[9][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[10][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[11][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[12][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[13][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[14][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[15][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[16][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[17][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[18][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[19][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[20][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[21][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[22][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[23][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[24][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[25][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[26][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[27][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[28][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_ProdCode[29][2]
+        { U8_MIN, U8_MAX }                                  //!< aau8Rng_TTC_ECU_ProdCode[30][2]
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1},                                   //!< au8Def_TTC_ECU_ProdCode[31]
+    {0x5555, 61836, TUINT8, 31},                            //!< tInf_TTC_ECU_Serial_Number
+    {
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[0][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[1][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[2][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[3][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[4][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[5][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[6][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[7][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[8][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[9][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[10][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[11][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[12][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[13][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[14][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[15][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[16][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[17][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[18][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[19][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[20][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[21][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[22][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[23][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[24][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[25][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[26][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[27][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[28][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_Serial_Number[29][2]
+        { U8_MIN, U8_MAX }                                  //!< aau8Rng_TTC_ECU_Serial_Number[30][2]
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1},                                   //!< au8Def_TTC_ECU_Serial_Number[31]
+    {0x5555, 61824, TUINT8, 16},                            //!< tInf_TTC_ECU_BootLoaderDateVersion
+    {
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[0][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[1][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[2][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[3][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[4][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[5][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[6][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[7][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[8][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[9][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[10][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[11][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[12][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[13][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[14][2]
+        { U8_MIN, U8_MAX }                                  //!< aau8Rng_TTC_ECU_BootLoaderDateVersion[15][2]
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Def_TTC_ECU_BootLoaderDateVersion[16]
+    {0x5555, 61856, TUINT8, 16},                            //!< tInf_Ecu_Mnemonic
+    {
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[0][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[1][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[2][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[3][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[4][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[5][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[6][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[7][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[8][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[9][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[10][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[11][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[12][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[13][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Mnemonic[14][2]
+        { U8_MIN, U8_MAX }                                  //!< aau8Rng_Ecu_Mnemonic[15][2]
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Def_Ecu_Mnemonic[16]
+    {0x5555, 61841, TUINT8, 16},                            //!< tInf_Ecu_Hardware_PN
+    {
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[0][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[1][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[2][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[3][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[4][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[5][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[6][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[7][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[8][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[9][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[10][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[11][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[12][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[13][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Hardware_PN[14][2]
+        { U8_MIN, U8_MAX }                                  //!< aau8Rng_Ecu_Hardware_PN[15][2]
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Def_Ecu_Hardware_PN[16]
+    {0x5555, 65025, TUINT8, 16},                            //!< tInf_Ecu_BL_PN
+    {
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[0][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[1][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[2][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[3][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[4][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[5][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[6][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[7][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[8][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[9][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[10][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[11][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[12][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[13][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_BL_PN[14][2]
+        { U8_MIN, U8_MAX }                                  //!< aau8Rng_Ecu_BL_PN[15][2]
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Def_Ecu_BL_PN[16]
+    {0x5555, 65026, TUINT8, 16},                            //!< tInf_Ecu_Brbl_PN
+    {
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[0][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[1][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[2][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[3][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[4][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[5][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[6][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[7][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[8][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[9][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[10][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[11][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[12][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[13][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_Brbl_PN[14][2]
+        { U8_MIN, U8_MAX }                                  //!< aau8Rng_Ecu_Brbl_PN[15][2]
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Def_Ecu_Brbl_PN[16]
+    {0x5555, 61845, TUINT8, 16},                            //!< tInf_APDB_ApplicationDateVersion
+    {
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[0][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[1][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[2][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[3][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[4][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[5][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[6][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[7][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[8][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[9][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[10][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[11][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[12][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[13][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_APDB_ApplicationDateVersion[14][2]
+        { U8_MIN, U8_MAX }                                  //!< aau8Rng_APDB_ApplicationDateVersion[15][2]
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Def_APDB_ApplicationDateVersion[16]
+    {0x5555, 61825, TUINT8, 16},                            //!< tInf_Ecu_MSW_PN
+    {
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[0][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[1][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[2][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[3][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[4][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[5][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[6][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[7][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[8][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[9][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[10][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[11][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[12][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[13][2]
+        { U8_MIN, U8_MAX },                                 //!< aau8Rng_Ecu_MSW_PN[14][2]
+        { U8_MIN, U8_MAX }                                  //!< aau8Rng_Ecu_MSW_PN[15][2]
+    },
+    {67, 1, 1, 1, 1, 1, 1, 1, 
+    1, 1, 1, 1, 1, 1, 1, 1},                                //!< au8Def_Ecu_MSW_PN[16]
+    {0x5555, 1081, TUINT16, DB_VAR},                        //!< tInf_UdsResponseCodeReadDIDHard
+    {U16_MIN, U16_MAX},                                     //!< au16Rng_UdsResponseCodeReadDIDHard[2]
+    U16_MAX,                                                //!< u16Def_UdsResponseCodeReadDIDHard
+    {0x5555, 1082, TUINT16, DB_VAR},                        //!< tInf_UdsResponseCodeReadDIDBL
+    {U16_MIN, U16_MAX},                                     //!< au16Rng_UdsResponseCodeReadDIDBL[2]
+    U16_MAX,                                                //!< u16Def_UdsResponseCodeReadDIDBL
+    {0x5555, 1083, TUINT16, DB_VAR},                        //!< tInf_UdsResponseCodeReadDIDBRBL
+    {U16_MIN, U16_MAX},                                     //!< au16Rng_UdsResponseCodeReadDIDBRBL[2]
+    U16_MAX,                                                //!< u16Def_UdsResponseCodeReadDIDBRBL
+    {0x5555, 1084, TUINT16, DB_VAR},                        //!< tInf_DataLenHardware
+    {U16_MIN, U16_MAX},                                     //!< au16Rng_DataLenHardware[2]
+    0,                                                      //!< u16Def_DataLenHardware
+    {0x5555, 1085, TUINT16, DB_VAR},                        //!< tInf_DataLenBL
+    {U16_MIN, U16_MAX},                                     //!< au16Rng_DataLenBL[2]
+    0,                                                      //!< u16Def_DataLenBL
+    {0x5555, 1086, TUINT16, DB_VAR},                        //!< tInf_DataLenBRBL
+    {U16_MIN, U16_MAX},                                     //!< au16Rng_DataLenBRBL[2]
+    0                                                       //!< u16Def_DataLenBRBL
+};
+
 // LIST-TABEL ------------------------------------------------------------------------------------
 
 
@@ -259,20 +537,39 @@ const TDbVarTabRam gDb_catVarTabRamReturnValues[3] =
     { &gDb_ctSetRamReturnValues.tInf_IntFlashParamCopied, (TVoid*)&gDb_tRamReturnValues.boIntFlashParamCopied, (TVoid*)&gDb_ctSetRamReturnValues.boDef_IntFlashParamCopied, (TVoid*)&gDb_ctSetRamReturnValues.aboRng_IntFlashParamCopied[0]}
 };
 
+const TDbVarTabRam gDb_catVarTabRam_ReleaseInfo[15] =
+{    //!< *cptInf *vpVal *cvpDataDef 
+    { &gDb_ctSetRam_ReleaseInfo.tInf_TTC_ECU_ProdCode, (TVoid*)&gDb_tRam_ReleaseInfo.au8TTC_ECU_ProdCode[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.au8Def_TTC_ECU_ProdCode[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_TTC_ECU_ProdCode[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_TTC_ECU_Serial_Number, (TVoid*)&gDb_tRam_ReleaseInfo.au8TTC_ECU_Serial_Number[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.au8Def_TTC_ECU_Serial_Number[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_TTC_ECU_Serial_Number[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_TTC_ECU_BootLoaderDateVersion, (TVoid*)&gDb_tRam_ReleaseInfo.au8TTC_ECU_BootLoaderDateVersion[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.au8Def_TTC_ECU_BootLoaderDateVersion[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_TTC_ECU_BootLoaderDateVersion[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_Ecu_Mnemonic, (TVoid*)&gDb_tRam_ReleaseInfo.au8Ecu_Mnemonic[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.au8Def_Ecu_Mnemonic[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_Ecu_Mnemonic[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_Ecu_Hardware_PN, (TVoid*)&gDb_tRam_ReleaseInfo.au8Ecu_Hardware_PN[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.au8Def_Ecu_Hardware_PN[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_Ecu_Hardware_PN[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_Ecu_BL_PN, (TVoid*)&gDb_tRam_ReleaseInfo.au8Ecu_BL_PN[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.au8Def_Ecu_BL_PN[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_Ecu_BL_PN[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_Ecu_Brbl_PN, (TVoid*)&gDb_tRam_ReleaseInfo.au8Ecu_Brbl_PN[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.au8Def_Ecu_Brbl_PN[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_Ecu_Brbl_PN[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_APDB_ApplicationDateVersion, (TVoid*)&gDb_tRam_ReleaseInfo.au8APDB_ApplicationDateVersion[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.au8Def_APDB_ApplicationDateVersion[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_APDB_ApplicationDateVersion[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_Ecu_MSW_PN, (TVoid*)&gDb_tRam_ReleaseInfo.au8Ecu_MSW_PN[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.au8Def_Ecu_MSW_PN[0], (TVoid*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_Ecu_MSW_PN[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_UdsResponseCodeReadDIDHard, (TVoid*)&gDb_tRam_ReleaseInfo.u16UdsResponseCodeReadDIDHard, (TVoid*)&gDb_ctSetRam_ReleaseInfo.u16Def_UdsResponseCodeReadDIDHard, (TVoid*)&gDb_ctSetRam_ReleaseInfo.au16Rng_UdsResponseCodeReadDIDHard[0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_UdsResponseCodeReadDIDBL, (TVoid*)&gDb_tRam_ReleaseInfo.u16UdsResponseCodeReadDIDBL, (TVoid*)&gDb_ctSetRam_ReleaseInfo.u16Def_UdsResponseCodeReadDIDBL, (TVoid*)&gDb_ctSetRam_ReleaseInfo.au16Rng_UdsResponseCodeReadDIDBL[0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_UdsResponseCodeReadDIDBRBL, (TVoid*)&gDb_tRam_ReleaseInfo.u16UdsResponseCodeReadDIDBRBL, (TVoid*)&gDb_ctSetRam_ReleaseInfo.u16Def_UdsResponseCodeReadDIDBRBL, (TVoid*)&gDb_ctSetRam_ReleaseInfo.au16Rng_UdsResponseCodeReadDIDBRBL[0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_DataLenHardware, (TVoid*)&gDb_tRam_ReleaseInfo.u16DataLenHardware, (TVoid*)&gDb_ctSetRam_ReleaseInfo.u16Def_DataLenHardware, (TVoid*)&gDb_ctSetRam_ReleaseInfo.au16Rng_DataLenHardware[0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_DataLenBL, (TVoid*)&gDb_tRam_ReleaseInfo.u16DataLenBL, (TVoid*)&gDb_ctSetRam_ReleaseInfo.u16Def_DataLenBL, (TVoid*)&gDb_ctSetRam_ReleaseInfo.au16Rng_DataLenBL[0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_DataLenBRBL, (TVoid*)&gDb_tRam_ReleaseInfo.u16DataLenBRBL, (TVoid*)&gDb_ctSetRam_ReleaseInfo.u16Def_DataLenBRBL, (TVoid*)&gDb_ctSetRam_ReleaseInfo.au16Rng_DataLenBRBL[0]}
+};
+
 // Database Entry --------------------------------------------------------------------------------
 
 const TDbRoot gDb_ctRoot = 
 {
     2,                                                      //u8VersMajor - [NUM] Database Versionnumber Major
     1,                                                      //u8VerMinor - [NUM] Database Versionnumber Minor
-    3778590041U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
-    4,                                                      //u8ListMax - [NUM] Count of Lists
+    3025192748U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
+    5,                                                      //u8ListMax - [NUM] Count of Lists
     &gDb_catList[0]                                         //pctListTab - [STC] Pointer to the first list entry
 };
 
 // Database List's -------------------------------------------------------------------------------
 
-const TDbList gDb_catList[4] = 
+const TDbList gDb_catList[5] = 
 {
     {
     //!< ** General List Setting
@@ -501,6 +798,77 @@ const TDbList gDb_catList[4] =
         &gDb_tRamReturnValues.tListRoot,                    //!< cptListRoot - [NUM] ListRoot
     //!< ** RAM General Setting
         &gDb_catVarTabRamReturnValues[0],                   //!< cptRamVarTab - [STC] Pointer of RAM
+        DB_SINGLE,                                          //!< u8RamMode - [DEF] Single/Double
+        FALSE,                                              //!< boRamCrc - [DEF] with CRC
+    //!< ** NVMEM General Setting
+        NULL,                                               //!< cptNvmVarTab - [STC] Pointer of NVMEM
+        1,                                                  //!< u8NvmDfltSet;             - [NUM] Count of Maximal Default Sets
+        0,                                                  //!< u16NvmDfltParamIdx;       - [NUM] Dflt Param Idx for the Default Sets
+        0,                                                  //!< u16NvmFlashParamIdx;      - [NUM] Flash Param Idx for the Flash Sets
+        1,                                                  //!< u8NvmLoadDfltSetChaParIdx - [NUM] Dflt Param Idx has change - load that default set
+        1,                                                  //!< u8NvmLoadDfltSetFoundErr  - [NUM] List Error is there - load that default set
+        TRUE,                                               //!< boNvmLoadFlashChaParIdx   - [NUM] Flash Param Idx has change - load that Flash Setting
+        TRUE,                                               //!< boNvmLoadFlashFoundErr    - [NUM] List Error is there - load that Flash Setting
+        TRUE,                                               //!< boNvmLoadFlashChaFlaSet   - [NUM] Flash Setting has change - load that Flash Setting
+        TRUE,                                               //!< boNvmValueRangeCheck   - [NUM] List Range Check
+        DB_SINGLE,                                          //!< u8NvmNvmListMode - [DEF] Single/Double
+        FALSE,                                              //!< boNvmCrc - [DEF] with CRC
+        0,                                                  //!< u16NvmAutoStartAdr - [NUM] Autostart Adr
+        0,                                                  //!< u16NvmHeadAddr - [NUM] - only for NVMEM
+    //!< ** Error (RAM/NvMem)
+        { //!< List Error definition
+            { //!< RAM Error
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            },
+            { //!<  NVMEM Load
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            },
+            { //!< NVMEM Store
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            },
+            { //!<  NVMEM Backup
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            }
+        }
+    },
+    {
+    //!< ** General List Setting
+        "Ram_ReleaseInfo",                                  //!< achName[16]
+        DB_RAM_ECU,                                         //!< u8ListClass - [DEF] RAM/NVMEM
+        DB_RAM,                                             //!< u8ListType  - [DEF] RAM/NVMEM
+        4,                                                  //!< u8ListIdx - List Index
+        15,                                                 //!< u16VarMax - [NUM] Max Variable
+        180,                                                //!< u16NumValues - [NUM] Number of addressable values in list(counting each array value)
+        186,                                                //!< u16ShadowBytes - [NUM] need Shadow RAM in Byte
+        480U,                                               //!< u32Password - [NUM] DbList unique key
+        ACC_APP_NA,                                         //!< u32AccessControl - [FLA] access control mask
+        &gDb_tRam_ReleaseInfo.tListRoot,                    //!< cptListRoot - [NUM] ListRoot
+    //!< ** RAM General Setting
+        &gDb_catVarTabRam_ReleaseInfo[0],                   //!< cptRamVarTab - [STC] Pointer of RAM
         DB_SINGLE,                                          //!< u8RamMode - [DEF] Single/Double
         FALSE,                                              //!< boRamCrc - [DEF] with CRC
     //!< ** NVMEM General Setting

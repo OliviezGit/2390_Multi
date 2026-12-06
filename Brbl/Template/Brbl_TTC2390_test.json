@@ -1,0 +1,110 @@
+{
+    "brbl_version":  {
+                         "major":  1,
+                         "minor":  0,
+                         "patch":  0
+                     },
+    "uds_connect_msg":  {
+                            "timeout":  50,
+                            "rid":  62744
+                        },
+    "sec_key_table":  [
+                          {
+                              "sec_key":  [
+
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+
+                                          ]
+                          }
+                      ],
+    "can_config":  {
+                       "baudrate":  {
+                                        "brp":  5,
+                                        "sjw":  4,
+                                        "tseg1":  27,
+                                        "tseg2":  4
+                                    },
+                       "can_fd_enable":  false,
+                       "channel":  0,
+                       "uds_on_can_rx_id":  {
+                                                "extended":  1,
+                                                "id":  416944628
+                                            },
+                       "uds_on_can_tx_id":  {
+                                                "extended":  1,
+                                                "id":  417002513
+                                            },
+                       "uds_on_can_func_rx_id":  {
+                                                     "extended":  1,
+                                                     "id":  417010164
+                                                 },
+                       "abrd_cfg":  {
+                                        "abrd_timeout":  200
+                                    }
+                   },
+    "did_table":  [
+                      {
+                          "did":  61856,
+                          "data":  "Q0NVXzEx",
+                          "acc_op":  0,
+                          "is_data_ref":  false
+                      },
+                      {
+                          "did":  61841,
+                          "data":  "MjI4ODg4ODg4OFAwMQ==",
+                          "acc_op":  0,
+                          "is_data_ref":  false
+                      },
+                      {
+                          "did":  65025,
+                          "data":  "MjI4ODg4ODg4OFAwMg==",
+                          "acc_op":  0,
+                          "is_data_ref":  false
+                      },
+                      {
+                          "did":  65026,
+                          "data":  "MjI4ODg4ODg4OFAwMw==",
+                          "acc_op":  0,
+                          "is_data_ref":  false
+                      }
+                  ],
+    "dynamic_addr_enable":  true
+}

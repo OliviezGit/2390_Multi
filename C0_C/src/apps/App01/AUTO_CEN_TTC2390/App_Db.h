@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        4136120592
+//! @crc        3328718977
 //! @file       App_Db.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-05 23:57:19   HYDAC/HCP-CC
+//! @created    2026-12-06 13:36:43   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_H__
@@ -62,6 +62,26 @@ typedef struct
     TUint16 u16IndexParamValueInvalid;                       //!< [[-]]  Index of first invalid parameter
     TBoolean boIntFlashParamCopied;                          //!< [[-]] Dataset parameters copied to RAM
 }TDbRamReturnValues;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 au8TTC_ECU_ProdCode[31];                          //!< [[-]] ECU manufacturer production code
+    TUint8 au8TTC_ECU_Serial_Number[31];                     //!< [[-]] ECU manufacturer serial number
+    TUint8 au8TTC_ECU_BootLoaderDateVersion[16];             //!< [[-]] ECU bootloader date and version
+    TUint8 au8Ecu_Mnemonic[16];                              //!< [[-]] ECU mnemonic read from BRBL
+    TUint8 au8Ecu_Hardware_PN[16];                           //!< [[-]] ECU hardware part number from BRBL
+    TUint8 au8Ecu_BL_PN[16];                                 //!< [[-]] Bootloader part number from BRBL
+    TUint8 au8Ecu_Brbl_PN[16];                               //!< [[-]] BRBL configuration part number
+    TUint8 au8APDB_ApplicationDateVersion[16];               //!< [[-]] APDB application date and version
+    TUint8 au8Ecu_MSW_PN[16];                                //!< [[-]] Main software part number
+    TUint16 u16UdsResponseCodeReadDIDHard;                   //!< [[-]] Hardware DID read response code
+    TUint16 u16UdsResponseCodeReadDIDBL;                     //!< [[-]] Bootloader DID read response code
+    TUint16 u16UdsResponseCodeReadDIDBRBL;                   //!< [[-]] BRBL DID read response code
+    TUint16 u16DataLenHardware;                              //!< [[-]] Hardware identification data length
+    TUint16 u16DataLenBL;                                    //!< [[-]] Bootloader identification data length
+    TUint16 u16DataLenBRBL;                                  //!< [[-]] BRBL identification data length
+}TDbRam_ReleaseInfo;
 
 // constant values -------------------------------------------------------------------------------
 
@@ -147,10 +167,60 @@ typedef struct
     TBoolean boDef_IntFlashParamCopied;
 }TDbSetRamReturnValues;
 
+typedef struct
+{
+    TDbVarInf  tInf_TTC_ECU_ProdCode;
+    TUint8 aau8Rng_TTC_ECU_ProdCode[31][2];
+    TUint8 au8Def_TTC_ECU_ProdCode[31];
+    TDbVarInf  tInf_TTC_ECU_Serial_Number;
+    TUint8 aau8Rng_TTC_ECU_Serial_Number[31][2];
+    TUint8 au8Def_TTC_ECU_Serial_Number[31];
+    TDbVarInf  tInf_TTC_ECU_BootLoaderDateVersion;
+    TUint8 aau8Rng_TTC_ECU_BootLoaderDateVersion[16][2];
+    TUint8 au8Def_TTC_ECU_BootLoaderDateVersion[16];
+    TDbVarInf  tInf_Ecu_Mnemonic;
+    TUint8 aau8Rng_Ecu_Mnemonic[16][2];
+    TUint8 au8Def_Ecu_Mnemonic[16];
+    TDbVarInf  tInf_Ecu_Hardware_PN;
+    TUint8 aau8Rng_Ecu_Hardware_PN[16][2];
+    TUint8 au8Def_Ecu_Hardware_PN[16];
+    TDbVarInf  tInf_Ecu_BL_PN;
+    TUint8 aau8Rng_Ecu_BL_PN[16][2];
+    TUint8 au8Def_Ecu_BL_PN[16];
+    TDbVarInf  tInf_Ecu_Brbl_PN;
+    TUint8 aau8Rng_Ecu_Brbl_PN[16][2];
+    TUint8 au8Def_Ecu_Brbl_PN[16];
+    TDbVarInf  tInf_APDB_ApplicationDateVersion;
+    TUint8 aau8Rng_APDB_ApplicationDateVersion[16][2];
+    TUint8 au8Def_APDB_ApplicationDateVersion[16];
+    TDbVarInf  tInf_Ecu_MSW_PN;
+    TUint8 aau8Rng_Ecu_MSW_PN[16][2];
+    TUint8 au8Def_Ecu_MSW_PN[16];
+    TDbVarInf  tInf_UdsResponseCodeReadDIDHard;
+    TUint16 au16Rng_UdsResponseCodeReadDIDHard[2];
+    TUint16 u16Def_UdsResponseCodeReadDIDHard;
+    TDbVarInf  tInf_UdsResponseCodeReadDIDBL;
+    TUint16 au16Rng_UdsResponseCodeReadDIDBL[2];
+    TUint16 u16Def_UdsResponseCodeReadDIDBL;
+    TDbVarInf  tInf_UdsResponseCodeReadDIDBRBL;
+    TUint16 au16Rng_UdsResponseCodeReadDIDBRBL[2];
+    TUint16 u16Def_UdsResponseCodeReadDIDBRBL;
+    TDbVarInf  tInf_DataLenHardware;
+    TUint16 au16Rng_DataLenHardware[2];
+    TUint16 u16Def_DataLenHardware;
+    TDbVarInf  tInf_DataLenBL;
+    TUint16 au16Rng_DataLenBL[2];
+    TUint16 u16Def_DataLenBL;
+    TDbVarInf  tInf_DataLenBRBL;
+    TUint16 au16Rng_DataLenBRBL[2];
+    TUint16 u16Def_DataLenBRBL;
+}TDbSetRam_ReleaseInfo;
+
 //extern List Access ----------------------------------------------------------------------------
 extern TDbNvParamGeneral_1 gDb_tNvParamGeneral_1;
 extern TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1;
 extern TDbRamSharedParameters gDb_tRamSharedParameters;
 extern TDbRamReturnValues gDb_tRamReturnValues;
+extern TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo;
 
 #endif // __APP_DB_H__

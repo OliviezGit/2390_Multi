@@ -2,10 +2,10 @@
 <MachineDataDBM xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.7</FileVersion>
-    <FileChecksum>decad6b76c06a3b2dfcdf8ae855b2f7eb8e7ed093903eb9fd0236fff3166b24f</FileChecksum>
+    <FileChecksum>780053cf1fa6bab7d3b858ad47ec9b517e6c3ba97c98f8182a477d3a62c3587a</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-05T22:57:20.3655132Z</Date>
+    <Date>2026-12-06T12:36:45.178522Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -15,7 +15,7 @@
     <ID>C0</ID>
     <Number>0</Number>
     <Symbol>C0</Symbol>
-    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="22" />
+    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="23" />
   </EcuInfo>
   <MatchInfo>
     <CoreVersion>10.0.6.2</CoreVersion>
@@ -2823,6 +2823,1351 @@
         <HeaderRam>
           <Index>6</Index>
           <Name>RamReturnValues</Name>
+          <Type>DB_RAM</Type>
+          <Class>DB_RAM_ECU</Class>
+          <RamMode>SINGLE</RamMode>
+          <RamCrcProtectionActive>false</RamCrcProtectionActive>
+          <MainApplication>App01</MainApplication>
+          <ReadOnlyApplications />
+          <SoftwareModule>SWMain</SoftwareModule>
+          <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>
+          <LoadDefaultSetNumberIfErrorFound>1</LoadDefaultSetNumberIfErrorFound>
+          <LoadDefaultIfParamIdxChanged>true</LoadDefaultIfParamIdxChanged>
+          <LoadFlashSetIfFlashParamIndexChanged>true</LoadFlashSetIfFlashParamIndexChanged>
+          <LoadFlashSetIfErrorFound>true</LoadFlashSetIfErrorFound>
+          <LoadDefaultIfFlashSettingChanged>true</LoadDefaultIfFlashSettingChanged>
+          <VersionIndexDefaultValueNumber>0</VersionIndexDefaultValueNumber>
+          <ParamIndexDefaultSetNumber>1</ParamIndexDefaultSetNumber>
+          <MirroredOnEcus />
+          <ActiveDefaultDataSet>1</ActiveDefaultDataSet>
+        </HeaderRam>
+      </ListRam>
+      <ListRam>
+        <Variables>
+          <Variable>
+            <Id>adc5d008-0024-4ddd-ace1-6f754e767947</Id>
+            <Index>1</Index>
+            <ComId>64768</ComId>
+            <Name>TTC_ECU_ProdCode</Name>
+            <DisplayName>au8TTC_ECU_ProdCode</DisplayName>
+            <CodeName>au8TTC_ECU_ProdCode</CodeName>
+            <VariableDescription>ECU manufacturer production code</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>ARR</Kind>
+            <Dimension>31</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="16">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="17">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="18">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="19">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="20">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="21">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="22">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="23">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="24">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="25">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="26">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="27">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="28">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="29">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="30">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>ea584536-f958-4ec8-b6ac-8487d6b881e0</Id>
+            <Index>2</Index>
+            <ComId>61836</ComId>
+            <Name>TTC_ECU_Serial_Number</Name>
+            <DisplayName>au8TTC_ECU_Serial_Number</DisplayName>
+            <CodeName>au8TTC_ECU_Serial_Number</CodeName>
+            <VariableDescription>ECU manufacturer serial number</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>ARR</Kind>
+            <Dimension>31</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="16">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="17">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="18">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="19">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="20">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="21">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="22">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="23">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="24">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="25">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="26">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="27">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="28">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="29">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="30">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>75a36e35-9438-42bb-baaf-22c9021ec4fb</Id>
+            <Index>3</Index>
+            <ComId>61824</ComId>
+            <Name>TTC_ECU_BootLoaderDateVersion</Name>
+            <DisplayName>au8TTC_ECU_BootLoaderDateVersion</DisplayName>
+            <CodeName>au8TTC_ECU_BootLoaderDateVersion</CodeName>
+            <VariableDescription>ECU bootloader date and version</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>ARR</Kind>
+            <Dimension>16</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>866e1f9a-d056-4024-b674-9926ce2a8655</Id>
+            <Index>5</Index>
+            <ComId>61841</ComId>
+            <Name>Ecu_Hardware_PN</Name>
+            <DisplayName>au8Ecu_Hardware_PN</DisplayName>
+            <CodeName>au8Ecu_Hardware_PN</CodeName>
+            <VariableDescription>ECU hardware part number from BRBL</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>ARR</Kind>
+            <Dimension>16</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>16db5c74-e5f4-4086-ad18-be624bbea374</Id>
+            <Index>6</Index>
+            <ComId>65025</ComId>
+            <Name>Ecu_BL_PN</Name>
+            <DisplayName>au8Ecu_BL_PN</DisplayName>
+            <CodeName>au8Ecu_BL_PN</CodeName>
+            <VariableDescription>Bootloader part number from BRBL</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>ARR</Kind>
+            <Dimension>16</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>1fa19222-036d-4ed1-8dec-790f971e3da6</Id>
+            <Index>7</Index>
+            <ComId>65026</ComId>
+            <Name>Ecu_Brbl_PN</Name>
+            <DisplayName>au8Ecu_Brbl_PN</DisplayName>
+            <CodeName>au8Ecu_Brbl_PN</CodeName>
+            <VariableDescription>BRBL configuration part number</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>ARR</Kind>
+            <Dimension>16</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>fe7a63d5-edc7-4a7a-b1f1-0f45ee5bd0c7</Id>
+            <Index>9</Index>
+            <ComId>61825</ComId>
+            <Name>Ecu_MSW_PN</Name>
+            <DisplayName>au8Ecu_MSW_PN</DisplayName>
+            <CodeName>au8Ecu_MSW_PN</CodeName>
+            <VariableDescription>Main software part number</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>ARR</Kind>
+            <Dimension>16</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>67</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>32972a7f-ae20-41bc-88aa-da39771c0c7c</Id>
+            <Index>10</Index>
+            <ComId>1081</ComId>
+            <Name>UdsResponseCodeReadDIDHard</Name>
+            <DisplayName>u16UdsResponseCodeReadDIDHard</DisplayName>
+            <CodeName>u16UdsResponseCodeReadDIDHard</CodeName>
+            <VariableDescription>Hardware DID read response code</VariableDescription>
+            <Type>U16TUINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U16_MIN</Min>
+            <Max>U16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U16_MAX</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>e7ebaba3-daf4-4f26-a0c8-4ef1a149316e</Id>
+            <Index>11</Index>
+            <ComId>1082</ComId>
+            <Name>UdsResponseCodeReadDIDBL</Name>
+            <DisplayName>u16UdsResponseCodeReadDIDBL</DisplayName>
+            <CodeName>u16UdsResponseCodeReadDIDBL</CodeName>
+            <VariableDescription>Bootloader DID read response code</VariableDescription>
+            <Type>U16TUINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U16_MIN</Min>
+            <Max>U16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U16_MAX</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>b3fb3a77-72c7-4af6-967a-e97af12b4cea</Id>
+            <Index>12</Index>
+            <ComId>1083</ComId>
+            <Name>UdsResponseCodeReadDIDBRBL</Name>
+            <DisplayName>u16UdsResponseCodeReadDIDBRBL</DisplayName>
+            <CodeName>u16UdsResponseCodeReadDIDBRBL</CodeName>
+            <VariableDescription>BRBL DID read response code</VariableDescription>
+            <Type>U16TUINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U16_MIN</Min>
+            <Max>U16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U16_MAX</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>107a1bb0-3be7-4f7d-b6a7-63e4f88ec474</Id>
+            <Index>13</Index>
+            <ComId>1084</ComId>
+            <Name>DataLenHardware</Name>
+            <DisplayName>u16DataLenHardware</DisplayName>
+            <CodeName>u16DataLenHardware</CodeName>
+            <VariableDescription>Hardware identification data length</VariableDescription>
+            <Type>U16TUINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U16_MIN</Min>
+            <Max>U16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>a37e854d-cc61-4e33-9d60-6be087cce161</Id>
+            <Index>14</Index>
+            <ComId>1085</ComId>
+            <Name>DataLenBL</Name>
+            <DisplayName>u16DataLenBL</DisplayName>
+            <CodeName>u16DataLenBL</CodeName>
+            <VariableDescription>Bootloader identification data length</VariableDescription>
+            <Type>U16TUINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U16_MIN</Min>
+            <Max>U16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>f3400611-04fd-491a-a004-f90b3010abf2</Id>
+            <Index>15</Index>
+            <ComId>1086</ComId>
+            <Name>DataLenBRBL</Name>
+            <DisplayName>u16DataLenBRBL</DisplayName>
+            <CodeName>u16DataLenBRBL</CodeName>
+            <VariableDescription>BRBL identification data length</VariableDescription>
+            <Type>U16TUINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U16_MIN</Min>
+            <Max>U16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>caa0bd93-7cf5-4564-9d63-e9c1d3fdabdb</Id>
+            <Index>4</Index>
+            <ComId>61856</ComId>
+            <Name>Ecu_Mnemonic</Name>
+            <DisplayName>au8Ecu_Mnemonic</DisplayName>
+            <CodeName>au8Ecu_Mnemonic</CodeName>
+            <VariableDescription>ECU mnemonic read from BRBL</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>ARR</Kind>
+            <Dimension>16</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>c0409a7b-088b-477f-bc68-f6de9ee2fb5e</Id>
+            <Index>8</Index>
+            <ComId>61845</ComId>
+            <Name>APDB_ApplicationDateVersion</Name>
+            <DisplayName>au8APDB_ApplicationDateVersion</DisplayName>
+            <CodeName>au8APDB_ApplicationDateVersion</CodeName>
+            <VariableDescription>APDB application date and version</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>ARR</Kind>
+            <Dimension>16</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="1">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="2">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="3">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="4">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="5">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="6">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="7">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="8">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="9">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="10">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="11">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="12">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="13">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="14">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                  <DefaultValue Index="15">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+        </Variables>
+        <HeaderRam>
+          <Index>7</Index>
+          <Name>Ram_ReleaseInfo</Name>
           <Type>DB_RAM</Type>
           <Class>DB_RAM_ECU</Class>
           <RamMode>SINGLE</RamMode>

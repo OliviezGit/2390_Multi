@@ -47,6 +47,10 @@ for %%F in ("%JSON_DIR%\*.json") do (
     set "OUTPUT_HEX=%OUTPUT_DIR%\%%~nF_!ECU_NAME!.hex"
     echo.
     echo Processing %%~nxF
+    if /I "!ECU_NAME!"=="TTC-2390" (
+        powershell.exe -NoProfile -File "%BASE%Set-BrblCanIds.ps1" -JsonPath "!INPUT_JSON!"
+        if errorlevel 1 goto fail
+    )
     "%BASE%Tools\GenBRBL.exe" -h !HEADER! -v 5.4.0 -t "%BASE%Tools\targets.xml" -k "%BASE%Tools\public.key" -o "!OUTPUT_HEX!" -i "!INPUT_JSON!"
     if errorlevel 1 (
         echo ERROR: HEX generation failed for %%~nxF
