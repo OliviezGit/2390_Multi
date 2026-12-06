@@ -13,6 +13,7 @@
  *           Recuperation apres trap ECC (docs/Design_Trap_ECC_FDS.md) : eAppPreStart lit le
  *           trap record MATCH. Un trap C4/T6 DIE inhibe la lecture locale ou distante jusqu'au prochain demarrage C.
  *           Les 17 DM natifs PDT sont pilotes dans App01; aucun SPN code en dur.
+ *           Le DID 0xFD10 publie le record conserve, sans nouvelle lecture MATCH.
  *           Le premier trap et son reset ne sont pas evites ; la recuperation reste a qualifier sur cible.
  */
 
@@ -52,6 +53,7 @@ static TDatasetLifecycle m_tLife;      //!< Echange de cycle de vie avec App02.
 // TTC trap determine the actual lock; no synthetic diagnostic reads.
 static TTrapStatus m_tTrapStatus;
 static TTrapInfoType m_tTrapInfo;
+#endif
 typedef enum
 {
     DATASET_TRAP_NOT_READ = 0,
@@ -60,7 +62,6 @@ typedef enum
     DATASET_TRAP_READ_FAILED
 } EDatasetTrapRead;
 static EDatasetTrapRead m_eTrapRead = DATASET_TRAP_NOT_READ;
-#endif
 static TUint8 m_u8TrapLock = 0U;
 
 /* SOURCE CODE ===================================================================================== */
@@ -103,7 +104,55 @@ TVoid vDatasetAppTrapCheck(TVoid)
             }
         }
     }
+#else
+    // Simulation PC : aucun record de trap materiel disponible.
+    m_eTrapRead = DATASET_TRAP_EMPTY;
 #endif
+}
+
+#if defined(COMPILER_SWITCH_TAR_HW)
+/**
+ * @brief Encode un mot U32 en big-endian pour le DID 0xFD10.
+ */
+static TVoid vDatasetTrapPutU32(TUint8 *pu8Target, TUint32 u32Value)
+{
+    pu8Target[0] = (TUint8)(u32Value >> 24U);
+    pu8Target[1] = (TUint8)(u32Value >> 16U);
+    pu8Target[2] = (TUint8)(u32Value >> 8U);
+    pu8Target[3] = (TUint8)u32Value;
+}
+#endif
+
+/**
+ * @brief Publie le dernier trap MATCH dans RamEcuDiagnostic (DID 0xFD10).
+ * @details Le record retenu est lu une seule fois par demarrage C.
+ *          La publication en Run intervient apres l'initialisation DB MATCH.
+ *          DEADD, DSTR et DATR sont des informations brutes de diagnostic.
+ */
+static TVoid vDatasetTrapPublish(TVoid)
+{
+    TUint8 * const pu8Did = gDb_tRamEcuDiagnostic.au8EcuTrapInfo;
+
+    pu8Did[0] = m_u8TrapLock;
+    pu8Did[1] = (TUint8)m_eTrapRead;
+#if defined(COMPILER_SWITCH_TAR_HW)
+    if (m_eTrapRead == DATASET_TRAP_RECORD)
+    {
+        pu8Did[2] = (TUint8)m_tTrapStatus.eTrapType;
+        pu8Did[3] = (TUint8)m_tTrapStatus.eTrapOrigin;
+        pu8Did[4] = m_tTrapStatus.u8Core;
+        pu8Did[5] = m_tTrapInfo.u8Tcn;
+        pu8Did[6] = m_tTrapInfo.u8Tin;
+        pu8Did[7] = (TUint8)m_tTrapInfo.eTtcTrap;
+        vDatasetTrapPutU32(&pu8Did[8], m_tTrapInfo.u32AddrOfAccess);
+        vDatasetTrapPutU32(&pu8Did[12], m_tTrapInfo.uDstr.u32UnsignedAccess);
+        vDatasetTrapPutU32(&pu8Did[16], m_tTrapInfo.uDatr.u32UnsignedAccess);
+    }
+    else
+#endif
+    {
+        (TVoid)memset(&pu8Did[2], 0, 18U);
+    }
 }
 
 /**
@@ -320,6 +369,7 @@ static TVoid vDatasetReport(TVoid)
     (TVoid)eBloErr(&gErr_tDST_Bank1_InvalidApp02Err);
     (TVoid)eBloErr(&gErr_tDST_Bank2_InvalidApp02Err);
     (TVoid)eBloErr(&gErr_tSYS_TrapApp01Err);
+    vDatasetTrapPublish();
 }
 
 TVoid vDatasetAppRun(TVoid)
