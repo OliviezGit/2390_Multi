@@ -6092,14 +6092,14 @@ m_tDataset:
 	.uleb128 0x2f
 	.string	"gDb_tRamSharedParameters"
 	.byte	0xe
-	.byte	0x99
+	.byte	0xde
 	.uaword	0x366b
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x2f
 	.string	"gDb_tRamReturnValues"
 	.byte	0xe
-	.byte	0x9a
+	.byte	0xdf
 	.uaword	0x36fe
 	.byte	0x1
 	.byte	0x1
@@ -8121,10 +8121,10 @@ m_tDataset:
 	.string	"_TTC_BUILD_DATE_DAY_ 6"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 0"
+	.string	"_TTC_BUILD_DATE_HOUR_ 13"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 5"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 41"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

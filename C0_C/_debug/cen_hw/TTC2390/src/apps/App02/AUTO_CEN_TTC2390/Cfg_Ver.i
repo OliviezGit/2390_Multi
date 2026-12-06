@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 6
-#define _TTC_BUILD_DATE_HOUR_ 0
-#define _TTC_BUILD_DATE_MINUTE_ 5
+#define _TTC_BUILD_DATE_HOUR_ 13
+#define _TTC_BUILD_DATE_MINUTE_ 41
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -2111,8 +2111,8 @@ TVerInf gVer_tInf =
     "SAP 001",
     "Demo Machine",
     "0",
-    "05.12.2026",
-    "23:57:18",
+    "06.12.2026",
+    "13:36:42",
     "20 km/h",
     "Production Code",
     "425-01",
@@ -2144,9 +2144,9 @@ TVerInf gVer_tInf =
         0,
         0,
         0,
-        22,
-        "05.12.2026",
-        "23:57:18"
+        23,
+        "06.12.2026",
+        "13:36:42"
     },
     {
         0xFF,

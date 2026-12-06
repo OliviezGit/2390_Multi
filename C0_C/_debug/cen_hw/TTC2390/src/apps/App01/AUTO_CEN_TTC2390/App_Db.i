@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 6
-#define _TTC_BUILD_DATE_HOUR_ 0
-#define _TTC_BUILD_DATE_MINUTE_ 5
+#define _TTC_BUILD_DATE_HOUR_ 13
+#define _TTC_BUILD_DATE_MINUTE_ 41
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5346,6 +5346,26 @@ typedef struct
     TBoolean boIntFlashParamCopied;
 }TDbRamReturnValues;
 
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 au8TTC_ECU_ProdCode[31];
+    TUint8 au8TTC_ECU_Serial_Number[31];
+    TUint8 au8TTC_ECU_BootLoaderDateVersion[16];
+    TUint8 au8Ecu_Mnemonic[16];
+    TUint8 au8Ecu_Hardware_PN[16];
+    TUint8 au8Ecu_BL_PN[16];
+    TUint8 au8Ecu_Brbl_PN[16];
+    TUint8 au8APDB_ApplicationDateVersion[16];
+    TUint8 au8Ecu_MSW_PN[16];
+    TUint16 u16UdsResponseCodeReadDIDHard;
+    TUint16 u16UdsResponseCodeReadDIDBL;
+    TUint16 u16UdsResponseCodeReadDIDBRBL;
+    TUint16 u16DataLenHardware;
+    TUint16 u16DataLenBL;
+    TUint16 u16DataLenBRBL;
+}TDbRam_ReleaseInfo;
+
 
 
 typedef struct
@@ -5430,11 +5450,61 @@ typedef struct
     TBoolean boDef_IntFlashParamCopied;
 }TDbSetRamReturnValues;
 
+typedef struct
+{
+    TDbVarInf tInf_TTC_ECU_ProdCode;
+    TUint8 aau8Rng_TTC_ECU_ProdCode[31][2];
+    TUint8 au8Def_TTC_ECU_ProdCode[31];
+    TDbVarInf tInf_TTC_ECU_Serial_Number;
+    TUint8 aau8Rng_TTC_ECU_Serial_Number[31][2];
+    TUint8 au8Def_TTC_ECU_Serial_Number[31];
+    TDbVarInf tInf_TTC_ECU_BootLoaderDateVersion;
+    TUint8 aau8Rng_TTC_ECU_BootLoaderDateVersion[16][2];
+    TUint8 au8Def_TTC_ECU_BootLoaderDateVersion[16];
+    TDbVarInf tInf_Ecu_Mnemonic;
+    TUint8 aau8Rng_Ecu_Mnemonic[16][2];
+    TUint8 au8Def_Ecu_Mnemonic[16];
+    TDbVarInf tInf_Ecu_Hardware_PN;
+    TUint8 aau8Rng_Ecu_Hardware_PN[16][2];
+    TUint8 au8Def_Ecu_Hardware_PN[16];
+    TDbVarInf tInf_Ecu_BL_PN;
+    TUint8 aau8Rng_Ecu_BL_PN[16][2];
+    TUint8 au8Def_Ecu_BL_PN[16];
+    TDbVarInf tInf_Ecu_Brbl_PN;
+    TUint8 aau8Rng_Ecu_Brbl_PN[16][2];
+    TUint8 au8Def_Ecu_Brbl_PN[16];
+    TDbVarInf tInf_APDB_ApplicationDateVersion;
+    TUint8 aau8Rng_APDB_ApplicationDateVersion[16][2];
+    TUint8 au8Def_APDB_ApplicationDateVersion[16];
+    TDbVarInf tInf_Ecu_MSW_PN;
+    TUint8 aau8Rng_Ecu_MSW_PN[16][2];
+    TUint8 au8Def_Ecu_MSW_PN[16];
+    TDbVarInf tInf_UdsResponseCodeReadDIDHard;
+    TUint16 au16Rng_UdsResponseCodeReadDIDHard[2];
+    TUint16 u16Def_UdsResponseCodeReadDIDHard;
+    TDbVarInf tInf_UdsResponseCodeReadDIDBL;
+    TUint16 au16Rng_UdsResponseCodeReadDIDBL[2];
+    TUint16 u16Def_UdsResponseCodeReadDIDBL;
+    TDbVarInf tInf_UdsResponseCodeReadDIDBRBL;
+    TUint16 au16Rng_UdsResponseCodeReadDIDBRBL[2];
+    TUint16 u16Def_UdsResponseCodeReadDIDBRBL;
+    TDbVarInf tInf_DataLenHardware;
+    TUint16 au16Rng_DataLenHardware[2];
+    TUint16 u16Def_DataLenHardware;
+    TDbVarInf tInf_DataLenBL;
+    TUint16 au16Rng_DataLenBL[2];
+    TUint16 u16Def_DataLenBL;
+    TDbVarInf tInf_DataLenBRBL;
+    TUint16 au16Rng_DataLenBRBL[2];
+    TUint16 u16Def_DataLenBRBL;
+}TDbSetRam_ReleaseInfo;
+
 
 extern TDbNvParamGeneral_1 gDb_tNvParamGeneral_1;
 extern TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1;
 extern TDbRamSharedParameters gDb_tRamSharedParameters;
 extern TDbRamReturnValues gDb_tRamReturnValues;
+extern TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo;
 # 17 "src/apps/App01/AUTO_CEN_TTC2390/App_Db.c" 2
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_AppAcc.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_AppAcc.h"
@@ -5501,6 +5571,39 @@ TDbRamReturnValues gDb_tRamReturnValues =
     ((TInt16)(0x7FFF)),
     0,
     ((TBoolean)0)
+};
+
+TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo =
+{
+    {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,((TBoolean)0),0,0,((TBoolean)0),((TBoolean)0),((TBoolean)0)},{0,0,0,0,0,0}},{4,(void*)&gDb_catList[4],{(0L),0},0xA05A}},
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1},
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1},
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {67, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    ((TUint16)( 65535)),
+    ((TUint16)( 65535)),
+    ((TUint16)( 65535)),
+    0,
+    0,
+    0
 };
 
 
@@ -5658,6 +5761,251 @@ const TDbSetRamReturnValues gDb_ctSetRamReturnValues=
     ((TBoolean)0)
 };
 
+const TDbSetRam_ReleaseInfo gDb_ctSetRam_ReleaseInfo=
+{
+    {0x5555, 64768, TUINT8, 31},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1},
+    {0x5555, 61836, TUINT8, 31},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1},
+    {0x5555, 61824, TUINT8, 16},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {0x5555, 61856, TUINT8, 16},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {0x5555, 61841, TUINT8, 16},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {0x5555, 65025, TUINT8, 16},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {0x5555, 65026, TUINT8, 16},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {0x5555, 61845, TUINT8, 16},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {0x5555, 61825, TUINT8, 16},
+    {
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) },
+        { ((TUint8)( 0)), ((TUint8)( 255)) }
+    },
+    {67, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1},
+    {0x5555, 1081, TUINT16, 1},
+    {((TUint16)( 0)), ((TUint16)( 65535))},
+    ((TUint16)( 65535)),
+    {0x5555, 1082, TUINT16, 1},
+    {((TUint16)( 0)), ((TUint16)( 65535))},
+    ((TUint16)( 65535)),
+    {0x5555, 1083, TUINT16, 1},
+    {((TUint16)( 0)), ((TUint16)( 65535))},
+    ((TUint16)( 65535)),
+    {0x5555, 1084, TUINT16, 1},
+    {((TUint16)( 0)), ((TUint16)( 65535))},
+    0,
+    {0x5555, 1085, TUINT16, 1},
+    {((TUint16)( 0)), ((TUint16)( 65535))},
+    0,
+    {0x5555, 1086, TUINT16, 1},
+    {((TUint16)( 0)), ((TUint16)( 65535))},
+    0
+};
+
 
 
 
@@ -5699,20 +6047,39 @@ const TDbVarTabRam gDb_catVarTabRamReturnValues[3] =
     { &gDb_ctSetRamReturnValues.tInf_IntFlashParamCopied, (void*)&gDb_tRamReturnValues.boIntFlashParamCopied, (void*)&gDb_ctSetRamReturnValues.boDef_IntFlashParamCopied, (void*)&gDb_ctSetRamReturnValues.aboRng_IntFlashParamCopied[0]}
 };
 
+const TDbVarTabRam gDb_catVarTabRam_ReleaseInfo[15] =
+{
+    { &gDb_ctSetRam_ReleaseInfo.tInf_TTC_ECU_ProdCode, (void*)&gDb_tRam_ReleaseInfo.au8TTC_ECU_ProdCode[0], (void*)&gDb_ctSetRam_ReleaseInfo.au8Def_TTC_ECU_ProdCode[0], (void*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_TTC_ECU_ProdCode[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_TTC_ECU_Serial_Number, (void*)&gDb_tRam_ReleaseInfo.au8TTC_ECU_Serial_Number[0], (void*)&gDb_ctSetRam_ReleaseInfo.au8Def_TTC_ECU_Serial_Number[0], (void*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_TTC_ECU_Serial_Number[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_TTC_ECU_BootLoaderDateVersion, (void*)&gDb_tRam_ReleaseInfo.au8TTC_ECU_BootLoaderDateVersion[0], (void*)&gDb_ctSetRam_ReleaseInfo.au8Def_TTC_ECU_BootLoaderDateVersion[0], (void*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_TTC_ECU_BootLoaderDateVersion[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_Ecu_Mnemonic, (void*)&gDb_tRam_ReleaseInfo.au8Ecu_Mnemonic[0], (void*)&gDb_ctSetRam_ReleaseInfo.au8Def_Ecu_Mnemonic[0], (void*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_Ecu_Mnemonic[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_Ecu_Hardware_PN, (void*)&gDb_tRam_ReleaseInfo.au8Ecu_Hardware_PN[0], (void*)&gDb_ctSetRam_ReleaseInfo.au8Def_Ecu_Hardware_PN[0], (void*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_Ecu_Hardware_PN[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_Ecu_BL_PN, (void*)&gDb_tRam_ReleaseInfo.au8Ecu_BL_PN[0], (void*)&gDb_ctSetRam_ReleaseInfo.au8Def_Ecu_BL_PN[0], (void*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_Ecu_BL_PN[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_Ecu_Brbl_PN, (void*)&gDb_tRam_ReleaseInfo.au8Ecu_Brbl_PN[0], (void*)&gDb_ctSetRam_ReleaseInfo.au8Def_Ecu_Brbl_PN[0], (void*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_Ecu_Brbl_PN[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_APDB_ApplicationDateVersion, (void*)&gDb_tRam_ReleaseInfo.au8APDB_ApplicationDateVersion[0], (void*)&gDb_ctSetRam_ReleaseInfo.au8Def_APDB_ApplicationDateVersion[0], (void*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_APDB_ApplicationDateVersion[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_Ecu_MSW_PN, (void*)&gDb_tRam_ReleaseInfo.au8Ecu_MSW_PN[0], (void*)&gDb_ctSetRam_ReleaseInfo.au8Def_Ecu_MSW_PN[0], (void*)&gDb_ctSetRam_ReleaseInfo.aau8Rng_Ecu_MSW_PN[0][0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_UdsResponseCodeReadDIDHard, (void*)&gDb_tRam_ReleaseInfo.u16UdsResponseCodeReadDIDHard, (void*)&gDb_ctSetRam_ReleaseInfo.u16Def_UdsResponseCodeReadDIDHard, (void*)&gDb_ctSetRam_ReleaseInfo.au16Rng_UdsResponseCodeReadDIDHard[0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_UdsResponseCodeReadDIDBL, (void*)&gDb_tRam_ReleaseInfo.u16UdsResponseCodeReadDIDBL, (void*)&gDb_ctSetRam_ReleaseInfo.u16Def_UdsResponseCodeReadDIDBL, (void*)&gDb_ctSetRam_ReleaseInfo.au16Rng_UdsResponseCodeReadDIDBL[0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_UdsResponseCodeReadDIDBRBL, (void*)&gDb_tRam_ReleaseInfo.u16UdsResponseCodeReadDIDBRBL, (void*)&gDb_ctSetRam_ReleaseInfo.u16Def_UdsResponseCodeReadDIDBRBL, (void*)&gDb_ctSetRam_ReleaseInfo.au16Rng_UdsResponseCodeReadDIDBRBL[0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_DataLenHardware, (void*)&gDb_tRam_ReleaseInfo.u16DataLenHardware, (void*)&gDb_ctSetRam_ReleaseInfo.u16Def_DataLenHardware, (void*)&gDb_ctSetRam_ReleaseInfo.au16Rng_DataLenHardware[0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_DataLenBL, (void*)&gDb_tRam_ReleaseInfo.u16DataLenBL, (void*)&gDb_ctSetRam_ReleaseInfo.u16Def_DataLenBL, (void*)&gDb_ctSetRam_ReleaseInfo.au16Rng_DataLenBL[0]},
+    { &gDb_ctSetRam_ReleaseInfo.tInf_DataLenBRBL, (void*)&gDb_tRam_ReleaseInfo.u16DataLenBRBL, (void*)&gDb_ctSetRam_ReleaseInfo.u16Def_DataLenBRBL, (void*)&gDb_ctSetRam_ReleaseInfo.au16Rng_DataLenBRBL[0]}
+};
+
 
 
 const TDbRoot gDb_ctRoot =
 {
     2,
     1,
-    3778590041U,
-    4,
+    3025192748U,
+    5,
     &gDb_catList[0]
 };
 
 
 
-const TDbList gDb_catList[4] =
+const TDbList gDb_catList[5] =
 {
     {
 
@@ -5941,6 +6308,77 @@ const TDbList gDb_catList[4] =
         &gDb_tRamReturnValues.tListRoot,
 
         &gDb_catVarTabRamReturnValues[0],
+        0,
+        ((TBoolean)0),
+
+        (0L),
+        1,
+        0,
+        0,
+        1,
+        1,
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        0,
+        ((TBoolean)0),
+        0,
+        0,
+
+        {
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            }
+        }
+    },
+    {
+
+        "Ram_ReleaseInfo",
+        DB_RAM_ECU,
+        DB_RAM,
+        4,
+        15,
+        180,
+        186,
+        480U,
+        0x00000000,
+        &gDb_tRam_ReleaseInfo.tListRoot,
+
+        &gDb_catVarTabRam_ReleaseInfo[0],
         0,
         ((TBoolean)0),
 

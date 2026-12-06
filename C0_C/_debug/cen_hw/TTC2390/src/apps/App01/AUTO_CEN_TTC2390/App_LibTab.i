@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 6
-#define _TTC_BUILD_DATE_HOUR_ 0
-#define _TTC_BUILD_DATE_MINUTE_ 5
+#define _TTC_BUILD_DATE_HOUR_ 13
+#define _TTC_BUILD_DATE_MINUTE_ 41
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5897,6 +5897,26 @@ typedef struct
     TBoolean boIntFlashParamCopied;
 }TDbRamReturnValues;
 
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 au8TTC_ECU_ProdCode[31];
+    TUint8 au8TTC_ECU_Serial_Number[31];
+    TUint8 au8TTC_ECU_BootLoaderDateVersion[16];
+    TUint8 au8Ecu_Mnemonic[16];
+    TUint8 au8Ecu_Hardware_PN[16];
+    TUint8 au8Ecu_BL_PN[16];
+    TUint8 au8Ecu_Brbl_PN[16];
+    TUint8 au8APDB_ApplicationDateVersion[16];
+    TUint8 au8Ecu_MSW_PN[16];
+    TUint16 u16UdsResponseCodeReadDIDHard;
+    TUint16 u16UdsResponseCodeReadDIDBL;
+    TUint16 u16UdsResponseCodeReadDIDBRBL;
+    TUint16 u16DataLenHardware;
+    TUint16 u16DataLenBL;
+    TUint16 u16DataLenBRBL;
+}TDbRam_ReleaseInfo;
+
 
 
 typedef struct
@@ -5981,11 +6001,61 @@ typedef struct
     TBoolean boDef_IntFlashParamCopied;
 }TDbSetRamReturnValues;
 
+typedef struct
+{
+    TDbVarInf tInf_TTC_ECU_ProdCode;
+    TUint8 aau8Rng_TTC_ECU_ProdCode[31][2];
+    TUint8 au8Def_TTC_ECU_ProdCode[31];
+    TDbVarInf tInf_TTC_ECU_Serial_Number;
+    TUint8 aau8Rng_TTC_ECU_Serial_Number[31][2];
+    TUint8 au8Def_TTC_ECU_Serial_Number[31];
+    TDbVarInf tInf_TTC_ECU_BootLoaderDateVersion;
+    TUint8 aau8Rng_TTC_ECU_BootLoaderDateVersion[16][2];
+    TUint8 au8Def_TTC_ECU_BootLoaderDateVersion[16];
+    TDbVarInf tInf_Ecu_Mnemonic;
+    TUint8 aau8Rng_Ecu_Mnemonic[16][2];
+    TUint8 au8Def_Ecu_Mnemonic[16];
+    TDbVarInf tInf_Ecu_Hardware_PN;
+    TUint8 aau8Rng_Ecu_Hardware_PN[16][2];
+    TUint8 au8Def_Ecu_Hardware_PN[16];
+    TDbVarInf tInf_Ecu_BL_PN;
+    TUint8 aau8Rng_Ecu_BL_PN[16][2];
+    TUint8 au8Def_Ecu_BL_PN[16];
+    TDbVarInf tInf_Ecu_Brbl_PN;
+    TUint8 aau8Rng_Ecu_Brbl_PN[16][2];
+    TUint8 au8Def_Ecu_Brbl_PN[16];
+    TDbVarInf tInf_APDB_ApplicationDateVersion;
+    TUint8 aau8Rng_APDB_ApplicationDateVersion[16][2];
+    TUint8 au8Def_APDB_ApplicationDateVersion[16];
+    TDbVarInf tInf_Ecu_MSW_PN;
+    TUint8 aau8Rng_Ecu_MSW_PN[16][2];
+    TUint8 au8Def_Ecu_MSW_PN[16];
+    TDbVarInf tInf_UdsResponseCodeReadDIDHard;
+    TUint16 au16Rng_UdsResponseCodeReadDIDHard[2];
+    TUint16 u16Def_UdsResponseCodeReadDIDHard;
+    TDbVarInf tInf_UdsResponseCodeReadDIDBL;
+    TUint16 au16Rng_UdsResponseCodeReadDIDBL[2];
+    TUint16 u16Def_UdsResponseCodeReadDIDBL;
+    TDbVarInf tInf_UdsResponseCodeReadDIDBRBL;
+    TUint16 au16Rng_UdsResponseCodeReadDIDBRBL[2];
+    TUint16 u16Def_UdsResponseCodeReadDIDBRBL;
+    TDbVarInf tInf_DataLenHardware;
+    TUint16 au16Rng_DataLenHardware[2];
+    TUint16 u16Def_DataLenHardware;
+    TDbVarInf tInf_DataLenBL;
+    TUint16 au16Rng_DataLenBL[2];
+    TUint16 u16Def_DataLenBL;
+    TDbVarInf tInf_DataLenBRBL;
+    TUint16 au16Rng_DataLenBRBL[2];
+    TUint16 u16Def_DataLenBRBL;
+}TDbSetRam_ReleaseInfo;
+
 
 extern TDbNvParamGeneral_1 gDb_tNvParamGeneral_1;
 extern TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1;
 extern TDbRamSharedParameters gDb_tRamSharedParameters;
 extern TDbRamReturnValues gDb_tRamReturnValues;
+extern TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo;
 # 18 "./include/library/standard/ItfBloFla.h" 2
 
 
