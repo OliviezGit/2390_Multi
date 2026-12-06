@@ -1,4 +1,8 @@
 @echo off
+REM Create_User_Certificate.cmd
+REM Compile et execute le programme C# integre avec .NET Framework.
+REM Utilise le TPM Windows pour la cle privee RSA et exporte le certificat public .cer.
+REM Un certificat valide est reutilise par defaut. Utiliser renew pour le renouveler.
 setlocal EnableExtensions DisableDelayedExpansion
 REM BRBL public certificate / one year / NotBefore -60 min / CMS KeyEncipherment. No PowerShell.
 set "WORK="

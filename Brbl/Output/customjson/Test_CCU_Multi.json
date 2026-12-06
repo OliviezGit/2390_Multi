@@ -1,0 +1,131 @@
+{
+    "brbl_version":  {
+                         "major":  1,
+                         "minor":  0,
+                         "patch":  5
+                     },
+    "uds_connect_msg":  {
+                            "timeout":  50,
+                            "rid":  62744
+                        },
+    "sec_key_table":  [
+                          {
+                              "sec_key":  [
+                                              2840755436,
+                                              1400378582,
+                                              1510379433,
+                                              3943433415
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+                                              3275991768,
+                                              205292928,
+                                              1587264766,
+                                              291631942
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+                                              1019183302,
+                                              1949769341,
+                                              40450797,
+                                              1884838513
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+                                              2284771858,
+                                              3198180010,
+                                              2519399275,
+                                              36673889
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+                                              2996942575,
+                                              1099308935,
+                                              1545201383,
+                                              1884038104
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+                                              4133728039,
+                                              1896415508,
+                                              1479459092,
+                                              1987204320
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+                                              1404239922,
+                                              3452352060,
+                                              3661928588,
+                                              2813875647
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+                                              2310845569,
+                                              2928522991,
+                                              3793554528,
+                                              2343841897
+                                          ]
+                          },
+                          {
+                              "sec_key":  [
+                                              2518205942,
+                                              3306741529,
+                                              3121299829,
+                                              2133939591
+                                          ]
+                          }
+                      ],
+    "did_table":  [
+                      {
+                          "did":  65025,
+                          "data":  "NzQxMjM0NTY3OFAwMQ==",
+                          "acc_op":  0,
+                          "is_data_ref":  false
+                      },
+                      {
+                          "did":  65026,
+                          "data":  "NzUxMjM0NTY3OFAwMg==",
+                          "acc_op":  0,
+                          "is_data_ref":  false
+                      },
+                      {
+                          "did":  61856,
+                          "data":  "Q0NVXzEx",
+                          "acc_op":  0,
+                          "is_data_ref":  false
+                      }
+                  ],
+    "can_config":  {
+                       "baudrate":  {
+                                        "brp":  5,
+                                        "sjw":  4,
+                                        "tseg1":  27,
+                                        "tseg2":  4
+                                    },
+                       "can_fd_enable":  false,
+                       "channel":  0,
+                       "uds_on_can_rx_id":  {
+                                                "extended":  1,
+                                                "id":  416944628
+                                            },
+                       "uds_on_can_tx_id":  {
+                                                "extended":  1,
+                                                "id":  417002513
+                                            },
+                       "uds_on_can_func_rx_id":  {
+                                                     "extended":  1,
+                                                     "id":  417018868
+                                                 },
+                       "abrd_cfg":  {
+                                        "abrd_timeout":  300
+                                    }
+                   },
+    "dynamic_addr_enable":  true
+}

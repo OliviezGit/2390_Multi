@@ -1,3 +1,11 @@
+<#
+.SYNOPSIS
+Cree ou reutilise le certificat utilisateur de chiffrement BRBL sur Windows.
+.DESCRIPTION
+La cle privee RSA reste dans le TPM. Seul le certificat public .cer est exporte.
+Le parametre -Renew force la creation d un nouveau certificat.
+#>
+
 #requires -Version 5.1
 [CmdletBinding()]
 param(
