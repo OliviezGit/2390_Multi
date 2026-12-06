@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "trace32_port": 20000,
+  "trace32_protocol": "TCP",
+  "trace32_exe": "C:/T32/bin/windows64/t32mtc.exe",
+  "trace32_config": "C:/T32/config_usb.t32",
+  "vector_global_index": 2,
+  "can_bitrate": 500000,
+  "relay_id": "HURTM",
+  "dm1_timeout_s": 45,
+  "shutdown_timeout_s": 120,
+  "ecu_source_address": "0x11",
+  "uds_tester_address": "0xF4",
+  "expected_ecu_serial_hex": null,
+  "settle_seconds": 5,
+  "trace32_debug_port": "DAP2"
+}
