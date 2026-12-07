@@ -13,4 +13,5 @@ _debug/cen_hw/TTC2390/src/apps/App02/AUTO_CEN_TTC2390/Cfg_Ver.obj
 _debug/cen_hw/TTC2390/src/apps/App02/Dataset/Dataset.obj 
 _debug/cen_hw/TTC2390/src/apps/App02/Dataset/DatasetApp.obj 
 _debug/cen_hw/TTC2390/src/apps/App02/Dataset/DatasetCalibration.obj 
+_debug/cen_hw/TTC2390/src/apps/App02/Dataset/DatasetWrite.obj 
 _debug/cen_hw/TTC2390/src/apps/App02/Dataset/ReadParametersIntFlash.obj 

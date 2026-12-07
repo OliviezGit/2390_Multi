@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 13
-#define _TTC_BUILD_DATE_MINUTE_ 56
+#define _TTC_BUILD_DATE_HOUR_ 14
+#define _TTC_BUILD_DATE_MINUTE_ 7
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -10428,10 +10428,35 @@ extern ERetVal eDatasetAppShutDown(void);
 
 extern TBoolean boDatasetAppReady(void);
 # 29 "src/apps/App02/AppCode.c" 2
-# 44 "src/apps/App02/AppCode.c"
+# 1 "src/apps/App02/Dataset/DatasetWrite.h" 1
+
+
+
+
+
+
+#define DATASET_WRITE_H 
+
+
+
+
+
+
+extern void vDatasetWriteInit(void);
+
+
+
+extern void vDatasetWriteRun(void);
+
+
+
+
+extern ERetVal eDatasetWriteShutdown(void);
+# 30 "src/apps/App02/AppCode.c" 2
+# 45 "src/apps/App02/AppCode.c"
 void vAppTestStart( void )
 {
-# 58 "src/apps/App02/AppCode.c"
+# 59 "src/apps/App02/AppCode.c"
 }
 
 
@@ -10442,7 +10467,7 @@ void vAppTestStart( void )
 
 void vAppFixInit( void )
 {
-# 79 "src/apps/App02/AppCode.c"
+# 80 "src/apps/App02/AppCode.c"
 }
 
 
@@ -10455,13 +10480,13 @@ void vAppSafetyInit( void )
 {
 
 }
-# 99 "src/apps/App02/AppCode.c"
+# 100 "src/apps/App02/AppCode.c"
 ERetVal eAppPreStart( void )
 {
-# 111 "src/apps/App02/AppCode.c"
+# 112 "src/apps/App02/AppCode.c"
     return R_OKAY;
 }
-# 121 "src/apps/App02/AppCode.c"
+# 122 "src/apps/App02/AppCode.c"
 ERetVal eAppStartUp( void )
 {
     return eDatasetAppStartUp();
@@ -10506,15 +10531,16 @@ void vGetVersionInfo( TVerInf *ptVer )
                                        ptVer->tEcuMem.u8RestartReaInfo );
     vPrint("--");
 }
-# 173 "src/apps/App02/AppCode.c"
+# 174 "src/apps/App02/AppCode.c"
 ERetVal eAppInit( void )
 {
 
     vCoreSetEngineOn(((TBoolean)1));
     vDatasetAppInit();
+    vDatasetWriteInit();
     return R_OKAY;
 }
-# 190 "src/apps/App02/AppCode.c"
+# 192 "src/apps/App02/AppCode.c"
 void vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 {
 
@@ -10522,20 +10548,27 @@ void vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
     if((ptCoreOut) != 0){ };
 
     vDatasetAppRun();
+    vDatasetWriteRun();
     if (boDatasetAppReady() != ((TBoolean)1))
     {
         return;
     }
 
 }
-# 215 "src/apps/App02/AppCode.c"
+# 218 "src/apps/App02/AppCode.c"
 ERetVal eAppShutDown( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 {
 
     if((ptCoreInp) != 0){ };
     if((ptCoreOut) != 0){ };
 
-    return eDatasetAppShutDown();
+    const ERetVal eDataset = eDatasetAppShutDown();
+    const ERetVal eWrite = eDatasetWriteShutdown();
+    if ((eDataset == R_BUSY) || (eWrite == R_BUSY))
+    {
+        return R_BUSY;
+    }
+    return (eDataset != R_OKAY) ? eDataset : eWrite;
 }
 
 

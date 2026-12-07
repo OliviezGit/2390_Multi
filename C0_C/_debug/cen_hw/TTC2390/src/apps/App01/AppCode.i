@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 13
-#define _TTC_BUILD_DATE_MINUTE_ 56
+#define _TTC_BUILD_DATE_HOUR_ 14
+#define _TTC_BUILD_DATE_MINUTE_ 7
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -11344,83 +11344,71 @@ extern ERetVal eDatasetAppShutDown(void);
 extern TBoolean boDatasetAppReady(void);
 
 extern TBoolean boDatasetAppWarmResetAllowed(void);
+# 29 "src/apps/App01/AppCode.c" 2
+# 1 "src/apps/App01/UDS/UdsMngt.h" 1
+
+
+
+
+
+
+#define BMS_MULTIC_UDS_MNGT_H 
+
+
+
+
+
+
+
+extern void vUdsMngtInit(void);
+
+
+
+
+extern TBoolean boUdsMngtBrblReady(void);
+
+
+
 
 extern TBoolean boUdsMngtWarmResetRequested(void);
-# 29 "src/apps/App01/AppCode.c" 2
 
-# 1 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcUds.h" 1
+
+extern void vUdsMngtRun(void);
+
+extern void vUdsMngtShutdown(void);
+# 30 "src/apps/App01/AppCode.c" 2
+# 1 "src/apps/App01/UDS/UdsDatasetWrite.h" 1
+
+
+
+
+
+
+#define UDS_DATASET_WRITE_H 
+# 22 "src/apps/App01/UDS/UdsDatasetWrite.h"
+extern EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
+    TUint16 u16DataLen, const TUint8 au8Data[], TUint8 *pu8State);
+
+
+
+extern void vUdsDatasetWriteRun(void);
+
+
+
+
+
+extern ERetVal eUdsDatasetWriteShutdown(void);
+
+
+
+
+
+extern TBoolean boUdsDatasetWriteBusy(void);
 # 31 "src/apps/App01/AppCode.c" 2
-
-
-
-
-
-static TBoolean m_boWarmResetRequested;
-
-static TBoolean m_boUdsRun;
-
-
-static TBoolean boUdsWarmResetRequest(TUint16 u16ServiceId, const TUint8 *pcu8Data,
-    TUint16 u16DataLen)
-{
-    TUint16 u16PayloadLen = u16DataLen;
-
-
-    if ((u16ServiceId != UDS_SID_ECU_RESET) || (pcu8Data == (0L)))
-    {
-        return ((TBoolean)0);
-    }
-
-    if ((u16PayloadLen == 2U) && (pcu8Data[0] == (TUint8)UDS_SID_ECU_RESET))
-    {
-        ++pcu8Data;
-        --u16PayloadLen;
-    }
-
-
-    return ((u16PayloadLen == 1U) &&
-        ((pcu8Data[0] & 0x7FU) == (TUint8)UDS_LEV_ER_SW_RESET)) ? ((TBoolean)1) : ((TBoolean)0);
-}
-
-static EUdsResponseCode eUdsCondition(TUint8 cu8Instance, TUint16 u16ServiceId,
-    TUint8 au8Data[], TUint16 u16DataLen)
-{
-    TBoolean boWarmReset;
-    EUdsResponseCode eResponse = UDS_COM_PR;
-    if (cu8Instance != UDS_IDX_PtcUds)
-    {
-        return UDS_COM_CNC;
-    }
-    boWarmReset = boUdsWarmResetRequest(u16ServiceId, au8Data, u16DataLen);
-    if (u16ServiceId == UDS_SID_SECURITY_ACCESS)
-    {
-        eResponse = UDS_COM_SAD;
-    }
-    else if (u16ServiceId == UDS_SID_DIAGNOSTIC_SESSION_CONTROL)
-    {
-        eResponse = UDS_COM_CNC;
-    }
-    else if ((boWarmReset == ((TBoolean)1)) &&
-        ((m_boUdsRun != ((TBoolean)1)) || (boDatasetAppWarmResetAllowed() != ((TBoolean)1))))
-    {
-        eResponse = UDS_COM_CNC;
-    }
-    if (m_boUdsRun == ((TBoolean)1))
-    {
-        m_boWarmResetRequested = ((boWarmReset == ((TBoolean)1)) && (eResponse == UDS_COM_PR)) ? ((TBoolean)1) : ((TBoolean)0);
-    }
-    return eResponse;
-}
-
-
-TBoolean boUdsMngtWarmResetRequested(void)
-{
-    return m_boWarmResetRequested;
-}
-# 110 "src/apps/App01/AppCode.c"
+# 46 "src/apps/App01/AppCode.c"
 void vAppTestStart( void )
 {
-# 124 "src/apps/App01/AppCode.c"
+# 60 "src/apps/App01/AppCode.c"
 }
 
 
@@ -11431,7 +11419,7 @@ void vAppTestStart( void )
 
 void vAppFixInit( void )
 {
-# 145 "src/apps/App01/AppCode.c"
+# 81 "src/apps/App01/AppCode.c"
 }
 
 
@@ -11444,14 +11432,14 @@ void vAppSafetyInit( void )
 {
 
 }
-# 165 "src/apps/App01/AppCode.c"
+# 101 "src/apps/App01/AppCode.c"
 ERetVal eAppPreStart( void )
 {
-# 177 "src/apps/App01/AppCode.c"
+# 113 "src/apps/App01/AppCode.c"
     vDatasetAppTrapCheck();
     return R_OKAY;
 }
-# 188 "src/apps/App01/AppCode.c"
+# 124 "src/apps/App01/AppCode.c"
 ERetVal eAppStartUp( void )
 {
     return eDatasetAppStartUp();
@@ -11496,31 +11484,16 @@ void vGetVersionInfo( TVerInf *ptVer )
                                        ptVer->tEcuMem.u8RestartReaInfo );
     vPrint("--");
 }
-# 240 "src/apps/App01/AppCode.c"
+# 176 "src/apps/App01/AppCode.c"
 ERetVal eAppInit( void )
 {
 
     vCoreSetEngineOn(((TBoolean)1));
-    m_boWarmResetRequested = ((TBoolean)0);
-
-    m_boUdsRun = ((TBoolean)0);
-    gDb_tRamReturnValues.i16RetValPtcUdsConfigureBootloaderSwitch =
-        (TInt16)ePtcUdsConfigureBootloaderSwitch(UDS_BLSWITCH_MANUAL, ((TBoolean)0), ((TBoolean)1));
-    gDb_tRamReturnValues.i16RetValUdsCallbacks =
-        (TInt16)ePtcUdsSetConditionFunction(UDS_IDX_PtcUds, eUdsCondition);
-    if ((gDb_tRamReturnValues.i16RetValUdsCallbacks != (TInt16)R_OKAY) ||
-        (gDb_tRamReturnValues.i16RetValPtcUdsConfigureBootloaderSwitch != (TInt16)R_OKAY))
-    {
-        return R_BUSY;
-    }
-
+    vUdsMngtInit();
     vDatasetAppInit();
-
-    m_boUdsRun = ((TBoolean)1);
-
     return R_OKAY;
 }
-# 273 "src/apps/App01/AppCode.c"
+# 194 "src/apps/App01/AppCode.c"
 void vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 {
 
@@ -11528,23 +11501,29 @@ void vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
     if((ptCoreOut) != 0){ };
 
     vDatasetAppRun();
+    vUdsMngtRun();
+    vUdsDatasetWriteRun();
     if (boDatasetAppReady() != ((TBoolean)1))
     {
         return;
     }
 
 }
-# 298 "src/apps/App01/AppCode.c"
+# 221 "src/apps/App01/AppCode.c"
 ERetVal eAppShutDown( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 {
 
     if((ptCoreInp) != 0){ };
     if((ptCoreOut) != 0){ };
 
-
-    m_boUdsRun = ((TBoolean)0);
-
-    return eDatasetAppShutDown();
+    const ERetVal eDataset = eDatasetAppShutDown();
+    const ERetVal eWrite = eUdsDatasetWriteShutdown();
+    vUdsMngtShutdown();
+    if ((eDataset == R_BUSY) || (eWrite == R_BUSY))
+    {
+        return R_BUSY;
+    }
+    return (eDataset != R_OKAY) ? eDataset : eWrite;
 }
 
 

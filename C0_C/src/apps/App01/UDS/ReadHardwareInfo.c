@@ -188,7 +188,7 @@ EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
         const TUint16 u16PartNumberSize = (TUint16)sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn);
 
         // A missing PN mapping cannot report an applied calibration.
-        if ((boDatasetAppReady() != TRUE) || (u16PartNumberSize == 0U))
+        if (boDatasetAppReady() != TRUE)
         {
             return UDS_COM_CNC;
         }

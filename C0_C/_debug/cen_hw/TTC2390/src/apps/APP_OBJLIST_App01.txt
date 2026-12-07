@@ -18,3 +18,7 @@ _debug/cen_hw/TTC2390/src/apps/App01/Dataset/Dataset.obj
 _debug/cen_hw/TTC2390/src/apps/App01/Dataset/DatasetApp.obj 
 _debug/cen_hw/TTC2390/src/apps/App01/Dataset/DatasetCalibration.obj 
 _debug/cen_hw/TTC2390/src/apps/App01/Dataset/ReadParametersIntFlash.obj 
+_debug/cen_hw/TTC2390/src/apps/App01/UDS/ManageSwitchToBootloader.obj 
+_debug/cen_hw/TTC2390/src/apps/App01/UDS/ReadHardwareInfo.obj 
+_debug/cen_hw/TTC2390/src/apps/App01/UDS/UdsDatasetWrite.obj 
+_debug/cen_hw/TTC2390/src/apps/App01/UDS/UdsMngt.obj 

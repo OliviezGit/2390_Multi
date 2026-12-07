@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 13
-#define _TTC_BUILD_DATE_MINUTE_ 56
+#define _TTC_BUILD_DATE_HOUR_ 14
+#define _TTC_BUILD_DATE_MINUTE_ 7
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6150,9 +6150,39 @@ extern ERetVal eDatasetAppShutDown(void);
 extern TBoolean boDatasetAppReady(void);
 
 extern TBoolean boDatasetAppWarmResetAllowed(void);
+# 22 "src/apps/App01/Dataset/DatasetApp.c" 2
+# 1 "src/apps/App01/Dataset/../UDS/UdsMngt.h" 1
+
+
+
+
+
+
+#define BMS_MULTIC_UDS_MNGT_H 
+
+
+
+
+
+
+
+extern void vUdsMngtInit(void);
+
+
+
+
+extern TBoolean boUdsMngtBrblReady(void);
+
+
+
 
 extern TBoolean boUdsMngtWarmResetRequested(void);
-# 22 "src/apps/App01/Dataset/DatasetApp.c" 2
+
+
+extern void vUdsMngtRun(void);
+
+extern void vUdsMngtShutdown(void);
+# 23 "src/apps/App01/Dataset/DatasetApp.c" 2
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db.h"
 #define __APP_DB_H__ 
@@ -6448,7 +6478,7 @@ extern TDbRamSharedParameters gDb_tRamSharedParameters;
 extern TDbRamReturnValues gDb_tRamReturnValues;
 extern TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo;
 extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
-# 23 "src/apps/App01/Dataset/DatasetApp.c" 2
+# 24 "src/apps/App01/Dataset/DatasetApp.c" 2
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.h"
 #define __APP_DB_ACC_H__ 
@@ -6498,7 +6528,7 @@ typedef struct
 extern TDbNvParamGeneral_2 gDbSync_tNvParamGeneral_2;
 extern TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2;
 extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
-# 24 "src/apps/App01/Dataset/DatasetApp.c" 2
+# 25 "src/apps/App01/Dataset/DatasetApp.c" 2
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_ErrBitPos.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_ErrBitPos.h"
 #define __APP_ERRBITPOS_H__ 
@@ -6579,7 +6609,7 @@ extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
 
 
 #define DM_ERR_07 7
-# 25 "src/apps/App01/Dataset/DatasetApp.c" 2
+# 26 "src/apps/App01/Dataset/DatasetApp.c" 2
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.h"
 #define __APP_LIBTAB_H__ 
@@ -10727,7 +10757,7 @@ extern TBloSil gSil_tEcuSil;
 extern const TSilCfg gSil_ctCfg_EcuSil;
 extern TBloSil gSil_tSensorSupply;
 extern const TSilCfg gSil_ctCfg_SensorSupply;
-# 26 "src/apps/App01/Dataset/DatasetApp.c" 2
+# 27 "src/apps/App01/Dataset/DatasetApp.c" 2
 
 
 # 1 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h" 1 3
@@ -11239,7 +11269,7 @@ size_t strnlen_s(const char *, size_t);
 
 
 
-# 29 "src/apps/App01/Dataset/DatasetApp.c" 2
+# 30 "src/apps/App01/Dataset/DatasetApp.c" 2
 
 
 
@@ -11335,7 +11365,7 @@ static void vDatasetTrapPutU32(TUint8 *pu8Target, TUint32 u32Value)
     pu8Target[2] = (TUint8)(u32Value >> 8U);
     pu8Target[3] = (TUint8)u32Value;
 }
-# 132 "src/apps/App01/Dataset/DatasetApp.c"
+# 133 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetTrapPublish(void)
 {
     TUint8 * const pu8Did = gDb_tRamEcuDiagnostic.au8EcuTrapInfo;
@@ -11373,7 +11403,7 @@ static void vDatasetPublishLifecycle(void)
     gDb_tRamSharedParameters.u8DatasetLifecycleRequest = (TUint8)eDatasetLifecyclePublished(&m_tLife);
     gDb_tRamSharedParameters.u8DatasetLifecycleAck = (TUint8)m_tLife.ePeerHandled;
 }
-# 178 "src/apps/App01/Dataset/DatasetApp.c"
+# 179 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetPublish(TBoolean boCandidate, TBoolean boApplied)
 {
     const TUint32 u32Revision = (boCandidate == ((TBoolean)1)) ? m_tDataset.tBlock.u32Revision : 0U;
@@ -11454,7 +11484,7 @@ void vDatasetAppInit(void)
     gDb_tRamReturnValues.u16IndexParamValueInvalid = m_tDataset.u16InvalidRow;
     gDb_tRamReturnValues.boIntFlashParamCopied = ((TBoolean)0);
 }
-# 269 "src/apps/App01/Dataset/DatasetApp.c"
+# 270 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetReceive(TBoolean boShutdown)
 {
     const ERetVal eResult = (m_boSyncConfigured == ((TBoolean)1)) ? eDatasetSync(&m_tSync) : R_CONFIG;
@@ -11507,7 +11537,7 @@ static void vDatasetReceive(TBoolean boShutdown)
         m_boPeerReady = ((TBoolean)0);
     }
 }
-# 329 "src/apps/App01/Dataset/DatasetApp.c"
+# 330 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetReport(void)
 {
     const TUint8 eLocal = (TUint8)m_tDataset.eStatus;
@@ -11590,7 +11620,7 @@ void vDatasetAppRun(void)
     gDb_tRamReturnValues.boIntFlashParamCopied = m_tDataset.boReady;
     vDatasetReport();
 }
-# 420 "src/apps/App01/Dataset/DatasetApp.c"
+# 421 "src/apps/App01/Dataset/DatasetApp.c"
 ERetVal eDatasetAppShutDown(void)
 {
 
