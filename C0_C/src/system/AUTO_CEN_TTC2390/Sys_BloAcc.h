@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        148704709
+//! @crc        965660741
 //! @file       Sys_BloAcc.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @ecu        TTC2390
@@ -7,7 +7,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-07 13:41:12   HYDAC/HCP-CC
+//! @created    2026-12-07 13:53:19   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef _SYS_BLOACC_
@@ -22,6 +22,7 @@ typedef enum
     INST_APP_APP01_ERR_DST_BANK1_INVALIDAPP02ERR,
     INST_APP_APP01_ERR_DST_BANK2_INVALIDAPP02ERR,
     INST_APP_APP01_ERR_SYS_TRAPAPP01ERR,
+    INST_APP_APP01_ERR_BRBLUDSERR,
     INST_APP_APP01_SIL_ECU0_SAFETY,
     INST_APP_APP01_SIL_ECU1_SAFETY,
     INST_APP_APP01_SIL_ECUSIL,

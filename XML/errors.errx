@@ -2,10 +2,10 @@
 <MachineDataErrorList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.1</FileVersion>
-    <FileChecksum>501dca09759daf1a4923e5b03b616603787d061d7c2b935f3c2f050531b59226</FileChecksum>
+    <FileChecksum>182d0e0be99e1de8da48d7d4f8fdfdeffa92ec50c7e72d44560c1b0a48bd0723</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-07T12:41:15.3469667Z</Date>
+    <Date>2026-12-07T12:53:28.1794675Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -5266,6 +5266,430 @@
         <Application>App01</Application>
         <BlockType>ERR</BlockType>
         <BlockName>SYS_TrapApp01Err</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>9032</Spn>
+      <CodeDescription>BRBL missing or validation failed</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT3_AMB</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>0</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_ERR_00</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR</BlockType>
+        <BlockName>BrblUDSErr</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>9033</Spn>
+      <CodeDescription>BRBL UDS security not ready</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT3_AMB</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>0</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_ERR_01</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR</BlockType>
+        <BlockName>BrblUDSErr</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>9034</Spn>
+      <CodeDescription>BRBL UDS configuration failed</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT3_AMB</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>0</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_ERR_02</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR</BlockType>
+        <BlockName>BrblUDSErr</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>9035</Spn>
+      <CodeDescription>Error bit 3</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_ERR_03</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR</BlockType>
+        <BlockName>BrblUDSErr</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>9036</Spn>
+      <CodeDescription>Error bit 4</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_ERR_04</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR</BlockType>
+        <BlockName>BrblUDSErr</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>9037</Spn>
+      <CodeDescription>Error bit 5</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_ERR_05</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR</BlockType>
+        <BlockName>BrblUDSErr</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>9038</Spn>
+      <CodeDescription>Error bit 6</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_ERR_06</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR</BlockType>
+        <BlockName>BrblUDSErr</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>9039</Spn>
+      <CodeDescription>Error bit 7</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_ERR_07</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR</BlockType>
+        <BlockName>BrblUDSErr</BlockName>
       </DetectionMethod>
       <AccessLevels>
         <Ide>CL1</Ide>

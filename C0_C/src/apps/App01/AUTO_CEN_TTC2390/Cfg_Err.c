@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3591925623
+//! @crc        1454997745
 //! @file       Cfg_Err.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -11,7 +11,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-07 13:41:12   HYDAC/HCP-CC
+//! @created    2026-12-07 13:53:19   HYDAC/HCP-CC
 //**************************************************************************************************
 
 // INCLUDES ========================================================================================
@@ -689,6 +689,179 @@ PUBLIC_VAR const TErrCfg gErr_ctCfg_SYS_TrapApp01Err =
         },
         { //ErrTag[7] - Error bit 7 [DM_ERR_07]
             9031,                                           //u32ErrNum              - [num] Error Number
+            FMI_31_CONDITION_EXISTS,                        //u8ErrMode              - [enu] Failure Mode Indicator
+            FMIEX_NONE,                                     //u8ErrModeExt           - [def] Extended Failure Mode Indicator
+            0xAAAA,                                         //u16ErrAccLevel         - [def] Failure Access Level
+            ERR_TYPE_ERROR,                                 //u8ErrType              - [enu] Error Type
+            ERR_CAT0_NOT,                                   //u8ErrCat               - [enu] Error Category ( Lamp Type )
+            ERR_STORE_ALL,                                  //u8ErrStore             - [enu] Error Store Behavior
+            EG_NONE,                                        //u8ExcludeGroup         - [def] Error Exclude Group
+            SC_NONE,                                        //u8SetCond              - [def] Set Condition - allows to activate an error detection
+            500,                                            //u32TimeDetect          - [ms]  Error Detection ( Debounce ) Time
+            FALSE,                                          //boDetectDboAfterSc     - [boo] Start debounce timer after a valid set condition
+            RC_NONE,                                        //u8ReleaCond            - [def] Release Condition - allows an error to be released ( removed )
+            1000,                                           //u32TimeReset           - [ms]  Error Release ( Debounce ) Time
+            FALSE,                                          //boResetDboAfterRc      - [boo] Start debounce timer after a valid release condition 
+            RM_NONE,                                        //u8RestrictMode         - [def] Restricted Mode
+            0,                                              //u8InfoVarIdx           - [num] Array Index of Error Information Page
+            TRUE,                                           //boCustList             - [boo] Memorized in a Customer List
+            DIS_NONE                                        //u8DisplayOutput        - [def] Display Output ( Error Output Interface )
+        }
+    }
+};
+
+//Software Module Name: SWMain
+PUBLIC_VAR const TErrCfg gErr_ctCfg_BrblUDSErr =
+{
+    // Common
+    "BrblUDSErr",                                           //achName                - [STR] Display-Information-String
+    BLO_RELEASE,                                            //eBloProc               - [DEF] Block behavior
+    // All Errors 
+    8,                                                      //u8ErrCnt               - [DEF] Error Count  
+    // Error [0-7]
+    { // TErrCfgFea
+        { //ErrTag[0] - BRBL missing or validation failed [DM_BRBL_INVALID]
+            9032,                                           //u32ErrNum              - [num] Error Number
+            FMI_31_CONDITION_EXISTS,                        //u8ErrMode              - [enu] Failure Mode Indicator
+            FMIEX_NONE,                                     //u8ErrModeExt           - [def] Extended Failure Mode Indicator
+            0xAAAA,                                         //u16ErrAccLevel         - [def] Failure Access Level
+            ERR_TYPE_ERROR,                                 //u8ErrType              - [enu] Error Type
+            ERR_CAT3_AMB,                                   //u8ErrCat               - [enu] Error Category ( Lamp Type )
+            ERR_STORE_ALL,                                  //u8ErrStore             - [enu] Error Store Behavior
+            EG_NONE,                                        //u8ExcludeGroup         - [def] Error Exclude Group
+            SC_NONE,                                        //u8SetCond              - [def] Set Condition - allows to activate an error detection
+            0,                                              //u32TimeDetect          - [ms]  Error Detection ( Debounce ) Time
+            FALSE,                                          //boDetectDboAfterSc     - [boo] Start debounce timer after a valid set condition
+            RC_NONE,                                        //u8ReleaCond            - [def] Release Condition - allows an error to be released ( removed )
+            1000,                                           //u32TimeReset           - [ms]  Error Release ( Debounce ) Time
+            FALSE,                                          //boResetDboAfterRc      - [boo] Start debounce timer after a valid release condition 
+            RM_NONE,                                        //u8RestrictMode         - [def] Restricted Mode
+            0,                                              //u8InfoVarIdx           - [num] Array Index of Error Information Page
+            TRUE,                                           //boCustList             - [boo] Memorized in a Customer List
+            DIS_NONE                                        //u8DisplayOutput        - [def] Display Output ( Error Output Interface )
+        },
+        { //ErrTag[1] - BRBL UDS security not ready [DM_BRBL_UDS_NOT_READY]
+            9033,                                           //u32ErrNum              - [num] Error Number
+            FMI_31_CONDITION_EXISTS,                        //u8ErrMode              - [enu] Failure Mode Indicator
+            FMIEX_NONE,                                     //u8ErrModeExt           - [def] Extended Failure Mode Indicator
+            0xAAAA,                                         //u16ErrAccLevel         - [def] Failure Access Level
+            ERR_TYPE_ERROR,                                 //u8ErrType              - [enu] Error Type
+            ERR_CAT3_AMB,                                   //u8ErrCat               - [enu] Error Category ( Lamp Type )
+            ERR_STORE_ALL,                                  //u8ErrStore             - [enu] Error Store Behavior
+            EG_NONE,                                        //u8ExcludeGroup         - [def] Error Exclude Group
+            SC_NONE,                                        //u8SetCond              - [def] Set Condition - allows to activate an error detection
+            0,                                              //u32TimeDetect          - [ms]  Error Detection ( Debounce ) Time
+            FALSE,                                          //boDetectDboAfterSc     - [boo] Start debounce timer after a valid set condition
+            RC_NONE,                                        //u8ReleaCond            - [def] Release Condition - allows an error to be released ( removed )
+            1000,                                           //u32TimeReset           - [ms]  Error Release ( Debounce ) Time
+            FALSE,                                          //boResetDboAfterRc      - [boo] Start debounce timer after a valid release condition 
+            RM_NONE,                                        //u8RestrictMode         - [def] Restricted Mode
+            0,                                              //u8InfoVarIdx           - [num] Array Index of Error Information Page
+            TRUE,                                           //boCustList             - [boo] Memorized in a Customer List
+            DIS_NONE                                        //u8DisplayOutput        - [def] Display Output ( Error Output Interface )
+        },
+        { //ErrTag[2] - BRBL UDS configuration failed [DM_BRBL_UDS_CONFIG]
+            9034,                                           //u32ErrNum              - [num] Error Number
+            FMI_31_CONDITION_EXISTS,                        //u8ErrMode              - [enu] Failure Mode Indicator
+            FMIEX_NONE,                                     //u8ErrModeExt           - [def] Extended Failure Mode Indicator
+            0xAAAA,                                         //u16ErrAccLevel         - [def] Failure Access Level
+            ERR_TYPE_ERROR,                                 //u8ErrType              - [enu] Error Type
+            ERR_CAT3_AMB,                                   //u8ErrCat               - [enu] Error Category ( Lamp Type )
+            ERR_STORE_ALL,                                  //u8ErrStore             - [enu] Error Store Behavior
+            EG_NONE,                                        //u8ExcludeGroup         - [def] Error Exclude Group
+            SC_NONE,                                        //u8SetCond              - [def] Set Condition - allows to activate an error detection
+            0,                                              //u32TimeDetect          - [ms]  Error Detection ( Debounce ) Time
+            FALSE,                                          //boDetectDboAfterSc     - [boo] Start debounce timer after a valid set condition
+            RC_NONE,                                        //u8ReleaCond            - [def] Release Condition - allows an error to be released ( removed )
+            1000,                                           //u32TimeReset           - [ms]  Error Release ( Debounce ) Time
+            FALSE,                                          //boResetDboAfterRc      - [boo] Start debounce timer after a valid release condition 
+            RM_NONE,                                        //u8RestrictMode         - [def] Restricted Mode
+            0,                                              //u8InfoVarIdx           - [num] Array Index of Error Information Page
+            TRUE,                                           //boCustList             - [boo] Memorized in a Customer List
+            DIS_NONE                                        //u8DisplayOutput        - [def] Display Output ( Error Output Interface )
+        },
+        { //ErrTag[3] - Error bit 3 [DM_ERR_03]
+            9035,                                           //u32ErrNum              - [num] Error Number
+            FMI_31_CONDITION_EXISTS,                        //u8ErrMode              - [enu] Failure Mode Indicator
+            FMIEX_NONE,                                     //u8ErrModeExt           - [def] Extended Failure Mode Indicator
+            0xAAAA,                                         //u16ErrAccLevel         - [def] Failure Access Level
+            ERR_TYPE_ERROR,                                 //u8ErrType              - [enu] Error Type
+            ERR_CAT0_NOT,                                   //u8ErrCat               - [enu] Error Category ( Lamp Type )
+            ERR_STORE_ALL,                                  //u8ErrStore             - [enu] Error Store Behavior
+            EG_NONE,                                        //u8ExcludeGroup         - [def] Error Exclude Group
+            SC_NONE,                                        //u8SetCond              - [def] Set Condition - allows to activate an error detection
+            500,                                            //u32TimeDetect          - [ms]  Error Detection ( Debounce ) Time
+            FALSE,                                          //boDetectDboAfterSc     - [boo] Start debounce timer after a valid set condition
+            RC_NONE,                                        //u8ReleaCond            - [def] Release Condition - allows an error to be released ( removed )
+            1000,                                           //u32TimeReset           - [ms]  Error Release ( Debounce ) Time
+            FALSE,                                          //boResetDboAfterRc      - [boo] Start debounce timer after a valid release condition 
+            RM_NONE,                                        //u8RestrictMode         - [def] Restricted Mode
+            0,                                              //u8InfoVarIdx           - [num] Array Index of Error Information Page
+            TRUE,                                           //boCustList             - [boo] Memorized in a Customer List
+            DIS_NONE                                        //u8DisplayOutput        - [def] Display Output ( Error Output Interface )
+        },
+        { //ErrTag[4] - Error bit 4 [DM_ERR_04]
+            9036,                                           //u32ErrNum              - [num] Error Number
+            FMI_31_CONDITION_EXISTS,                        //u8ErrMode              - [enu] Failure Mode Indicator
+            FMIEX_NONE,                                     //u8ErrModeExt           - [def] Extended Failure Mode Indicator
+            0xAAAA,                                         //u16ErrAccLevel         - [def] Failure Access Level
+            ERR_TYPE_ERROR,                                 //u8ErrType              - [enu] Error Type
+            ERR_CAT0_NOT,                                   //u8ErrCat               - [enu] Error Category ( Lamp Type )
+            ERR_STORE_ALL,                                  //u8ErrStore             - [enu] Error Store Behavior
+            EG_NONE,                                        //u8ExcludeGroup         - [def] Error Exclude Group
+            SC_NONE,                                        //u8SetCond              - [def] Set Condition - allows to activate an error detection
+            500,                                            //u32TimeDetect          - [ms]  Error Detection ( Debounce ) Time
+            FALSE,                                          //boDetectDboAfterSc     - [boo] Start debounce timer after a valid set condition
+            RC_NONE,                                        //u8ReleaCond            - [def] Release Condition - allows an error to be released ( removed )
+            1000,                                           //u32TimeReset           - [ms]  Error Release ( Debounce ) Time
+            FALSE,                                          //boResetDboAfterRc      - [boo] Start debounce timer after a valid release condition 
+            RM_NONE,                                        //u8RestrictMode         - [def] Restricted Mode
+            0,                                              //u8InfoVarIdx           - [num] Array Index of Error Information Page
+            TRUE,                                           //boCustList             - [boo] Memorized in a Customer List
+            DIS_NONE                                        //u8DisplayOutput        - [def] Display Output ( Error Output Interface )
+        },
+        { //ErrTag[5] - Error bit 5 [DM_ERR_05]
+            9037,                                           //u32ErrNum              - [num] Error Number
+            FMI_31_CONDITION_EXISTS,                        //u8ErrMode              - [enu] Failure Mode Indicator
+            FMIEX_NONE,                                     //u8ErrModeExt           - [def] Extended Failure Mode Indicator
+            0xAAAA,                                         //u16ErrAccLevel         - [def] Failure Access Level
+            ERR_TYPE_ERROR,                                 //u8ErrType              - [enu] Error Type
+            ERR_CAT0_NOT,                                   //u8ErrCat               - [enu] Error Category ( Lamp Type )
+            ERR_STORE_ALL,                                  //u8ErrStore             - [enu] Error Store Behavior
+            EG_NONE,                                        //u8ExcludeGroup         - [def] Error Exclude Group
+            SC_NONE,                                        //u8SetCond              - [def] Set Condition - allows to activate an error detection
+            500,                                            //u32TimeDetect          - [ms]  Error Detection ( Debounce ) Time
+            FALSE,                                          //boDetectDboAfterSc     - [boo] Start debounce timer after a valid set condition
+            RC_NONE,                                        //u8ReleaCond            - [def] Release Condition - allows an error to be released ( removed )
+            1000,                                           //u32TimeReset           - [ms]  Error Release ( Debounce ) Time
+            FALSE,                                          //boResetDboAfterRc      - [boo] Start debounce timer after a valid release condition 
+            RM_NONE,                                        //u8RestrictMode         - [def] Restricted Mode
+            0,                                              //u8InfoVarIdx           - [num] Array Index of Error Information Page
+            TRUE,                                           //boCustList             - [boo] Memorized in a Customer List
+            DIS_NONE                                        //u8DisplayOutput        - [def] Display Output ( Error Output Interface )
+        },
+        { //ErrTag[6] - Error bit 6 [DM_ERR_06]
+            9038,                                           //u32ErrNum              - [num] Error Number
+            FMI_31_CONDITION_EXISTS,                        //u8ErrMode              - [enu] Failure Mode Indicator
+            FMIEX_NONE,                                     //u8ErrModeExt           - [def] Extended Failure Mode Indicator
+            0xAAAA,                                         //u16ErrAccLevel         - [def] Failure Access Level
+            ERR_TYPE_ERROR,                                 //u8ErrType              - [enu] Error Type
+            ERR_CAT0_NOT,                                   //u8ErrCat               - [enu] Error Category ( Lamp Type )
+            ERR_STORE_ALL,                                  //u8ErrStore             - [enu] Error Store Behavior
+            EG_NONE,                                        //u8ExcludeGroup         - [def] Error Exclude Group
+            SC_NONE,                                        //u8SetCond              - [def] Set Condition - allows to activate an error detection
+            500,                                            //u32TimeDetect          - [ms]  Error Detection ( Debounce ) Time
+            FALSE,                                          //boDetectDboAfterSc     - [boo] Start debounce timer after a valid set condition
+            RC_NONE,                                        //u8ReleaCond            - [def] Release Condition - allows an error to be released ( removed )
+            1000,                                           //u32TimeReset           - [ms]  Error Release ( Debounce ) Time
+            FALSE,                                          //boResetDboAfterRc      - [boo] Start debounce timer after a valid release condition 
+            RM_NONE,                                        //u8RestrictMode         - [def] Restricted Mode
+            0,                                              //u8InfoVarIdx           - [num] Array Index of Error Information Page
+            TRUE,                                           //boCustList             - [boo] Memorized in a Customer List
+            DIS_NONE                                        //u8DisplayOutput        - [def] Display Output ( Error Output Interface )
+        },
+        { //ErrTag[7] - Error bit 7 [DM_ERR_07]
+            9039,                                           //u32ErrNum              - [num] Error Number
             FMI_31_CONDITION_EXISTS,                        //u8ErrMode              - [enu] Failure Mode Indicator
             FMIEX_NONE,                                     //u8ErrModeExt           - [def] Extended Failure Mode Indicator
             0xAAAA,                                         //u16ErrAccLevel         - [def] Failure Access Level
