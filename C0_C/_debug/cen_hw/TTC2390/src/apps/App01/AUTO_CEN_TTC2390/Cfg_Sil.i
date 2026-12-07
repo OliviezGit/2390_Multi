@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
 #define _TTC_BUILD_DATE_HOUR_ 13
-#define _TTC_BUILD_DATE_MINUTE_ 44
+#define _TTC_BUILD_DATE_MINUTE_ 56
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -4562,6 +4562,8 @@ enum
 
 #define DM_APP01_TRAP_DETECTED 0
 
+#define DM_BRBL_INVALID 0
+
 
 
 #define DM_APP01_DST_READ 1
@@ -4571,6 +4573,8 @@ enum
 #define DM_APP02_DST_SYNC_INVALID 1
 
 #define DM_APP02_TRAP_DETECTED 1
+
+#define DM_BRBL_UDS_NOT_READY 1
 
 
 
@@ -4582,6 +4586,8 @@ enum
 
 #define DM_ERR_02 2
 
+#define DM_BRBL_UDS_CONFIG 2
+
 
 
 #define DM_APP01_DST_COMPAT 3
@@ -4589,6 +4595,7 @@ enum
 #define DM_APP02_DST_COMPAT 3
 
 #define DM_ERR_03 3
+
 
 
 
@@ -4602,6 +4609,7 @@ enum
 
 
 
+
 #define DM_APP01_DST_STORE 5
 
 #define DM_APP02_DST_STORE 5
@@ -4611,7 +4619,9 @@ enum
 
 
 
+
 #define DM_ERR_06 6
+
 
 
 

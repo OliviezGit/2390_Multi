@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
 #define _TTC_BUILD_DATE_HOUR_ 13
-#define _TTC_BUILD_DATE_MINUTE_ 44
+#define _TTC_BUILD_DATE_MINUTE_ 56
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6209,6 +6209,8 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 
 #define DM_APP01_TRAP_DETECTED 0
 
+#define DM_BRBL_INVALID 0
+
 
 
 #define DM_APP01_DST_READ 1
@@ -6218,6 +6220,8 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 #define DM_APP02_DST_SYNC_INVALID 1
 
 #define DM_APP02_TRAP_DETECTED 1
+
+#define DM_BRBL_UDS_NOT_READY 1
 
 
 
@@ -6229,6 +6233,8 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 
 #define DM_ERR_02 2
 
+#define DM_BRBL_UDS_CONFIG 2
+
 
 
 #define DM_APP01_DST_COMPAT 3
@@ -6236,6 +6242,7 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 #define DM_APP02_DST_COMPAT 3
 
 #define DM_ERR_03 3
+
 
 
 
@@ -6249,6 +6256,7 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 
 
 
+
 #define DM_APP01_DST_STORE 5
 
 #define DM_APP02_DST_STORE 5
@@ -6258,7 +6266,9 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 
 
 
+
 #define DM_ERR_06 6
+
 
 
 
@@ -10432,6 +10442,8 @@ extern TBloErr gErr_tDST_Bank2_InvalidApp02Err;
 extern const TErrCfg gErr_ctCfg_DST_Bank2_InvalidApp02Err;
 extern TBloErr gErr_tSYS_TrapApp01Err;
 extern const TErrCfg gErr_ctCfg_SYS_TrapApp01Err;
+extern TBloErr gErr_tBrblUDSErr;
+extern const TErrCfg gErr_ctCfg_BrblUDSErr;
 extern TBloSil gSil_tEcu0_Safety;
 extern const TSilCfg gSil_ctCfg_Ecu0_Safety;
 extern TBloSil gSil_tEcu1_Safety;
@@ -10451,15 +10463,16 @@ TBloErr gErr_tDST_InvalidApp01Err;
 TBloErr gErr_tDST_Bank1_InvalidApp02Err;
 TBloErr gErr_tDST_Bank2_InvalidApp02Err;
 TBloErr gErr_tSYS_TrapApp01Err;
+TBloErr gErr_tBrblUDSErr;
 TBloSil gSil_tEcu0_Safety;
 TBloSil gSil_tEcu1_Safety;
 TBloSil gSil_tEcuSil;
 TBloSil gSil_tSensorSupply;
 
-#define OBJ_TAB_MAX 16
+#define OBJ_TAB_MAX 17
 
-TObjTab g_atObjTab[16];
-TUint16 g_u16ObjTabMax = 16;
+TObjTab g_atObjTab[17];
+TUint16 g_u16ObjTabMax = 17;
 
 void vAppAutoLibTable( void )
 {
@@ -10483,40 +10496,44 @@ void vAppAutoLibTable( void )
     g_atObjTab[4].u16Type = (TUint16)STD_BLO_ERR;
     g_atObjTab[4].pvBloAdr = &gErr_tSYS_TrapApp01Err;
 
+    gErr_tBrblUDSErr.tXAdr.cptCfg = &gErr_ctCfg_BrblUDSErr;
+    g_atObjTab[5].u16Type = (TUint16)STD_BLO_ERR;
+    g_atObjTab[5].pvBloAdr = &gErr_tBrblUDSErr;
+
     gSil_tEcu0_Safety.tXAdr.cptCfg = &gSil_ctCfg_Ecu0_Safety;
-    g_atObjTab[5].u16Type = (TUint16)STD_BLO_SIL;
-    g_atObjTab[5].pvBloAdr = &gSil_tEcu0_Safety;
+    g_atObjTab[6].u16Type = (TUint16)STD_BLO_SIL;
+    g_atObjTab[6].pvBloAdr = &gSil_tEcu0_Safety;
 
     gSil_tEcu1_Safety.tXAdr.cptCfg = &gSil_ctCfg_Ecu1_Safety;
-    g_atObjTab[6].u16Type = (TUint16)STD_BLO_SIL;
-    g_atObjTab[6].pvBloAdr = &gSil_tEcu1_Safety;
+    g_atObjTab[7].u16Type = (TUint16)STD_BLO_SIL;
+    g_atObjTab[7].pvBloAdr = &gSil_tEcu1_Safety;
 
     gSil_tEcuSil.tXAdr.cptCfg = &gSil_ctCfg_EcuSil;
-    g_atObjTab[7].u16Type = (TUint16)STD_BLO_SIL;
-    g_atObjTab[7].pvBloAdr = &gSil_tEcuSil;
+    g_atObjTab[8].u16Type = (TUint16)STD_BLO_SIL;
+    g_atObjTab[8].pvBloAdr = &gSil_tEcuSil;
 
     gSil_tSensorSupply.tXAdr.cptCfg = &gSil_ctCfg_SensorSupply;
-    g_atObjTab[8].u16Type = (TUint16)STD_BLO_SIL;
-    g_atObjTab[8].pvBloAdr = &gSil_tSensorSupply;
+    g_atObjTab[9].u16Type = (TUint16)STD_BLO_SIL;
+    g_atObjTab[9].pvBloAdr = &gSil_tSensorSupply;
 
-    g_atObjTab[9].u16Type = (TUint16)STD_STU_DB_SYNC;
-    g_atObjTab[9].pvBloAdr = (void*)&gDb_ctSyncRoot;
+    g_atObjTab[10].u16Type = (TUint16)STD_STU_DB_SYNC;
+    g_atObjTab[10].pvBloAdr = (void*)&gDb_ctSyncRoot;
 
-    g_atObjTab[10].u16Type = (TUint16)STD_STU_DB;
-    g_atObjTab[10].pvBloAdr = (void*)&gDb_ctRoot;
+    g_atObjTab[11].u16Type = (TUint16)STD_STU_DB;
+    g_atObjTab[11].pvBloAdr = (void*)&gDb_ctRoot;
 
-    g_atObjTab[11].u16Type = (TUint16)STD_STU_VER;
-    g_atObjTab[11].pvBloAdr = (void*)&gVer_tInf;
+    g_atObjTab[12].u16Type = (TUint16)STD_STU_VER;
+    g_atObjTab[12].pvBloAdr = (void*)&gVer_tInf;
 
-    g_atObjTab[12].u16Type = (TUint16)STD_STU_PIN;
-    g_atObjTab[12].pvBloAdr = (void*)&gPinInfo_ctAppPin;
+    g_atObjTab[13].u16Type = (TUint16)STD_STU_PIN;
+    g_atObjTab[13].pvBloAdr = (void*)&gPinInfo_ctAppPin;
 
-    g_atObjTab[13].u16Type = (TUint16)STD_STU_APP;
-    g_atObjTab[13].pvBloAdr = (void*)&gApp_tCfg;
+    g_atObjTab[14].u16Type = (TUint16)STD_STU_APP;
+    g_atObjTab[14].pvBloAdr = (void*)&gApp_tCfg;
 
-    g_atObjTab[14].u16Type = (TUint16)STD_STU_HCP_OUT;
-    g_atObjTab[14].pvBloAdr = (void*)&gCore_tOut;
+    g_atObjTab[15].u16Type = (TUint16)STD_STU_HCP_OUT;
+    g_atObjTab[15].pvBloAdr = (void*)&gCore_tOut;
 
-    g_atObjTab[15].u16Type = (TUint16)STD_STU_HCP_INP;
-    g_atObjTab[15].pvBloAdr = (void*)&gCore_tInp;
+    g_atObjTab[16].u16Type = (TUint16)STD_STU_HCP_INP;
+    g_atObjTab[16].pvBloAdr = (void*)&gCore_tInp;
 }

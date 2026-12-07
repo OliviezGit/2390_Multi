@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
 #define _TTC_BUILD_DATE_HOUR_ 13
-#define _TTC_BUILD_DATE_MINUTE_ 44
+#define _TTC_BUILD_DATE_MINUTE_ 56
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6213,6 +6213,8 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 
 #define DM_APP01_TRAP_DETECTED 0
 
+#define DM_BRBL_INVALID 0
+
 
 
 #define DM_APP01_DST_READ 1
@@ -6222,6 +6224,8 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 #define DM_APP02_DST_SYNC_INVALID 1
 
 #define DM_APP02_TRAP_DETECTED 1
+
+#define DM_BRBL_UDS_NOT_READY 1
 
 
 
@@ -6233,6 +6237,8 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 
 #define DM_ERR_02 2
 
+#define DM_BRBL_UDS_CONFIG 2
+
 
 
 #define DM_APP01_DST_COMPAT 3
@@ -6240,6 +6246,7 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 #define DM_APP02_DST_COMPAT 3
 
 #define DM_ERR_03 3
+
 
 
 
@@ -6253,6 +6260,7 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 
 
 
+
 #define DM_APP01_DST_STORE 5
 
 #define DM_APP02_DST_STORE 5
@@ -6262,7 +6270,9 @@ extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
 
 
 
+
 #define DM_ERR_06 6
+
 
 
 
@@ -10436,6 +10446,8 @@ extern TBloErr gErr_tDST_Bank2_InvalidApp02Err;
 extern const TErrCfg gErr_ctCfg_DST_Bank2_InvalidApp02Err;
 extern TBloErr gErr_tSYS_TrapApp01Err;
 extern const TErrCfg gErr_ctCfg_SYS_TrapApp01Err;
+extern TBloErr gErr_tBrblUDSErr;
+extern const TErrCfg gErr_ctCfg_BrblUDSErr;
 extern TBloSil gSil_tEcu0_Safety;
 extern const TSilCfg gSil_ctCfg_Ecu0_Safety;
 extern TBloSil gSil_tEcu1_Safety;

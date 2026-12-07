@@ -8,153 +8,163 @@
 vAppAutoLibTable:
 .LFB0:
 	.file 1 "src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.c"
-	.loc 1 39 0
+	.loc 1 40 0
 	mov.aa	%a14, %SP
 .LCFI0:
-	.loc 1 40 0
+	.loc 1 41 0
 	movh.a	%a2, hi:gCBus_tCAN_BUS0
 	lea	%a2, [%a2] lo:gCBus_tCAN_BUS0
 	movh	%d15, hi:gCBus_ctCfg_CAN_BUS0
 	addi	%d15, %d15, lo:gCBus_ctCfg_CAN_BUS0
 	st.w	[%a2] 16, %d15
-	.loc 1 41 0
+	.loc 1 42 0
 	movh.a	%a3, hi:g_atObjTab
 	lea	%a15, [%a3] lo:g_atObjTab
 	mov	%d15, 217
 	st.h	[%a3] lo:g_atObjTab, %d15
-	.loc 1 42 0
+	.loc 1 43 0
 	st.a	[%a15] 4, %a2
-	.loc 1 44 0
+	.loc 1 45 0
 	movh.a	%a2, hi:gErr_tDST_InvalidApp01Err
 	lea	%a2, [%a2] lo:gErr_tDST_InvalidApp01Err
 	movh	%d15, hi:gErr_ctCfg_DST_InvalidApp01Err
 	addi	%d15, %d15, lo:gErr_ctCfg_DST_InvalidApp01Err
 	st.w	[%a2] 24, %d15
-	.loc 1 45 0
+	.loc 1 46 0
 	mov	%d15, 214
 	st.h	[%a15] 8, %d15
-	.loc 1 46 0
+	.loc 1 47 0
 	st.a	[%a15] 12, %a2
-	.loc 1 48 0
+	.loc 1 49 0
 	movh.a	%a2, hi:gErr_tDST_Bank1_InvalidApp02Err
 	lea	%a2, [%a2] lo:gErr_tDST_Bank1_InvalidApp02Err
 	movh	%d2, hi:gErr_ctCfg_DST_Bank1_InvalidApp02Err
 	addi	%d2, %d2, lo:gErr_ctCfg_DST_Bank1_InvalidApp02Err
 	st.w	[%a2] 24, %d2
-	.loc 1 49 0
-	st.h	[%a15] 16, %d15
 	.loc 1 50 0
+	st.h	[%a15] 16, %d15
+	.loc 1 51 0
 	st.a	[%a15] 20, %a2
-	.loc 1 52 0
+	.loc 1 53 0
 	movh.a	%a2, hi:gErr_tDST_Bank2_InvalidApp02Err
 	lea	%a2, [%a2] lo:gErr_tDST_Bank2_InvalidApp02Err
 	movh	%d2, hi:gErr_ctCfg_DST_Bank2_InvalidApp02Err
 	addi	%d2, %d2, lo:gErr_ctCfg_DST_Bank2_InvalidApp02Err
 	st.w	[%a2] 24, %d2
-	.loc 1 53 0
-	st.h	[%a15] 24, %d15
 	.loc 1 54 0
+	st.h	[%a15] 24, %d15
+	.loc 1 55 0
 	st.a	[%a15] 28, %a2
-	.loc 1 56 0
+	.loc 1 57 0
 	movh.a	%a2, hi:gErr_tSYS_TrapApp01Err
 	lea	%a2, [%a2] lo:gErr_tSYS_TrapApp01Err
 	movh	%d2, hi:gErr_ctCfg_SYS_TrapApp01Err
 	addi	%d2, %d2, lo:gErr_ctCfg_SYS_TrapApp01Err
 	st.w	[%a2] 24, %d2
-	.loc 1 57 0
-	st.h	[%a15] 32, %d15
 	.loc 1 58 0
+	st.h	[%a15] 32, %d15
+	.loc 1 59 0
 	st.a	[%a15] 36, %a2
-	.loc 1 60 0
+	.loc 1 61 0
+	movh.a	%a2, hi:gErr_tBrblUDSErr
+	lea	%a2, [%a2] lo:gErr_tBrblUDSErr
+	movh	%d2, hi:gErr_ctCfg_BrblUDSErr
+	addi	%d2, %d2, lo:gErr_ctCfg_BrblUDSErr
+	st.w	[%a2] 24, %d2
+	.loc 1 62 0
+	st.h	[%a15] 40, %d15
+	.loc 1 63 0
+	st.a	[%a15] 44, %a2
+	.loc 1 65 0
 	movh.a	%a2, hi:gSil_tEcu0_Safety
 	lea	%a2, [%a2] lo:gSil_tEcu0_Safety
 	movh	%d15, hi:gSil_ctCfg_Ecu0_Safety
 	addi	%d15, %d15, lo:gSil_ctCfg_Ecu0_Safety
 	st.w	[%a2] 16, %d15
-	.loc 1 61 0
+	.loc 1 66 0
 	mov	%d15, 213
-	st.h	[%a15] 40, %d15
-	.loc 1 62 0
-	st.a	[%a15] 44, %a2
-	.loc 1 64 0
+	st.h	[%a15] 48, %d15
+	.loc 1 67 0
+	st.a	[%a15] 52, %a2
+	.loc 1 69 0
 	movh.a	%a2, hi:gSil_tEcu1_Safety
 	lea	%a2, [%a2] lo:gSil_tEcu1_Safety
 	movh	%d2, hi:gSil_ctCfg_Ecu1_Safety
 	addi	%d2, %d2, lo:gSil_ctCfg_Ecu1_Safety
 	st.w	[%a2] 16, %d2
-	.loc 1 65 0
-	st.h	[%a15] 48, %d15
-	.loc 1 66 0
-	st.a	[%a15] 52, %a2
-	.loc 1 68 0
+	.loc 1 70 0
+	st.h	[%a15] 56, %d15
+	.loc 1 71 0
+	st.a	[%a15] 60, %a2
+	.loc 1 73 0
 	movh.a	%a2, hi:gSil_tEcuSil
 	lea	%a2, [%a2] lo:gSil_tEcuSil
 	movh	%d2, hi:gSil_ctCfg_EcuSil
 	addi	%d2, %d2, lo:gSil_ctCfg_EcuSil
 	st.w	[%a2] 16, %d2
-	.loc 1 69 0
-	st.h	[%a15] 56, %d15
-	.loc 1 70 0
-	st.a	[%a15] 60, %a2
-	.loc 1 72 0
+	.loc 1 74 0
+	st.h	[%a15] 64, %d15
+	.loc 1 75 0
+	st.a	[%a15] 68, %a2
+	.loc 1 77 0
 	movh.a	%a2, hi:gSil_tSensorSupply
 	lea	%a2, [%a2] lo:gSil_tSensorSupply
 	movh	%d2, hi:gSil_ctCfg_SensorSupply
 	addi	%d2, %d2, lo:gSil_ctCfg_SensorSupply
 	st.w	[%a2] 16, %d2
-	.loc 1 73 0
-	st.h	[%a15] 64, %d15
-	.loc 1 74 0
-	st.a	[%a15] 68, %a2
-	.loc 1 76 0
-	mov	%d15, 222
+	.loc 1 78 0
 	st.h	[%a15] 72, %d15
-	.loc 1 77 0
+	.loc 1 79 0
+	st.a	[%a15] 76, %a2
+	.loc 1 81 0
+	mov	%d15, 222
+	st.h	[%a15] 80, %d15
+	.loc 1 82 0
 	movh	%d15, hi:gDb_ctSyncRoot
 	addi	%d15, %d15, lo:gDb_ctSyncRoot
-	st.w	[%a15] 76, %d15
-	.loc 1 79 0
+	st.w	[%a15] 84, %d15
+	.loc 1 84 0
 	mov	%d15, 206
-	st.h	[%a15] 80, %d15
-	.loc 1 80 0
+	st.h	[%a15] 88, %d15
+	.loc 1 85 0
 	movh	%d15, hi:gDb_ctRoot
 	addi	%d15, %d15, lo:gDb_ctRoot
-	st.w	[%a15] 84, %d15
-	.loc 1 82 0
+	st.w	[%a15] 92, %d15
+	.loc 1 87 0
 	mov	%d15, 205
-	st.h	[%a15] 88, %d15
-	.loc 1 83 0
+	st.h	[%a15] 96, %d15
+	.loc 1 88 0
 	movh	%d15, hi:gVer_tInf
 	addi	%d15, %d15, lo:gVer_tInf
-	st.w	[%a15] 92, %d15
-	.loc 1 85 0
+	st.w	[%a15] 100, %d15
+	.loc 1 90 0
 	mov	%d15, 204
-	st.h	[%a15] 96, %d15
-	.loc 1 86 0
+	st.h	[%a15] 104, %d15
+	.loc 1 91 0
 	movh	%d15, hi:gPinInfo_ctAppPin
 	addi	%d15, %d15, lo:gPinInfo_ctAppPin
-	st.w	[%a15] 100, %d15
-	.loc 1 88 0
+	st.w	[%a15] 108, %d15
+	.loc 1 93 0
 	mov	%d15, 202
-	st.h	[%a15] 104, %d15
-	.loc 1 89 0
+	st.h	[%a15] 112, %d15
+	.loc 1 94 0
 	movh	%d15, hi:gApp_tCfg
 	addi	%d15, %d15, lo:gApp_tCfg
-	st.w	[%a15] 108, %d15
-	.loc 1 91 0
+	st.w	[%a15] 116, %d15
+	.loc 1 96 0
 	mov	%d15, 201
-	st.h	[%a15] 112, %d15
-	.loc 1 92 0
+	st.h	[%a15] 120, %d15
+	.loc 1 97 0
 	movh	%d15, hi:gCore_tOut
 	addi	%d15, %d15, lo:gCore_tOut
-	st.w	[%a15] 116, %d15
-	.loc 1 94 0
+	st.w	[%a15] 124, %d15
+	.loc 1 99 0
 	mov	%d15, 200
-	st.h	[%a15] 120, %d15
-	.loc 1 95 0
+	st.h	[%a15] 128, %d15
+	.loc 1 100 0
 	movh	%d15, hi:gCore_tInp
 	addi	%d15, %d15, lo:gCore_tInp
-	st.w	[%a15] 124, %d15
+	st.w	[%a15] 132, %d15
 	ret
 .LFE0:
 	.size	vAppAutoLibTable, .-vAppAutoLibTable
@@ -164,14 +174,14 @@ vAppAutoLibTable:
 	.type	g_u16ObjTabMax, @object
 	.size	g_u16ObjTabMax, 2
 g_u16ObjTabMax:
-	.short	16
+	.short	17
 	.global	g_atObjTab
 .section .bss.a4,"aw",@nobits
 	.align 2
 	.type	g_atObjTab, @object
-	.size	g_atObjTab, 128
+	.size	g_atObjTab, 136
 g_atObjTab:
-	.zero	128
+	.zero	136
 	.global	gSil_tSensorSupply
 	.align 2
 	.type	gSil_tSensorSupply, @object
@@ -196,6 +206,12 @@ gSil_tEcu1_Safety:
 	.size	gSil_tEcu0_Safety, 28
 gSil_tEcu0_Safety:
 	.zero	28
+	.global	gErr_tBrblUDSErr
+	.align 2
+	.type	gErr_tBrblUDSErr, @object
+	.size	gErr_tBrblUDSErr, 36
+gErr_tBrblUDSErr:
+	.zero	36
 	.global	gErr_tSYS_TrapApp01Err
 	.align 2
 	.type	gErr_tSYS_TrapApp01Err, @object
@@ -287,7 +303,7 @@ gCore_tInp:
 	.file 19 "./src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x457b
+	.uaword	0x45b9
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -4795,7 +4811,7 @@ gCore_tInp:
 	.byte	0x1
 	.string	"vAppAutoLibTable"
 	.byte	0x1
-	.byte	0x26
+	.byte	0x27
 	.byte	0x1
 	.uaword	.LFB0
 	.uaword	.LFE0
@@ -4805,7 +4821,7 @@ gCore_tInp:
 	.uleb128 0x17
 	.string	"g_u16ObjTabMax"
 	.byte	0x1
-	.byte	0x24
+	.byte	0x25
 	.uaword	0x2e8
 	.byte	0x1
 	.byte	0x5
@@ -4816,12 +4832,12 @@ gCore_tInp:
 	.uaword	0x422f
 	.uleb128 0x12
 	.uaword	0x3bc
-	.byte	0xf
+	.byte	0x10
 	.byte	0
 	.uleb128 0x17
 	.string	"g_atObjTab"
 	.byte	0x1
-	.byte	0x23
+	.byte	0x24
 	.uaword	0x421f
 	.byte	0x1
 	.byte	0x5
@@ -4967,9 +4983,25 @@ gCore_tInp:
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x17
-	.string	"gSil_tEcu0_Safety"
+	.string	"gErr_tBrblUDSErr"
 	.byte	0x1
 	.byte	0x1c
+	.uaword	0x3b87
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gErr_tBrblUDSErr
+	.uleb128 0x18
+	.string	"gErr_ctCfg_BrblUDSErr"
+	.byte	0x13
+	.byte	0x28
+	.uaword	0x3b42
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x17
+	.string	"gSil_tEcu0_Safety"
+	.byte	0x1
+	.byte	0x1d
 	.uaword	0x3c4d
 	.byte	0x1
 	.byte	0x5
@@ -4978,14 +5010,14 @@ gCore_tInp:
 	.uleb128 0x18
 	.string	"gSil_ctCfg_Ecu0_Safety"
 	.byte	0x13
-	.byte	0x28
+	.byte	0x2a
 	.uaword	0x3c12
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x17
 	.string	"gSil_tEcu1_Safety"
 	.byte	0x1
-	.byte	0x1d
+	.byte	0x1e
 	.uaword	0x3c4d
 	.byte	0x1
 	.byte	0x5
@@ -4994,14 +5026,14 @@ gCore_tInp:
 	.uleb128 0x18
 	.string	"gSil_ctCfg_Ecu1_Safety"
 	.byte	0x13
-	.byte	0x2a
+	.byte	0x2c
 	.uaword	0x3c12
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x17
 	.string	"gSil_tEcuSil"
 	.byte	0x1
-	.byte	0x1e
+	.byte	0x1f
 	.uaword	0x3c4d
 	.byte	0x1
 	.byte	0x5
@@ -5010,14 +5042,14 @@ gCore_tInp:
 	.uleb128 0x18
 	.string	"gSil_ctCfg_EcuSil"
 	.byte	0x13
-	.byte	0x2c
+	.byte	0x2e
 	.uaword	0x3c12
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x17
 	.string	"gSil_tSensorSupply"
 	.byte	0x1
-	.byte	0x1f
+	.byte	0x20
 	.uaword	0x3c4d
 	.byte	0x1
 	.byte	0x5
@@ -5026,7 +5058,7 @@ gCore_tInp:
 	.uleb128 0x18
 	.string	"gSil_ctCfg_SensorSupply"
 	.byte	0x13
-	.byte	0x2e
+	.byte	0x30
 	.uaword	0x3c12
 	.byte	0x1
 	.byte	0x1
@@ -6129,7 +6161,7 @@ gCore_tInp:
 	.string	"_TTC_BUILD_DATE_HOUR_ 13"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 44"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 56"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -6681,8 +6713,8 @@ gCore_tInp:
 	.byte	0x4
 	.byte	0x4
 	.byte	0x1
-	.uleb128 0x21
-	.string	"OBJ_TAB_MAX 16"
+	.uleb128 0x22
+	.string	"OBJ_TAB_MAX 17"
 	.byte	0x4
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.stdcpredef.h.28.a97e2c55a5d159ef4c22e41180407e32,comdat
@@ -7743,7 +7775,7 @@ gCore_tInp:
 	.uleb128 0x2f
 	.string	"EEENUM02_TYPE TUINT16"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.App_ErrBitPos.h.16.03d396da0cf9232e32ccbf75af59a3a3,comdat
+.section .debug_macro,"G",@progbits,wm4.App_ErrBitPos.h.16.f0dad9259b8cc5242b2fcd868591f0e5,comdat
 .Ldebug_macro17:
 	.uahalf	0x4
 	.byte	0
@@ -7763,61 +7795,70 @@ gCore_tInp:
 	.uleb128 0x19
 	.string	"DM_APP01_TRAP_DETECTED 0"
 	.byte	0x1
-	.uleb128 0x1d
-	.string	"DM_APP01_DST_READ 1"
+	.uleb128 0x1b
+	.string	"DM_BRBL_INVALID 0"
 	.byte	0x1
 	.uleb128 0x1f
-	.string	"DM_APP02_DST_READ 1"
+	.string	"DM_APP01_DST_READ 1"
 	.byte	0x1
 	.uleb128 0x21
-	.string	"DM_APP02_DST_SYNC_INVALID 1"
+	.string	"DM_APP02_DST_READ 1"
 	.byte	0x1
 	.uleb128 0x23
+	.string	"DM_APP02_DST_SYNC_INVALID 1"
+	.byte	0x1
+	.uleb128 0x25
 	.string	"DM_APP02_TRAP_DETECTED 1"
 	.byte	0x1
 	.uleb128 0x27
-	.string	"DM_APP01_DST_CRC 2"
-	.byte	0x1
-	.uleb128 0x29
-	.string	"DM_APP02_DST_CRC 2"
+	.string	"DM_BRBL_UDS_NOT_READY 1"
 	.byte	0x1
 	.uleb128 0x2b
-	.string	"DM_APP02_DST_SYNC_VERSION 2"
+	.string	"DM_APP01_DST_CRC 2"
 	.byte	0x1
 	.uleb128 0x2d
-	.string	"DM_ERR_02 2"
+	.string	"DM_APP02_DST_CRC 2"
+	.byte	0x1
+	.uleb128 0x2f
+	.string	"DM_APP02_DST_SYNC_VERSION 2"
 	.byte	0x1
 	.uleb128 0x31
-	.string	"DM_APP01_DST_COMPAT 3"
+	.string	"DM_ERR_02 2"
 	.byte	0x1
 	.uleb128 0x33
+	.string	"DM_BRBL_UDS_CONFIG 2"
+	.byte	0x1
+	.uleb128 0x37
+	.string	"DM_APP01_DST_COMPAT 3"
+	.byte	0x1
+	.uleb128 0x39
 	.string	"DM_APP02_DST_COMPAT 3"
 	.byte	0x1
-	.uleb128 0x35
+	.uleb128 0x3b
 	.string	"DM_ERR_03 3"
 	.byte	0x1
-	.uleb128 0x3a
+	.uleb128 0x41
 	.string	"DM_APP01_DST_RANGE 4"
 	.byte	0x1
-	.uleb128 0x3c
+	.uleb128 0x43
 	.string	"DM_APP02_DST_RANGE 4"
 	.byte	0x1
-	.uleb128 0x3e
+	.uleb128 0x45
 	.string	"DM_ERR_04 4"
 	.byte	0x1
-	.uleb128 0x43
+	.uleb128 0x4b
 	.string	"DM_APP01_DST_STORE 5"
 	.byte	0x1
-	.uleb128 0x45
+	.uleb128 0x4d
 	.string	"DM_APP02_DST_STORE 5"
 	.byte	0x1
-	.uleb128 0x47
+	.uleb128 0x4f
 	.string	"DM_ERR_05 5"
 	.byte	0x1
-	.uleb128 0x4c
+	.uleb128 0x55
 	.string	"DM_ERR_06 6"
 	.byte	0x1
-	.uleb128 0x53
+	.uleb128 0x5d
 	.string	"DM_ERR_07 7"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBloSil.h.20.a331f57c333bbaa5530b6b4850450099,comdat
@@ -8268,6 +8309,7 @@ gCore_tInp:
 	.extern	gSil_ctCfg_EcuSil,STT_OBJECT,324
 	.extern	gSil_ctCfg_Ecu1_Safety,STT_OBJECT,324
 	.extern	gSil_ctCfg_Ecu0_Safety,STT_OBJECT,324
+	.extern	gErr_ctCfg_BrblUDSErr,STT_OBJECT,324
 	.extern	gErr_ctCfg_SYS_TrapApp01Err,STT_OBJECT,324
 	.extern	gErr_ctCfg_DST_Bank2_InvalidApp02Err,STT_OBJECT,324
 	.extern	gErr_ctCfg_DST_Bank1_InvalidApp02Err,STT_OBJECT,324

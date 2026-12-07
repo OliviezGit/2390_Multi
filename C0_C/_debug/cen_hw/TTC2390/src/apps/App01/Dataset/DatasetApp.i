@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
 #define _TTC_BUILD_DATE_HOUR_ 13
-#define _TTC_BUILD_DATE_MINUTE_ 44
+#define _TTC_BUILD_DATE_MINUTE_ 56
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6148,6 +6148,10 @@ extern ERetVal eDatasetAppShutDown(void);
 
 
 extern TBoolean boDatasetAppReady(void);
+
+extern TBoolean boDatasetAppWarmResetAllowed(void);
+
+extern TBoolean boUdsMngtWarmResetRequested(void);
 # 22 "src/apps/App01/Dataset/DatasetApp.c" 2
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db.h"
@@ -6508,6 +6512,8 @@ extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
 
 #define DM_APP01_TRAP_DETECTED 0
 
+#define DM_BRBL_INVALID 0
+
 
 
 #define DM_APP01_DST_READ 1
@@ -6517,6 +6523,8 @@ extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
 #define DM_APP02_DST_SYNC_INVALID 1
 
 #define DM_APP02_TRAP_DETECTED 1
+
+#define DM_BRBL_UDS_NOT_READY 1
 
 
 
@@ -6528,6 +6536,8 @@ extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
 
 #define DM_ERR_02 2
 
+#define DM_BRBL_UDS_CONFIG 2
+
 
 
 #define DM_APP01_DST_COMPAT 3
@@ -6535,6 +6545,7 @@ extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
 #define DM_APP02_DST_COMPAT 3
 
 #define DM_ERR_03 3
+
 
 
 
@@ -6548,6 +6559,7 @@ extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
 
 
 
+
 #define DM_APP01_DST_STORE 5
 
 #define DM_APP02_DST_STORE 5
@@ -6557,7 +6569,9 @@ extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
 
 
 
+
 #define DM_ERR_06 6
+
 
 
 
@@ -10703,6 +10717,8 @@ extern TBloErr gErr_tDST_Bank2_InvalidApp02Err;
 extern const TErrCfg gErr_ctCfg_DST_Bank2_InvalidApp02Err;
 extern TBloErr gErr_tSYS_TrapApp01Err;
 extern const TErrCfg gErr_ctCfg_SYS_TrapApp01Err;
+extern TBloErr gErr_tBrblUDSErr;
+extern const TErrCfg gErr_ctCfg_BrblUDSErr;
 extern TBloSil gSil_tEcu0_Safety;
 extern const TSilCfg gSil_ctCfg_Ecu0_Safety;
 extern TBloSil gSil_tEcu1_Safety;
@@ -11578,7 +11594,8 @@ void vDatasetAppRun(void)
 ERetVal eDatasetAppShutDown(void)
 {
 
-    const EDatasetLifecycle eRequest = DATASET_LIFECYCLE_SHUTDOWN;
+    const EDatasetLifecycle eRequest = (boUdsMngtWarmResetRequested() == ((TBoolean)1))
+        ? DATASET_LIFECYCLE_WARM_RESET : DATASET_LIFECYCLE_SHUTDOWN;
 
 
     m_boReady = ((TBoolean)0);
@@ -11605,4 +11622,10 @@ ERetVal eDatasetAppShutDown(void)
 TBoolean boDatasetAppReady(void)
 {
     return m_boReady;
+}
+
+
+TBoolean boDatasetAppWarmResetAllowed(void)
+{
+    return (m_tLife.eStep == DATASET_EXCHANGE_IDLE) ? ((TBoolean)1) : ((TBoolean)0);
 }

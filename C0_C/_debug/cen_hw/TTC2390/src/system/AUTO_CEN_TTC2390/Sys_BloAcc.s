@@ -5,7 +5,7 @@
 .section .rodata.a4,"a",@progbits
 	.align 2
 	.type	g_atBloAppAccess, @object
-	.size	g_atBloAppAccess, 360
+	.size	g_atBloAppAccess, 400
 g_atBloAppAccess:
 	.string	"CBUS"
 	.zero	27
@@ -37,7 +37,7 @@ g_atBloAppAccess:
 	.byte	0
 	.zero	2
 	.word	0
-	.string	"SIL"
+	.string	"ERR"
 	.zero	28
 	.byte	5
 	.byte	0
@@ -61,6 +61,12 @@ g_atBloAppAccess:
 	.byte	0
 	.zero	2
 	.word	0
+	.string	"SIL"
+	.zero	28
+	.byte	9
+	.byte	0
+	.zero	2
+	.word	0
 .section .text,"ax",@progbits
 .Letext0:
 	.file 1 "./include/ItfTypes.h"
@@ -69,7 +75,7 @@ g_atBloAppAccess:
 	.file 4 "src/system/AUTO_CEN_TTC2390/Sys_BloAcc.c"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x5b9
+	.uaword	0x5d9
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -178,7 +184,7 @@ g_atBloAppAccess:
 	.byte	0x1
 	.byte	0x3
 	.byte	0x13
-	.uaword	0x507
+	.uaword	0x527
 	.uleb128 0x5
 	.string	"INST_APP_APP01_CBUS_CAN_BUS0"
 	.sleb128 0
@@ -195,59 +201,62 @@ g_atBloAppAccess:
 	.string	"INST_APP_APP01_ERR_SYS_TRAPAPP01ERR"
 	.sleb128 4
 	.uleb128 0x5
-	.string	"INST_APP_APP01_SIL_ECU0_SAFETY"
+	.string	"INST_APP_APP01_ERR_BRBLUDSERR"
 	.sleb128 5
 	.uleb128 0x5
-	.string	"INST_APP_APP01_SIL_ECU1_SAFETY"
+	.string	"INST_APP_APP01_SIL_ECU0_SAFETY"
 	.sleb128 6
 	.uleb128 0x5
-	.string	"INST_APP_APP01_SIL_ECUSIL"
+	.string	"INST_APP_APP01_SIL_ECU1_SAFETY"
 	.sleb128 7
 	.uleb128 0x5
-	.string	"INST_APP_APP01_SIL_SENSORSUPPLY"
+	.string	"INST_APP_APP01_SIL_ECUSIL"
 	.sleb128 8
 	.uleb128 0x5
-	.string	"INST_BLO_MAX"
+	.string	"INST_APP_APP01_SIL_SENSORSUPPLY"
 	.sleb128 9
+	.uleb128 0x5
+	.string	"INST_BLO_MAX"
+	.sleb128 10
 	.byte	0
 	.uleb128 0x2
 	.string	"EBloInst"
 	.byte	0x3
-	.byte	0x1e
+	.byte	0x1f
 	.uaword	0x3a3
 	.uleb128 0x6
 	.byte	0x28
 	.byte	0x3
-	.byte	0x21
-	.uaword	0x566
+	.byte	0x22
+	.uaword	0x586
 	.uleb128 0x7
 	.string	"achBloType"
 	.byte	0x3
-	.byte	0x23
-	.uaword	0x566
+	.byte	0x24
+	.uaword	0x586
 	.byte	0
 	.uleb128 0x7
 	.string	"eBloInst"
 	.byte	0x3
-	.byte	0x24
-	.uaword	0x507
+	.byte	0x25
+	.uaword	0x527
 	.byte	0x20
 	.uleb128 0x7
 	.string	"eMaster"
 	.byte	0x3
-	.byte	0x25
+	.byte	0x26
 	.uaword	0x395
 	.byte	0x21
 	.uleb128 0x7
 	.string	"u32Access"
 	.byte	0x3
-	.byte	0x26
+	.byte	0x27
 	.uaword	0x2d0
 	.byte	0x24
 	.byte	0
 	.uleb128 0x8
 	.uaword	0x278
-	.uaword	0x576
+	.uaword	0x596
 	.uleb128 0x9
 	.uaword	0x355
 	.byte	0x1f
@@ -255,26 +264,26 @@ g_atBloAppAccess:
 	.uleb128 0x2
 	.string	"TAppBloAcc"
 	.byte	0x3
-	.byte	0x27
-	.uaword	0x517
+	.byte	0x28
+	.uaword	0x537
 	.uleb128 0x8
-	.uaword	0x576
-	.uaword	0x598
+	.uaword	0x596
+	.uaword	0x5b8
 	.uleb128 0x9
 	.uaword	0x355
-	.byte	0x8
+	.byte	0x9
 	.byte	0
 	.uleb128 0xa
 	.string	"g_atBloAppAccess"
 	.byte	0x4
 	.byte	0xf
-	.uaword	0x5b7
+	.uaword	0x5d7
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	g_atBloAppAccess
 	.uleb128 0xb
-	.uaword	0x588
+	.uaword	0x5a8
 	.byte	0
 .section .debug_abbrev,"",@progbits
 .Ldebug_abbrev0:
@@ -1170,7 +1179,7 @@ g_atBloAppAccess:
 	.string	"_TTC_BUILD_DATE_HOUR_ 13"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 44"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 56"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

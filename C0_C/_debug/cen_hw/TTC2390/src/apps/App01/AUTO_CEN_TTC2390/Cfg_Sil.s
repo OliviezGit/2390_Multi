@@ -3113,7 +3113,7 @@ gSil_ctCfg_Ecu0_Safety:
 	.string	"_TTC_BUILD_DATE_HOUR_ 13"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 44"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 56"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -4317,7 +4317,7 @@ gSil_ctCfg_Ecu0_Safety:
 	.uleb128 0x28
 	.string	"BSP_DIAG_MEM_REC_MAX 6"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.App_ErrBitPos.h.16.03d396da0cf9232e32ccbf75af59a3a3,comdat
+.section .debug_macro,"G",@progbits,wm4.App_ErrBitPos.h.16.f0dad9259b8cc5242b2fcd868591f0e5,comdat
 .Ldebug_macro15:
 	.uahalf	0x4
 	.byte	0
@@ -4337,61 +4337,70 @@ gSil_ctCfg_Ecu0_Safety:
 	.uleb128 0x19
 	.string	"DM_APP01_TRAP_DETECTED 0"
 	.byte	0x1
-	.uleb128 0x1d
-	.string	"DM_APP01_DST_READ 1"
+	.uleb128 0x1b
+	.string	"DM_BRBL_INVALID 0"
 	.byte	0x1
 	.uleb128 0x1f
-	.string	"DM_APP02_DST_READ 1"
+	.string	"DM_APP01_DST_READ 1"
 	.byte	0x1
 	.uleb128 0x21
-	.string	"DM_APP02_DST_SYNC_INVALID 1"
+	.string	"DM_APP02_DST_READ 1"
 	.byte	0x1
 	.uleb128 0x23
+	.string	"DM_APP02_DST_SYNC_INVALID 1"
+	.byte	0x1
+	.uleb128 0x25
 	.string	"DM_APP02_TRAP_DETECTED 1"
 	.byte	0x1
 	.uleb128 0x27
-	.string	"DM_APP01_DST_CRC 2"
-	.byte	0x1
-	.uleb128 0x29
-	.string	"DM_APP02_DST_CRC 2"
+	.string	"DM_BRBL_UDS_NOT_READY 1"
 	.byte	0x1
 	.uleb128 0x2b
-	.string	"DM_APP02_DST_SYNC_VERSION 2"
+	.string	"DM_APP01_DST_CRC 2"
 	.byte	0x1
 	.uleb128 0x2d
-	.string	"DM_ERR_02 2"
+	.string	"DM_APP02_DST_CRC 2"
+	.byte	0x1
+	.uleb128 0x2f
+	.string	"DM_APP02_DST_SYNC_VERSION 2"
 	.byte	0x1
 	.uleb128 0x31
-	.string	"DM_APP01_DST_COMPAT 3"
+	.string	"DM_ERR_02 2"
 	.byte	0x1
 	.uleb128 0x33
+	.string	"DM_BRBL_UDS_CONFIG 2"
+	.byte	0x1
+	.uleb128 0x37
+	.string	"DM_APP01_DST_COMPAT 3"
+	.byte	0x1
+	.uleb128 0x39
 	.string	"DM_APP02_DST_COMPAT 3"
 	.byte	0x1
-	.uleb128 0x35
+	.uleb128 0x3b
 	.string	"DM_ERR_03 3"
 	.byte	0x1
-	.uleb128 0x3a
+	.uleb128 0x41
 	.string	"DM_APP01_DST_RANGE 4"
 	.byte	0x1
-	.uleb128 0x3c
+	.uleb128 0x43
 	.string	"DM_APP02_DST_RANGE 4"
 	.byte	0x1
-	.uleb128 0x3e
+	.uleb128 0x45
 	.string	"DM_ERR_04 4"
 	.byte	0x1
-	.uleb128 0x43
+	.uleb128 0x4b
 	.string	"DM_APP01_DST_STORE 5"
 	.byte	0x1
-	.uleb128 0x45
+	.uleb128 0x4d
 	.string	"DM_APP02_DST_STORE 5"
 	.byte	0x1
-	.uleb128 0x47
+	.uleb128 0x4f
 	.string	"DM_ERR_05 5"
 	.byte	0x1
-	.uleb128 0x4c
+	.uleb128 0x55
 	.string	"DM_ERR_06 6"
 	.byte	0x1
-	.uleb128 0x53
+	.uleb128 0x5d
 	.string	"DM_ERR_07 7"
 	.byte	0
 .section .debug_macro,"G",@progbits,wm4.ItfBloSil.h.20.a331f57c333bbaa5530b6b4850450099,comdat
