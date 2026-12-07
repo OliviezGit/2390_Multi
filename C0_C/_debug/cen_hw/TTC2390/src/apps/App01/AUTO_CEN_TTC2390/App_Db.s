@@ -40,10 +40,10 @@ gDb_catList:
 	.short	0
 	.zero	2
 	.byte	3
-	.byte	0
-	.short	0
-	.word	0
-	.byte	-1
+	.byte	3
+	.short	-21846
+	.word	15926
+	.byte	31
 	.byte	-1
 	.byte	-1
 	.zero	1
@@ -104,10 +104,10 @@ gDb_catList:
 	.short	0
 	.zero	2
 	.byte	3
-	.byte	0
-	.short	0
-	.word	0
-	.byte	-1
+	.byte	3
+	.short	-21846
+	.word	15927
+	.byte	31
 	.byte	-1
 	.byte	-1
 	.zero	1
@@ -399,7 +399,7 @@ gDb_ctRoot:
 	.byte	2
 	.byte	1
 	.zero	2
-	.word	-1064431943
+	.word	1810804913
 	.byte	6
 	.zero	3
 	.word	gDb_catList
@@ -7193,10 +7193,10 @@ gDb_tNvParamGeneral_1:
 	.string	"_TTC_BUILD_DATE_DAY_ 7"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 14"
+	.string	"_TTC_BUILD_DATE_HOUR_ 15"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 15"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 41"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        150979877
+//! @crc        2664926833
 //! @file       Cfg_PtcDmx.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -11,7 +11,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-07 13:53:19   HYDAC/HCP-CC
+//! @created    2026-12-07 15:41:08   HYDAC/HCP-CC
 //**************************************************************************************************
 
 // INCLUDES ========================================================================================
@@ -56,7 +56,7 @@ TPtcDmx gPtc_tDmxPtcDmxCfg =
             FMIEX_NONE,                                     //u8ErrModeExt           - [def] Extended Failure Mode Indicator
             ACC_ALL_CL1,                                    //u16ErrAccLevel         - [def] Failure Access Level
             ERR_TYPE_ERROR,                                 //u8ErrType              - [enu] Error Type
-            ERR_CAT0_NOT,                                   //u8ErrCat               - [enu] Error Category ( Lamp Type )
+            ERR_CAT3_AMB,                                   //u8ErrCat               - [enu] Error Category ( Lamp Type )
             ERR_STORE_ALL,                                  //u8ErrStore             - [enu] Error Store Behavior
             EG_NONE,                                        //u8ExcludeGroup         - [def] Error Exclude Group
             SC_NONE,                                        //u8SetCond              - [def] Set Condition - allows to activate an error detection

@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        1337111273
+//! @crc        3801674423
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-07 13:53:19   HYDAC/HCP-CC
+//! @created    2026-12-07 15:41:08   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -650,7 +650,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,                                                      //u8VersMajor - [NUM] Database Versionnumber Major
     1,                                                      //u8VerMinor - [NUM] Database Versionnumber Minor
-    3230535353U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
+    1810804913U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
     6,                                                      //u8ListMax - [NUM] Count of Lists
     &gDb_catList[0]                                         //pctListTab - [STC] Pointer to the first list entry
 };
@@ -694,10 +694,10 @@ const TDbList gDb_catList[6] =
         { //!< List Error definition
             { //!< RAM Error
                 ERR_TYPE_ERROR,                             //!< u8ErrType
-                ERR_CAT0_NOT,                               //!< u8ErrCat
-                ACC_ALL_NO,                                 //!< u16ErrAccLevel
-                0,                                          //!< u32ErrNum
-                FMI_NONE,                                   //!< u8ErrMode
+                ERR_CAT3_AMB,                               //!< u8ErrCat
+                0xAAAA,                                     //!< u16ErrAccLevel
+                15926,                                      //!< u32ErrNum
+                FMI_31_CONDITION_EXISTS,                    //!< u8ErrMode
                 FMIEX_NONE,                                 //!< u8ErrModeExt
                 RM_NONE                                     //!< u8ErrRmi
             },
@@ -765,10 +765,10 @@ const TDbList gDb_catList[6] =
         { //!< List Error definition
             { //!< RAM Error
                 ERR_TYPE_ERROR,                             //!< u8ErrType
-                ERR_CAT0_NOT,                               //!< u8ErrCat
-                ACC_ALL_NO,                                 //!< u16ErrAccLevel
-                0,                                          //!< u32ErrNum
-                FMI_NONE,                                   //!< u8ErrMode
+                ERR_CAT3_AMB,                               //!< u8ErrCat
+                0xAAAA,                                     //!< u16ErrAccLevel
+                15927,                                      //!< u32ErrNum
+                FMI_31_CONDITION_EXISTS,                    //!< u8ErrMode
                 FMIEX_NONE,                                 //!< u8ErrModeExt
                 RM_NONE                                     //!< u8ErrRmi
             },

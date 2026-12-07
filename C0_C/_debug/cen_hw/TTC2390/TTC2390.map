@@ -3864,7 +3864,7 @@ Discarded input sections
 
 Linker version: GNU ld version (GNU Binutils) 2.20 (TriCore) using BFD version (GNU Binutils) 2.20 (v2.3), Tool Version v2.7
 Name of linker executable: c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/bin/ld.exe
-Date of link run: Mon Dec 07 14:16:08 2026
+Date of link run: Mon Dec 07 15:42:11 2026
 Name of linker map file: _debug/cen_hw/TTC2390/TTC2390.map
 
 >>> Symbols (global (S = g) and static (S = l); sorted by address)

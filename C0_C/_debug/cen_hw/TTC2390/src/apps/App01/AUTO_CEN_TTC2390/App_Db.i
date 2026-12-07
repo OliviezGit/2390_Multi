@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 14
-#define _TTC_BUILD_DATE_MINUTE_ 15
+#define _TTC_BUILD_DATE_HOUR_ 15
+#define _TTC_BUILD_DATE_MINUTE_ 41
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6210,7 +6210,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,
     1,
-    3230535353U,
+    1810804913U,
     6,
     &gDb_catList[0]
 };
@@ -6254,10 +6254,10 @@ const TDbList gDb_catList[6] =
         {
             {
                 ERR_TYPE_ERROR,
-                ERR_CAT0_NOT,
-                0x0000,
-                0,
-                0xFF,
+                ERR_CAT3_AMB,
+                0xAAAA,
+                15926,
+                FMI_31_CONDITION_EXISTS,
                 0xFF,
                 0xFF
             },
@@ -6325,10 +6325,10 @@ const TDbList gDb_catList[6] =
         {
             {
                 ERR_TYPE_ERROR,
-                ERR_CAT0_NOT,
-                0x0000,
-                0,
-                0xFF,
+                ERR_CAT3_AMB,
+                0xAAAA,
+                15927,
+                FMI_31_CONDITION_EXISTS,
                 0xFF,
                 0xFF
             },

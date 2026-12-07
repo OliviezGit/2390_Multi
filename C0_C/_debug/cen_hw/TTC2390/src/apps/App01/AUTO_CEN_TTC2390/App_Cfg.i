@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 14
-#define _TTC_BUILD_DATE_MINUTE_ 15
+#define _TTC_BUILD_DATE_HOUR_ 15
+#define _TTC_BUILD_DATE_MINUTE_ 41
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -2455,7 +2455,7 @@ TAppCfg gApp_tCfg =
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -2475,7 +2475,7 @@ TAppCfg gApp_tCfg =
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -2495,7 +2495,7 @@ TAppCfg gApp_tCfg =
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -2515,7 +2515,7 @@ TAppCfg gApp_tCfg =
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -2535,7 +2535,7 @@ TAppCfg gApp_tCfg =
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -2555,7 +2555,7 @@ TAppCfg gApp_tCfg =
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -2575,7 +2575,7 @@ TAppCfg gApp_tCfg =
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,

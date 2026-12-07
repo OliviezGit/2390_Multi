@@ -2,10 +2,10 @@
 <MachineDataErrorList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.1</FileVersion>
-    <FileChecksum>182d0e0be99e1de8da48d7d4f8fdfdeffa92ec50c7e72d44560c1b0a48bd0723</FileChecksum>
+    <FileChecksum>5edc60e9ed0ccfbc6ad15fc5eaecceb4588a0755afcc2d060940a9cc1059b418</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-07T12:53:28.1794675Z</Date>
+    <Date>2026-12-07T14:41:10.1003817Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -17,7 +17,7 @@
       <CodeDescription>DMx protocol error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -60,7 +60,7 @@
       <CodeDescription>UDS protocol error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -103,7 +103,7 @@
       <CodeDescription>Application task overload</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -156,7 +156,7 @@
       <CodeDescription>Application list load onset</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -209,7 +209,7 @@
       <CodeDescription>Application list load defect</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -262,7 +262,7 @@
       <CodeDescription>Application list store defect</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -315,7 +315,7 @@
       <CodeDescription>Application list overflow</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -368,7 +368,7 @@
       <CodeDescription>Application task watchdog error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -421,7 +421,7 @@
       <CodeDescription>Application task cyclic max execution time violated</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -474,7 +474,7 @@
       <CodeDescription>Flashset read error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1004,7 +1004,7 @@
       <CodeDescription>Application code called safe state</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1163,7 +1163,7 @@
       <CodeDescription>Fatal error caused safe state -  replace ECU</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1216,7 +1216,7 @@
       <CodeDescription>BSP error caused safe state - replace ECU</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1269,7 +1269,7 @@
       <CodeDescription>Application execution time reached task time limit</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1322,7 +1322,7 @@
       <CodeDescription>Battery voltage fell below lower threshold</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1375,7 +1375,7 @@
       <CodeDescription>Batttery voltage exceeds upper threshold</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1428,7 +1428,7 @@
       <CodeDescription>Temperature at lower threshold</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1481,7 +1481,7 @@
       <CodeDescription>Temperature at upper threshold</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1852,7 +1852,7 @@
       <CodeDescription>CAN Bus off</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1905,7 +1905,7 @@
       <CodeDescription>CAN warning</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -2700,7 +2700,7 @@
       <CodeDescription>Application task overload</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -2753,7 +2753,7 @@
       <CodeDescription>Application list load onset</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -2806,7 +2806,7 @@
       <CodeDescription>Application list load defect</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -2859,7 +2859,7 @@
       <CodeDescription>Application list store defect</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -2912,7 +2912,7 @@
       <CodeDescription>Application list overflow</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -2965,7 +2965,7 @@
       <CodeDescription>Application task watchdog error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -3018,7 +3018,7 @@
       <CodeDescription>Application task cyclic max execution time violated</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -3479,98 +3479,6 @@
         <BlockType>ERR_LIST</BlockType>
         <BlockName>NvParamGeneral_2_2</BlockName>
       </DetectionMethod>
-      <AccessLevels>
-        <Ide>CL1</Ide>
-        <Engineering>CL1</Engineering>
-        <Integration>CL1</Integration>
-        <Oem>CL1</Oem>
-        <Service>CL1</Service>
-        <Production>CL1</Production>
-        <Dealer>CL1</Dealer>
-        <Customer>CL1</Customer>
-      </AccessLevels>
-    </Error>
-    <Error>
-      <Spn>1064</Spn>
-      <CodeDescription>DB Nv Load Error</CodeDescription>
-      <Descriptions />
-      <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
-      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
-      <FailureModeIdentifier>
-        <Name>FMI_31_CONDITION_EXISTS</Name>
-        <Bit>31</Bit>
-        <Descriptions>
-          <Description Language="EN">Error condition exists according to SPN </Description>
-        </Descriptions>
-      </FailureModeIdentifier>
-      <FailureModeIdentifierExtended>
-        <Name>FMIEX_NONE</Name>
-        <Bit>255</Bit>
-        <Descriptions />
-      </FailureModeIdentifierExtended>
-      <SetProperties>
-        <DebounceTime>500</DebounceTime>
-        <IsDebounceEnabled>false</IsDebounceEnabled>
-        <Threshold>500</Threshold>
-      </SetProperties>
-      <ReleaseProperties>
-        <DebounceTime>1000</DebounceTime>
-        <IsDebounceEnabled>false</IsDebounceEnabled>
-        <Threshold>1000</Threshold>
-      </ReleaseProperties>
-      <ReactionProperties>
-        <AdvancedErrorInformation>0</AdvancedErrorInformation>
-      </ReactionProperties>
-      <Assembly>ASM_NONE</Assembly>
-      <Component>COMP_NONE</Component>
-      <MachineFunction>FUNC_NONE</MachineFunction>
-      <AccessLevels>
-        <Ide>CL1</Ide>
-        <Engineering>CL1</Engineering>
-        <Integration>CL1</Integration>
-        <Oem>CL1</Oem>
-        <Service>CL1</Service>
-        <Production>CL1</Production>
-        <Dealer>CL1</Dealer>
-        <Customer>CL1</Customer>
-      </AccessLevels>
-    </Error>
-    <Error>
-      <Spn>1065</Spn>
-      <CodeDescription>DB Nv Store Error</CodeDescription>
-      <Descriptions />
-      <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
-      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
-      <FailureModeIdentifier>
-        <Name>FMI_31_CONDITION_EXISTS</Name>
-        <Bit>31</Bit>
-        <Descriptions>
-          <Description Language="EN">Error condition exists according to SPN </Description>
-        </Descriptions>
-      </FailureModeIdentifier>
-      <FailureModeIdentifierExtended>
-        <Name>FMIEX_NONE</Name>
-        <Bit>255</Bit>
-        <Descriptions />
-      </FailureModeIdentifierExtended>
-      <SetProperties>
-        <DebounceTime>500</DebounceTime>
-        <IsDebounceEnabled>false</IsDebounceEnabled>
-        <Threshold>500</Threshold>
-      </SetProperties>
-      <ReleaseProperties>
-        <DebounceTime>1000</DebounceTime>
-        <IsDebounceEnabled>false</IsDebounceEnabled>
-        <Threshold>1000</Threshold>
-      </ReleaseProperties>
-      <ReactionProperties>
-        <AdvancedErrorInformation>0</AdvancedErrorInformation>
-      </ReactionProperties>
-      <Assembly>ASM_NONE</Assembly>
-      <Component>COMP_NONE</Component>
-      <MachineFunction>FUNC_NONE</MachineFunction>
       <AccessLevels>
         <Ide>CL1</Ide>
         <Engineering>CL1</Engineering>
@@ -4859,7 +4767,7 @@
       <CodeDescription>Memory integrity trap APP1</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -4912,7 +4820,7 @@
       <CodeDescription>Memory integrity trap APP2</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -5690,6 +5598,174 @@
         <Application>App01</Application>
         <BlockType>ERR</BlockType>
         <BlockName>BrblUDSErr</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>15926</Spn>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT3_AMB</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_DB_RAM</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR_LIST</BlockType>
+        <BlockName>NvParamGeneral_1</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>15927</Spn>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT3_AMB</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_DB_RAM</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR_LIST</BlockType>
+        <BlockName>NvParamGeneral_1_1</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>15928</Spn>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT3_AMB</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_DB_RAM</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR_LIST</BlockType>
+        <BlockName>NvParamGeneral_2</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>15929</Spn>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT3_AMB</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_DB_RAM</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>ERR_LIST</BlockType>
+        <BlockName>NvParamGeneral_2_2</BlockName>
       </DetectionMethod>
       <AccessLevels>
         <Ide>CL1</Ide>
