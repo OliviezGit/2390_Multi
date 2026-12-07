@@ -1,10 +1,13 @@
 """Build and verify the native TTC2390 PC CUnit campaign."""
 
 import argparse
+import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 
@@ -22,6 +25,15 @@ TEST_OBJECTS = (
 )
 MINGW = Path("C:/Match/Tools/MinGW/bin")
 PHASES = ("AppStartUp", "AppInit", "AppRun")
+ROLLBACK_CASES = (
+    "store_succeeded",
+    "store_busy_rollback_succeeded",
+    "store_failed_rollback_failed",
+    "store_busy_rollback_failed",
+    "store_result_ambiguous",
+    "ram_write_failed_rollback_failed",
+    "store_failed_rollback_succeeded",
+)
 EXPECTED_TESTS = {
     "AppStartUp": {"TransportCreate", "AppLinCreate"},
     "AppInit": {"ScheduleThreeBranches", "ScheduleInvalidConfiguration",
@@ -198,14 +210,72 @@ def run_campaign(options, gcc, gcov, make):
                         str(lifecycle_output)], cwd=FIRMWARE, check=True)
 
 
+def run_dataset_rollback(timeout):
+    """Run the AppRun rollback suites with the CUnit library supplied by MATCH."""
+    gcc = MINGW / "gcc.exe"
+    cunit = FIRMWARE / "env/_com/cunit/CUnit.a"
+    for path in (gcc, cunit):
+        if not path.is_file():
+            raise FileNotFoundError(f"Outil MATCH introuvable : {path}")
+    pc = FIRMWARE / "env/cenTtc2xxx/Pc"
+    makefile = (pc / "sub_cen_ttc2xxx_Pc.mk").read_text(encoding="utf-8")
+    sections = dict(re.findall(r"^SUB_CC_INCLUDES_(\w+) = ([^\r\n]*)",
+                               re.sub(r"\\\r?\n", " ", makefile), re.M))
+    flags = ["-std=c11", "-O0", "-fshort-enums", "-DDEBUG", "-D__TC162__",
+             "-DPOSTPONED", "-D_MAKE_CORE_COUNT_=6", "-Wno-attributes", "-I.",
+             "-DTTC2390_DATASET_ROLLBACK_TESTS",
+             "-include", str(pc / "_setting/cen_ttc2390_pc_autoconfig.ach")]
+    suite = FIRMWARE / "src/_UnitTests/App01/Dataset"
+    sources = [suite / "TestMngt_DatasetRollback.c", suite / "TestMngt_DatasetRollbackMain.c"]
+    report = dict(target="TTC2390", framework="CUnit", scope="PC_SIMULATED_ERRORS",
+                  status="PASS", cases=[])
+    with tempfile.TemporaryDirectory(prefix="match-dataset-rollback-") as directory:
+        for app in ("App01", "App02"):
+            executable = Path(directory) / f"{app}.exe"
+            includes = []
+            for name in (f"APP_{app}", "GLOBAL", "ITF", "SYSTEM"):
+                if name not in sections:
+                    raise ValueError(f"Profil PC TTC2390 incomplet : {name}")
+                includes.extend(sections[name].replace("$(ROOT_PATH)", ".").split())
+            compiled = subprocess.run(
+                [str(gcc), *flags, *includes, f"-DOWNER_{app.upper()}",
+                 *(str(source) for source in sources), str(cunit), "-o", str(executable)],
+                cwd=FIRMWARE, timeout=timeout, capture_output=True, text=True, errors="replace")
+            if compiled.returncode:
+                report["status"] = "FAIL"
+                report["cases"].append(dict(app=app, case="build", status="FAIL",
+                                            detail=compiled.stderr.strip()))
+                continue
+            for name in ROLLBACK_CASES:
+                result = subprocess.run(
+                    [str(executable), name], cwd=FIRMWARE, timeout=timeout,
+                    capture_output=True, text=True, errors="replace")
+                status = "PASS" if result.returncode == 0 else "FAIL"
+                detail = (result.stdout + result.stderr).strip()
+                if status == "PASS":
+                    detail = "\n".join(line for line in detail.splitlines()
+                                       if line.startswith("result="))
+                else:
+                    report["status"] = "FAIL"
+                report["cases"].append(dict(app=app, case=name, status=status, detail=detail))
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--coverage", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--coverage", action="store_true")
+    modes.add_argument("--dataset-rollback", action="store_true",
+                       help="Run the TTC2390 CUnit rollback suites on PC")
     parser.add_argument("--timeout", type=int, default=60)
     options = parser.parse_args()
     if options.timeout <= 0:
         parser.error("--timeout doit etre strictement positif")
     try:
+        if options.dataset_rollback:
+            report = run_dataset_rollback(options.timeout)
+            print(json.dumps(report, indent=2))
+            return 0 if report["status"] == "PASS" else 1
         execute(options)
     except subprocess.TimeoutExpired:
         print("TTC2390 n'a pas termine. Verifier la console MATCH, le CAN PC et la progression des phases.",
