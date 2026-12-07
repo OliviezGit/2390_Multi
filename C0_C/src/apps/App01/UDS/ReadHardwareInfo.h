@@ -1,6 +1,6 @@
 /** @file ReadHardwareInfo.h
  * @brief App01 ECU identity and read-only UDS release information.
- * @details Hardware information comes from TTC2038 DDI, BRBL and the configured MSW identity.
+ * @details Hardware information comes from TTC2390 DDI, BRBL and the configured MSW identity.
  */
 #ifndef READHARDWAREINFO_H
 #define READHARDWAREINFO_H
@@ -14,6 +14,7 @@
  * string reads keep the PDT padding beyond their terminating NUL.
  * @note Invoke from the DDI-owning App01 task after MATCH communication setup.
  */
+extern TVoid vReadEcuIdentityFromDdi(TVoid);
 
 /** @brief Publish BRBL release DIDs, lengths and result codes in App01 RAM.
  * @pre BRBL validation succeeded.

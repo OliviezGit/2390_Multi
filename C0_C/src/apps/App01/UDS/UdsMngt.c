@@ -382,7 +382,7 @@ TVoid vUdsMngtInit(TVoid)
     gDb_tRamReturnValues.i16RetValPtcUdsConfigureBootloaderSwitch = (TInt16)eResult;
 
     // DDI identity and BRBL validation are independent of the Dataset.
-    /* Identity DIDs requiring direct BSP access are not qualified in this port. */
+    vReadEcuIdentityFromDdi();
     eResult = ePtcUdsValidateBrbl();
     gDb_tRamReturnValues.i16RetValBrblValidate = (TInt16)eResult;
     if (eResult == R_OKAY)

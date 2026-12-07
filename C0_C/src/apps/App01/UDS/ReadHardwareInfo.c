@@ -1,7 +1,7 @@
 //==================================================================================================
 //! @file ReadHardwareInfo.c
 //! @brief ECU identity and read-only release information for App01 on TTC2390.
-//! @details Uses native MATCH BRBL services; direct BSP identity access is deliberately excluded.
+//! @details Uses independent DDI and BRBL sources. DDI buffers meet the MPU alignment contract.
 //! @date 2025-05-03
 //! @par History
 //! - 2026-11-30: Serve the configured MSW part number.
@@ -16,6 +16,74 @@
 #include <Dataset.h>
 #include <Cfg_PtcUds.h>
 #include <string.h>
+
+#ifndef COMPILER_SWITCH_TAR_PC
+#include <IoDdi.h>
+
+static TBoolean boBootloaderVersionAvailable = FALSE;
+static TBoolean boApplicationVersionAvailable = FALSE;
+
+/**
+ * @brief Encode a version word in bootloader response byte order.
+ * @param[out] pu8Data Four writable bytes.
+ * @param[in] u32Value Version word.
+ */
+static TVoid vStoreU32BigEndian(TUint8 *pu8Data, TUint32 u32Value)
+{
+    pu8Data[0] = (TUint8)(u32Value >> 24U);
+    pu8Data[1] = (TUint8)(u32Value >> 16U);
+    pu8Data[2] = (TUint8)(u32Value >> 8U);
+    pu8Data[3] = (TUint8)u32Value;
+}
+
+/** @brief Read and validate a DDI identity string without including its terminator.
+ * @param[in] u16Did FD00 for production code or F18C for serial number.
+ * @param[in] u16Capacity Writable destination length in bytes.
+ * @param[out] pu8Data Destination, unchanged on failure.
+ * @param[out] pu16Length Number of bytes copied on success.
+ * @retval UDS_COM_PR Identity copied from DDI.
+ * @retval UDS_COM_CNC DDI read failed or no valid bounded string.
+ * @retval UDS_COM_RTL Destination too small for the complete identity.
+ */
+static EUdsResponseCode eReadDdiIdentity(TUint16 u16Did, TUint16 u16Capacity,
+                                       TUint8 *pu8Data, TUint16 *pu16Length)
+{
+    // The BSP requires both the pointer and the supplied size to be MPU-aligned.
+    IO_DDI_DECLARE_BUFFER(au8Value, TT_DDI_PRODUCTION_CODE_MAX);
+    const TUint16 u16Limit = (u16Did == 0xF18CU) ? 64U : 160U;
+    const TUint8 *pu8End;
+    TUint16 u16Length;
+    TtErrorType eError;
+
+    // Prevent unwritten stack bytes from appearing to terminate a partial read.
+    (TVoid)memset(au8Value, 0xFF, sizeof(au8Value));
+    eError = (u16Did == 0xF18CU)
+        ? IoDdiDeviceSerialGet((char *)au8Value, sizeof(au8Value))
+        : IoDdiProductionCodeGet((char *)au8Value, sizeof(au8Value));
+    if (eError != TT_E_OK)
+    {
+        vPrint("ERR DDI DID 0x%04X read failed: %d", (unsigned int)u16Did, (int)eError);
+        return UDS_COM_CNC;
+    }
+
+    // Retain the BMS_M DID limits, which are independent of RAM display capacity.
+    pu8End = memchr(au8Value, 0, (size_t)u16Limit + 1U);
+    if ((pu8End == NULL) || (pu8End == au8Value))
+    {
+        return UDS_COM_CNC;
+    }
+    u16Length = (TUint16)(pu8End - au8Value);
+    if (u16Length > u16Capacity)
+    {
+        return UDS_COM_RTL;
+    }
+    // Only copy a complete, terminated string that fits the caller's destination.
+    (TVoid)memcpy(pu8Data, au8Value, u16Length);
+    *pu16Length = u16Length;
+    return UDS_COM_PR;
+}
+
+#endif
 
 /** @details Reject known DIDs before the stack can attempt a database write. */
 EUdsResponseCode eWriteReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
@@ -60,11 +128,31 @@ EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
 
 #ifndef COMPILER_SWITCH_TAR_PC
     TUint16 u16Length = 0U;
-    if ((u16Did == 0xF18CU) || (u16Did == 0xFD00U) ||
-        (u16Did == 0xF180U) || (u16Did == 0xF195U))
+    if ((u16Did == 0xF18CU) || (u16Did == 0xFD00U))
     {
-        /* No verified MATCH equivalent for these DDI values. */
-        return UDS_COM_CNC;
+        // Read the complete identity from DDI, independently of the smaller PDT field.
+        return eReadDdiIdentity(u16Did, u16MaxLen, au8Data, pu16DataSize);
+    }
+
+    if (u16Did == 0xF180U)
+    {
+        // Publish bootloader version bytes only after a successful DDI query.
+        u16Length = (TUint16)sizeof(gDb_tRam_ReleaseInfo.au8TTC_ECU_BootLoaderDateVersion);
+        if (!boBootloaderVersionAvailable) return UDS_COM_CNC;
+        if (u16Length > u16MaxLen) return UDS_COM_RTL;
+        (TVoid)memcpy(au8Data, gDb_tRam_ReleaseInfo.au8TTC_ECU_BootLoaderDateVersion, u16Length);
+        *pu16DataSize = u16Length;
+        return UDS_COM_PR;
+    }
+    if (u16Did == 0xF195U)
+    {
+        // Publish application version bytes only after a successful DDI query.
+        u16Length = (TUint16)sizeof(gDb_tRam_ReleaseInfo.au8APDB_ApplicationDateVersion);
+        if (!boApplicationVersionAvailable) return UDS_COM_CNC;
+        if (u16Length > u16MaxLen) return UDS_COM_RTL;
+        (TVoid)memcpy(au8Data, gDb_tRam_ReleaseInfo.au8APDB_ApplicationDateVersion, u16Length);
+        *pu16DataSize = u16Length;
+        return UDS_COM_PR;
     }
     if ((u16Did == 0xF191U) || (u16Did == 0xFE01U)
         || (u16Did == 0xFE02U) || (u16Did == 0xF1A0U))
@@ -185,4 +273,65 @@ TVoid vReadBrblReleaseInfo(TVoid)
         &gDb_tRam_ReleaseInfo.u16DataLenBRBL, &gDb_tRam_ReleaseInfo.u16UdsResponseCodeReadDIDBRBL);
 }
 
+//--------------------------------------------------------------------------------------------------
+//! @brief Populate the ECU identity and software versions in RAM.
+//! @details On hardware, read the production code, serial number and software versions through DDI.
+//!          On DDI errors, leave the corresponding PDT defaults intact.
+//--------------------------------------------------------------------------------------------------
+TVoid vReadEcuIdentityFromDdi(TVoid)
+{
+    TtErrorType err;
+    TtVersionType blVersion __attribute__((aligned(TT_MPU_DATA_ALIGN)));
+    TtVersionType appVersion __attribute__((aligned(TT_MPU_DATA_ALIGN)));
+    TUint16 u16Length;
+
+    // A failed DDI query on restart must not qualify a version from a previous run.
+    boBootloaderVersionAvailable = FALSE;
+    boApplicationVersionAvailable = FALSE;
+
+    // Reserve room for a terminating NUL in the PDT display fields. The helper
+    // leaves these fields intact after a failed or oversized identity read.
+    if (eReadDdiIdentity(0xFD00U, (TUint16)(sizeof(gDb_tRam_ReleaseInfo.au8TTC_ECU_ProdCode) - 1U),
+                         gDb_tRam_ReleaseInfo.au8TTC_ECU_ProdCode, &u16Length) == UDS_COM_PR)
+    {
+        gDb_tRam_ReleaseInfo.au8TTC_ECU_ProdCode[u16Length] = 0U;
+    }
+    // Preserve the existing PDT padding after the NUL for both strings.
+    if (eReadDdiIdentity(0xF18CU, (TUint16)(sizeof(gDb_tRam_ReleaseInfo.au8TTC_ECU_Serial_Number) - 1U),
+                         gDb_tRam_ReleaseInfo.au8TTC_ECU_Serial_Number, &u16Length) == UDS_COM_PR)
+    {
+        gDb_tRam_ReleaseInfo.au8TTC_ECU_Serial_Number[u16Length] = 0U;
+    }
+
+    // Encode the DDI words in the same byte order as the existing bootloader DID.
+    err = IoDdiBlVersionGet(&blVersion);
+
+    if (err == TT_E_OK)
+    {
+        vStoreU32BigEndian(&gDb_tRam_ReleaseInfo.au8TTC_ECU_BootLoaderDateVersion[0], (TUint32)blVersion.buildEpoch);
+        vStoreU32BigEndian(&gDb_tRam_ReleaseInfo.au8TTC_ECU_BootLoaderDateVersion[4], (TUint32)blVersion.major);
+        vStoreU32BigEndian(&gDb_tRam_ReleaseInfo.au8TTC_ECU_BootLoaderDateVersion[8], (TUint32)blVersion.minor);
+        vStoreU32BigEndian(&gDb_tRam_ReleaseInfo.au8TTC_ECU_BootLoaderDateVersion[12], (TUint32)blVersion.patch);
+        boBootloaderVersionAvailable = TRUE;
+    }
+    else
+    {
+        vPrint("ERR DDI bootloader version unavailable: %d", (TInt16)err);
+    }
+
+    // App and bootloader versions are qualified independently of each other and of BRBL.
+    err = IoDdiAppVersionGet(&appVersion);
+    if (err == TT_E_OK)
+    {
+        vStoreU32BigEndian(&gDb_tRam_ReleaseInfo.au8APDB_ApplicationDateVersion[0], (TUint32)appVersion.buildEpoch);
+        vStoreU32BigEndian(&gDb_tRam_ReleaseInfo.au8APDB_ApplicationDateVersion[4], (TUint32)appVersion.major);
+        vStoreU32BigEndian(&gDb_tRam_ReleaseInfo.au8APDB_ApplicationDateVersion[8], (TUint32)appVersion.minor);
+        vStoreU32BigEndian(&gDb_tRam_ReleaseInfo.au8APDB_ApplicationDateVersion[12], (TUint32)appVersion.patch);
+        boApplicationVersionAvailable = TRUE;
+    }
+    else
+    {
+        vPrint("ERR DDI application version unavailable: %d", (TInt16)err);
+    }
+}
 #endif
