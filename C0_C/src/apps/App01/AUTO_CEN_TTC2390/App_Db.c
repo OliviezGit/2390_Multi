@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        79361808
+//! @crc        1337111273
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-07 09:18:13   HYDAC/HCP-CC
+//! @created    2026-12-07 13:41:12   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -60,7 +60,16 @@ TDbRamReturnValues gDb_tRamReturnValues =
     {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,FALSE,0,0,FALSE,FALSE,FALSE},{0,0,0,0,0,0}},{3,(TVoid*)&gDb_catList[3],{NULL,0},DB_STAMP}}, //!< tListRoot
     I16_UNDEF,                                              //!< i16RetValReadParameters
     0,                                                      //!< u16IndexParamValueInvalid
-    FALSE                                                   //!< boIntFlashParamCopied
+    FALSE,                                                  //!< boIntFlashParamCopied
+    FALSE,                                                  //!< boIoDdiBrblExists
+    I16_MAX,                                                //!< i16RetValSwitchToBootloader
+    FALSE,                                                  //!< boUdsBrblReady
+    I16_MAX,                                                //!< i16RetValBrblValidate
+    I16_MAX,                                                //!< i16RetValBrblKeyRead
+    I16_MAX,                                                //!< i16RetValUdsCallbacks
+    U8_MAX,                                                 //!< u8CurrentLevelAccess
+    I16_MAX,                                                //!< i16RetValPtcUdsConfigureBootloaderSwitch
+    U8_MAX                                                  //!< u8CurrentDiagSession
 };
 
 TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo =
@@ -248,15 +257,42 @@ const TDbSetRamSharedParameters gDb_ctSetRamSharedParameters=
 
 const TDbSetRamReturnValues gDb_ctSetRamReturnValues=
 {
-    {0xffff, 0, TINT16, DB_VAR},                            //!< tInf_RetValReadParameters
+    {0x5555, 57, TINT16, DB_VAR},                           //!< tInf_RetValReadParameters
     {I16_MIN, I16_MAX},                                     //!< ai16Rng_RetValReadParameters[2]
     I16_UNDEF,                                              //!< i16Def_RetValReadParameters
-    {0xffff, 7, TUINT16, DB_VAR},                           //!< tInf_IndexParamValueInvalid
+    {0x5555, 58, TUINT16, DB_VAR},                          //!< tInf_IndexParamValueInvalid
     {U16_MIN, U16_MAX},                                     //!< au16Rng_IndexParamValueInvalid[2]
     0,                                                      //!< u16Def_IndexParamValueInvalid
-    {0xffff, 8, TBOOLEAN, DB_VAR},                          //!< tInf_IntFlashParamCopied
+    {0x5555, 66, TBOOLEAN, DB_VAR},                         //!< tInf_IntFlashParamCopied
     {FALSE, TRUE},                                          //!< aboRng_IntFlashParamCopied[2]
-    FALSE                                                   //!< boDef_IntFlashParamCopied
+    FALSE,                                                  //!< boDef_IntFlashParamCopied
+    {0x5555, 1065, TBOOLEAN, DB_VAR},                       //!< tInf_IoDdiBrblExists
+    {FALSE, TRUE},                                          //!< aboRng_IoDdiBrblExists[2]
+    FALSE,                                                  //!< boDef_IoDdiBrblExists
+    {0x5555, 1066, TINT16, DB_VAR},                         //!< tInf_RetValSwitchToBootloader
+    {I16_MIN, I16_MAX},                                     //!< ai16Rng_RetValSwitchToBootloader[2]
+    I16_MAX,                                                //!< i16Def_RetValSwitchToBootloader
+    {0x5555, 50, TBOOLEAN, DB_VAR},                         //!< tInf_UdsBrblReady
+    {FALSE, TRUE},                                          //!< aboRng_UdsBrblReady[2]
+    FALSE,                                                  //!< boDef_UdsBrblReady
+    {0x5555, 52, TINT16, DB_VAR},                           //!< tInf_RetValBrblValidate
+    {I16_MIN, I16_MAX},                                     //!< ai16Rng_RetValBrblValidate[2]
+    I16_MAX,                                                //!< i16Def_RetValBrblValidate
+    {0x5555, 53, TINT16, DB_VAR},                           //!< tInf_RetValBrblKeyRead
+    {I16_MIN, I16_MAX},                                     //!< ai16Rng_RetValBrblKeyRead[2]
+    I16_MAX,                                                //!< i16Def_RetValBrblKeyRead
+    {0x5555, 51, TINT16, DB_VAR},                           //!< tInf_RetValUdsCallbacks
+    {I16_MIN, I16_MAX},                                     //!< ai16Rng_RetValUdsCallbacks[2]
+    I16_MAX,                                                //!< i16Def_RetValUdsCallbacks
+    {0x5555, 1067, TUINT8, DB_VAR},                         //!< tInf_CurrentLevelAccess
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_CurrentLevelAccess[2]
+    U8_MAX,                                                 //!< u8Def_CurrentLevelAccess
+    {0x5555, 1068, TINT16, DB_VAR},                         //!< tInf_RetValPtcUdsConfigureBootloaderSwitch
+    {I16_MIN, I16_MAX},                                     //!< ai16Rng_RetValPtcUdsConfigureBootloaderSwitch[2]
+    I16_MAX,                                                //!< i16Def_RetValPtcUdsConfigureBootloaderSwitch
+    {0x5555, 1069, TUINT8, DB_VAR},                         //!< tInf_CurrentDiagSession
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_CurrentDiagSession[2]
+    U8_MAX                                                  //!< u8Def_CurrentDiagSession
 };
 
 const TDbSetRam_ReleaseInfo gDb_ctSetRam_ReleaseInfo=
@@ -568,11 +604,20 @@ const TDbVarTabRam gDb_catVarTabRamSharedParameters[6] =
     { &gDb_ctSetRamSharedParameters.tInf_DatasetLifecycleAck, (TVoid*)&gDb_tRamSharedParameters.u8DatasetLifecycleAck, (TVoid*)&gDb_ctSetRamSharedParameters.u8Def_DatasetLifecycleAck, (TVoid*)&gDb_ctSetRamSharedParameters.au8Rng_DatasetLifecycleAck[0]}
 };
 
-const TDbVarTabRam gDb_catVarTabRamReturnValues[3] =
+const TDbVarTabRam gDb_catVarTabRamReturnValues[12] =
 {    //!< *cptInf *vpVal *cvpDataDef 
     { &gDb_ctSetRamReturnValues.tInf_RetValReadParameters, (TVoid*)&gDb_tRamReturnValues.i16RetValReadParameters, (TVoid*)&gDb_ctSetRamReturnValues.i16Def_RetValReadParameters, (TVoid*)&gDb_ctSetRamReturnValues.ai16Rng_RetValReadParameters[0]},
     { &gDb_ctSetRamReturnValues.tInf_IndexParamValueInvalid, (TVoid*)&gDb_tRamReturnValues.u16IndexParamValueInvalid, (TVoid*)&gDb_ctSetRamReturnValues.u16Def_IndexParamValueInvalid, (TVoid*)&gDb_ctSetRamReturnValues.au16Rng_IndexParamValueInvalid[0]},
-    { &gDb_ctSetRamReturnValues.tInf_IntFlashParamCopied, (TVoid*)&gDb_tRamReturnValues.boIntFlashParamCopied, (TVoid*)&gDb_ctSetRamReturnValues.boDef_IntFlashParamCopied, (TVoid*)&gDb_ctSetRamReturnValues.aboRng_IntFlashParamCopied[0]}
+    { &gDb_ctSetRamReturnValues.tInf_IntFlashParamCopied, (TVoid*)&gDb_tRamReturnValues.boIntFlashParamCopied, (TVoid*)&gDb_ctSetRamReturnValues.boDef_IntFlashParamCopied, (TVoid*)&gDb_ctSetRamReturnValues.aboRng_IntFlashParamCopied[0]},
+    { &gDb_ctSetRamReturnValues.tInf_IoDdiBrblExists, (TVoid*)&gDb_tRamReturnValues.boIoDdiBrblExists, (TVoid*)&gDb_ctSetRamReturnValues.boDef_IoDdiBrblExists, (TVoid*)&gDb_ctSetRamReturnValues.aboRng_IoDdiBrblExists[0]},
+    { &gDb_ctSetRamReturnValues.tInf_RetValSwitchToBootloader, (TVoid*)&gDb_tRamReturnValues.i16RetValSwitchToBootloader, (TVoid*)&gDb_ctSetRamReturnValues.i16Def_RetValSwitchToBootloader, (TVoid*)&gDb_ctSetRamReturnValues.ai16Rng_RetValSwitchToBootloader[0]},
+    { &gDb_ctSetRamReturnValues.tInf_UdsBrblReady, (TVoid*)&gDb_tRamReturnValues.boUdsBrblReady, (TVoid*)&gDb_ctSetRamReturnValues.boDef_UdsBrblReady, (TVoid*)&gDb_ctSetRamReturnValues.aboRng_UdsBrblReady[0]},
+    { &gDb_ctSetRamReturnValues.tInf_RetValBrblValidate, (TVoid*)&gDb_tRamReturnValues.i16RetValBrblValidate, (TVoid*)&gDb_ctSetRamReturnValues.i16Def_RetValBrblValidate, (TVoid*)&gDb_ctSetRamReturnValues.ai16Rng_RetValBrblValidate[0]},
+    { &gDb_ctSetRamReturnValues.tInf_RetValBrblKeyRead, (TVoid*)&gDb_tRamReturnValues.i16RetValBrblKeyRead, (TVoid*)&gDb_ctSetRamReturnValues.i16Def_RetValBrblKeyRead, (TVoid*)&gDb_ctSetRamReturnValues.ai16Rng_RetValBrblKeyRead[0]},
+    { &gDb_ctSetRamReturnValues.tInf_RetValUdsCallbacks, (TVoid*)&gDb_tRamReturnValues.i16RetValUdsCallbacks, (TVoid*)&gDb_ctSetRamReturnValues.i16Def_RetValUdsCallbacks, (TVoid*)&gDb_ctSetRamReturnValues.ai16Rng_RetValUdsCallbacks[0]},
+    { &gDb_ctSetRamReturnValues.tInf_CurrentLevelAccess, (TVoid*)&gDb_tRamReturnValues.u8CurrentLevelAccess, (TVoid*)&gDb_ctSetRamReturnValues.u8Def_CurrentLevelAccess, (TVoid*)&gDb_ctSetRamReturnValues.au8Rng_CurrentLevelAccess[0]},
+    { &gDb_ctSetRamReturnValues.tInf_RetValPtcUdsConfigureBootloaderSwitch, (TVoid*)&gDb_tRamReturnValues.i16RetValPtcUdsConfigureBootloaderSwitch, (TVoid*)&gDb_ctSetRamReturnValues.i16Def_RetValPtcUdsConfigureBootloaderSwitch, (TVoid*)&gDb_ctSetRamReturnValues.ai16Rng_RetValPtcUdsConfigureBootloaderSwitch[0]},
+    { &gDb_ctSetRamReturnValues.tInf_CurrentDiagSession, (TVoid*)&gDb_tRamReturnValues.u8CurrentDiagSession, (TVoid*)&gDb_ctSetRamReturnValues.u8Def_CurrentDiagSession, (TVoid*)&gDb_ctSetRamReturnValues.au8Rng_CurrentDiagSession[0]}
 };
 
 const TDbVarTabRam gDb_catVarTabRam_ReleaseInfo[15] =
@@ -605,7 +650,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,                                                      //u8VersMajor - [NUM] Database Versionnumber Major
     1,                                                      //u8VerMinor - [NUM] Database Versionnumber Minor
-    3898015063U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
+    3230535353U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
     6,                                                      //u8ListMax - [NUM] Count of Lists
     &gDb_catList[0]                                         //pctListTab - [STC] Pointer to the first list entry
 };
@@ -833,10 +878,10 @@ const TDbList gDb_catList[6] =
         DB_RAM_ECU,                                         //!< u8ListClass - [DEF] RAM/NVMEM
         DB_RAM,                                             //!< u8ListType  - [DEF] RAM/NVMEM
         3,                                                  //!< u8ListIdx - List Index
-        3,                                                  //!< u16VarMax - [NUM] Max Variable
-        3,                                                  //!< u16NumValues - [NUM] Number of addressable values in list(counting each array value)
-        5,                                                  //!< u16ShadowBytes - [NUM] need Shadow RAM in Byte
-        37U,                                                //!< u32Password - [NUM] DbList unique key
+        12,                                                 //!< u16VarMax - [NUM] Max Variable
+        12,                                                 //!< u16NumValues - [NUM] Number of addressable values in list(counting each array value)
+        19,                                                 //!< u16ShadowBytes - [NUM] need Shadow RAM in Byte
+        187U,                                               //!< u32Password - [NUM] DbList unique key
         ACC_APP_NA,                                         //!< u32AccessControl - [FLA] access control mask
         &gDb_tRamReturnValues.tListRoot,                    //!< cptListRoot - [NUM] ListRoot
     //!< ** RAM General Setting

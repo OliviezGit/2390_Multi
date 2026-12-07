@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 9
-#define _TTC_BUILD_DATE_MINUTE_ 18
+#define _TTC_BUILD_DATE_HOUR_ 13
+#define _TTC_BUILD_DATE_MINUTE_ 44
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5344,6 +5344,15 @@ typedef struct
     TInt16 i16RetValReadParameters;
     TUint16 u16IndexParamValueInvalid;
     TBoolean boIntFlashParamCopied;
+    TBoolean boIoDdiBrblExists;
+    TInt16 i16RetValSwitchToBootloader;
+    TBoolean boUdsBrblReady;
+    TInt16 i16RetValBrblValidate;
+    TInt16 i16RetValBrblKeyRead;
+    TInt16 i16RetValUdsCallbacks;
+    TUint8 u8CurrentLevelAccess;
+    TInt16 i16RetValPtcUdsConfigureBootloaderSwitch;
+    TUint8 u8CurrentDiagSession;
 }TDbRamReturnValues;
 
 typedef struct
@@ -5454,6 +5463,33 @@ typedef struct
     TDbVarInf tInf_IntFlashParamCopied;
     TBoolean aboRng_IntFlashParamCopied[2];
     TBoolean boDef_IntFlashParamCopied;
+    TDbVarInf tInf_IoDdiBrblExists;
+    TBoolean aboRng_IoDdiBrblExists[2];
+    TBoolean boDef_IoDdiBrblExists;
+    TDbVarInf tInf_RetValSwitchToBootloader;
+    TInt16 ai16Rng_RetValSwitchToBootloader[2];
+    TInt16 i16Def_RetValSwitchToBootloader;
+    TDbVarInf tInf_UdsBrblReady;
+    TBoolean aboRng_UdsBrblReady[2];
+    TBoolean boDef_UdsBrblReady;
+    TDbVarInf tInf_RetValBrblValidate;
+    TInt16 ai16Rng_RetValBrblValidate[2];
+    TInt16 i16Def_RetValBrblValidate;
+    TDbVarInf tInf_RetValBrblKeyRead;
+    TInt16 ai16Rng_RetValBrblKeyRead[2];
+    TInt16 i16Def_RetValBrblKeyRead;
+    TDbVarInf tInf_RetValUdsCallbacks;
+    TInt16 ai16Rng_RetValUdsCallbacks[2];
+    TInt16 i16Def_RetValUdsCallbacks;
+    TDbVarInf tInf_CurrentLevelAccess;
+    TUint8 au8Rng_CurrentLevelAccess[2];
+    TUint8 u8Def_CurrentLevelAccess;
+    TDbVarInf tInf_RetValPtcUdsConfigureBootloaderSwitch;
+    TInt16 ai16Rng_RetValPtcUdsConfigureBootloaderSwitch[2];
+    TInt16 i16Def_RetValPtcUdsConfigureBootloaderSwitch;
+    TDbVarInf tInf_CurrentDiagSession;
+    TUint8 au8Rng_CurrentDiagSession[2];
+    TUint8 u8Def_CurrentDiagSession;
 }TDbSetRamReturnValues;
 
 typedef struct
@@ -5584,7 +5620,16 @@ TDbRamReturnValues gDb_tRamReturnValues =
     {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,((TBoolean)0),0,0,((TBoolean)0),((TBoolean)0),((TBoolean)0)},{0,0,0,0,0,0}},{3,(void*)&gDb_catList[3],{(0L),0},0xA05A}},
     ((TInt16)(0x7FFF)),
     0,
-    ((TBoolean)0)
+    ((TBoolean)0),
+    ((TBoolean)0),
+    ((TInt16)( 32767)),
+    ((TBoolean)0),
+    ((TInt16)( 32767)),
+    ((TInt16)( 32767)),
+    ((TInt16)( 32767)),
+    ((TUint8)( 255)),
+    ((TInt16)( 32767)),
+    ((TUint8)( 255))
 };
 
 TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo =
@@ -5772,15 +5817,42 @@ const TDbSetRamSharedParameters gDb_ctSetRamSharedParameters=
 
 const TDbSetRamReturnValues gDb_ctSetRamReturnValues=
 {
-    {0xffff, 0, TINT16, 1},
+    {0x5555, 57, TINT16, 1},
     {((TInt16)(-32768)), ((TInt16)( 32767))},
     ((TInt16)(0x7FFF)),
-    {0xffff, 7, TUINT16, 1},
+    {0x5555, 58, TUINT16, 1},
     {((TUint16)( 0)), ((TUint16)( 65535))},
     0,
-    {0xffff, 8, TBOOLEAN, 1},
+    {0x5555, 66, TBOOLEAN, 1},
     {((TBoolean)0), ((TBoolean)1)},
-    ((TBoolean)0)
+    ((TBoolean)0),
+    {0x5555, 1065, TBOOLEAN, 1},
+    {((TBoolean)0), ((TBoolean)1)},
+    ((TBoolean)0),
+    {0x5555, 1066, TINT16, 1},
+    {((TInt16)(-32768)), ((TInt16)( 32767))},
+    ((TInt16)( 32767)),
+    {0x5555, 50, TBOOLEAN, 1},
+    {((TBoolean)0), ((TBoolean)1)},
+    ((TBoolean)0),
+    {0x5555, 52, TINT16, 1},
+    {((TInt16)(-32768)), ((TInt16)( 32767))},
+    ((TInt16)( 32767)),
+    {0x5555, 53, TINT16, 1},
+    {((TInt16)(-32768)), ((TInt16)( 32767))},
+    ((TInt16)( 32767)),
+    {0x5555, 51, TINT16, 1},
+    {((TInt16)(-32768)), ((TInt16)( 32767))},
+    ((TInt16)( 32767)),
+    {0x5555, 1067, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 255)),
+    {0x5555, 1068, TINT16, 1},
+    {((TInt16)(-32768)), ((TInt16)( 32767))},
+    ((TInt16)( 32767)),
+    {0x5555, 1069, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 255))
 };
 
 const TDbSetRam_ReleaseInfo gDb_ctSetRam_ReleaseInfo=
@@ -6092,11 +6164,20 @@ const TDbVarTabRam gDb_catVarTabRamSharedParameters[6] =
     { &gDb_ctSetRamSharedParameters.tInf_DatasetLifecycleAck, (void*)&gDb_tRamSharedParameters.u8DatasetLifecycleAck, (void*)&gDb_ctSetRamSharedParameters.u8Def_DatasetLifecycleAck, (void*)&gDb_ctSetRamSharedParameters.au8Rng_DatasetLifecycleAck[0]}
 };
 
-const TDbVarTabRam gDb_catVarTabRamReturnValues[3] =
+const TDbVarTabRam gDb_catVarTabRamReturnValues[12] =
 {
     { &gDb_ctSetRamReturnValues.tInf_RetValReadParameters, (void*)&gDb_tRamReturnValues.i16RetValReadParameters, (void*)&gDb_ctSetRamReturnValues.i16Def_RetValReadParameters, (void*)&gDb_ctSetRamReturnValues.ai16Rng_RetValReadParameters[0]},
     { &gDb_ctSetRamReturnValues.tInf_IndexParamValueInvalid, (void*)&gDb_tRamReturnValues.u16IndexParamValueInvalid, (void*)&gDb_ctSetRamReturnValues.u16Def_IndexParamValueInvalid, (void*)&gDb_ctSetRamReturnValues.au16Rng_IndexParamValueInvalid[0]},
-    { &gDb_ctSetRamReturnValues.tInf_IntFlashParamCopied, (void*)&gDb_tRamReturnValues.boIntFlashParamCopied, (void*)&gDb_ctSetRamReturnValues.boDef_IntFlashParamCopied, (void*)&gDb_ctSetRamReturnValues.aboRng_IntFlashParamCopied[0]}
+    { &gDb_ctSetRamReturnValues.tInf_IntFlashParamCopied, (void*)&gDb_tRamReturnValues.boIntFlashParamCopied, (void*)&gDb_ctSetRamReturnValues.boDef_IntFlashParamCopied, (void*)&gDb_ctSetRamReturnValues.aboRng_IntFlashParamCopied[0]},
+    { &gDb_ctSetRamReturnValues.tInf_IoDdiBrblExists, (void*)&gDb_tRamReturnValues.boIoDdiBrblExists, (void*)&gDb_ctSetRamReturnValues.boDef_IoDdiBrblExists, (void*)&gDb_ctSetRamReturnValues.aboRng_IoDdiBrblExists[0]},
+    { &gDb_ctSetRamReturnValues.tInf_RetValSwitchToBootloader, (void*)&gDb_tRamReturnValues.i16RetValSwitchToBootloader, (void*)&gDb_ctSetRamReturnValues.i16Def_RetValSwitchToBootloader, (void*)&gDb_ctSetRamReturnValues.ai16Rng_RetValSwitchToBootloader[0]},
+    { &gDb_ctSetRamReturnValues.tInf_UdsBrblReady, (void*)&gDb_tRamReturnValues.boUdsBrblReady, (void*)&gDb_ctSetRamReturnValues.boDef_UdsBrblReady, (void*)&gDb_ctSetRamReturnValues.aboRng_UdsBrblReady[0]},
+    { &gDb_ctSetRamReturnValues.tInf_RetValBrblValidate, (void*)&gDb_tRamReturnValues.i16RetValBrblValidate, (void*)&gDb_ctSetRamReturnValues.i16Def_RetValBrblValidate, (void*)&gDb_ctSetRamReturnValues.ai16Rng_RetValBrblValidate[0]},
+    { &gDb_ctSetRamReturnValues.tInf_RetValBrblKeyRead, (void*)&gDb_tRamReturnValues.i16RetValBrblKeyRead, (void*)&gDb_ctSetRamReturnValues.i16Def_RetValBrblKeyRead, (void*)&gDb_ctSetRamReturnValues.ai16Rng_RetValBrblKeyRead[0]},
+    { &gDb_ctSetRamReturnValues.tInf_RetValUdsCallbacks, (void*)&gDb_tRamReturnValues.i16RetValUdsCallbacks, (void*)&gDb_ctSetRamReturnValues.i16Def_RetValUdsCallbacks, (void*)&gDb_ctSetRamReturnValues.ai16Rng_RetValUdsCallbacks[0]},
+    { &gDb_ctSetRamReturnValues.tInf_CurrentLevelAccess, (void*)&gDb_tRamReturnValues.u8CurrentLevelAccess, (void*)&gDb_ctSetRamReturnValues.u8Def_CurrentLevelAccess, (void*)&gDb_ctSetRamReturnValues.au8Rng_CurrentLevelAccess[0]},
+    { &gDb_ctSetRamReturnValues.tInf_RetValPtcUdsConfigureBootloaderSwitch, (void*)&gDb_tRamReturnValues.i16RetValPtcUdsConfigureBootloaderSwitch, (void*)&gDb_ctSetRamReturnValues.i16Def_RetValPtcUdsConfigureBootloaderSwitch, (void*)&gDb_ctSetRamReturnValues.ai16Rng_RetValPtcUdsConfigureBootloaderSwitch[0]},
+    { &gDb_ctSetRamReturnValues.tInf_CurrentDiagSession, (void*)&gDb_tRamReturnValues.u8CurrentDiagSession, (void*)&gDb_ctSetRamReturnValues.u8Def_CurrentDiagSession, (void*)&gDb_ctSetRamReturnValues.au8Rng_CurrentDiagSession[0]}
 };
 
 const TDbVarTabRam gDb_catVarTabRam_ReleaseInfo[15] =
@@ -6129,7 +6210,7 @@ const TDbRoot gDb_ctRoot =
 {
     2,
     1,
-    3898015063U,
+    3230535353U,
     6,
     &gDb_catList[0]
 };
@@ -6357,10 +6438,10 @@ const TDbList gDb_catList[6] =
         DB_RAM_ECU,
         DB_RAM,
         3,
-        3,
-        3,
-        5,
-        37U,
+        12,
+        12,
+        19,
+        187U,
         0x00000000,
         &gDb_tRamReturnValues.tListRoot,
 

@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MachineDataDBM xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
+  <FileMetadata>
+    <FileVersion>1.7</FileVersion>
+    <FileChecksum>3971403987184085fab5779c89165e7d0e502b365fdf4fbb7a93213ddd9f22d7</FileChecksum>
+  </FileMetadata>
+  <ExportInfo>
+    <Date>2026-12-07T12:37:41.0284749Z</Date>
+    <PDTVersion>2.12.102.42</PDTVersion>
+    <Languages>
+      <ELanguage>EN</ELanguage>
+    </Languages>
+  </ExportInfo>
+  <EcuInfo>
+    <ID>C0</ID>
+    <Number>0</Number>
+    <Symbol>C0</Symbol>
+    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="91" />
+  </EcuInfo>
+  <MatchInfo>
+    <CoreVersion>10.0.6.2</CoreVersion>
+    <InterfaceVersion>10</InterfaceVersion>
+    <Datatypes>
+      <Datatype Key="FALSE" Value="0" />
+      <Datatype Key="TRUE" Value="1" />
+      <Datatype Key="BI2_MIN" Value="0" />
+      <Datatype Key="BI2_MAX" Value="3" />
+      <Datatype Key="BI2_OFF" Value="0" />
+      <Datatype Key="BI2_ON" Value="1" />
+      <Datatype Key="BI2_ERROR" Value="2" />
+      <Datatype Key="BI2_NOT" Value="3" />
+      <Datatype Key="BI2_UNDEF" Value="3" />
+      <Datatype Key="BI3_MIN" Value="0" />
+      <Datatype Key="BI3_MAX" Value="7" />
+      <Datatype Key="BI3_NEU" Value="0" />
+      <Datatype Key="BI3_POS" Value="1" />
+      <Datatype Key="BI3_NEG" Value="2" />
+      <Datatype Key="BI3_CTLERR" Value="5" />
+      <Datatype Key="BI3_ERROR" Value="6" />
+      <Datatype Key="BI3_NOT" Value="7" />
+      <Datatype Key="BI3_UNDEF" Value="7" />
+      <Datatype Key="BI4_MIN" Value="0" />
+      <Datatype Key="BI4_MAX" Value="15" />
+      <Datatype Key="BI4_ERROR" Value="14" />
+      <Datatype Key="BI4_NOT" Value="15" />
+      <Datatype Key="BI5_MIN" Value="0" />
+      <Datatype Key="BI5_MAX" Value="31" />
+      <Datatype Key="BI5_ERROR" Value="30" />
+      <Datatype Key="BI5_NOT" Value="31" />
+      <Datatype Key="BI6_MIN" Value="0" />
+      <Datatype Key="BI6_MAX" Value="63" />
+      <Datatype Key="BI6_ERROR" Value="62" />
+      <Datatype Key="BI6_NOT" Value="63" />
+      <Datatype Key="BI7_MIN" Value="0" />
+      <Datatype Key="BI7_MAX" Value="127" />
+      <Datatype Key="BI7_ERROR" Value="126" />
+      <Datatype Key="BI7_NOT" Value="127" />
+      <Datatype Key="CH_MIN" Value="0" />
+      <Datatype Key="CH_MAX" Value="127" />
+      <Datatype Key="I8_MIN" Value="-128" />
+      <Datatype Key="I8_MAX" Value="127" />
+      <Datatype Key="I8_LIMIT" Value="121" />
+      <Datatype Key="I8_ERROR" Value="126" />
+      <Datatype Key="I8_UNDEF" Value="127" />
+      <Datatype Key="U8_MIN" Value="0" />
+      <Datatype Key="U8_MAX" Value="255" />
+      <Datatype Key="U8_LIMIT" Value="249" />
+      <Datatype Key="U8_ERROR" Value="254" />
+      <Datatype Key="U8_UNDEF" Value="255" />
+      <Datatype Key="I16_MIN" Value="-32768" />
+      <Datatype Key="I16_MAX" Value="32767" />
+      <Datatype Key="I16_LIMIT" Value="32761" />
+      <Datatype Key="I16_ERROR" Value="32766" />
+      <Datatype Key="I16_UNDEF" Value="32767" />
+      <Datatype Key="U16_MIN" Value="0" />
+      <Datatype Key="U16_MAX" Value="65535" />
+      <Datatype Key="U16_LIMIT" Value="65529" />
+      <Datatype Key="U16_ERROR" Value="65534" />
+      <Datatype Key="U16_UNDEF" Value="65535" />
+      <Datatype Key="I32_MIN" Value="-2147483648" />
+      <Datatype Key="I32_MAX" Value="2147483647" />
+      <Datatype Key="I32_LIMIT" Value="2147483641" />
+      <Datatype Key="I32_ERROR" Value="2147483646" />
+      <Datatype Key="I32_UNDEF" Value="2147483647" />
+      <Datatype Key="U32_MIN" Value="0" />
+      <Datatype Key="U32_MAX" Value="4294967295" />
+      <Datatype Key="U32_LIMIT" Value="4294967289" />
+      <Datatype Key="U32_ERROR" Value="4294967294" />
+      <Datatype Key="U32_UNDEF" Value="4294967295" />
+      <Datatype Key="F32_MIN" Value="-340282300000000000000000000000000000000" />
+      <Datatype Key="F32_MAX" Value="340282300000000000000000000000000000000" />
+    </Datatypes>
+  </MatchInfo>
+  <DefineDefinitions />
+  <EnumDefinitions />
+  <MachineFunctions>
+    <MachineFunction>
+      <Name>FUNC_NONE</Name>
+      <Value>255</Value>
+      <CodeDescription>FUNC_NONE</CodeDescription>
+      <Descriptions />
+    </MachineFunction>
+  </MachineFunctions>
+  <Assemblies>
+    <Assembly>
+      <Name>ASM_NONE</Name>
+      <Value>255</Value>
+      <CodeDescription>ASM_NONE</CodeDescription>
+      <Descriptions />
+    </Assembly>
+  </Assemblies>
+  <Components>
+    <Component>
+      <Name>COMP_NONE</Name>
+      <Value>255</Value>
+      <CodeDescription>COMP_NONE</CodeDescription>
+      <Descriptions />
+    </Component>
+  </Components>
+  <Lists>
+    <ListCals />
+    <ListMems />
+    <ListOpts />
+    <ListPars />
+    <ListRams>
+      <ListRam>
+        <Variables>
+          <Variable>
+            <Id>ab367623-6cd5-4177-90ee-625d9f0dab4d</Id>
+            <Index>1</Index>
+            <ComId>57</ComId>
+            <Name>RetValReadParameters</Name>
+            <DisplayName>i16RetValReadParameters</DisplayName>
+            <CodeName>i16RetValReadParameters</CodeName>
+            <VariableDescription>Return value of the function eReadParametersIntFlash</VariableDescription>
+            <Type>I16TINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>I16_MIN</Min>
+            <Max>I16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>I16_UNDEF</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>8580818a-186a-4399-b62e-67e0bffc4cc8</Id>
+            <Index>2</Index>
+            <ComId>58</ComId>
+            <Name>IndexParamValueInvalid</Name>
+            <DisplayName>u16IndexParamValueInvalid</DisplayName>
+            <CodeName>u16IndexParamValueInvalid</CodeName>
+            <VariableDescription>Index (from Excel table) of the first parameter whose buffer value is invalid (0 = no invalid value)</VariableDescription>
+            <Type>U16TUINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U16_MIN</Min>
+            <Max>U16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>0</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>e42b13b6-cad8-4ae7-a2a7-5df98463b0a6</Id>
+            <Index>3</Index>
+            <ComId>66</ComId>
+            <Name>IntFlashParamCopied</Name>
+            <DisplayName>boIntFlashParamCopied</DisplayName>
+            <CodeName>boIntFlashParamCopied</CodeName>
+            <VariableDescription>Dataset parameters copied to RAM</VariableDescription>
+            <Type>BOTBOOLEAN</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>FALSE</Min>
+            <Max>TRUE</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>FALSE</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>83c95805-02a7-4a4a-9945-0770e48a7054</Id>
+            <Index>4</Index>
+            <ComId>1065</ComId>
+            <Name>IoDdiBrblExists</Name>
+            <DisplayName>boIoDdiBrblExists</DisplayName>
+            <CodeName>boIoDdiBrblExists</CodeName>
+            <VariableDescription>BRBL successfully validated</VariableDescription>
+            <Type>BOTBOOLEAN</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>FALSE</Min>
+            <Max>TRUE</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>FALSE</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>43228dc4-e85e-4f4d-84ee-f020cb42a3bb</Id>
+            <Index>5</Index>
+            <ComId>1066</ComId>
+            <Name>RetValSwitchToBootloader</Name>
+            <DisplayName>i16RetValSwitchToBootloader</DisplayName>
+            <CodeName>i16RetValSwitchToBootloader</CodeName>
+            <VariableDescription>Bootloader switch request return value</VariableDescription>
+            <Type>I16TINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>I16_MIN</Min>
+            <Max>I16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>I16_MAX</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>50360996-d7b6-468d-bcf1-bd3e77158f99</Id>
+            <Index>10</Index>
+            <ComId>1067</ComId>
+            <Name>CurrentLevelAccess</Name>
+            <DisplayName>u8CurrentLevelAccess</DisplayName>
+            <CodeName>u8CurrentLevelAccess</CodeName>
+            <VariableDescription>Current unlocked UDS security level</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MAX</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>7d3e709f-b62b-4724-8669-22b853435bd4</Id>
+            <Index>11</Index>
+            <ComId>1068</ComId>
+            <Name>RetValPtcUdsConfigureBootloaderSwitch</Name>
+            <DisplayName>i16RetValPtcUdsConfigureBootloaderSwitch</DisplayName>
+            <CodeName>i16RetValPtcUdsConfigureBootloaderSwitch</CodeName>
+            <VariableDescription>Bootloader switch configuration result</VariableDescription>
+            <Type>I16TINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>I16_MIN</Min>
+            <Max>I16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>I16_MAX</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>0f4b920f-42aa-419c-936c-a8ae83e3e807</Id>
+            <Index>12</Index>
+            <ComId>1069</ComId>
+            <Name>CurrentDiagSession</Name>
+            <DisplayName>u8CurrentDiagSession</DisplayName>
+            <CodeName>u8CurrentDiagSession</CodeName>
+            <VariableDescription>Current active UDS diagnostic session</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MAX</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>91afe7d0-2938-4f84-b214-780b73b942cd</Id>
+            <Index>6</Index>
+            <ComId>50</ComId>
+            <Name>UdsBrblReady</Name>
+            <DisplayName>boUdsBrblReady</DisplayName>
+            <CodeName>boUdsBrblReady</CodeName>
+            <VariableDescription>BRBL keys and UDS callbacks initialized</VariableDescription>
+            <Type>BOTBOOLEAN</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>FALSE</Min>
+            <Max>TRUE</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>FALSE</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>7ed668e4-3dd8-4254-8bbd-a471958abf58</Id>
+            <Index>9</Index>
+            <ComId>51</ComId>
+            <Name>RetValUdsCallbacks</Name>
+            <DisplayName>i16RetValUdsCallbacks</DisplayName>
+            <CodeName>i16RetValUdsCallbacks</CodeName>
+            <VariableDescription>Return value of UDS callback registration</VariableDescription>
+            <Type>I16TINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>I16_MIN</Min>
+            <Max>I16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>I16_MAX</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>6fc9f571-f6c4-4fb7-a3a6-6fc7ff0a7f6e</Id>
+            <Index>7</Index>
+            <ComId>52</ComId>
+            <Name>RetValBrblValidate</Name>
+            <DisplayName>i16RetValBrblValidate</DisplayName>
+            <CodeName>i16RetValBrblValidate</CodeName>
+            <VariableDescription>Return value of BRBL validation</VariableDescription>
+            <Type>I16TINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>I16_MIN</Min>
+            <Max>I16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>I16_MAX</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>0a6a7470-3135-4e1b-9ac5-cabc056342ed</Id>
+            <Index>8</Index>
+            <ComId>53</ComId>
+            <Name>RetValBrblKeyRead</Name>
+            <DisplayName>i16RetValBrblKeyRead</DisplayName>
+            <CodeName>i16RetValBrblKeyRead</CodeName>
+            <VariableDescription>Return value of BRBL secret key loading</VariableDescription>
+            <Type>I16TINT16</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>I16_MIN</Min>
+            <Max>I16_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>I16_MAX</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RO</AccessRight>
+              <AccessRight Name="ENGINEERING">RO</AccessRight>
+              <AccessRight Name="INTEGRATION">RO</AccessRight>
+              <AccessRight Name="OEM">RO</AccessRight>
+              <AccessRight Name="SERVICE">RO</AccessRight>
+              <AccessRight Name="PRODUCTION">RO</AccessRight>
+              <AccessRight Name="DEALER">RO</AccessRight>
+              <AccessRight Name="CUSTOMER">RO</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+        </Variables>
+        <HeaderRam>
+          <Index>6</Index>
+          <Name>RamReturnValues</Name>
+          <Type>DB_RAM</Type>
+          <Class>DB_RAM_ECU</Class>
+          <RamMode>SINGLE</RamMode>
+          <RamCrcProtectionActive>false</RamCrcProtectionActive>
+          <MainApplication>App01</MainApplication>
+          <ReadOnlyApplications />
+          <SoftwareModule>SWMain</SoftwareModule>
+          <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>
+          <LoadDefaultSetNumberIfErrorFound>1</LoadDefaultSetNumberIfErrorFound>
+          <LoadDefaultIfParamIdxChanged>true</LoadDefaultIfParamIdxChanged>
+          <LoadFlashSetIfFlashParamIndexChanged>true</LoadFlashSetIfFlashParamIndexChanged>
+          <LoadFlashSetIfErrorFound>true</LoadFlashSetIfErrorFound>
+          <LoadDefaultIfFlashSettingChanged>true</LoadDefaultIfFlashSettingChanged>
+          <VersionIndexDefaultValueNumber>0</VersionIndexDefaultValueNumber>
+          <ParamIndexDefaultSetNumber>1</ParamIndexDefaultSetNumber>
+          <MirroredOnEcus />
+          <ActiveDefaultDataSet>1</ActiveDefaultDataSet>
+        </HeaderRam>
+      </ListRam>
+    </ListRams>
+    <ListVerExts />
+  </Lists>
+</MachineDataDBM>

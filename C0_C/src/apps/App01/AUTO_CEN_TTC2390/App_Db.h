@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3951169473
+//! @crc        2983417003
 //! @file       App_Db.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-07 09:18:13   HYDAC/HCP-CC
+//! @created    2026-12-07 13:41:12   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_H__
@@ -58,9 +58,18 @@ typedef struct
 typedef struct
 {
     TDbListRoot tListRoot;
-    TInt16 i16RetValReadParameters;                          //!< [[-]] Dataset read return value
-    TUint16 u16IndexParamValueInvalid;                       //!< [[-]]  Index of first invalid parameter
+    TInt16 i16RetValReadParameters;                          //!< [[-]] Return value of the function eReadParametersIntFlash
+    TUint16 u16IndexParamValueInvalid;                       //!< [[-]] Index (from Excel table) of the first parameter whose buffer val
     TBoolean boIntFlashParamCopied;                          //!< [[-]] Dataset parameters copied to RAM
+    TBoolean boIoDdiBrblExists;                              //!< [[-]] BRBL successfully validated
+    TInt16 i16RetValSwitchToBootloader;                      //!< [[-]] Bootloader switch request return value
+    TBoolean boUdsBrblReady;                                 //!< [[-]] BRBL keys and UDS callbacks initialized
+    TInt16 i16RetValBrblValidate;                            //!< [[-]] Return value of BRBL validation
+    TInt16 i16RetValBrblKeyRead;                             //!< [[-]] Return value of BRBL secret key loading
+    TInt16 i16RetValUdsCallbacks;                            //!< [[-]] Return value of UDS callback registration
+    TUint8 u8CurrentLevelAccess;                             //!< [[-]] Current unlocked UDS security level
+    TInt16 i16RetValPtcUdsConfigureBootloaderSwitch;         //!< [[-]] Bootloader switch configuration result
+    TUint8 u8CurrentDiagSession;                             //!< [[-]] Current active UDS diagnostic session
 }TDbRamReturnValues;
 
 typedef struct
@@ -171,6 +180,33 @@ typedef struct
     TDbVarInf  tInf_IntFlashParamCopied;
     TBoolean aboRng_IntFlashParamCopied[2];
     TBoolean boDef_IntFlashParamCopied;
+    TDbVarInf  tInf_IoDdiBrblExists;
+    TBoolean aboRng_IoDdiBrblExists[2];
+    TBoolean boDef_IoDdiBrblExists;
+    TDbVarInf  tInf_RetValSwitchToBootloader;
+    TInt16 ai16Rng_RetValSwitchToBootloader[2];
+    TInt16 i16Def_RetValSwitchToBootloader;
+    TDbVarInf  tInf_UdsBrblReady;
+    TBoolean aboRng_UdsBrblReady[2];
+    TBoolean boDef_UdsBrblReady;
+    TDbVarInf  tInf_RetValBrblValidate;
+    TInt16 ai16Rng_RetValBrblValidate[2];
+    TInt16 i16Def_RetValBrblValidate;
+    TDbVarInf  tInf_RetValBrblKeyRead;
+    TInt16 ai16Rng_RetValBrblKeyRead[2];
+    TInt16 i16Def_RetValBrblKeyRead;
+    TDbVarInf  tInf_RetValUdsCallbacks;
+    TInt16 ai16Rng_RetValUdsCallbacks[2];
+    TInt16 i16Def_RetValUdsCallbacks;
+    TDbVarInf  tInf_CurrentLevelAccess;
+    TUint8 au8Rng_CurrentLevelAccess[2];
+    TUint8 u8Def_CurrentLevelAccess;
+    TDbVarInf  tInf_RetValPtcUdsConfigureBootloaderSwitch;
+    TInt16 ai16Rng_RetValPtcUdsConfigureBootloaderSwitch[2];
+    TInt16 i16Def_RetValPtcUdsConfigureBootloaderSwitch;
+    TDbVarInf  tInf_CurrentDiagSession;
+    TUint8 au8Rng_CurrentDiagSession[2];
+    TUint8 u8Def_CurrentDiagSession;
 }TDbSetRamReturnValues;
 
 typedef struct

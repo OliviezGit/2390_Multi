@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 9
-#define _TTC_BUILD_DATE_MINUTE_ 18
+#define _TTC_BUILD_DATE_HOUR_ 13
+#define _TTC_BUILD_DATE_MINUTE_ 44
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6962,6 +6962,15 @@ typedef struct
     TInt16 i16RetValReadParameters;
     TUint16 u16IndexParamValueInvalid;
     TBoolean boIntFlashParamCopied;
+    TBoolean boIoDdiBrblExists;
+    TInt16 i16RetValSwitchToBootloader;
+    TBoolean boUdsBrblReady;
+    TInt16 i16RetValBrblValidate;
+    TInt16 i16RetValBrblKeyRead;
+    TInt16 i16RetValUdsCallbacks;
+    TUint8 u8CurrentLevelAccess;
+    TInt16 i16RetValPtcUdsConfigureBootloaderSwitch;
+    TUint8 u8CurrentDiagSession;
 }TDbRamReturnValues;
 
 typedef struct
@@ -7072,6 +7081,33 @@ typedef struct
     TDbVarInf tInf_IntFlashParamCopied;
     TBoolean aboRng_IntFlashParamCopied[2];
     TBoolean boDef_IntFlashParamCopied;
+    TDbVarInf tInf_IoDdiBrblExists;
+    TBoolean aboRng_IoDdiBrblExists[2];
+    TBoolean boDef_IoDdiBrblExists;
+    TDbVarInf tInf_RetValSwitchToBootloader;
+    TInt16 ai16Rng_RetValSwitchToBootloader[2];
+    TInt16 i16Def_RetValSwitchToBootloader;
+    TDbVarInf tInf_UdsBrblReady;
+    TBoolean aboRng_UdsBrblReady[2];
+    TBoolean boDef_UdsBrblReady;
+    TDbVarInf tInf_RetValBrblValidate;
+    TInt16 ai16Rng_RetValBrblValidate[2];
+    TInt16 i16Def_RetValBrblValidate;
+    TDbVarInf tInf_RetValBrblKeyRead;
+    TInt16 ai16Rng_RetValBrblKeyRead[2];
+    TInt16 i16Def_RetValBrblKeyRead;
+    TDbVarInf tInf_RetValUdsCallbacks;
+    TInt16 ai16Rng_RetValUdsCallbacks[2];
+    TInt16 i16Def_RetValUdsCallbacks;
+    TDbVarInf tInf_CurrentLevelAccess;
+    TUint8 au8Rng_CurrentLevelAccess[2];
+    TUint8 u8Def_CurrentLevelAccess;
+    TDbVarInf tInf_RetValPtcUdsConfigureBootloaderSwitch;
+    TInt16 ai16Rng_RetValPtcUdsConfigureBootloaderSwitch[2];
+    TInt16 i16Def_RetValPtcUdsConfigureBootloaderSwitch;
+    TDbVarInf tInf_CurrentDiagSession;
+    TUint8 au8Rng_CurrentDiagSession[2];
+    TUint8 u8Def_CurrentDiagSession;
 }TDbSetRamReturnValues;
 
 typedef struct

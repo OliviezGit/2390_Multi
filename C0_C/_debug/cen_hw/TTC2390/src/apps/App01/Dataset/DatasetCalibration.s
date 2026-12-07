@@ -550,7 +550,7 @@ m_cau8Schema:
 	.file 12 "src/apps/App01/Dataset/Dataset.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x23b8
+	.uaword	0x23ba
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -2640,14 +2640,14 @@ m_cau8Schema:
 	.uleb128 0x15
 	.string	"gDb_tNvParamGeneral_1"
 	.byte	0xa
-	.byte	0xe9
+	.uahalf	0x10d
 	.uaword	0x1dfa
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x15
 	.string	"gDb_tNvParamGeneral_1_1"
 	.byte	0xa
-	.byte	0xea
+	.uahalf	0x10e
 	.uaword	0x1e8d
 	.byte	0x1
 	.byte	0x1
@@ -2921,7 +2921,7 @@ m_cau8Schema:
 	.uleb128 0x3a
 	.uleb128 0xb
 	.uleb128 0x3b
-	.uleb128 0xb
+	.uleb128 0x5
 	.uleb128 0x49
 	.uleb128 0x13
 	.uleb128 0x3f
@@ -3715,10 +3715,10 @@ m_cau8Schema:
 	.string	"_TTC_BUILD_DATE_DAY_ 7"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 9"
+	.string	"_TTC_BUILD_DATE_HOUR_ 13"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 18"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 44"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
