@@ -38,6 +38,11 @@ static TUint8 m_u8LocalDimension;
 static TUint8 m_au8LocalPrevious[UDS_DATASET_MAX_ELEMENTS][UDS_DATASET_ELEMENT_BYTES];
 static TUint16 m_u16LocalRequest;
 
+#if defined(COMPILER_SWITCH_TAR_HW) && defined(TTC2390_TEST_NVM_REFUSAL)
+//! One-shot TRACE32 request for this DID. Zero means no injected failure.
+volatile TUint16 g_u16TestNvRefusalDidApp01;
+#endif
+
 /* SOURCE CODE ===================================================================================== */
 
 /**
@@ -208,7 +213,17 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
     }
 
     // Store the whole list so the calibration and Dataset markers retain a list CRC.
-    eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[tLink.u8ListIdx].ptListRoot);
+#if defined(COMPILER_SWITCH_TAR_HW) && defined(TTC2390_TEST_NVM_REFUSAL)
+    if ((u16Did != 0U) && (g_u16TestNvRefusalDidApp01 == u16Did))
+    {
+        g_u16TestNvRefusalDidApp01 = 0U;
+        eResult = R_NV_STORE;
+    }
+    else
+#endif
+    {
+        eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[tLink.u8ListIdx].ptListRoot);
+    }
     if (eResult != R_OKAY)
     {
         return eUdsDatasetAbortLocal(u16Did, u8Dimension,

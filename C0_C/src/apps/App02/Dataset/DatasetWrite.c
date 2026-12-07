@@ -13,6 +13,11 @@
 #include <ItfPtcUds.h>
 
 /* LOCAL VARIABLE DEFINITIONS ===================================================================== */
+#if defined(COMPILER_SWITCH_TAR_HW) && defined(TTC2390_TEST_NVM_REFUSAL)
+//! One-shot TRACE32 request for this DID. Zero means no injected failure.
+volatile TUint16 g_u16TestNvRefusalDidApp02;
+#endif
+
 static TMessageHandle m_tMessage;
 static TUint64 m_u64Request;
 static TBoolean m_boQueued;
@@ -197,7 +202,17 @@ static EUdsResponseCode eDatasetWriteStart(TVoid)
     }
 
     // Persist the list actually addressed by this DID so the value and markers share its native CRC.
-    eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].ptListRoot);
+#if defined(COMPILER_SWITCH_TAR_HW) && defined(TTC2390_TEST_NVM_REFUSAL)
+    if ((u16Did != 0U) && (g_u16TestNvRefusalDidApp02 == u16Did))
+    {
+        g_u16TestNvRefusalDidApp02 = 0U;
+        eResult = R_NV_STORE;
+    }
+    else
+#endif
+    {
+        eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].ptListRoot);
+    }
     if (eResult == R_OKAY)
     {
         // Capture the number immediately after acceptance, while it refers to this list store.
