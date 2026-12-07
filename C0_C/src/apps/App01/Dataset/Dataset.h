@@ -245,4 +245,9 @@ extern ERetVal eDatasetAppShutDown(TVoid);
 //! @brief Indique si le code metier peut utiliser la calibration.
 //! @return TRUE une fois les conditions de la tache proprietaire confirmees.
 extern TBoolean boDatasetAppReady(TVoid);
+//! App01 lifecycle guard for a new native UDS soft reset.
+extern TBoolean boDatasetAppWarmResetAllowed(TVoid);
+//! App01 accepted UDS soft-reset request, retained through shutdown.
+extern TBoolean boUdsMngtWarmResetRequested(TVoid);
+
 #endif /* DATASET_H */

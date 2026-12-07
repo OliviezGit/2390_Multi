@@ -26,9 +26,75 @@
 #include <ItfAppCode.h>           // interface to the MATCH phases
 #include <AppCode.h>              // custom includes
 #include "Dataset/Dataset.h"
+#include <App_Db.h>
+#include <Cfg_PtcUds.h>
+#include <ItfPtcUds.h>
 
 //--------------------------------------------------------------------------------------------------
 // Define global variables here
+
+static TBoolean m_boWarmResetRequested;
+#if !defined(COMPILER_SWITCH_TAR_PC)
+static TBoolean m_boUdsRun;
+
+/* Port BMS_MultiC's reset classifier. BRBL stays disabled pending qualification. */
+static TBoolean boUdsWarmResetRequest(TUint16 u16ServiceId, const TUint8 *pcu8Data,
+    TUint16 u16DataLen)
+{
+    TUint16 u16PayloadLen = u16DataLen;
+
+    // Only ECUReset with readable data can select the softReset subfunction.
+    if ((u16ServiceId != UDS_SID_ECU_RESET) || (pcu8Data == NULL))
+    {
+        return FALSE;
+    }
+    // Skip a leading SID so that both stack payload conventions are classified alike.
+    if ((u16PayloadLen == 2U) && (pcu8Data[0] == (TUint8)UDS_SID_ECU_RESET))
+    {
+        ++pcu8Data;
+        --u16PayloadLen;
+    }
+
+    // $11 $83 is the same softReset with the positive response suppressed.
+    return ((u16PayloadLen == 1U) &&
+        ((pcu8Data[0] & 0x7FU) == (TUint8)UDS_LEV_ER_SW_RESET)) ? TRUE : FALSE;
+}
+
+static EUdsResponseCode eUdsCondition(TUint8 cu8Instance, TUint16 u16ServiceId,
+    TUint8 au8Data[], TUint16 u16DataLen)
+{
+    TBoolean boWarmReset;
+    EUdsResponseCode eResponse = UDS_COM_PR;
+    if (cu8Instance != UDS_IDX_PtcUds)
+    {
+        return UDS_COM_CNC;
+    }
+    boWarmReset = boUdsWarmResetRequest(u16ServiceId, au8Data, u16DataLen);
+    if (u16ServiceId == UDS_SID_SECURITY_ACCESS)
+    {
+        eResponse = UDS_COM_SAD;
+    }
+    else if (u16ServiceId == UDS_SID_DIAGNOSTIC_SESSION_CONTROL)
+    {
+        eResponse = UDS_COM_CNC;
+    }
+    else if ((boWarmReset == TRUE) &&
+        ((m_boUdsRun != TRUE) || (boDatasetAppWarmResetAllowed() != TRUE)))
+    {
+        eResponse = UDS_COM_CNC;
+    }
+    if (m_boUdsRun == TRUE)
+    {
+        m_boWarmResetRequested = ((boWarmReset == TRUE) && (eResponse == UDS_COM_PR)) ? TRUE : FALSE;
+    }
+    return eResponse;
+}
+#endif
+
+TBoolean boUdsMngtWarmResetRequested(TVoid)
+{
+    return m_boWarmResetRequested;
+}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -175,7 +241,23 @@ ERetVal eAppInit( TVoid )
 {
     // Turn on the engine time. Enable time tracking for error lists.
     vCoreSetEngineOn(TRUE);
+    m_boWarmResetRequested = FALSE;
+#if !defined(COMPILER_SWITCH_TAR_PC)
+    m_boUdsRun = FALSE;
+    gDb_tRamReturnValues.i16RetValPtcUdsConfigureBootloaderSwitch =
+        (TInt16)ePtcUdsConfigureBootloaderSwitch(UDS_BLSWITCH_MANUAL, FALSE, TRUE);
+    gDb_tRamReturnValues.i16RetValUdsCallbacks =
+        (TInt16)ePtcUdsSetConditionFunction(UDS_IDX_PtcUds, eUdsCondition);
+    if ((gDb_tRamReturnValues.i16RetValUdsCallbacks != (TInt16)R_OKAY) ||
+        (gDb_tRamReturnValues.i16RetValPtcUdsConfigureBootloaderSwitch != (TInt16)R_OKAY))
+    {
+        return R_BUSY;
+    }
+#endif
     vDatasetAppInit();
+#if !defined(COMPILER_SWITCH_TAR_PC)
+    m_boUdsRun = TRUE;
+#endif
     return R_OKAY;
 }
 
@@ -219,6 +301,9 @@ ERetVal eAppShutDown( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
     AVOID_WARRNING(ptCoreInp);
     AVOID_WARRNING(ptCoreOut);
 
+#if !defined(COMPILER_SWITCH_TAR_PC)
+    m_boUdsRun = FALSE;
+#endif
     return eDatasetAppShutDown();
 }
 

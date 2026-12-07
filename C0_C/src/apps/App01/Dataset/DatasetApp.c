@@ -420,7 +420,8 @@ TVoid vDatasetAppRun(TVoid)
 ERetVal eDatasetAppShutDown(TVoid)
 {
     // Un $11 $03 accepte demande le redemarrage d'App02. Sinon l'arret est natif K15.
-    const EDatasetLifecycle eRequest = DATASET_LIFECYCLE_SHUTDOWN;
+    const EDatasetLifecycle eRequest = (boUdsMngtWarmResetRequested() == TRUE)
+        ? DATASET_LIFECYCLE_WARM_RESET : DATASET_LIFECYCLE_SHUTDOWN;
 
     // Le code metier local s'arrete des le premier appel de la phase d'arret.
     m_boReady = FALSE;
@@ -447,4 +448,10 @@ ERetVal eDatasetAppShutDown(TVoid)
 TBoolean boDatasetAppReady(TVoid)
 {
     return m_boReady;
+}
+
+/** @details Reject a new reset until the preceding lifecycle exchange is closed. */
+TBoolean boDatasetAppWarmResetAllowed(TVoid)
+{
+    return (m_tLife.eStep == DATASET_EXCHANGE_IDLE) ? TRUE : FALSE;
 }
