@@ -24,9 +24,9 @@ gVer_tInf:
 	.zero	20
 	.string	"0"
 	.zero	31
-	.string	"06.12.2026"
+	.string	"07.12.2026"
 	.zero	6
-	.string	"18:44:46"
+	.string	"09:18:12"
 	.zero	8
 	.string	"20 km/h"
 	.zero	9
@@ -63,9 +63,9 @@ gVer_tInf:
 	.byte	0
 	.zero	1
 	.short	24
-	.string	"06.12.2026"
+	.string	"07.12.2026"
 	.zero	6
-	.string	"18:44:46"
+	.string	"09:18:12"
 	.zero	8
 	.byte	-1
 	.byte	-1
@@ -160,7 +160,7 @@ gVer_tInf:
 	.string	"fgcse-after-reload -ffast-math -funswitch-loops -fpredictive-commoning -fipa-cp-clone -fpeel-loops -fmove-loop-invariants -funroll-loops -finline-is-always-inline -fno-strict-aliasing -fno-builtin -fno-common -ffunction-sections -fstrict-volatile-bitfields"
 	.byte	0x1
 	.string	"src/apps/App01/AUTO_CEN_TTC2390/Cfg_Ver.c"
-	.string	"C:\\\\MATCH\\\\Projects\\\\2390_Multi\\\\C0_C"
+	.string	"C:\\\\Match\\\\Projects\\\\2390_Multi\\\\C0_C"
 	.uaword	.Ldebug_line0
 	.uaword	.Ldebug_macro0
 	.uleb128 0x2
@@ -2176,13 +2176,13 @@ gVer_tInf:
 	.string	"_TTC_BUILD_DATE_MONTH_ 12"
 	.byte	0x1
 	.uleb128 0x3
-	.string	"_TTC_BUILD_DATE_DAY_ 6"
+	.string	"_TTC_BUILD_DATE_DAY_ 7"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 18"
+	.string	"_TTC_BUILD_DATE_HOUR_ 9"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 45"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 18"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

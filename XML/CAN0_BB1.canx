@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MachineDataCAN xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
+  <FileMetadata>
+    <FileVersion>2.2</FileVersion>
+    <FileChecksum>998a820126b224da6acfb9b0ed9af733aa0522022219cc367b7fe93cc5e7f6a9</FileChecksum>
+  </FileMetadata>
+  <ExportInfo>
+    <Date>2026-12-07T08:18:16.1276501Z</Date>
+    <PDTVersion>2.12.102.42</PDTVersion>
+    <Languages>
+      <ELanguage>EN</ELanguage>
+    </Languages>
+  </ExportInfo>
+  <CANBus>
+    <Name>CAN0_BB1</Name>
+    <CANBusNo>0</CANBusNo>
+    <Description>CAN0</Description>
+    <Baudrate>500</Baudrate>
+    <CANBusType>PROPRIETARY</CANBusType>
+    <ECUs>
+      <ECU>
+        <ID>C0</ID>
+        <Symbol>C0</Symbol>
+        <PortConfigurations>
+          <PortConfiguration>
+            <BlockName>CAN_BUS0</BlockName>
+            <BlockBehavior>BLO_RELEASE</BlockBehavior>
+            <BusNumberIndex>CAN_BUS0</BusNumberIndex>
+            <Application>App01</Application>
+            <Description>description</Description>
+            <ErrorIDs>
+              <ErrorID>1033:31:255</ErrorID>
+              <ErrorID>1034:31:255</ErrorID>
+            </ErrorIDs>
+            <HardwareBuffers>
+              <HardwareBuffer>
+                <Name>CBUS0_HWBUF_SND0</Name>
+                <Size>32</Size>
+                <CycleCount>32</CycleCount>
+                <ErrorID>1035:31:255</ErrorID>
+                <BufferType>SEND</BufferType>
+              </HardwareBuffer>
+              <HardwareBuffer>
+                <Name>CBUS0_HWBUF_RCV0</Name>
+                <Size>32</Size>
+                <CycleCount>32</CycleCount>
+                <ErrorID>1041:31:255</ErrorID>
+                <BufferType>RECEIVE</BufferType>
+                <BlockParams>
+                  <CANID NumberFormat="HEXADECIMAL">0</CANID>
+                  <Bitmask NumberFormat="HEXADECIMAL">0</Bitmask>
+                  <IsExtendedID>true</IsExtendedID>
+                </BlockParams>
+              </HardwareBuffer>
+            </HardwareBuffers>
+            <SoftwareBuffers />
+          </PortConfiguration>
+        </PortConfigurations>
+      </ECU>
+    </ECUs>
+    <CANMessages>
+      <CANMessage>
+        <ID NumberFormat="HEXADECIMAL">18FF0011</ID>
+        <Name>Test_01</Name>
+        <ByteOrder>INTEL</ByteOrder>
+        <IsExtendedId>EXTENDED</IsExtendedId>
+        <DLC>8</DLC>
+        <DefaultValueByte NumberFormat="HEXADECIMAL">FF</DefaultValueByte>
+        <TimeOut>50</TimeOut>
+        <Description>18FF0011</Description>
+        <CycleTime>50</CycleTime>
+        <StartOffsetTime>50</StartOffsetTime>
+        <MinimumCycleTime>10</MinimumCycleTime>
+        <MessageECULinks />
+        <EnumDefinitions />
+        <ConstantDefinitions />
+        <IsInverseMessage>false</IsInverseMessage>
+        <DelayTime>0</DelayTime>
+        <MaxSlotTime>1</MaxSlotTime>
+        <CheckSafetyCounter>false</CheckSafetyCounter>
+        <CANSignals>
+          <CANSignal>
+            <StartBit>0</StartBit>
+            <SizeBits>1</SizeBits>
+            <Name>Signal</Name>
+            <CANSignalDefinitionLayer>
+              <DataTypeName>unsigned</DataTypeName>
+              <Unit>[-]</Unit>
+              <MinValue>VAR_MIN</MinValue>
+              <MaxValue>VAR_MAX</MaxValue>
+              <InitialValue>0</InitialValue>
+              <DefaultValue>0</DefaultValue>
+              <ErrorReaction>ERROR_SIGNAL_DEFAULT</ErrorReaction>
+              <ReceiverID NumberFormat="HEXADECIMAL">0</ReceiverID>
+              <Description>new signal</Description>
+              <PredefinedValues>
+                <Values>
+                  <string />
+                  <string />
+                  <string />
+                  <string />
+                </Values>
+              </PredefinedValues>
+            </CANSignalDefinitionLayer>
+            <ECUApplicationLayer>
+              <DataTypeName>TBOOLEAN</DataTypeName>
+              <Unit>[-]</Unit>
+              <ScalingOffset>0</ScalingOffset>
+              <ScalingMultiplier>1</ScalingMultiplier>
+              <ScalingDivisor>1</ScalingDivisor>
+              <DBVariables />
+              <PredefinedValues>
+                <Values>
+                  <string />
+                  <string />
+                  <string />
+                  <string />
+                </Values>
+              </PredefinedValues>
+            </ECUApplicationLayer>
+            <ServiceToolDefinitionLayer>
+              <DataTypeName>TBOOLEAN</DataTypeName>
+              <Unit>[-]</Unit>
+              <ScalingOffset>0</ScalingOffset>
+              <ScalingMultiplier>1</ScalingMultiplier>
+              <ScalingDivisor>1</ScalingDivisor>
+              <Descriptions />
+            </ServiceToolDefinitionLayer>
+          </CANSignal>
+        </CANSignals>
+      </CANMessage>
+    </CANMessages>
+    <CANMuxMessages />
+    <EnumDefinitions />
+    <ConstantDefinitions />
+  </CANBus>
+</MachineDataCAN>

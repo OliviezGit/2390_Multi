@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3174258823
+//! @crc        364867512
 //! @file       Cfg_CBus.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -11,7 +11,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-06 18:44:46   HYDAC/HCP-CC
+//! @created    2026-12-07 09:18:13   HYDAC/HCP-CC
 //**************************************************************************************************
 
 // INCLUDES ========================================================================================
@@ -26,9 +26,9 @@ PUBLIC_VAR const TCBusCfg gCBus_ctCfg_CAN_BUS0 =
     BLO_RELEASE,                                            //eBloProc               - [DEF] Block behavior
     // Fixed settings
     CAN_BUS0,                                               //u8CanBus               - [DEF] CAN bus number
-    CAN_RATE_250K,                                          //u16Bitrate             - [DEF] CAN bit rate [kBaud]
+    CAN_RATE_500K,                                          //u16Bitrate             - [DEF] CAN bit rate [kBaud]
     #ifdef COMPILER_SWITCH_TAR_PC
-    "ServiceBus",                                           //achPeakNetName         - Peak register net name
+    "CAN0_BB1",                                             //achPeakNetName         - Peak register net name
     PEAK_DEVICE_USB,                                        //ePeakDevice            - Peak CAN device
     PEAK_INTERN,                                            //ePeakChannel           - Peak device can channel
     #endif    

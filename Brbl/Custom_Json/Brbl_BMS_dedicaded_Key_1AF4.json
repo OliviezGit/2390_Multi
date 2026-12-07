@@ -1,0 +1,137 @@
+{
+  "brbl_version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "uds_connect_msg": {
+    "timeout": 50,
+    "rid": 62744
+  },
+  "sec_key_table": [
+    {
+      "sec_key": [
+        2234101106,
+        2950279282,
+        450911175,
+        2315166897
+      ]
+    },
+    {
+      "sec_key": [
+        3582283460,
+        547957328,
+        1762071804,
+        3593994358
+      ]
+    },
+    {
+      "sec_key": [
+        1456849860,
+        1541936905,
+        3865829408,
+        2093751807
+      ]
+    },
+    {
+      "sec_key": [
+        811666209,
+        2555602608,
+        2730611291,
+        1887965795
+      ]
+    },
+    {
+      "sec_key": [
+        4271838406,
+        2080872848,
+        570335271,
+        1077719740
+      ]
+    },
+    {
+      "sec_key": [
+        464491723,
+        3397874137,
+        2085843152,
+        2799390829
+      ]
+    },
+    {
+      "sec_key": [
+        1336431557,
+        1240966797,
+        4169830847,
+        1207143678
+      ]
+    },
+    {
+      "sec_key": [
+        4009159439,
+        4197658835,
+        2647092854,
+        3621202978
+      ]
+    },
+    {
+      "sec_key": [
+        3018822878,
+        692523142,
+        211727353,
+        1210653208
+      ]
+    }
+  ],
+  "can_config": {
+    "baudrate": {
+      "brp": 5,
+      "sjw": 4,
+      "tseg1": 27,
+      "tseg2": 4
+    },
+    "can_fd_enable": false,
+    "channel": 0,
+    "uds_on_can_rx_id": {
+      "extended": 1,
+      "id": 416946932
+    },
+    "uds_on_can_tx_id": {
+      "extended": 1,
+      "id": 417002522
+    },
+    "uds_on_can_func_rx_id": {
+      "extended": 1,
+      "id": 417018868
+    },
+    "abrd_cfg": {
+      "abrd_timeout": 300
+    }
+  },
+  "dynamic_addr_enable": true,
+  "did_table": [
+    {
+      "did": 61841,
+      "data": "MjI4ODg4ODg4OFAwMQ==",
+      "acc_op": 0,
+      "is_data_ref": false
+    },
+    {
+      "did": 65025,
+      "data": "MjI4ODg4ODg4OFAwMg==",
+      "acc_op": 0,
+      "is_data_ref": false
+    },
+    {
+      "did": 65026,
+      "data": "MjI4ODg4ODg4OFAwMw==",
+      "acc_op": 0,
+      "is_data_ref": false
+    },
+    {
+      "did": 61856,
+      "data": "Qk1TXzFB",
+      "acc_op": 0,
+      "is_data_ref": false
+    }
+  ]
+}
