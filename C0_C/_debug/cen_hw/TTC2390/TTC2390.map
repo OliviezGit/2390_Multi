@@ -3864,7 +3864,7 @@ Discarded input sections
 
 Linker version: GNU ld version (GNU Binutils) 2.20 (TriCore) using BFD version (GNU Binutils) 2.20 (v2.3), Tool Version v2.7
 Name of linker executable: c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/../../../../tricore/bin/ld.exe
-Date of link run: Mon Dec 07 14:13:16 2026
+Date of link run: Mon Dec 07 14:16:08 2026
 Name of linker map file: _debug/cen_hw/TTC2390/TTC2390.map
 
 >>> Symbols (global (S = g) and static (S = l); sorted by address)
@@ -34998,77 +34998,77 @@ LOAD c:/hightec/toolchains/tricore/v4.9.4.1/bin/../lib/gcc/tricore/4.9.4/tc162/c
 OUTPUT(_debug/cen_hw/TTC2390/TTC2390.elf elf32-tricore)
 
 .debug_macro    memory region -> *default*
-                0x0000000000000000    0x678d4
- .debug_macro   0x0000000000000000    0x2ff6e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000002ff6e       0xbe _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000003002c      0x704 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000030730       0xc6 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000307f6      0x52c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000030d22       0x9f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000030dc1      0x13e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000030eff      0xa11 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000031910      0x1b3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000031ac3       0x9c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000031b5f      0x55e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000320bd      0x47e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000003253b       0x2f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000003256a      0x105 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000003266f       0x78 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000326e7       0x7a _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000032761      0x207 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000032968      0x125 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000032a8d       0xdf _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000032b6c       0xd8 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000032c44       0x5c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000032ca0       0x2f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000032ccf      0x148 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000032e17       0xe1 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000032ef8       0x6e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000032f66      0x258 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000331be       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000331fb       0xd6 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000332d1       0x4e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000003331f       0x64 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000033383       0x5c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000333df      0x4e3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000338c2       0x30 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000338f2       0x29 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000003391b       0xad _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000339c8       0x67 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000033a2f       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000033a6c      0x13d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000033ba9      0xa1b _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000345c4       0xf3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000346b7       0xea _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x00000000000347a1       0x7b _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000003481c      0x1f3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000034a0f      0x137 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000034b46       0x66 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000034bac       0xc4 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000034c70       0x9c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000034d0c       0x3c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000034d48       0x56 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000034d9e       0x2f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000034dcd       0x28 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000034df5      0x31a _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000003510f      0x56b _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x000000000003567a      0x743 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000035dbd       0xa1 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000035e5e      0x17d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000035fdb       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
- .debug_macro   0x0000000000036018    0x219b4 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
- .debug_macro   0x00000000000579cc       0x55 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
- .debug_macro   0x0000000000057a21     0x1d5e _debug/cen_hw/TTC2390/src/system/system.lib(Sys_BloAcc.obj)
- .debug_macro   0x000000000005977f       0x7b _debug/cen_hw/TTC2390/src/system/system.lib(Sys_BloAcc.obj)
- .debug_macro   0x00000000000597fa     0x1ddc _debug/cen_hw/TTC2390/src/system/system.lib(Sys_CanAcc.obj)
- .debug_macro   0x000000000005b5d6     0x1dee _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Ecu.obj)
- .debug_macro   0x000000000005d3c4     0x1dc7 _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Pin.obj)
- .debug_macro   0x000000000005f18b     0x1d5e _debug/cen_hw/TTC2390/src/system/system.lib(Sys_PtcAcc.obj)
- .debug_macro   0x0000000000060ee9     0x1e05 _debug/cen_hw/TTC2390/src/system/system.lib(AppTaskCfg.obj)
- .debug_macro   0x0000000000062cee      0xf6d _debug/cen_hw/TTC2390/src/system/system.lib(AppTaskCfg.obj)
- .debug_macro   0x0000000000063c5b     0x1d41 _debug/cen_hw/TTC2390/src/system/system.lib(SysBsp.obj)
- .debug_macro   0x000000000006599c     0x1dce _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
- .debug_macro   0x000000000006776a      0x16a _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
+                0x0000000000000000    0x67904
+ .debug_macro   0x0000000000000000    0x2ff85 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000002ff85       0xbe _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000030043      0x704 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000030747       0xc6 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000003080d      0x52c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000030d39       0x9f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000030dd8      0x13e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000030f16      0xa11 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000031927      0x1b3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000031ada       0x9c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000031b76      0x55e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x00000000000320d4      0x47e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032552       0x2f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032581      0x105 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032686       0x78 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x00000000000326fe       0x7a _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032778      0x207 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000003297f      0x125 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032aa4       0xdf _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032b83       0xd8 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032c5b       0x5c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032cb7       0x2f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032ce6      0x148 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032e2e       0xe1 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032f0f       0x6e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000032f7d      0x258 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x00000000000331d5       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000033212       0xd6 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x00000000000332e8       0x4e _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000033336       0x64 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000003339a       0x5c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x00000000000333f6      0x4e3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x00000000000338d9       0x30 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000033909       0x29 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000033932       0xad _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x00000000000339df       0x67 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000033a46       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000033a83      0x13d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000033bc0      0xa1b _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x00000000000345db       0xf3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x00000000000346ce       0xea _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x00000000000347b8       0x7b _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000034833      0x1f3 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000034a26      0x137 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000034b5d       0x66 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000034bc3       0xc4 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000034c87       0x9c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000034d23       0x3c _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000034d5f       0x56 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000034db5       0x2f _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000034de4       0x28 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000034e0c      0x31a _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000035126      0x56b _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000035691      0x743 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000035dd4       0xa1 _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000035e75      0x17d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x0000000000035ff2       0x3d _debug/cen_hw/TTC2390/src/apps/APP_App01.lib
+ .debug_macro   0x000000000003602f    0x219c5 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
+ .debug_macro   0x00000000000579f4       0x55 _debug/cen_hw/TTC2390/src/apps/APP_App02.lib
+ .debug_macro   0x0000000000057a49     0x1d5f _debug/cen_hw/TTC2390/src/system/system.lib(Sys_BloAcc.obj)
+ .debug_macro   0x00000000000597a8       0x7b _debug/cen_hw/TTC2390/src/system/system.lib(Sys_BloAcc.obj)
+ .debug_macro   0x0000000000059823     0x1ddd _debug/cen_hw/TTC2390/src/system/system.lib(Sys_CanAcc.obj)
+ .debug_macro   0x000000000005b600     0x1def _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Ecu.obj)
+ .debug_macro   0x000000000005d3ef     0x1dc8 _debug/cen_hw/TTC2390/src/system/system.lib(Sys_Pin.obj)
+ .debug_macro   0x000000000005f1b7     0x1d5f _debug/cen_hw/TTC2390/src/system/system.lib(Sys_PtcAcc.obj)
+ .debug_macro   0x0000000000060f16     0x1e06 _debug/cen_hw/TTC2390/src/system/system.lib(AppTaskCfg.obj)
+ .debug_macro   0x0000000000062d1c      0xf6d _debug/cen_hw/TTC2390/src/system/system.lib(AppTaskCfg.obj)
+ .debug_macro   0x0000000000063c89     0x1d42 _debug/cen_hw/TTC2390/src/system/system.lib(SysBsp.obj)
+ .debug_macro   0x00000000000659cb     0x1dcf _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
+ .debug_macro   0x000000000006779a      0x16a _debug/cen_hw/TTC2390/src/system/system.lib(SysCode.obj)
 
 Cross Reference Table
 
