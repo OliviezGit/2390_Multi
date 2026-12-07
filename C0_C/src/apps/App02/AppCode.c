@@ -26,6 +26,7 @@
 #include <ItfAppCode.h>           // interface to the MATCH phases
 #include <AppCode.h>              // custom includes
 #include "Dataset/Dataset.h"
+#include "Dataset/DatasetWrite.h"
 
 //--------------------------------------------------------------------------------------------------
 // Define global variables here
@@ -175,6 +176,7 @@ ERetVal eAppInit( TVoid )
     // Turn on the engine time. Enable time tracking for error lists.
     vCoreSetEngineOn(TRUE);
     vDatasetAppInit();
+    vDatasetWriteInit();
     return R_OKAY;
 }
 
@@ -194,6 +196,7 @@ TVoid vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
     AVOID_WARRNING(ptCoreOut);
 
     vDatasetAppRun();
+    vDatasetWriteRun();
     if (boDatasetAppReady() != TRUE)
     {
         return;
@@ -218,7 +221,13 @@ ERetVal eAppShutDown( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
     AVOID_WARRNING(ptCoreInp);
     AVOID_WARRNING(ptCoreOut);
 
-    return eDatasetAppShutDown();
+    const ERetVal eDataset = eDatasetAppShutDown();
+    const ERetVal eWrite = eDatasetWriteShutdown();
+    if ((eDataset == R_BUSY) || (eWrite == R_BUSY))
+    {
+        return R_BUSY;
+    }
+    return (eDataset != R_OKAY) ? eDataset : eWrite;
 }
 
 //--------------------------------------------------------------------------------------------------

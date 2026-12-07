@@ -19,6 +19,7 @@
 
 /* INCLUDES ======================================================================================== */
 #include "Dataset.h"
+#include "../UDS/UdsMngt.h"
 #include <App_Db.h>
 #include <App_Db_Acc.h>
 #include <App_ErrBitPos.h>
