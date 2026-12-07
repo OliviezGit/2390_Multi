@@ -47,6 +47,7 @@ static TBoolean m_boReturnInvalid;
 static TBoolean m_boReady;
 // Les variables suivantes survivent au Soft Reset et au Fast T15 MATCH (RAM conservee).
 static TBoolean m_boRevoked;           //!< Verrou de perte accidentelle en Run.
+static TBoolean m_boIntegrityLost;     //!< Echec de la restauration de la calibration RAM.
 static TDatasetLifecycle m_tLife;      //!< Echange de cycle de vie avec App02.
 // Seul le demarrage C (K30, watchdog, reset apres trap) efface ces variables de trap.
 #if defined(COMPILER_SWITCH_TAR_HW)
@@ -205,6 +206,16 @@ static TVoid vDatasetPublish(TBoolean boCandidate, TBoolean boApplied)
         (TVoid)memset(gDb_tRamSharedParameters.au8DatasetPairSHA256_2, 0, u32Half);
     }
     gDb_tRamSharedParameters.boDatasetValid = boApplied;
+}
+
+/** @details Retire immediatement l'autorisation metier et la candidature publiee. */
+TVoid vDatasetAppInvalidate(TVoid)
+{
+    m_boIntegrityLost = TRUE;
+    m_boReady = FALSE;
+    m_tDataset.boReady = FALSE;
+    gDb_tRamReturnValues.boIntFlashParamCopied = FALSE;
+    vDatasetPublish(FALSE, FALSE);
 }
 
 /**
@@ -383,7 +394,7 @@ TVoid vDatasetAppRun(TVoid)
     // Seule une paire lue et valide des deux cotes peut commencer a modifier la NvMem.
     // FDS1 verrouillee : aucune revision publiee, App02 ne lit donc jamais son bloc.
     boCandidate = ((m_tDataset.eStatus == DATASET_VALID)
-        && (m_boRevoked != TRUE) && (m_boSyncConfigured == TRUE)
+        && (m_boRevoked != TRUE) && (m_boIntegrityLost != TRUE) && (m_boSyncConfigured == TRUE)
         && ((m_u8TrapLock & DATASET_TRAP_LOCK_FDS1) == 0U)
         && (m_tLife.eStep == DATASET_EXCHANGE_IDLE)) ? TRUE : FALSE;
     if ((boCandidate == TRUE) && (m_boPeerMatched == TRUE))

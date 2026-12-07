@@ -31,6 +31,7 @@ static TBoolean m_boReady;
 static TBoolean m_boRestartRequested;  //!< Nouveau WARM_RESET recu en Run pendant ce cycle.
 // Les variables suivantes survivent au Soft Reset et au Fast T15 MATCH (RAM conservee).
 static TBoolean m_boRevoked;           //!< Verrou de perte accidentelle en Run.
+static TBoolean m_boIntegrityLost;     //!< Echec de la restauration de la calibration RAM.
 static TDatasetLifecycle m_tLife;      //!< Echange de cycle de vie avec App01.
 
 /* SOURCE CODE ===================================================================================== */
@@ -84,6 +85,15 @@ static TVoid vDatasetPublish(TVoid)
     gDb_tRamDatasetStatusApp02.boDatasetValid = m_boReady;
 }
 
+/** @details Retire immediatement l'autorisation metier et la candidature publiee. */
+TVoid vDatasetAppInvalidate(TVoid)
+{
+    m_boIntegrityLost = TRUE;
+    m_boReady = FALSE;
+    m_eSyncState = DATASET_SYNC_INVALID;
+    vDatasetPublish();
+}
+
 /**
  * @details Alloue une seule fois le TON d'acquittement : le Soft Reset MATCH rappelle
  *          StartUp sans liberer les objets SigDelay deja crees.
@@ -103,8 +113,9 @@ TVoid vDatasetAppInit(TVoid)
     m_tSync.pvList = &gDbSync_tRamSharedParameters;
     m_tSync.boRequested = FALSE;
     m_boSyncConfigured = (eCoreDbSyncModeSet(m_tSync.pvList, DB_SYNC_MANUAL) == R_OKAY) ? TRUE : FALSE;
-    // Le verrou de perte reste actif tant que la RAM est conservee.
-    m_eSyncState = (m_boRevoked == TRUE) ? DATASET_SYNC_INVALID : DATASET_SYNC_WAIT;
+    // Les verrous restent actifs tant que la RAM est conservee.
+    m_eSyncState = ((m_boRevoked == TRUE) || (m_boIntegrityLost == TRUE))
+        ? DATASET_SYNC_INVALID : DATASET_SYNC_WAIT;
     m_u16Age = 0U;
     m_boOwnerApplied = FALSE;
     m_boReady = FALSE;
@@ -156,6 +167,12 @@ static TVoid vDatasetReceive(TBoolean boShutdown)
     }
     if (boShutdown == TRUE)
     {
+        return;
+    }
+    if (m_boIntegrityLost == TRUE)
+    {
+        // Continue l'echange de cycle de vie, mais interdis tout chargement de calibration.
+        m_eSyncState = DATASET_SYNC_INVALID;
         return;
     }
     if (m_boRevoked == TRUE)
@@ -282,7 +299,7 @@ ERetVal eDatasetAppShutDown(TVoid)
         }
     }
     // Retirer l'autorisation. Apres expiration, App01 non reactive peut armer son verrou.
-    m_eSyncState = DATASET_SYNC_WAIT;
+    m_eSyncState = (m_boIntegrityLost == TRUE) ? DATASET_SYNC_INVALID : DATASET_SYNC_WAIT;
     vDatasetPublish();
     return R_OKAY;
 }

@@ -107,7 +107,13 @@ static ERetVal eDatasetWriteRestore(TVoid)
     TUint8 u8ByteCount;
 
     // Use the same DB accessor as the forward write and keep the Dataset markers intact.
-    return eDbListVarWriteCanFormat(DATA_INTEL, &m_tDbLink, au8Previous, &eType, &u8ByteCount);
+    const ERetVal eRestore = eDbListVarWriteCanFormat(
+        DATA_INTEL, &m_tDbLink, au8Previous, &eType, &u8ByteCount);
+    if (eRestore != R_OKAY)
+    {
+        vDatasetAppInvalidate();
+    }
+    return eRestore;
 }
 
 /**

@@ -86,6 +86,10 @@ static ERetVal eUdsDatasetRestoreLocal(TUint16 u16Count)
             eFirst = eResult;
         }
     }
+    if (eFirst != R_OKAY)
+    {
+        vDatasetAppInvalidate();
+    }
     return eFirst;
 }
 

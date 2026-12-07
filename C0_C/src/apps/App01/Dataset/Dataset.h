@@ -237,6 +237,9 @@ extern ERetVal eDatasetAppStartUp(TVoid);
 extern TVoid vDatasetAppInit(TVoid);
 //! @brief Met a jour l'autorisation, la publication locale et le diagnostic pendant AppRun.
 extern TVoid vDatasetAppRun(TVoid);
+//! @brief Verrouille la calibration locale apres un echec de restauration RAM.
+//! @pre Appele dans la tache proprietaire du Dataset.
+extern TVoid vDatasetAppInvalidate(TVoid);
 //! @brief Annonce l'arret au pair puis retire l'autorisation pendant Shutdown.
 //! @retval R_OKAY Publication retiree : la phase d'arret peut se poursuivre.
 //! @retval R_BUSY Acquittement du pair attendu, dans un delai borne.
