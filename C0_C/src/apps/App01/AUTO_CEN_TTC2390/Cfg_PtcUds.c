@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        566859707
+//! @crc        1607206775
 //! @file       Cfg_PtcUds.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -11,7 +11,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-07 15:41:08   HYDAC/HCP-CC
+//! @created    2026-12-08 08:05:27   HYDAC/HCP-CC
 //**************************************************************************************************
 
 // INCLUDES ========================================================================================
@@ -47,13 +47,13 @@ TPtcUds gPtc_tUdsPtcUdsCfg =
     // Security level mapping
     {//mapping from uds security level to match access level
         { 0, ACC_CUSTOMER },                                //u8UdsSecurityLevel[0],u8UdsMappedAccessLevel[0]
-        { 0, ACC_DEALER },                                  //u8UdsSecurityLevel[1],u8UdsMappedAccessLevel[1]
-        { 0, ACC_PRODUCTION },                              //u8UdsSecurityLevel[2],u8UdsMappedAccessLevel[2]
-        { 0, ACC_SERVICE },                                 //u8UdsSecurityLevel[3],u8UdsMappedAccessLevel[3]
-        { 0, ACC_OEM },                                     //u8UdsSecurityLevel[4],u8UdsMappedAccessLevel[4]
-        { 0, ACC_INTEGRATOR },                              //u8UdsSecurityLevel[5],u8UdsMappedAccessLevel[5]
-        { 0, ACC_ENGINEERING },                             //u8UdsSecurityLevel[6],u8UdsMappedAccessLevel[6]
-        { 0, ACC_DEVELOPMENT }                              //u8UdsSecurityLevel[7],u8UdsMappedAccessLevel[7]
+        { 1, ACC_DEALER },                                  //u8UdsSecurityLevel[1],u8UdsMappedAccessLevel[1]
+        { 3, ACC_PRODUCTION },                              //u8UdsSecurityLevel[2],u8UdsMappedAccessLevel[2]
+        { 5, ACC_SERVICE },                                 //u8UdsSecurityLevel[3],u8UdsMappedAccessLevel[3]
+        { 7, ACC_OEM },                                     //u8UdsSecurityLevel[4],u8UdsMappedAccessLevel[4]
+        { 9, ACC_INTEGRATOR },                              //u8UdsSecurityLevel[5],u8UdsMappedAccessLevel[5]
+        { 11, ACC_ENGINEERING },                            //u8UdsSecurityLevel[6],u8UdsMappedAccessLevel[6]
+        { 13, ACC_DEVELOPMENT }                             //u8UdsSecurityLevel[7],u8UdsMappedAccessLevel[7]
     },
     // Error [0-0]
     { // TErrCfgFea

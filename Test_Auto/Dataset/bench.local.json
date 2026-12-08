@@ -14,5 +14,8 @@
     "expected_ecu_serial_hex":  null,
     "settle_seconds":  5,
     "trace32_debug_port":  "DAP2",
-    "enable_hardware_commissioning":  true
+    "enable_hardware_commissioning":  true,
+    "run_pc_cunit": true,
+    "uds_load_sweep": true,
+    "vehicle_mode_required": false
 }

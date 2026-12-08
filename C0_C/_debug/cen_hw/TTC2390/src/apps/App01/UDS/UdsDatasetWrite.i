@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 15
-#define _TTC_BUILD_DATE_MINUTE_ 41
+#define _TTC_BUILD_DATE_DAY_ 8
+#define _TTC_BUILD_DATE_HOUR_ 8
+#define _TTC_BUILD_DATE_MINUTE_ 5
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6709,6 +6709,9 @@ extern void vDatasetAppInit(void);
 extern void vDatasetAppRun(void);
 
 
+extern void vDatasetAppInvalidate(void);
+
+
 
 
 extern ERetVal eDatasetAppShutDown(void);
@@ -7465,7 +7468,7 @@ static TDbLink m_tLocalLink;
 static TUint8 m_u8LocalDimension;
 static TUint8 m_au8LocalPrevious[UDS_DATASET_MAX_ELEMENTS][UDS_DATASET_ELEMENT_BYTES];
 static TUint16 m_u16LocalRequest;
-# 49 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 54 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static TBoolean boUdsDatasetOwnsList(const TDbListRoot *ptListRoot)
 {
     TUint16 u16Index;
@@ -7506,9 +7509,13 @@ static ERetVal eUdsDatasetRestoreLocal(TUint16 u16Count)
             eFirst = eResult;
         }
     }
+    if (eFirst != R_OKAY)
+    {
+        vDatasetAppInvalidate();
+    }
     return eFirst;
 }
-# 100 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 109 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetAbortLocal(TUint16 u16Did, TUint16 u16Count,
     EUdsResponseCode eFailure)
 {
@@ -7537,7 +7544,7 @@ static EUdsResponseCode eUdsDatasetAbortLocal(TUint16 u16Did, TUint16 u16Count,
     }
     return eFailure;
 }
-# 142 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 151 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen,
     const TUint8 au8Data[], TDbLink tLink, TUint8 u8Dimension, TUint8 u8Bytes, TUint16 u16AccessCode)
 {
@@ -7601,9 +7608,10 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
                 (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF);
         }
     }
-
-
-    eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[tLink.u8ListIdx].ptListRoot);
+# 224 "src/apps/App01/UDS/UdsDatasetWrite.c"
+    {
+        eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[tLink.u8ListIdx].ptListRoot);
+    }
     if (eResult != R_OKAY)
     {
         return eUdsDatasetAbortLocal(u16Did, u8Dimension,
@@ -7619,7 +7627,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
     m_boReplyReady = ((TBoolean)0);
     return UDS_COM_RCRRP;
 }
-# 232 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 251 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetSend(TUint16 u16Did, TUint8 u8Value, EAccLevel eAccess)
 {
     const TTaskHandle tApp02 = tCoreTaskHandleFromName("App02");

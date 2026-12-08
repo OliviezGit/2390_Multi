@@ -2,7 +2,10 @@
 
 SUB_CC_INCLUDES_GLOBAL = \
 -I"$(ROOT_PATH)/src" \
--I"$(ROOT_PATH)/src/apps"
+-I"$(ROOT_PATH)/src/apps" \
+-I"$(ROOT_PATH)/src/_UnitTests" \
+-I"$(ROOT_PATH)/src/_UnitTests/App01" \
+-I"$(ROOT_PATH)/src/_UnitTests/App01/Dataset"
 
 SUB_CC_INCLUDES_ITF = \
 -I$(ROOT_PATH)/include \
@@ -74,7 +77,9 @@ $(ROOT_PATH)/include/_lib/TTC2390/hw/signal/CEN_TTC2390_HW_SigSwiDbl.lib \
 $(ROOT_PATH)/include/_lib/TTC2390/hw/signal/CEN_TTC2390_HW_SigTrigger.lib
 
 SUB_OBJECTS_GLOBAL = \
-$(OUT_PATH)/src/main_cen.obj
+$(OUT_PATH)/src/main_cen.obj \
+$(OUT_PATH)/src/_UnitTests/App01/Dataset/TestMngt_DatasetRollback.obj \
+$(OUT_PATH)/src/_UnitTests/App01/Dataset/TestMngt_DatasetRollbackMain.obj
 
 SUB_LIB_GLOBAL =
 
@@ -136,7 +141,12 @@ $(OUT_PATH)/src/apps/App02/Dataset/ReadParametersIntFlash.obj
 SUB_LINT_GLOBAL = \
 -I$(LINT_PATH)\src \
 -I$(LINT_PATH)\src\apps \
-	$(LINT_PATH)\src\main_cen.c
+-I$(LINT_PATH)\src\_UnitTests \
+-I$(LINT_PATH)\src\_UnitTests\App01 \
+-I$(LINT_PATH)\src\_UnitTests\App01\Dataset \
+	$(LINT_PATH)\src\main_cen.c \
+	$(LINT_PATH)\src\_UnitTests\App01\Dataset\TestMngt_DatasetRollback.c \
+	$(LINT_PATH)\src\_UnitTests\App01\Dataset\TestMngt_DatasetRollbackMain.c
 
 SUB_LINT_ITF = \
 -I$(ROOT_PATH)/include \

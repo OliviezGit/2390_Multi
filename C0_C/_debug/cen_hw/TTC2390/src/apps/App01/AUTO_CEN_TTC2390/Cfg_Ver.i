@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 15
-#define _TTC_BUILD_DATE_MINUTE_ 41
+#define _TTC_BUILD_DATE_DAY_ 8
+#define _TTC_BUILD_DATE_HOUR_ 8
+#define _TTC_BUILD_DATE_MINUTE_ 5
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -2111,8 +2111,8 @@ TVerInf gVer_tInf =
     "SAP 001",
     "Demo Machine",
     "0",
-    "07.12.2026",
-    "15:41:07",
+    "08.12.2026",
+    "08:05:26",
     "20 km/h",
     "Production Code",
     "425-01",
@@ -2145,8 +2145,8 @@ TVerInf gVer_tInf =
         0,
         0,
         30,
-        "07.12.2026",
-        "15:41:07"
+        "08.12.2026",
+        "08:05:26"
     },
     {
         0xFF,

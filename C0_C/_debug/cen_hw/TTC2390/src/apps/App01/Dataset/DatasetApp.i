@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 15
-#define _TTC_BUILD_DATE_MINUTE_ 41
+#define _TTC_BUILD_DATE_DAY_ 8
+#define _TTC_BUILD_DATE_HOUR_ 8
+#define _TTC_BUILD_DATE_MINUTE_ 5
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6142,6 +6142,9 @@ extern void vDatasetAppInit(void);
 extern void vDatasetAppRun(void);
 
 
+extern void vDatasetAppInvalidate(void);
+
+
 
 
 extern ERetVal eDatasetAppShutDown(void);
@@ -11290,6 +11293,7 @@ static TBoolean m_boReturnInvalid;
 static TBoolean m_boReady;
 
 static TBoolean m_boRevoked;
+static TBoolean m_boIntegrityLost;
 static TDatasetLifecycle m_tLife;
 
 
@@ -11365,7 +11369,7 @@ static void vDatasetTrapPutU32(TUint8 *pu8Target, TUint32 u32Value)
     pu8Target[2] = (TUint8)(u32Value >> 8U);
     pu8Target[3] = (TUint8)u32Value;
 }
-# 133 "src/apps/App01/Dataset/DatasetApp.c"
+# 134 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetTrapPublish(void)
 {
     TUint8 * const pu8Did = gDb_tRamEcuDiagnostic.au8EcuTrapInfo;
@@ -11403,7 +11407,7 @@ static void vDatasetPublishLifecycle(void)
     gDb_tRamSharedParameters.u8DatasetLifecycleRequest = (TUint8)eDatasetLifecyclePublished(&m_tLife);
     gDb_tRamSharedParameters.u8DatasetLifecycleAck = (TUint8)m_tLife.ePeerHandled;
 }
-# 179 "src/apps/App01/Dataset/DatasetApp.c"
+# 180 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetPublish(TBoolean boCandidate, TBoolean boApplied)
 {
     const TUint32 u32Revision = (boCandidate == ((TBoolean)1)) ? m_tDataset.tBlock.u32Revision : 0U;
@@ -11433,6 +11437,16 @@ static void vDatasetPublish(TBoolean boCandidate, TBoolean boApplied)
         (void)memset(gDb_tRamSharedParameters.au8DatasetPairSHA256_2, 0, u32Half);
     }
     gDb_tRamSharedParameters.boDatasetValid = boApplied;
+}
+
+
+void vDatasetAppInvalidate(void)
+{
+    m_boIntegrityLost = ((TBoolean)1);
+    m_boReady = ((TBoolean)0);
+    m_tDataset.boReady = ((TBoolean)0);
+    gDb_tRamReturnValues.boIntFlashParamCopied = ((TBoolean)0);
+    vDatasetPublish(((TBoolean)0), ((TBoolean)0));
 }
 
 
@@ -11484,7 +11498,7 @@ void vDatasetAppInit(void)
     gDb_tRamReturnValues.u16IndexParamValueInvalid = m_tDataset.u16InvalidRow;
     gDb_tRamReturnValues.boIntFlashParamCopied = ((TBoolean)0);
 }
-# 270 "src/apps/App01/Dataset/DatasetApp.c"
+# 281 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetReceive(TBoolean boShutdown)
 {
     const ERetVal eResult = (m_boSyncConfigured == ((TBoolean)1)) ? eDatasetSync(&m_tSync) : R_CONFIG;
@@ -11537,7 +11551,7 @@ static void vDatasetReceive(TBoolean boShutdown)
         m_boPeerReady = ((TBoolean)0);
     }
 }
-# 330 "src/apps/App01/Dataset/DatasetApp.c"
+# 341 "src/apps/App01/Dataset/DatasetApp.c"
 static void vDatasetReport(void)
 {
     const TUint8 eLocal = (TUint8)m_tDataset.eStatus;
@@ -11594,7 +11608,7 @@ void vDatasetAppRun(void)
 
 
     boCandidate = ((m_tDataset.eStatus == DATASET_VALID)
-        && (m_boRevoked != ((TBoolean)1)) && (m_boSyncConfigured == ((TBoolean)1))
+        && (m_boRevoked != ((TBoolean)1)) && (m_boIntegrityLost != ((TBoolean)1)) && (m_boSyncConfigured == ((TBoolean)1))
         && ((m_u8TrapLock & (0x02U)) == 0U)
         && (m_tLife.eStep == DATASET_EXCHANGE_IDLE)) ? ((TBoolean)1) : ((TBoolean)0);
     if ((boCandidate == ((TBoolean)1)) && (m_boPeerMatched == ((TBoolean)1)))
@@ -11620,7 +11634,7 @@ void vDatasetAppRun(void)
     gDb_tRamReturnValues.boIntFlashParamCopied = m_tDataset.boReady;
     vDatasetReport();
 }
-# 421 "src/apps/App01/Dataset/DatasetApp.c"
+# 432 "src/apps/App01/Dataset/DatasetApp.c"
 ERetVal eDatasetAppShutDown(void)
 {
 

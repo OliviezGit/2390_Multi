@@ -34,19 +34,19 @@ gPtc_tUdsPtcUdsCfg:
 	.zero	1
 	.byte	0
 	.byte	8
-	.byte	0
+	.byte	1
 	.byte	7
-	.byte	0
-	.byte	6
-	.byte	0
-	.byte	5
-	.byte	0
-	.byte	4
-	.byte	0
 	.byte	3
-	.byte	0
+	.byte	6
+	.byte	5
+	.byte	5
+	.byte	7
+	.byte	4
+	.byte	9
+	.byte	3
+	.byte	11
 	.byte	2
-	.byte	0
+	.byte	13
 	.byte	1
 	.word	55
 	.byte	31
@@ -2753,13 +2753,13 @@ gPtc_tUdsPtcUdsCfg:
 	.string	"_TTC_BUILD_DATE_MONTH_ 12"
 	.byte	0x1
 	.uleb128 0x3
-	.string	"_TTC_BUILD_DATE_DAY_ 7"
+	.string	"_TTC_BUILD_DATE_DAY_ 8"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 15"
+	.string	"_TTC_BUILD_DATE_HOUR_ 8"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 41"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 5"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

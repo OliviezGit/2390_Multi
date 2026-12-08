@@ -7,10 +7,10 @@
 vDatasetPublishLifecycle:
 .LFB0:
 	.file 1 "src/apps/App02/Dataset/DatasetApp.c"
-	.loc 1 44 0
+	.loc 1 45 0
 	mov.aa	%a14, %SP
 .LCFI0:
-	.loc 1 45 0
+	.loc 1 46 0
 	movh.a	%a12, hi:m_tLife
 	lea	%a12, [%a12] lo:m_tLife
 	mov.aa	%a4, %a12
@@ -19,7 +19,7 @@ vDatasetPublishLifecycle:
 	movh.a	%a15, hi:gDb_tRamDatasetStatusApp02
 	lea	%a15, [%a15] lo:gDb_tRamDatasetStatusApp02
 	st.b	[%a15] 102, %d2
-	.loc 1 46 0
+	.loc 1 47 0
 	ld.bu	%d15, [%a12] 14
 	st.b	[%a15] 103, %d15
 	ret
@@ -30,25 +30,25 @@ vDatasetPublishLifecycle:
 	.type	vDatasetPublish, @function
 vDatasetPublish:
 .LFB1:
-	.loc 1 56 0
+	.loc 1 57 0
 	mov.aa	%a14, %SP
 .LCFI1:
 .LVL1:
-	.loc 1 58 0
+	.loc 1 59 0
 	movh.a	%a12, hi:m_eSyncState
 	ld.bu	%d15, [%a12] lo:m_eSyncState
-	.loc 1 59 0
+	.loc 1 60 0
 	jne	%d15, 1, .L8
-	.loc 1 59 0 is_stmt 0 discriminator 1
+	.loc 1 60 0 is_stmt 0 discriminator 1
 	movh.a	%a15, hi:m_tDataset
 	lea	%a15, [%a15] lo:m_tDataset
 	ld.bu	%d15, [%a15] 4044
 	jne	%d15, 1, .L9
-	.loc 1 59 0 discriminator 3
+	.loc 1 60 0 discriminator 3
 	ld.w	%d15, [%a15] 8
 	j	.L3
 .L8:
-	.loc 1 59 0
+	.loc 1 60 0
 	mov	%d15, 0
 	movh.a	%a15, hi:m_tDataset
 	lea	%a15, [%a15] lo:m_tDataset
@@ -57,38 +57,38 @@ vDatasetPublish:
 	mov	%d15, 0
 .L3:
 .LVL2:
-	.loc 1 61 0 is_stmt 1
+	.loc 1 62 0 is_stmt 1
 	call	vDatasetPublishLifecycle
 .LVL3:
-	.loc 1 63 0
+	.loc 1 64 0
 	ld.bu	%d2, [%a15] 4044
 	movh.a	%a15, hi:gDb_tRamDatasetStatusApp02
 	lea	%a15, [%a15] lo:gDb_tRamDatasetStatusApp02
 	st.b	[%a15] 100, %d2
-	.loc 1 64 0
+	.loc 1 65 0
 	ld.bu	%d2, [%a12] lo:m_eSyncState
 	st.b	[%a15] 101, %d2
-	.loc 1 65 0
+	.loc 1 66 0
 	ld.w	%d2, [%a15] 64
 	jeq	%d15, %d2, .L11
 	movh.a	%a12, hi:m_boReady
 	j	.L4
 .L11:
-	.loc 1 66 0
+	.loc 1 67 0
 	ld.bu	%d3, [%a15] 60
 	movh.a	%a12, hi:m_boReady
 	ld.bu	%d2, [%a12] lo:m_boReady
 	jeq	%d3, %d2, .L2
 .L4:
-	.loc 1 70 0
-	mov	%d2, 0
-	st.b	[%a15] 60, %d2
 	.loc 1 71 0
 	mov	%d2, 0
-	st.w	[%a15] 64, %d2
+	st.b	[%a15] 60, %d2
 	.loc 1 72 0
+	mov	%d2, 0
+	st.w	[%a15] 64, %d2
+	.loc 1 73 0
 	jz	%d15, .L6
-	.loc 1 75 0
+	.loc 1 76 0
 	movh	%d8, hi:gDb_tRamDatasetStatusApp02+68
 	addi	%d8, %d8, lo:gDb_tRamDatasetStatusApp02+68
 	movh.a	%a13, hi:m_tDataset+12
@@ -98,18 +98,18 @@ vDatasetPublish:
 	mov	%d4, 16
 	call	memcpy
 .LVL4:
-	.loc 1 76 0
+	.loc 1 77 0
 	mov.a	%a2, %d8
 	lea	%a4, [%a2] 16
 	lea	%a5, [%a13] 16
 	mov	%d4, 16
 	call	memcpy
 .LVL5:
-	.loc 1 77 0
+	.loc 1 78 0
 	st.w	[%a15] 64, %d15
 	j	.L7
 .L6:
-	.loc 1 81 0
+	.loc 1 82 0
 	movh.a	%a13, hi:gDb_tRamDatasetStatusApp02+68
 	lea	%a13, [%a13] lo:gDb_tRamDatasetStatusApp02+68
 	mov.aa	%a4, %a13
@@ -117,14 +117,14 @@ vDatasetPublish:
 	mov	%d5, 16
 	call	memset
 .LVL6:
-	.loc 1 82 0
+	.loc 1 83 0
 	lea	%a4, [%a13] 16
 	mov	%d4, 0
 	mov	%d5, 16
 	call	memset
 .LVL7:
 .L7:
-	.loc 1 84 0
+	.loc 1 85 0
 	ld.bu	%d15, [%a12] lo:m_boReady
 .LVL8:
 	st.b	[%a15] 60, %d15
@@ -136,54 +136,54 @@ vDatasetPublish:
 	.align 1
 	.type	vDatasetReceive, @function
 vDatasetReceive:
-.LFB4:
-	.loc 1 126 0
+.LFB5:
+	.loc 1 137 0
 .LVL9:
 	mov.aa	%a14, %SP
 .LCFI2:
 	mov	%d8, %d4
-	.loc 1 130 0
+	.loc 1 141 0
 	mov	%d4, 1000
 .LVL10:
 	call	u16DatasetCallsForMs
 .LVL11:
 	mov	%d9, %d2
 .LVL12:
-	.loc 1 132 0
+	.loc 1 143 0
 	movh.a	%a15, hi:m_boRestartRequested
 	mov	%d15, 0
 	st.b	[%a15] lo:m_boRestartRequested, %d15
-	.loc 1 133 0
+	.loc 1 144 0
 	movh.a	%a2, hi:m_boSyncConfigured
 	ld.bu	%d15, [%a2] lo:m_boSyncConfigured
 	jeq	%d15, 1, .L13
-	.loc 1 135 0
+	.loc 1 146 0
 	mov	%d15, 3
 	movh.a	%a15, hi:m_eSyncState
 	st.b	[%a15] lo:m_eSyncState, %d15
-	.loc 1 136 0
+	.loc 1 147 0
 	ret
 .L13:
-	.loc 1 139 0
+	.loc 1 150 0
 	movh.a	%a4, hi:m_tSync
 	lea	%a4, [%a4] lo:m_tSync
 	call	eDatasetSync
 .LVL13:
 	mov	%d15, %d2
 .LVL14:
-	.loc 1 140 0
+	.loc 1 151 0
 	jnz	%d2, .L15
-	.loc 1 143 0
+	.loc 1 154 0
 	mov	%d2, 0
 .LVL15:
 	movh.a	%a2, hi:m_u16Age
 	st.h	[%a2] lo:m_u16Age, %d2
-	.loc 1 144 0
+	.loc 1 155 0
 	movh.a	%a12, hi:m_tLife
 	lea	%a12, [%a12] lo:m_tLife
 	ld.bu	%d10, [%a12] 14
 .LVL16:
-	.loc 1 145 0
+	.loc 1 156 0
 	movh.a	%a2, hi:gDbSync_tRamSharedParameters
 	lea	%a2, [%a2] lo:gDbSync_tRamSharedParameters
 	mov.aa	%a4, %a12
@@ -192,179 +192,219 @@ vDatasetReceive:
 	mov	%d6, %d8
 	call	boDatasetLifecycleTrack
 .LVL17:
-	.loc 1 147 0
+	.loc 1 158 0
 	jne	%d10, 2, .L16
-	.loc 1 148 0
+	.loc 1 159 0
 	ld.bu	%d3, [%a12] 14
 	jnz	%d3, .L16
-	.loc 1 151 0
+	.loc 1 162 0
 	movh.a	%a2, hi:m_boRevoked
 	st.b	[%a2] lo:m_boRevoked, %d3
 .L16:
-	.loc 1 154 0
+	.loc 1 165 0
 	ne	%d3, %d8, 1
 	and.eq	%d3, %d2, 1
-	.loc 1 155 0
-	jz	%d3, .L28
-	.loc 1 155 0 is_stmt 0 discriminator 1
+	.loc 1 166 0
+	jz	%d3, .L29
+	.loc 1 166 0 is_stmt 0 discriminator 1
 	ld.bu	%d2, [%a12] 14
 .LVL18:
-	jeq	%d2, 2, .L29
-	.loc 1 155 0
+	jeq	%d2, 2, .L30
+	.loc 1 166 0
 	mov	%d2, 0
 	j	.L17
 .LVL19:
-.L28:
+.L29:
 	mov	%d2, 0
 .LVL20:
 	j	.L17
-.L29:
+.L30:
 	mov	%d2, 1
 .L17:
-	.loc 1 154 0 is_stmt 1
+	.loc 1 165 0 is_stmt 1
 	st.b	[%a15] lo:m_boRestartRequested, %d2
 .LVL21:
 .L15:
-	.loc 1 157 0
+	.loc 1 168 0
 	jeq	%d8, 1, .L12
-	.loc 1 161 0
-	movh.a	%a15, hi:m_boRevoked
-	ld.bu	%d3, [%a15] lo:m_boRevoked
+	.loc 1 172 0
+	movh.a	%a15, hi:m_boIntegrityLost
+	ld.bu	%d3, [%a15] lo:m_boIntegrityLost
 	jne	%d3, 1, .L18
-	.loc 1 165 0
-	movh.a	%a15, hi:m_eSyncState
-	ld.bu	%d15, [%a15] lo:m_eSyncState
-.LVL22:
-	ne	%d2, %d15, 4
-	and.ne	%d2, %d15, 2
-	jz	%d2, .L12
-	.loc 1 167 0
+	.loc 1 175 0
 	mov	%d15, 3
+.LVL22:
+	movh.a	%a15, hi:m_eSyncState
 	st.b	[%a15] lo:m_eSyncState, %d15
+	.loc 1 176 0
 	ret
 .LVL23:
 .L18:
-	.loc 1 171 0
-	jz	%d15, .L19
-	.loc 1 174 0
-	movh.a	%a15, hi:m_u16Age
-	ld.hu	%d2, [%a15] lo:m_u16Age
-	jge.u	%d2, %d9, .L20
-	.loc 1 176 0
-	add	%d2, 1
-	st.h	[%a15] lo:m_u16Age, %d2
-.L20:
 	.loc 1 178 0
-	jeq	%d15, -1, .L21
-	.loc 1 180 0
-	mov	%d15, 3
-.LVL24:
+	movh.a	%a15, hi:m_boRevoked
+	ld.bu	%d3, [%a15] lo:m_boRevoked
+	jne	%d3, 1, .L19
+	.loc 1 182 0
 	movh.a	%a15, hi:m_eSyncState
+	ld.bu	%d15, [%a15] lo:m_eSyncState
+.LVL24:
+	ne	%d2, %d15, 4
+	and.ne	%d2, %d15, 2
+	jz	%d2, .L12
+	.loc 1 184 0
+	mov	%d15, 3
 	st.b	[%a15] lo:m_eSyncState, %d15
 	ret
 .LVL25:
+.L19:
+	.loc 1 188 0
+	jz	%d15, .L20
+	.loc 1 191 0
+	movh.a	%a15, hi:m_u16Age
+	ld.hu	%d2, [%a15] lo:m_u16Age
+	jge.u	%d2, %d9, .L21
+	.loc 1 193 0
+	add	%d2, 1
+	st.h	[%a15] lo:m_u16Age, %d2
 .L21:
-	.loc 1 182 0
-	ld.hu	%d15, [%a15] lo:m_u16Age
+	.loc 1 195 0
+	jeq	%d15, -1, .L22
+	.loc 1 197 0
+	mov	%d15, 3
 .LVL26:
-	jlt.u	%d15, %d9, .L12
-	.loc 1 184 0
-	mov	%d15, 2
 	movh.a	%a15, hi:m_eSyncState
 	st.b	[%a15] lo:m_eSyncState, %d15
 	ret
 .LVL27:
-.L19:
-	.loc 1 188 0
+.L22:
+	.loc 1 199 0
+	ld.hu	%d15, [%a15] lo:m_u16Age
+.LVL28:
+	jlt.u	%d15, %d9, .L12
+	.loc 1 201 0
+	mov	%d15, 2
+	movh.a	%a15, hi:m_eSyncState
+	st.b	[%a15] lo:m_eSyncState, %d15
+	ret
+.LVL29:
+.L20:
+	.loc 1 205 0
 	movh.a	%a15, hi:m_tLife
 	lea	%a15, [%a15] lo:m_tLife
 	ld.bu	%d15, [%a15] 14
-.LVL28:
-	jz	%d15, .L22
-	.loc 1 191 0
+.LVL30:
+	jz	%d15, .L23
+	.loc 1 208 0
 	mov	%d15, 0
 	movh.a	%a15, hi:m_eSyncState
 	st.b	[%a15] lo:m_eSyncState, %d15
-	.loc 1 192 0
+	.loc 1 209 0
 	movh.a	%a15, hi:m_boOwnerApplied
 	st.b	[%a15] lo:m_boOwnerApplied, %d15
-	.loc 1 193 0
+	.loc 1 210 0
 	ret
-.L22:
-	.loc 1 195 0
+.L23:
+	.loc 1 212 0
 	movh.a	%a15, hi:gDbSync_tRamSharedParameters
 	lea	%a15, [%a15] lo:gDbSync_tRamSharedParameters
 	ld.w	%d15, [%a15] 64
-	jnz	%d15, .L23
-	.loc 1 198 0
+	jnz	%d15, .L24
+	.loc 1 215 0
 	movh.a	%a15, hi:m_boReady
 	ld.bu	%d15, [%a15] lo:m_boReady
-	jne	%d15, 1, .L30
+	jne	%d15, 1, .L31
 	mov	%d15, 3
-	j	.L24
-.L30:
+	j	.L25
+.L31:
 	mov	%d15, 0
-.L24:
-	.loc 1 198 0 is_stmt 0 discriminator 4
+.L25:
+	.loc 1 215 0 is_stmt 0 discriminator 4
 	movh.a	%a15, hi:m_eSyncState
 	st.b	[%a15] lo:m_eSyncState, %d15
-	.loc 1 199 0 is_stmt 1 discriminator 4
+	.loc 1 216 0 is_stmt 1 discriminator 4
 	mov	%d15, 0
 	movh.a	%a15, hi:m_boOwnerApplied
 	st.b	[%a15] lo:m_boOwnerApplied, %d15
-	.loc 1 200 0 discriminator 4
+	.loc 1 217 0 discriminator 4
 	ret
-.L23:
-	.loc 1 202 0
+.L24:
+	.loc 1 219 0
 	movh.a	%a12, hi:m_tDataset
 	lea	%a12, [%a12] lo:m_tDataset
 	ld.bu	%d15, [%a12] 4044
-	jnz	%d15, .L25
-	.loc 1 205 0
+	jnz	%d15, .L26
+	.loc 1 222 0
 	mov.aa	%a4, %a12
 	movh.a	%a5, hi:g_ctDatasetCfg
 	lea	%a5, [%a5] lo:g_ctDatasetCfg
 	call	vDatasetInit
-.LVL29:
-.L25:
-	.loc 1 207 0
+.LVL31:
+.L26:
+	.loc 1 224 0
 	ld.bu	%d15, [%a12] 4044
-	jeq	%d15, 1, .L26
-	.loc 1 209 0
+	jeq	%d15, 1, .L27
+	.loc 1 226 0
 	mov	%d15, 0
 	movh.a	%a15, hi:m_eSyncState
 	st.b	[%a15] lo:m_eSyncState, %d15
-	.loc 1 210 0
+	.loc 1 227 0
 	movh.a	%a15, hi:m_boOwnerApplied
 	st.b	[%a15] lo:m_boOwnerApplied, %d15
-	.loc 1 211 0
+	.loc 1 228 0
 	ret
-.L26:
-	.loc 1 215 0
+.L27:
+	.loc 1 232 0
 	movh.a	%a4, hi:m_tDataset+4
 	lea	%a4, [%a4] lo:m_tDataset+4
 	ld.w	%d4, [%a15] 64
 	lea	%a5, [%a15] 68
 	lea	%a6, [%a15] 84
 	call	boDatasetMatches
-.LVL30:
-	jne	%d2, 1, .L31
+.LVL32:
+	jne	%d2, 1, .L32
 	mov	%d15, 1
-	j	.L27
-.L31:
+	j	.L28
+.L32:
 	mov	%d15, 4
-.L27:
-	.loc 1 215 0 is_stmt 0 discriminator 4
+.L28:
+	.loc 1 232 0 is_stmt 0 discriminator 4
 	movh.a	%a2, hi:m_eSyncState
 	st.b	[%a2] lo:m_eSyncState, %d15
-	.loc 1 219 0 is_stmt 1 discriminator 4
+	.loc 1 236 0 is_stmt 1 discriminator 4
 	ld.bu	%d15, [%a15] 60
 	movh.a	%a15, hi:m_boOwnerApplied
 	st.b	[%a15] lo:m_boOwnerApplied, %d15
 .L12:
 	ret
-.LFE4:
+.LFE5:
 	.size	vDatasetReceive, .-vDatasetReceive
+.section .text.vDatasetAppInvalidate,"ax",@progbits
+	.align 1
+	.global	vDatasetAppInvalidate
+	.type	vDatasetAppInvalidate, @function
+vDatasetAppInvalidate:
+.LFB2:
+	.loc 1 90 0
+	mov.aa	%a14, %SP
+.LCFI3:
+	.loc 1 91 0
+	mov	%d15, 1
+	movh.a	%a15, hi:m_boIntegrityLost
+	st.b	[%a15] lo:m_boIntegrityLost, %d15
+	.loc 1 92 0
+	mov	%d15, 0
+	movh.a	%a15, hi:m_boReady
+	st.b	[%a15] lo:m_boReady, %d15
+	.loc 1 93 0
+	mov	%d15, 3
+	movh.a	%a15, hi:m_eSyncState
+	st.b	[%a15] lo:m_eSyncState, %d15
+	.loc 1 94 0
+	call	vDatasetPublish
+.LVL33:
+	ret
+.LFE2:
+	.size	vDatasetAppInvalidate, .-vDatasetAppInvalidate
 .section .rodata.a1,"a",@progbits
 .LC0:
 	.string	"DstLifeApp02"
@@ -373,194 +413,202 @@ vDatasetReceive:
 	.global	eDatasetAppStartUp
 	.type	eDatasetAppStartUp, @function
 eDatasetAppStartUp:
-.LFB2:
-	.loc 1 92 0
+.LFB3:
+	.loc 1 102 0
 	mov.aa	%a14, %SP
-.LCFI3:
-	.loc 1 94 0
+.LCFI4:
+	.loc 1 104 0
 	movh.a	%a4, hi:m_tLife
 	lea	%a4, [%a4] lo:m_tLife
 	movh.a	%a5, hi:.LC0
 	lea	%a5, [%a5] lo:.LC0
 	call	eDatasetLifecycleCreate
-.LVL31:
-	.loc 1 95 0
+.LVL34:
+	.loc 1 105 0
 	ret
-.LFE2:
+.LFE3:
 	.size	eDatasetAppStartUp, .-eDatasetAppStartUp
 .section .text.vDatasetAppInit,"ax",@progbits
 	.align 1
 	.global	vDatasetAppInit
 	.type	vDatasetAppInit, @function
 vDatasetAppInit:
-.LFB3:
-	.loc 1 99 0
+.LFB4:
+	.loc 1 109 0
 	mov.aa	%a14, %SP
-.LCFI4:
-	.loc 1 101 0
+.LCFI5:
+	.loc 1 111 0
 	movh.a	%a4, hi:m_tLife
 	lea	%a4, [%a4] lo:m_tLife
 	call	vDatasetLifecycleInit
-.LVL32:
-	.loc 1 102 0
+.LVL35:
+	.loc 1 112 0
 	movh.a	%a4, hi:m_tDataset
 	lea	%a4, [%a4] lo:m_tDataset
 	mov	%d4, 0
 	mov	%d5, 4060
 	call	memset
-.LVL33:
-	.loc 1 103 0
+.LVL36:
+	.loc 1 113 0
 	movh.a	%a2, hi:m_tSync
 	lea	%a15, [%a2] lo:m_tSync
 	movh.a	%a4, hi:gDbSync_tRamSharedParameters
 	lea	%a4, [%a4] lo:gDbSync_tRamSharedParameters
 	st.a	[%a2] lo:m_tSync, %a4
-	.loc 1 104 0
+	.loc 1 114 0
 	mov	%d15, 0
 	st.b	[%a15] 5, %d15
-	.loc 1 105 0
+	.loc 1 115 0
 	mov	%d4, 0
 	call	eCoreDbSyncModeSet
-.LVL34:
+.LVL37:
 	eq	%d2, %d2, 0
 	movh.a	%a15, hi:m_boSyncConfigured
 	st.b	[%a15] lo:m_boSyncConfigured, %d2
-	.loc 1 107 0
+	.loc 1 117 0
 	movh.a	%a15, hi:m_boRevoked
 	ld.bu	%d15, [%a15] lo:m_boRevoked
-	jne	%d15, 1, .L41
+	jeq	%d15, 1, .L43
+	.loc 1 117 0 is_stmt 0 discriminator 2
+	movh.a	%a15, hi:m_boIntegrityLost
+	ld.bu	%d15, [%a15] lo:m_boIntegrityLost
+	jne	%d15, 1, .L44
+	.loc 1 117 0
 	mov	%d15, 3
-	j	.L40
-.L41:
+	j	.L42
+.L43:
+	mov	%d15, 3
+	j	.L42
+.L44:
 	mov	%d15, 0
-.L40:
-	.loc 1 107 0 is_stmt 0 discriminator 4
+.L42:
+	.loc 1 117 0 discriminator 6
 	movh.a	%a15, hi:m_eSyncState
 	st.b	[%a15] lo:m_eSyncState, %d15
-	.loc 1 108 0 is_stmt 1 discriminator 4
+	.loc 1 119 0 is_stmt 1 discriminator 6
 	mov	%d2, 0
 	movh.a	%a15, hi:m_u16Age
 	st.h	[%a15] lo:m_u16Age, %d2
-	.loc 1 109 0 discriminator 4
+	.loc 1 120 0 discriminator 6
 	mov	%d15, 0
 	movh.a	%a15, hi:m_boOwnerApplied
 	st.b	[%a15] lo:m_boOwnerApplied, %d2
-	.loc 1 110 0 discriminator 4
+	.loc 1 121 0 discriminator 6
 	movh.a	%a15, hi:m_boReady
 	st.b	[%a15] lo:m_boReady, %d15
-	.loc 1 112 0 discriminator 4
+	.loc 1 123 0 discriminator 6
 	movh.a	%a15, hi:m_boRestartRequested
 	st.b	[%a15] lo:m_boRestartRequested, %d15
-	.loc 1 113 0 discriminator 4
+	.loc 1 124 0 discriminator 6
 	call	vDatasetPublish
-.LVL35:
+.LVL38:
 	ret
-.LFE3:
+.LFE4:
 	.size	vDatasetAppInit, .-vDatasetAppInit
 .section .text.vDatasetAppRun,"ax",@progbits
 	.align 1
 	.global	vDatasetAppRun
 	.type	vDatasetAppRun, @function
 vDatasetAppRun:
-.LFB5:
-	.loc 1 229 0
+.LFB6:
+	.loc 1 246 0
 	mov.aa	%a14, %SP
-.LCFI5:
-	.loc 1 230 0
+.LCFI6:
+	.loc 1 247 0
 	movh.a	%a12, hi:m_boReady
 	ld.bu	%d8, [%a12] lo:m_boReady
-.LVL36:
-	.loc 1 233 0
+.LVL39:
+	.loc 1 250 0
 	mov	%d4, 0
 	call	vDatasetReceive
-.LVL37:
-	.loc 1 234 0
+.LVL40:
+	.loc 1 251 0
 	movh.a	%a15, hi:m_eSyncState
 	ld.bu	%d15, [%a15] lo:m_eSyncState
-	jne	%d15, 1, .L46
-	.loc 1 234 0 is_stmt 0 discriminator 1
+	jne	%d15, 1, .L49
+	.loc 1 251 0 is_stmt 0 discriminator 1
 	movh.a	%a2, hi:m_boOwnerApplied
 	ld.bu	%d15, [%a2] lo:m_boOwnerApplied
-	jne	%d15, 1, .L47
-	.loc 1 235 0 is_stmt 1
+	jne	%d15, 1, .L50
+	.loc 1 252 0 is_stmt 1
 	movh.a	%a13, hi:m_tLife
 	lea	%a13, [%a13] lo:m_tLife
 	ld.bu	%d15, [%a13] 12
-	jnz	%d15, .L48
-	.loc 1 238 0
+	jnz	%d15, .L51
+	.loc 1 255 0
 	movh.a	%a4, hi:m_tDataset
 	lea	%a4, [%a4] lo:m_tDataset
 	call	eDatasetLoadParameters
-.LVL38:
-	j	.L43
-.LVL39:
+.LVL41:
+	j	.L46
+.LVL42:
+.L49:
+	.loc 1 248 0
+	mov	%d2, -1
+	movh.a	%a13, hi:m_tLife
+	lea	%a13, [%a13] lo:m_tLife
+	j	.L46
+.L50:
+	mov	%d2, -1
+	movh.a	%a13, hi:m_tLife
+	lea	%a13, [%a13] lo:m_tLife
+	j	.L46
+.L51:
+	mov	%d2, -1
+.LVL43:
 .L46:
-	.loc 1 231 0
-	mov	%d2, -1
-	movh.a	%a13, hi:m_tLife
-	lea	%a13, [%a13] lo:m_tLife
-	j	.L43
-.L47:
-	mov	%d2, -1
-	movh.a	%a13, hi:m_tLife
-	lea	%a13, [%a13] lo:m_tLife
-	j	.L43
-.L48:
-	mov	%d2, -1
-.LVL40:
-.L43:
-	.loc 1 240 0
+	.loc 1 257 0
 	eq	%d5, %d2, 0
 	st.b	[%a12] lo:m_boReady, %d5
-	.loc 1 243 0
+	.loc 1 260 0
 	ld.bu	%d6, [%a13] 14
-	.loc 1 242 0
+	.loc 1 259 0
 	mov	%d4, %d8
 	ne	%d6, %d6, 0
 	call	boDatasetLossLatched
-.LVL41:
-	jne	%d2, 1, .L44
-	.loc 1 246 0
+.LVL44:
+	jne	%d2, 1, .L47
+	.loc 1 263 0
 	mov	%d15, 1
 	movh.a	%a2, hi:m_boRevoked
 	st.b	[%a2] lo:m_boRevoked, %d15
-	.loc 1 247 0
+	.loc 1 264 0
 	ld.bu	%d15, [%a15] lo:m_eSyncState
 	ne	%d2, %d15, 4
 	and.ne	%d2, %d15, 2
-	jz	%d2, .L44
-	.loc 1 249 0
+	jz	%d2, .L47
+	.loc 1 266 0
 	mov	%d15, 3
 	st.b	[%a15] lo:m_eSyncState, %d15
-.L44:
-	.loc 1 252 0
+.L47:
+	.loc 1 269 0
 	call	vDatasetPublish
-.LVL42:
-	.loc 1 253 0
+.LVL45:
+	.loc 1 270 0
 	movh.a	%a15, hi:m_boRestartRequested
 	ld.bu	%d15, [%a15] lo:m_boRestartRequested
-	jne	%d15, 1, .L42
-	.loc 1 258 0
+	jne	%d15, 1, .L45
+	.loc 1 275 0
 	call	vCoreShutDownByCommand
-.LVL43:
-.L42:
+.LVL46:
+.L45:
 	ret
-.LFE5:
+.LFE6:
 	.size	vDatasetAppRun, .-vDatasetAppRun
 .section .text.eDatasetAppShutDown,"ax",@progbits
 	.align 1
 	.global	eDatasetAppShutDown
 	.type	eDatasetAppShutDown, @function
 eDatasetAppShutDown:
-.LFB6:
-	.loc 1 269 0
+.LFB7:
+	.loc 1 286 0
 	mov.aa	%a14, %SP
-.LCFI6:
-	.loc 1 271 0
+.LCFI7:
+	.loc 1 288 0
 	mov	%d15, 0
 	movh.a	%a15, hi:m_boReady
 	st.b	[%a15] lo:m_boReady, %d15
-	.loc 1 272 0
+	.loc 1 289 0
 	movh.a	%a12, hi:m_tLife
 	lea	%a12, [%a12] lo:m_tLife
 	mov.aa	%a4, %a12
@@ -569,52 +617,60 @@ eDatasetAppShutDown:
 	lea	%a15, [%a15] lo:gDb_tRamDatasetStatusApp02
 	ld.bu	%d5, [%a15] 60
 	call	boDatasetLifecycleOpen
-.LVL44:
-	jne	%d2, 1, .L53
-	.loc 1 276 0
+.LVL47:
+	jne	%d2, 1, .L56
+	.loc 1 293 0
 	call	vDatasetPublishLifecycle
-.LVL45:
-	.loc 1 277 0
+.LVL48:
+	.loc 1 294 0
 	mov	%d4, 1
 	call	vDatasetReceive
-.LVL46:
-	.loc 1 278 0
+.LVL49:
+	.loc 1 295 0
 	call	vDatasetPublishLifecycle
-.LVL47:
-	.loc 1 279 0
+.LVL50:
+	.loc 1 296 0
 	mov.aa	%a4, %a12
 	call	eDatasetLifecycleWait
-.LVL48:
-	jeq	%d2, -1, .L54
-.L53:
-	.loc 1 285 0
+.LVL51:
+	jeq	%d2, -1, .L57
+.L56:
+	.loc 1 302 0
+	movh.a	%a15, hi:m_boIntegrityLost
+	ld.bu	%d15, [%a15] lo:m_boIntegrityLost
+	jne	%d15, 1, .L59
+	mov	%d15, 3
+	j	.L58
+.L59:
 	mov	%d15, 0
+.L58:
+	.loc 1 302 0 is_stmt 0 discriminator 4
 	movh.a	%a15, hi:m_eSyncState
 	st.b	[%a15] lo:m_eSyncState, %d15
-	.loc 1 286 0
+	.loc 1 303 0 is_stmt 1 discriminator 4
 	call	vDatasetPublish
-.LVL49:
-	.loc 1 287 0
+.LVL52:
+	.loc 1 304 0 discriminator 4
 	mov	%d2, 0
-.L54:
-	.loc 1 288 0
+.L57:
+	.loc 1 305 0
 	ret
-.LFE6:
+.LFE7:
 	.size	eDatasetAppShutDown, .-eDatasetAppShutDown
 .section .text.boDatasetAppReady,"ax",@progbits
 	.align 1
 	.global	boDatasetAppReady
 	.type	boDatasetAppReady, @function
 boDatasetAppReady:
-.LFB7:
-	.loc 1 292 0
+.LFB8:
+	.loc 1 309 0
 	mov.aa	%a14, %SP
-.LCFI7:
-	.loc 1 294 0
+.LCFI8:
+	.loc 1 311 0
 	movh.a	%a15, hi:m_boReady
 	ld.bu	%d2, [%a15] lo:m_boReady
 	ret
-.LFE7:
+.LFE8:
 	.size	boDatasetAppReady, .-boDatasetAppReady
 	.local	m_tLife
 .section .bss.a4,"aw",@nobits
@@ -623,8 +679,14 @@ boDatasetAppReady:
 	.size		 m_tLife,20
 m_tLife:
 	.space	20
-	.local	m_boRevoked
+	.local	m_boIntegrityLost
 .section .bss.a1,"aw",@nobits
+	.align 0
+	.type		 m_boIntegrityLost,@object
+	.size		 m_boIntegrityLost,1
+m_boIntegrityLost:
+	.space	1
+	.local	m_boRevoked
 	.align 0
 	.type		 m_boRevoked,@object
 	.size		 m_boRevoked,1
@@ -724,10 +786,10 @@ m_tDataset:
 	.uaword	.LEFDE4-.LASFDE4
 .LASFDE4:
 	.uaword	.Lframe0
-	.uaword	.LFB4
-	.uaword	.LFE4-.LFB4
+	.uaword	.LFB5
+	.uaword	.LFE5-.LFB5
 	.byte	0x4
-	.uaword	.LCFI2-.LFB4
+	.uaword	.LCFI2-.LFB5
 	.byte	0xd
 	.uleb128 0x1e
 	.align 2
@@ -760,10 +822,10 @@ m_tDataset:
 	.uaword	.LEFDE10-.LASFDE10
 .LASFDE10:
 	.uaword	.Lframe0
-	.uaword	.LFB5
-	.uaword	.LFE5-.LFB5
+	.uaword	.LFB4
+	.uaword	.LFE4-.LFB4
 	.byte	0x4
-	.uaword	.LCFI5-.LFB5
+	.uaword	.LCFI5-.LFB4
 	.byte	0xd
 	.uleb128 0x1e
 	.align 2
@@ -792,6 +854,18 @@ m_tDataset:
 	.uleb128 0x1e
 	.align 2
 .LEFDE14:
+.LSFDE16:
+	.uaword	.LEFDE16-.LASFDE16
+.LASFDE16:
+	.uaword	.Lframe0
+	.uaword	.LFB8
+	.uaword	.LFE8-.LFB8
+	.byte	0x4
+	.uaword	.LCFI8-.LFB8
+	.byte	0xd
+	.uleb128 0x1e
+	.align 2
+.LEFDE16:
 .section .text,"ax",@progbits
 .Letext0:
 	.file 2 "./include/ItfGlobal.h"
@@ -812,7 +886,7 @@ m_tDataset:
 	.file 17 "./include/core/ItfCore.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x3180
+	.uaword	0x31d3
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -3252,7 +3326,7 @@ m_tDataset:
 	.uleb128 0x16
 	.string	"vDatasetPublishLifecycle"
 	.byte	0x1
-	.byte	0x2b
+	.byte	0x2c
 	.byte	0x1
 	.uaword	.LFB0
 	.uaword	.LFE0
@@ -3262,7 +3336,7 @@ m_tDataset:
 	.uaword	0x2971
 	.uleb128 0x17
 	.uaword	.LVL0
-	.uaword	0x2eac
+	.uaword	0x2eff
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x64
@@ -3274,7 +3348,7 @@ m_tDataset:
 	.uleb128 0x16
 	.string	"vDatasetPublish"
 	.byte	0x1
-	.byte	0x37
+	.byte	0x38
 	.byte	0x1
 	.uaword	.LFB1
 	.uaword	.LFE1
@@ -3285,13 +3359,13 @@ m_tDataset:
 	.uleb128 0x19
 	.string	"u32Half"
 	.byte	0x1
-	.byte	0x39
+	.byte	0x3a
 	.uaword	0x2111
 	.byte	0x10
 	.uleb128 0x1a
 	.uaword	.LASF2
 	.byte	0x1
-	.byte	0x3a
+	.byte	0x3b
 	.uaword	0x2111
 	.uaword	.LLST0
 	.uleb128 0x1b
@@ -3299,7 +3373,7 @@ m_tDataset:
 	.uaword	0x2934
 	.uleb128 0x1c
 	.uaword	.LVL4
-	.uaword	0x2ee6
+	.uaword	0x2f39
 	.uaword	0x29db
 	.uleb128 0x18
 	.byte	0x1
@@ -3321,7 +3395,7 @@ m_tDataset:
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL5
-	.uaword	0x2ee6
+	.uaword	0x2f39
 	.uaword	0x29fa
 	.uleb128 0x18
 	.byte	0x1
@@ -3343,7 +3417,7 @@ m_tDataset:
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL6
-	.uaword	0x2f0b
+	.uaword	0x2f5e
 	.uaword	0x2a18
 	.uleb128 0x18
 	.byte	0x1
@@ -3364,7 +3438,7 @@ m_tDataset:
 	.byte	0
 	.uleb128 0x17
 	.uaword	.LVL7
-	.uaword	0x2f0b
+	.uaword	0x2f5e
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x55
@@ -3386,10 +3460,10 @@ m_tDataset:
 	.uleb128 0x16
 	.string	"vDatasetReceive"
 	.byte	0x1
-	.byte	0x7d
+	.byte	0x88
 	.byte	0x1
-	.uaword	.LFB4
-	.uaword	.LFE4
+	.uaword	.LFB5
+	.uaword	.LFE5
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
@@ -3397,36 +3471,36 @@ m_tDataset:
 	.uleb128 0x1d
 	.string	"boShutdown"
 	.byte	0x1
-	.byte	0x7d
+	.byte	0x88
 	.uaword	0x5cf
 	.uaword	.LLST1
 	.uleb128 0x1e
 	.string	"eResult"
 	.byte	0x1
-	.byte	0x7f
+	.byte	0x8a
 	.uaword	0x59a
 	.uaword	.LLST2
 	.uleb128 0x1e
 	.string	"ePeerBefore"
 	.byte	0x1
-	.byte	0x80
+	.byte	0x8b
 	.uaword	0x23c3
 	.uaword	.LLST3
 	.uleb128 0x1e
 	.string	"boNew"
 	.byte	0x1
-	.byte	0x81
+	.byte	0x8c
 	.uaword	0x5cf
 	.uaword	.LLST4
 	.uleb128 0x1e
 	.string	"u16MaxCalls"
 	.byte	0x1
-	.byte	0x82
+	.byte	0x8d
 	.uaword	0x1f30
 	.uaword	.LLST5
 	.uleb128 0x1c
 	.uaword	.LVL11
-	.uaword	0x2f30
+	.uaword	0x2f83
 	.uaword	0x2ad3
 	.uleb128 0x18
 	.byte	0x1
@@ -3437,7 +3511,7 @@ m_tDataset:
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL13
-	.uaword	0x2f59
+	.uaword	0x2fac
 	.uaword	0x2aea
 	.uleb128 0x18
 	.byte	0x1
@@ -3448,7 +3522,7 @@ m_tDataset:
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL17
-	.uaword	0x2f80
+	.uaword	0x2fd3
 	.uaword	0x2b04
 	.uleb128 0x18
 	.byte	0x1
@@ -3464,8 +3538,8 @@ m_tDataset:
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL29
-	.uaword	0x2fc1
+	.uaword	.LVL31
+	.uaword	0x3014
 	.uaword	0x2b18
 	.uleb128 0x18
 	.byte	0x1
@@ -3475,8 +3549,8 @@ m_tDataset:
 	.sleb128 0
 	.byte	0
 	.uleb128 0x17
-	.uaword	.LVL30
-	.uaword	0x2fe9
+	.uaword	.LVL32
+	.uaword	0x303c
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x66
@@ -3499,20 +3573,36 @@ m_tDataset:
 	.byte	0
 	.uleb128 0x1f
 	.byte	0x1
-	.string	"eDatasetAppStartUp"
+	.string	"vDatasetAppInvalidate"
 	.byte	0x1
-	.byte	0x5b
+	.byte	0x59
 	.byte	0x1
-	.uaword	0x59a
 	.uaword	.LFB2
 	.uaword	.LFE2
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x2b82
+	.uaword	0x2b6e
+	.uleb128 0x1b
+	.uaword	.LVL33
+	.uaword	0x2971
+	.byte	0
+	.uleb128 0x20
+	.byte	0x1
+	.string	"eDatasetAppStartUp"
+	.byte	0x1
+	.byte	0x65
+	.byte	0x1
+	.uaword	0x59a
+	.uaword	.LFB3
+	.uaword	.LFE3
+	.byte	0x1
+	.byte	0x9c
+	.byte	0x1
+	.uaword	0x2bb6
 	.uleb128 0x17
-	.uaword	.LVL31
-	.uaword	0x3028
+	.uaword	.LVL34
+	.uaword	0x307b
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x65
@@ -3527,22 +3617,22 @@ m_tDataset:
 	.uaword	m_tLife
 	.byte	0
 	.byte	0
-	.uleb128 0x20
+	.uleb128 0x1f
 	.byte	0x1
 	.string	"vDatasetAppInit"
 	.byte	0x1
-	.byte	0x62
+	.byte	0x6c
 	.byte	0x1
-	.uaword	.LFB3
-	.uaword	.LFE3
+	.uaword	.LFB4
+	.uaword	.LFE4
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x2bfd
+	.uaword	0x2c31
 	.uleb128 0x1c
-	.uaword	.LVL32
-	.uaword	0x3059
-	.uaword	0x2bbd
+	.uaword	.LVL35
+	.uaword	0x30ac
+	.uaword	0x2bf1
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x64
@@ -3551,9 +3641,9 @@ m_tDataset:
 	.uaword	m_tLife
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL33
-	.uaword	0x2f0b
-	.uaword	0x2be0
+	.uaword	.LVL36
+	.uaword	0x2f5e
+	.uaword	0x2c14
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x55
@@ -3573,9 +3663,9 @@ m_tDataset:
 	.uaword	m_tDataset
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL34
-	.uaword	0x307f
-	.uaword	0x2bf3
+	.uaword	.LVL37
+	.uaword	0x30d2
+	.uaword	0x2c27
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x54
@@ -3583,37 +3673,37 @@ m_tDataset:
 	.byte	0x30
 	.byte	0
 	.uleb128 0x1b
-	.uaword	.LVL35
+	.uaword	.LVL38
 	.uaword	0x2971
 	.byte	0
-	.uleb128 0x20
+	.uleb128 0x1f
 	.byte	0x1
 	.string	"vDatasetAppRun"
 	.byte	0x1
-	.byte	0xe4
+	.byte	0xf5
 	.byte	0x1
-	.uaword	.LFB5
-	.uaword	.LFE5
+	.uaword	.LFB6
+	.uaword	.LFE6
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x2c98
+	.uaword	0x2ccc
 	.uleb128 0x1e
 	.string	"boWasReady"
 	.byte	0x1
-	.byte	0xe6
+	.byte	0xf7
 	.uaword	0x1e22
 	.uaword	.LLST6
 	.uleb128 0x1e
 	.string	"eLoad"
 	.byte	0x1
-	.byte	0xe7
+	.byte	0xf8
 	.uaword	0x59a
 	.uaword	.LLST7
 	.uleb128 0x1c
-	.uaword	.LVL37
+	.uaword	.LVL40
 	.uaword	0x2a33
-	.uaword	0x2c5a
+	.uaword	0x2c8e
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x54
@@ -3621,9 +3711,9 @@ m_tDataset:
 	.byte	0x30
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL38
-	.uaword	0x30ac
-	.uaword	0x2c71
+	.uaword	.LVL41
+	.uaword	0x30ff
+	.uaword	0x2ca5
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x64
@@ -3632,9 +3722,9 @@ m_tDataset:
 	.uaword	m_tDataset
 	.byte	0
 	.uleb128 0x1c
-	.uaword	.LVL41
-	.uaword	0x30d7
-	.uaword	0x2c85
+	.uaword	.LVL44
+	.uaword	0x312a
+	.uaword	0x2cb9
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x54
@@ -3643,61 +3733,34 @@ m_tDataset:
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1b
-	.uaword	.LVL42
+	.uaword	.LVL45
 	.uaword	0x2971
 	.uleb128 0x1b
-	.uaword	.LVL43
-	.uaword	0x310a
+	.uaword	.LVL46
+	.uaword	0x315d
 	.byte	0
 	.uleb128 0x21
 	.byte	0x1
 	.string	"eDatasetAppShutDown"
 	.byte	0x1
-	.uahalf	0x10c
+	.uahalf	0x11d
 	.byte	0x1
 	.uaword	0x59a
-	.uaword	.LFB6
-	.uaword	.LFE6
+	.uaword	.LFB7
+	.uaword	.LFE7
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x2d21
+	.uaword	0x2d55
 	.uleb128 0x1c
-	.uaword	.LVL44
-	.uaword	0x3128
-	.uaword	0x2cde
-	.uleb128 0x18
-	.byte	0x1
-	.byte	0x54
-	.byte	0x1
-	.byte	0x31
-	.uleb128 0x18
-	.byte	0x1
-	.byte	0x64
-	.byte	0x2
-	.byte	0x8c
-	.sleb128 0
-	.byte	0
-	.uleb128 0x1b
-	.uaword	.LVL45
-	.uaword	0x2934
-	.uleb128 0x1c
-	.uaword	.LVL46
-	.uaword	0x2a33
-	.uaword	0x2cfa
-	.uleb128 0x18
-	.byte	0x1
-	.byte	0x54
-	.byte	0x1
-	.byte	0x31
-	.byte	0
-	.uleb128 0x1b
 	.uaword	.LVL47
-	.uaword	0x2934
-	.uleb128 0x1c
-	.uaword	.LVL48
-	.uaword	0x315d
-	.uaword	0x2d17
+	.uaword	0x317b
+	.uaword	0x2d12
+	.uleb128 0x18
+	.byte	0x1
+	.byte	0x54
+	.byte	0x1
+	.byte	0x31
 	.uleb128 0x18
 	.byte	0x1
 	.byte	0x64
@@ -3706,18 +3769,45 @@ m_tDataset:
 	.sleb128 0
 	.byte	0
 	.uleb128 0x1b
+	.uaword	.LVL48
+	.uaword	0x2934
+	.uleb128 0x1c
 	.uaword	.LVL49
+	.uaword	0x2a33
+	.uaword	0x2d2e
+	.uleb128 0x18
+	.byte	0x1
+	.byte	0x54
+	.byte	0x1
+	.byte	0x31
+	.byte	0
+	.uleb128 0x1b
+	.uaword	.LVL50
+	.uaword	0x2934
+	.uleb128 0x1c
+	.uaword	.LVL51
+	.uaword	0x31b0
+	.uaword	0x2d4b
+	.uleb128 0x18
+	.byte	0x1
+	.byte	0x64
+	.byte	0x2
+	.byte	0x8c
+	.sleb128 0
+	.byte	0
+	.uleb128 0x1b
+	.uaword	.LVL52
 	.uaword	0x2971
 	.byte	0
 	.uleb128 0x22
 	.byte	0x1
 	.string	"boDatasetAppReady"
 	.byte	0x1
-	.uahalf	0x123
+	.uahalf	0x134
 	.byte	0x1
 	.uaword	0x5cf
-	.uaword	.LFB7
-	.uaword	.LFE7
+	.uaword	.LFB8
+	.uaword	.LFE8
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
@@ -3794,9 +3884,17 @@ m_tDataset:
 	.byte	0x3
 	.uaword	m_boRevoked
 	.uleb128 0x23
-	.string	"m_tLife"
+	.string	"m_boIntegrityLost"
 	.byte	0x1
 	.byte	0x22
+	.uaword	0x5cf
+	.byte	0x5
+	.byte	0x3
+	.uaword	m_boIntegrityLost
+	.uleb128 0x23
+	.string	"m_tLife"
+	.byte	0x1
+	.byte	0x23
 	.uaword	0x279c
 	.byte	0x5
 	.byte	0x3
@@ -3830,13 +3928,13 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x23c3
 	.byte	0x1
-	.uaword	0x2edb
+	.uaword	0x2f2e
 	.uleb128 0x10
-	.uaword	0x2edb
+	.uaword	0x2f2e
 	.byte	0
 	.uleb128 0xc
 	.byte	0x4
-	.uaword	0x2ee1
+	.uaword	0x2f34
 	.uleb128 0xb
 	.uaword	0x279c
 	.uleb128 0x25
@@ -3847,7 +3945,7 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x761
 	.byte	0x1
-	.uaword	0x2f0b
+	.uaword	0x2f5e
 	.uleb128 0x10
 	.uaword	0x761
 	.uleb128 0x10
@@ -3863,7 +3961,7 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x761
 	.byte	0x1
-	.uaword	0x2f30
+	.uaword	0x2f83
 	.uleb128 0x10
 	.uaword	0x761
 	.uleb128 0x10
@@ -3879,7 +3977,7 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x5fc
 	.byte	0x1
-	.uaword	0x2f59
+	.uaword	0x2fac
 	.uleb128 0x10
 	.uaword	0x63c
 	.byte	0
@@ -3891,9 +3989,9 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x59a
 	.byte	0x1
-	.uaword	0x2f7a
+	.uaword	0x2fcd
 	.uleb128 0x10
-	.uaword	0x2f7a
+	.uaword	0x2fcd
 	.byte	0
 	.uleb128 0xc
 	.byte	0x4
@@ -3906,9 +4004,9 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x5cf
 	.byte	0x1
-	.uaword	0x2fbb
+	.uaword	0x300e
 	.uleb128 0x10
-	.uaword	0x2fbb
+	.uaword	0x300e
 	.uleb128 0x10
 	.uaword	0x5df
 	.uleb128 0x10
@@ -3926,9 +4024,9 @@ m_tDataset:
 	.byte	0x7f
 	.byte	0x1
 	.byte	0x1
-	.uaword	0x2fe3
+	.uaword	0x3036
 	.uleb128 0x10
-	.uaword	0x2fe3
+	.uaword	0x3036
 	.uleb128 0x10
 	.uaword	0x2665
 	.byte	0
@@ -3943,9 +4041,9 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x5cf
 	.byte	0x1
-	.uaword	0x301d
+	.uaword	0x3070
 	.uleb128 0x10
-	.uaword	0x301d
+	.uaword	0x3070
 	.uleb128 0x10
 	.uaword	0x63c
 	.uleb128 0x10
@@ -3955,7 +4053,7 @@ m_tDataset:
 	.byte	0
 	.uleb128 0xc
 	.byte	0x4
-	.uaword	0x3023
+	.uaword	0x3076
 	.uleb128 0xb
 	.uaword	0x21fe
 	.uleb128 0x25
@@ -3966,9 +4064,9 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x59a
 	.byte	0x1
-	.uaword	0x3059
+	.uaword	0x30ac
 	.uleb128 0x10
-	.uaword	0x2fbb
+	.uaword	0x300e
 	.uleb128 0x10
 	.uaword	0x1f8d
 	.byte	0
@@ -3979,9 +4077,9 @@ m_tDataset:
 	.byte	0xad
 	.byte	0x1
 	.byte	0x1
-	.uaword	0x307f
+	.uaword	0x30d2
 	.uleb128 0x10
-	.uaword	0x2fbb
+	.uaword	0x300e
 	.byte	0
 	.uleb128 0x27
 	.byte	0x1
@@ -3991,7 +4089,7 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x59a
 	.byte	0x1
-	.uaword	0x30ac
+	.uaword	0x30ff
 	.uleb128 0x10
 	.uaword	0x761
 	.uleb128 0x10
@@ -4005,9 +4103,9 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x59a
 	.byte	0x1
-	.uaword	0x30d7
+	.uaword	0x312a
 	.uleb128 0x10
-	.uaword	0x2fe3
+	.uaword	0x3036
 	.byte	0
 	.uleb128 0x25
 	.byte	0x1
@@ -4017,7 +4115,7 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x5cf
 	.byte	0x1
-	.uaword	0x310a
+	.uaword	0x315d
 	.uleb128 0x10
 	.uaword	0x5cf
 	.uleb128 0x10
@@ -4040,9 +4138,9 @@ m_tDataset:
 	.byte	0x1
 	.uaword	0x5cf
 	.byte	0x1
-	.uaword	0x315d
+	.uaword	0x31b0
 	.uleb128 0x10
-	.uaword	0x2fbb
+	.uaword	0x300e
 	.uleb128 0x10
 	.uaword	0x23c3
 	.uleb128 0x10
@@ -4057,7 +4155,7 @@ m_tDataset:
 	.uaword	0x59a
 	.byte	0x1
 	.uleb128 0x10
-	.uaword	0x2fbb
+	.uaword	0x300e
 	.byte	0
 	.byte	0
 .section .debug_abbrev,"",@progbits
@@ -4433,8 +4531,6 @@ m_tDataset:
 	.uleb128 0xb
 	.uleb128 0x27
 	.uleb128 0xc
-	.uleb128 0x49
-	.uleb128 0x13
 	.uleb128 0x11
 	.uleb128 0x1
 	.uleb128 0x12
@@ -4460,6 +4556,8 @@ m_tDataset:
 	.uleb128 0xb
 	.uleb128 0x27
 	.uleb128 0xc
+	.uleb128 0x49
+	.uleb128 0x13
 	.uleb128 0x11
 	.uleb128 0x1
 	.uleb128 0x12
@@ -4669,7 +4767,7 @@ m_tDataset:
 	.uahalf	0x1
 	.byte	0x54
 	.uaword	.LVL10
-	.uaword	.LFE4
+	.uaword	.LFE5
 	.uahalf	0x4
 	.byte	0xf3
 	.uleb128 0x1
@@ -4696,6 +4794,10 @@ m_tDataset:
 	.byte	0x5f
 	.uaword	.LVL27
 	.uaword	.LVL28
+	.uahalf	0x1
+	.byte	0x5f
+	.uaword	.LVL29
+	.uaword	.LVL30
 	.uahalf	0x1
 	.byte	0x5f
 	.uaword	0
@@ -4729,48 +4831,48 @@ m_tDataset:
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	.LVL13-1
-	.uaword	.LFE4
+	.uaword	.LFE5
 	.uahalf	0x1
 	.byte	0x59
 	.uaword	0
 	.uaword	0
 .LLST6:
-	.uaword	.LVL36
-	.uaword	.LVL37-1
+	.uaword	.LVL39
+	.uaword	.LVL40-1
 	.uahalf	0x5
 	.byte	0x3
 	.uaword	m_boReady
-	.uaword	.LVL37-1
-	.uaword	.LFE5
+	.uaword	.LVL40-1
+	.uaword	.LFE6
 	.uahalf	0x1
 	.byte	0x58
 	.uaword	0
 	.uaword	0
 .LLST7:
-	.uaword	.LVL36
-	.uaword	.LVL38
+	.uaword	.LVL39
+	.uaword	.LVL41
 	.uahalf	0x3
 	.byte	0x9
 	.byte	0xff
 	.byte	0x9f
-	.uaword	.LVL38
-	.uaword	.LVL39
+	.uaword	.LVL41
+	.uaword	.LVL42
 	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL39
-	.uaword	.LVL40
+	.uaword	.LVL42
+	.uaword	.LVL43
 	.uahalf	0x3
 	.byte	0x9
 	.byte	0xff
 	.byte	0x9f
-	.uaword	.LVL40
-	.uaword	.LVL41-1
+	.uaword	.LVL43
+	.uaword	.LVL44-1
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	0
 	.uaword	0
 .section .debug_aranges,"",@progbits
-	.uaword	0x54
+	.uaword	0x5c
 	.uahalf	0x2
 	.uaword	.Ldebug_info0
 	.byte	0x4
@@ -4781,18 +4883,20 @@ m_tDataset:
 	.uaword	.LFE0-.LFB0
 	.uaword	.LFB1
 	.uaword	.LFE1-.LFB1
-	.uaword	.LFB4
-	.uaword	.LFE4-.LFB4
+	.uaword	.LFB5
+	.uaword	.LFE5-.LFB5
 	.uaword	.LFB2
 	.uaword	.LFE2-.LFB2
 	.uaword	.LFB3
 	.uaword	.LFE3-.LFB3
-	.uaword	.LFB5
-	.uaword	.LFE5-.LFB5
+	.uaword	.LFB4
+	.uaword	.LFE4-.LFB4
 	.uaword	.LFB6
 	.uaword	.LFE6-.LFB6
 	.uaword	.LFB7
 	.uaword	.LFE7-.LFB7
+	.uaword	.LFB8
+	.uaword	.LFE8-.LFB8
 	.uaword	0
 	.uaword	0
 .section .debug_ranges,"",@progbits
@@ -4801,18 +4905,20 @@ m_tDataset:
 	.uaword	.LFE0
 	.uaword	.LFB1
 	.uaword	.LFE1
-	.uaword	.LFB4
-	.uaword	.LFE4
+	.uaword	.LFB5
+	.uaword	.LFE5
 	.uaword	.LFB2
 	.uaword	.LFE2
 	.uaword	.LFB3
 	.uaword	.LFE3
-	.uaword	.LFB5
-	.uaword	.LFE5
+	.uaword	.LFB4
+	.uaword	.LFE4
 	.uaword	.LFB6
 	.uaword	.LFE6
 	.uaword	.LFB7
 	.uaword	.LFE7
+	.uaword	.LFB8
+	.uaword	.LFE8
 	.uaword	0
 	.uaword	0
 .section .debug_macro,"",@progbits
@@ -5557,13 +5663,13 @@ m_tDataset:
 	.string	"_TTC_BUILD_DATE_MONTH_ 12"
 	.byte	0x1
 	.uleb128 0x3
-	.string	"_TTC_BUILD_DATE_DAY_ 7"
+	.string	"_TTC_BUILD_DATE_DAY_ 8"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 15"
+	.string	"_TTC_BUILD_DATE_HOUR_ 8"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 41"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 5"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

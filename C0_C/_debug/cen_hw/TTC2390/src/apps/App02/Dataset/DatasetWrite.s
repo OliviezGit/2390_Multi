@@ -7,12 +7,12 @@
 boDatasetWriteOwnsList:
 .LFB4:
 	.file 1 "src/apps/App02/Dataset/DatasetWrite.c"
-	.loc 1 119 0
+	.loc 1 130 0
 .LVL0:
 	mov.aa	%a14, %SP
 .LCFI0:
 .LVL1:
-	.loc 1 123 0
+	.loc 1 134 0
 	mov	%d15, 0
 	movh.a	%a15, hi:g_ctDatasetCfg
 	lea	%a15, [%a15] lo:g_ctDatasetCfg
@@ -20,7 +20,7 @@ boDatasetWriteOwnsList:
 	j	.L2
 .LVL2:
 .L4:
-	.loc 1 125 0
+	.loc 1 136 0
 	ld.w	%d2, [%a15] 20
 	madd	%d4, %d2, %d15, 16
 	mov.a	%a2, %d4
@@ -28,22 +28,22 @@ boDatasetWriteOwnsList:
 	mov.d	%d4, %a4
 	jeq	%d2, %d4, .L5
 .LVL3:
-	.loc 1 123 0 discriminator 2
+	.loc 1 134 0 discriminator 2
 	add	%d15, 1
 .LVL4:
 	extr.u	%d15, %d15, 0, 16
 .LVL5:
 .L2:
-	.loc 1 123 0 is_stmt 0 discriminator 1
+	.loc 1 134 0 is_stmt 0 discriminator 1
 	jlt.u	%d15, %d3, .L4
-	.loc 1 130 0 is_stmt 1
+	.loc 1 141 0 is_stmt 1
 	mov	%d2, 0
 	ret
 .LVL6:
 .L5:
-	.loc 1 127 0
+	.loc 1 138 0
 	mov	%d2, 1
-	.loc 1 131 0
+	.loc 1 142 0
 	ret
 .LFE4:
 	.size	boDatasetWriteOwnsList, .-boDatasetWriteOwnsList
@@ -55,39 +55,39 @@ boDatasetWriteOwnsList:
 	.type	vDatasetWriteReceive, @function
 vDatasetWriteReceive:
 .LFB1:
-	.loc 1 53 0
+	.loc 1 58 0
 .LVL7:
 	mov.aa	%a14, %SP
 .LCFI1:
 	sub.a	%SP, 16
 	mov	%d8, %d4
-	.loc 1 57 0
+	.loc 1 62 0
 	movh.a	%a4, hi:.LC0
 	lea	%a4, [%a4] lo:.LC0
 	call	tCoreTaskHandleFromName
 .LVL8:
 	mov	%d15, %d2
 .LVL9:
-	.loc 1 60 0
+	.loc 1 65 0
 	mov.u	%d2, 65535
 .LVL10:
 	jeq	%d15, %d2, .L7
-	.loc 1 60 0 is_stmt 0 discriminator 1
+	.loc 1 65 0 is_stmt 0 discriminator 1
 	mov	%d4, %d8
 	lea	%a4, [%a14] -2
 	call	eCoreMsgGetSender
 .LVL11:
 	jnz	%d2, .L7
-	.loc 1 61 0 is_stmt 1
+	.loc 1 66 0 is_stmt 1
 	ld.hu	%d2, [%a14] -2
 	jne	%d2, %d15, .L7
-	.loc 1 61 0 is_stmt 0 discriminator 1
+	.loc 1 66 0 is_stmt 0 discriminator 1
 	mov	%d4, %d8
 	lea	%a4, [%a14] -12
 	call	eCoreMsgGetMetadata
 .LVL12:
 	jnz	%d2, .L7
-	.loc 1 62 0 is_stmt 1
+	.loc 1 67 0 is_stmt 1
 	ld.w	%d2, [%a14] -8
 	mov	%d3, 0
 	movh	%d4, 68
@@ -96,16 +96,16 @@ vDatasetWriteReceive:
 .LVL13:
 	or.ne	%d15, %d3, 0
 	jnz	%d15, .L7
-	.loc 1 64 0
+	.loc 1 69 0
 	movh.a	%a15, hi:m_boShuttingDown
 	ld.bu	%d15, [%a15] lo:m_boShuttingDown
 	jeq	%d15, 1, .L8
-	.loc 1 64 0 is_stmt 0 discriminator 1
+	.loc 1 69 0 is_stmt 0 discriminator 1
 	call	boDatasetAppReady
 .LVL14:
 	jeq	%d2, 1, .L9
 .L8:
-	.loc 1 67 0 is_stmt 1
+	.loc 1 72 0 is_stmt 1
 	mov	%d4, %d8
 	mov	%d6, 34
 	movh	%d7, 68
@@ -114,32 +114,32 @@ vDatasetWriteReceive:
 .LVL15:
 	j	.L7
 .L9:
-	.loc 1 70 0
+	.loc 1 75 0
 	movh.a	%a15, hi:m_boQueued
 	ld.bu	%d15, [%a15] lo:m_boQueued
 	jnz	%d15, .L10
-	.loc 1 70 0 is_stmt 0 discriminator 1
+	.loc 1 75 0 is_stmt 0 discriminator 1
 	movh.a	%a2, hi:m_boStoring
 	ld.bu	%d15, [%a2] lo:m_boStoring
 	jnz	%d15, .L10
-	.loc 1 70 0 discriminator 2
+	.loc 1 75 0 discriminator 2
 	movh.a	%a2, hi:m_boReplyPending
 	ld.bu	%d15, [%a2] lo:m_boReplyPending
 	jnz	%d15, .L10
-	.loc 1 74 0 is_stmt 1
+	.loc 1 79 0 is_stmt 1
 	movh.a	%a2, hi:m_tMessage
 	st.w	[%a2] lo:m_tMessage, %d8
-	.loc 1 75 0
+	.loc 1 80 0
 	ld.d	%e2, [%a14] -12
 	movh.a	%a2, hi:m_u64Request
 	lea	%a2, [%a2] lo:m_u64Request
 	st.d	[%a2]0, %e2
-	.loc 1 76 0
+	.loc 1 81 0
 	mov	%d15, 1
 	st.b	[%a15] lo:m_boQueued, %d15
 	ret
 .L10:
-	.loc 1 82 0
+	.loc 1 87 0
 	mov	%d4, %d8
 	mov	%d6, 33
 	movh	%d7, 68
@@ -147,7 +147,7 @@ vDatasetWriteReceive:
 	call	eCoreMsgSetMetaData
 .LVL16:
 .L7:
-	.loc 1 87 0
+	.loc 1 92 0
 	mov	%d4, %d8
 	call	eCoreMsgRelease
 .LVL17:
@@ -159,11 +159,11 @@ vDatasetWriteReceive:
 	.type	vDatasetWriteReply, @function
 vDatasetWriteReply:
 .LFB0:
-	.loc 1 35 0
+	.loc 1 40 0
 	mov.aa	%a14, %SP
 .LCFI2:
 .LVL18:
-	.loc 1 37 0
+	.loc 1 42 0
 	movh.a	%a15, hi:m_tMessage
 	ld.w	%d4, [%a15] lo:m_tMessage
 	movh.a	%a2, hi:m_eReply
@@ -173,14 +173,14 @@ vDatasetWriteReply:
 	addi	%d7, %d7, 21330
 	call	eCoreMsgSetMetaData
 .LVL20:
-	.loc 1 40 0
+	.loc 1 45 0
 	jnz	%d2, .L16
-	.loc 1 42 0
+	.loc 1 47 0
 	ld.w	%d4, [%a15] lo:m_tMessage
 	call	eCoreMsgRelease
 .LVL21:
 .L16:
-	.loc 1 44 0
+	.loc 1 49 0
 	ne	%d15, %d2, -12
 	and.ne	%d15, %d2, 0
 	movh.a	%a15, hi:m_boReplyPending
@@ -193,11 +193,11 @@ vDatasetWriteReply:
 	.type	eDatasetWriteRestore, @function
 eDatasetWriteRestore:
 .LFB3:
-	.loc 1 104 0
+	.loc 1 109 0
 	mov.aa	%a14, %SP
 .LCFI3:
 	sub.a	%SP, 8
-	.loc 1 105 0
+	.loc 1 110 0
 	movh.a	%a15, hi:m_u8PreviousValue
 	ld.bu	%d15, [%a15] lo:m_u8PreviousValue
 	st.b	[%a14] -4, %d15
@@ -205,7 +205,7 @@ eDatasetWriteRestore:
 	st.b	[%a14] -3, %d15
 	st.b	[%a14] -2, %d15
 	st.b	[%a14] -1, %d15
-	.loc 1 110 0
+	.loc 1 115 0
 	mov	%d4, 0
 	movh.a	%a4, hi:m_tDbLink
 	lea	%a4, [%a4] lo:m_tDbLink
@@ -214,7 +214,16 @@ eDatasetWriteRestore:
 	lea	%a7, [%a14] -6
 	call	eDbListVarWriteCanFormat
 .LVL22:
-	.loc 1 111 0
+	mov	%d15, %d2
+.LVL23:
+	.loc 1 117 0
+	jz	%d2, .L18
+	.loc 1 119 0
+	call	vDatasetAppInvalidate
+.LVL24:
+.L18:
+	.loc 1 122 0
+	mov	%d2, %d15
 	ret
 .LFE3:
 	.size	eDatasetWriteRestore, .-eDatasetWriteRestore
@@ -223,44 +232,44 @@ eDatasetWriteRestore:
 	.type	eDatasetWriteStart, @function
 eDatasetWriteStart:
 .LFB5:
-	.loc 1 140 0
+	.loc 1 151 0
 	mov.aa	%a14, %SP
 .LCFI4:
 	sub.a	%SP, 24
-	.loc 1 142 0
+	.loc 1 153 0
 	movh.a	%a15, hi:m_u64Request
 	lea	%a15, [%a15] lo:m_u64Request
 	ld.w	%d15, [%a15]0
 	ld.w	%d2, [%a15] 4
 	extr.u	%d8, %d15, 0, 16
-.LVL23:
-	.loc 1 143 0
+.LVL25:
+	.loc 1 154 0
 	dextr	%d3, %d2, %d15, 8
 	and	%d9, %d3, 255
-.LVL24:
-	.loc 1 144 0
+.LVL26:
+	.loc 1 155 0
 	dextr	%d15, %d2, %d15, 16
-.LVL25:
+.LVL27:
 	and	%d15, 255
 	st.b	[%a14] -4, %d15
 	mov	%d15, 0
 	st.b	[%a14] -3, %d15
 	st.b	[%a14] -2, %d15
 	st.b	[%a14] -1, %d15
-	.loc 1 153 0
+	.loc 1 164 0
 	movh.a	%a15, hi:m_boShuttingDown
 	ld.bu	%d15, [%a15] lo:m_boShuttingDown
-	jeq	%d15, 1, .L24
-	.loc 1 153 0 is_stmt 0 discriminator 1
+	jeq	%d15, 1, .L28
+	.loc 1 164 0 is_stmt 0 discriminator 1
 	call	boDatasetAppReady
-.LVL26:
-	jne	%d2, 1, .L25
-	.loc 1 161 0 is_stmt 1
+.LVL28:
+	jne	%d2, 1, .L29
+	.loc 1 172 0 is_stmt 1
 	movh.a	%a13, hi:m_tDbLink
 	lea	%a15, [%a13] lo:m_tDbLink
 	mov	%d15, 0
 	st.b	[%a15] 2, %d15
-	.loc 1 162 0
+	.loc 1 173 0
 	lea	%a2, [%a14] -12
 	st.a	[%SP]0, %a2
 	lea	%a12, [%a14] -10
@@ -271,170 +280,170 @@ eDatasetWriteStart:
 	lea	%a6, [%a14] -9
 	lea	%a7, [%a14] -13
 	call	eCoreDbFindComIdx
-.LVL27:
-	jnz	%d2, .L26
-	.loc 1 164 0
+.LVL29:
+	jnz	%d2, .L30
+	.loc 1 175 0
 	ld.bu	%d15, [%a13] lo:m_tDbLink
 	movh.a	%a2, hi:gDb_ctRoot
 	lea	%a2, [%a2] lo:gDb_ctRoot
 	ld.bu	%d2, [%a2] 8
-	jge.u	%d15, %d2, .L27
-	.loc 1 165 0
+	jge.u	%d15, %d2, .L31
+	.loc 1 176 0
 	ld.w	%d8, [%a2] 12
-.LVL28:
+.LVL30:
 	madd	%d15, %d8, %d15, 136
 	mov.a	%a2, %d15
 	ld.a	%a4, [%a2] 52
 	call	boDatasetWriteOwnsList
-.LVL29:
-	jne	%d2, 1, .L28
-	.loc 1 166 0
+.LVL31:
+	jne	%d2, 1, .L32
+	.loc 1 177 0
 	mov.a	%a2, %d15
 	ld.bu	%d15, [%a2] 81
-	jne	%d15, 1, .L29
-	.loc 1 167 0
+	jne	%d15, 1, .L33
+	.loc 1 178 0
 	ld.bu	%d15, [%a14] -9
-	jne	%d15, 1, .L30
-	.loc 1 167 0 is_stmt 0 discriminator 1
+	jne	%d15, 1, .L34
+	.loc 1 178 0 is_stmt 0 discriminator 1
 	ld.bu	%d15, [%a14] -13
 	ne	%d15, %d15, 9
-	jnz	%d15, .L31
-	.loc 1 167 0 discriminator 2
+	jnz	%d15, .L35
+	.loc 1 178 0 discriminator 2
 	ld.bu	%d15, [%a14] -10
-	jne	%d15, 1, .L32
-	.loc 1 173 0 is_stmt 1
+	jne	%d15, 1, .L36
+	.loc 1 184 0 is_stmt 1
 	add	%d15, %d9, -1
 	and	%d15, 255
-	jge.u	%d15, 8, .L33
-	.loc 1 174 0
+	jge.u	%d15, 8, .L37
+	.loc 1 185 0
 	mov	%d4, 2
 	mov	%d5, %d9
 	ld.hu	%d6, [%a14] -12
 	call	boCoreCheckVarPermission
-.LVL30:
-	jne	%d2, 1, .L34
-	.loc 1 180 0
+.LVL32:
+	jne	%d2, 1, .L38
+	.loc 1 191 0
 	mov	%d4, 0
 	mov.aa	%a4, %a15
 	lea	%a5, [%a14] -8
 	lea	%a6, [%a14] -13
 	mov.aa	%a7, %a12
 	call	eDbListVarReadCanFormat
-.LVL31:
-	jnz	%d2, .L35
-	.loc 1 185 0
+.LVL33:
+	jnz	%d2, .L39
+	.loc 1 196 0
 	mov	%d4, 0
 	mov.aa	%a4, %a15
 	lea	%a5, [%a14] -4
 	lea	%a6, [%a14] -13
 	mov.aa	%a7, %a12
 	call	eDbListVarWriteCanFormat
-.LVL32:
-	mov	%d15, %d2
-.LVL33:
-	.loc 1 186 0
-	ld.bu	%d2, [%a14] -8
 .LVL34:
+	mov	%d15, %d2
+.LVL35:
+	.loc 1 197 0
+	ld.bu	%d2, [%a14] -8
+.LVL36:
 	movh.a	%a15, hi:m_u8PreviousValue
 	st.b	[%a15] lo:m_u8PreviousValue, %d2
-	.loc 1 187 0
-	jz	%d15, .L20
-	.loc 1 190 0
+	.loc 1 198 0
+	jz	%d15, .L24
+	.loc 1 201 0
 	call	eDatasetWriteRestore
-.LVL35:
-	jnz	%d2, .L36
-	.loc 1 190 0 is_stmt 0 discriminator 1
-	jeq	%d15, -5, .L37
-	.loc 1 190 0
+.LVL37:
+	jnz	%d2, .L40
+	.loc 1 201 0 is_stmt 0 discriminator 1
+	jeq	%d15, -5, .L41
+	.loc 1 201 0
 	mov	%d2, 114
 	ret
-.L36:
+.L40:
 	mov	%d2, 114
 	ret
-.L37:
+.L41:
 	mov	%d2, 49
 	ret
-.L20:
-	.loc 1 194 0 is_stmt 1
+.L24:
+	.loc 1 214 0 is_stmt 1
 	ld.bu	%d15, [%a13] lo:m_tDbLink
-.LVL36:
+.LVL38:
 	madd	%d2, %d8, %d15, 136
 	mov.a	%a15, %d2
 	ld.a	%a4, [%a15] 52
 	call	eCoreDbStoreList
-.LVL37:
-	mov	%d15, %d2
-.LVL38:
-	.loc 1 195 0
-	jnz	%d2, .L22
-	.loc 1 198 0
-	call	u16CoreNvmServerReqNo
 .LVL39:
+	mov	%d15, %d2
+.LVL40:
+	.loc 1 216 0
+	jnz	%d2, .L26
+	.loc 1 219 0
+	call	u16CoreNvmServerReqNo
+.LVL41:
 	movh.a	%a15, hi:m_u16NvRequest
 	st.h	[%a15] lo:m_u16NvRequest, %d2
-	.loc 1 199 0
+	.loc 1 220 0
 	mov	%d2, 120
 	ret
-.LVL40:
-.L22:
-	.loc 1 203 0
-	call	eDatasetWriteRestore
-.LVL41:
-	jnz	%d2, .L38
-	.loc 1 203 0 is_stmt 0 discriminator 1
-	jeq	%d15, -1, .L39
-	.loc 1 203 0
-	mov	%d2, 114
-	ret
-.L38:
-	mov	%d2, 114
-	ret
-.L39:
-	mov	%d2, 33
-	ret
 .LVL42:
-.L24:
-	.loc 1 155 0 is_stmt 1
-	mov	%d2, 34
-	ret
-.LVL43:
-.L25:
-	mov	%d2, 34
-	ret
 .L26:
-	.loc 1 170 0
-	mov	%d2, 49
+	.loc 1 224 0
+	call	eDatasetWriteRestore
+.LVL43:
+	jnz	%d2, .L42
+	.loc 1 224 0 is_stmt 0 discriminator 1
+	jeq	%d15, -1, .L43
+	.loc 1 224 0
+	mov	%d2, 114
 	ret
-.L27:
-	mov	%d2, 49
+.L42:
+	mov	%d2, 114
+	ret
+.L43:
+	mov	%d2, 33
 	ret
 .LVL44:
 .L28:
-	mov	%d2, 49
+	.loc 1 166 0 is_stmt 1
+	mov	%d2, 34
 	ret
+.LVL45:
 .L29:
-	mov	%d2, 49
+	mov	%d2, 34
 	ret
 .L30:
+	.loc 1 181 0
 	mov	%d2, 49
 	ret
 .L31:
 	mov	%d2, 49
 	ret
+.LVL46:
 .L32:
 	mov	%d2, 49
 	ret
 .L33:
-	.loc 1 176 0
-	mov	%d2, 51
+	mov	%d2, 49
 	ret
 .L34:
-	mov	%d2, 51
+	mov	%d2, 49
 	ret
 .L35:
-	.loc 1 182 0
+	mov	%d2, 49
+	ret
+.L36:
+	mov	%d2, 49
+	ret
+.L37:
+	.loc 1 187 0
+	mov	%d2, 51
+	ret
+.L38:
+	mov	%d2, 51
+	ret
+.L39:
+	.loc 1 193 0
 	mov	%d2, 114
-	.loc 1 204 0
+	.loc 1 225 0
 	ret
 .LFE5:
 	.size	eDatasetWriteStart, .-eDatasetWriteStart
@@ -444,19 +453,19 @@ eDatasetWriteStart:
 	.type	vDatasetWriteInit, @function
 vDatasetWriteInit:
 .LFB2:
-	.loc 1 92 0
+	.loc 1 97 0
 	mov.aa	%a14, %SP
 .LCFI5:
-	.loc 1 94 0
+	.loc 1 99 0
 	mov	%d15, 0
 	movh.a	%a15, hi:m_boShuttingDown
 	st.b	[%a15] lo:m_boShuttingDown, %d15
-	.loc 1 95 0
+	.loc 1 100 0
 	movh.a	%a4, hi:vDatasetWriteReceive
 	lea	%a4, [%a4] lo:vDatasetWriteReceive
 	mov	%d4, 0
 	call	eCoreMsgRegisterRcvCallback
-.LVL45:
+.LVL47:
 	ret
 .LFE2:
 	.size	vDatasetWriteInit, .-vDatasetWriteInit
@@ -466,87 +475,87 @@ vDatasetWriteInit:
 	.type	vDatasetWriteRun, @function
 vDatasetWriteRun:
 .LFB6:
-	.loc 1 208 0
+	.loc 1 229 0
 	mov.aa	%a14, %SP
 .LCFI6:
 	sub.a	%SP, 8
-	.loc 1 209 0
+	.loc 1 230 0
 	movh.a	%a15, hi:m_boStoring
 	ld.bu	%d15, [%a15] lo:m_boStoring
-	jeq	%d15, 1, .L53
+	jeq	%d15, 1, .L57
 	movh.a	%a12, hi:m_boReplyPending
-	j	.L42
-.L53:
+	j	.L46
+.L57:
 .LBB2:
-	.loc 1 213 0
+	.loc 1 234 0
 	lea	%a4, [%a14] -4
 	lea	%a5, [%a14] -2
 	call	eCoreNvmServerStatus
-.LVL46:
-	.loc 1 216 0
+.LVL48:
+	.loc 1 237 0
 	ld.hu	%d3, [%a14] -2
 	movh.a	%a2, hi:m_u16NvRequest
 	ld.hu	%d15, [%a2] lo:m_u16NvRequest
-	jne	%d3, %d15, .L43
-	.loc 1 216 0 is_stmt 0 discriminator 1
+	jne	%d3, %d15, .L47
+	.loc 1 237 0 is_stmt 0 discriminator 1
 	ld.h	%d4, [%a14] -4
-	jeq	%d4, -1, .L41
-.L43:
-	.loc 1 221 0 is_stmt 1
-	jne	%d3, %d15, .L45
-	.loc 1 221 0 is_stmt 0 discriminator 1
-	jnz	%d2, .L45
-	.loc 1 221 0 discriminator 2
+	jeq	%d4, -1, .L45
+.L47:
+	.loc 1 242 0 is_stmt 1
+	jne	%d3, %d15, .L49
+	.loc 1 242 0 is_stmt 0 discriminator 1
+	jnz	%d2, .L49
+	.loc 1 242 0 discriminator 2
 	ld.h	%d15, [%a14] -4
-	jnz	%d15, .L45
-	.loc 1 223 0 is_stmt 1
+	jnz	%d15, .L49
+	.loc 1 244 0 is_stmt 1
 	movh.a	%a2, hi:m_eReply
 	st.b	[%a2] lo:m_eReply, %d15
-	j	.L46
-.L45:
-	.loc 1 228 0
+	j	.L50
+.L49:
+	.loc 1 249 0
 	call	eDatasetWriteRestore
-.LVL47:
-	.loc 1 229 0
+.LVL49:
+	.loc 1 250 0
 	mov	%d15, 114
 	movh.a	%a2, hi:m_eReply
 	st.b	[%a2] lo:m_eReply, %d15
-.L46:
-	.loc 1 231 0
+.L50:
+	.loc 1 252 0
 	mov	%d15, 0
 	st.b	[%a15] lo:m_boStoring, %d15
-	.loc 1 232 0
+	.loc 1 253 0
 	movh.a	%a12, hi:m_boReplyPending
 	mov	%d15, 1
 	st.b	[%a12] lo:m_boReplyPending, %d15
-.L42:
+.L46:
 .LBE2:
-	.loc 1 234 0
+	.loc 1 255 0
 	movh.a	%a2, hi:m_boQueued
 	ld.bu	%d15, [%a2] lo:m_boQueued
-	jne	%d15, 1, .L48
-	.loc 1 237 0
+	jne	%d15, 1, .L52
+	.loc 1 258 0
 	mov	%d15, 0
 	st.b	[%a2] lo:m_boQueued, %d15
-	.loc 1 238 0
+	.loc 1 259 0
 	call	eDatasetWriteStart
-.LVL48:
+.LVL50:
 	movh.a	%a2, hi:m_eReply
 	st.b	[%a2] lo:m_eReply, %d2
-	.loc 1 239 0
+	.loc 1 260 0
 	eq	%d2, %d2, 120
 	st.b	[%a15] lo:m_boStoring, %d2
-	.loc 1 240 0
+	.loc 1 261 0
 	xor	%d2, %d2, 1
 	st.b	[%a12] lo:m_boReplyPending, %d2
-.L48:
-	.loc 1 243 0
+.L52:
+	.loc 1 264 0
 	ld.bu	%d15, [%a12] lo:m_boReplyPending
-	jne	%d15, 1, .L41
-	.loc 1 245 0
+	jne	%d15, 1, .L45
+	.loc 1 266 0
 	call	vDatasetWriteReply
-.LVL49:
-.L41:
+.LVL51:
+.L45:
 	ret
 .LFE6:
 	.size	vDatasetWriteRun, .-vDatasetWriteRun
@@ -556,25 +565,25 @@ vDatasetWriteRun:
 	.type	eDatasetWriteShutdown, @function
 eDatasetWriteShutdown:
 .LFB7:
-	.loc 1 251 0
+	.loc 1 272 0
 	mov.aa	%a14, %SP
 .LCFI7:
-	.loc 1 253 0
+	.loc 1 274 0
 	mov	%d15, 1
 	movh.a	%a15, hi:m_boShuttingDown
 	st.b	[%a15] lo:m_boShuttingDown, %d15
-	.loc 1 254 0
+	.loc 1 275 0
 	call	vDatasetWriteRun
-.LVL50:
-	.loc 1 255 0
+.LVL52:
+	.loc 1 276 0
 	movh.a	%a15, hi:m_boStoring
 	ld.bu	%d15, [%a15] lo:m_boStoring
-	jne	%d15, 1, .L56
+	jne	%d15, 1, .L60
 	mov	%d2, -1
 	ret
-.L56:
+.L60:
 	mov	%d2, 0
-	.loc 1 256 0
+	.loc 1 277 0
 	ret
 .LFE7:
 	.size	eDatasetWriteShutdown, .-eDatasetWriteShutdown
@@ -772,7 +781,7 @@ m_tMessage:
 	.file 15 "./include/protocol/PtcUds/ItfPtcUds.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x38c6
+	.uaword	0x3909
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -3566,7 +3575,7 @@ m_tMessage:
 	.uleb128 0x16
 	.string	"boDatasetWriteOwnsList"
 	.byte	0x1
-	.byte	0x76
+	.byte	0x81
 	.byte	0x1
 	.uaword	0x5d1
 	.uaword	.LFB4
@@ -3578,13 +3587,13 @@ m_tMessage:
 	.uleb128 0x17
 	.string	"pctList"
 	.byte	0x1
-	.byte	0x76
+	.byte	0x81
 	.uaword	0x3019
 	.uaword	.LLST0
 	.uleb128 0x18
 	.string	"u16Index"
 	.byte	0x1
-	.byte	0x78
+	.byte	0x83
 	.uaword	0x5fe
 	.uaword	.LLST1
 	.byte	0
@@ -3596,7 +3605,7 @@ m_tMessage:
 	.uleb128 0x19
 	.string	"vDatasetWriteReceive"
 	.byte	0x1
-	.byte	0x34
+	.byte	0x39
 	.byte	0x1
 	.uaword	.LFB1
 	.uaword	.LFE1
@@ -3607,13 +3616,13 @@ m_tMessage:
 	.uleb128 0x17
 	.string	"tMessage"
 	.byte	0x1
-	.byte	0x34
+	.byte	0x39
 	.uaword	0x2cc0
 	.uaword	.LLST2
 	.uleb128 0x1a
 	.string	"tSender"
 	.byte	0x1
-	.byte	0x36
+	.byte	0x3b
 	.uaword	0x2cad
 	.byte	0x2
 	.byte	0x8e
@@ -3621,7 +3630,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"u64Request"
 	.byte	0x1
-	.byte	0x37
+	.byte	0x3c
 	.uaword	0x656
 	.byte	0x2
 	.byte	0x8e
@@ -3629,12 +3638,12 @@ m_tMessage:
 	.uleb128 0x18
 	.string	"tApp01"
 	.byte	0x1
-	.byte	0x39
+	.byte	0x3e
 	.uaword	0x3126
 	.uaword	.LLST3
 	.uleb128 0x1b
 	.uaword	.LVL8
-	.uaword	0x360a
+	.uaword	0x3631
 	.uaword	0x30b0
 	.uleb128 0x1c
 	.byte	0x1
@@ -3645,7 +3654,7 @@ m_tMessage:
 	.byte	0
 	.uleb128 0x1b
 	.uaword	.LVL11
-	.uaword	0x363b
+	.uaword	0x3662
 	.uaword	0x30ca
 	.uleb128 0x1c
 	.byte	0x1
@@ -3662,7 +3671,7 @@ m_tMessage:
 	.byte	0
 	.uleb128 0x1b
 	.uaword	.LVL12
-	.uaword	0x366d
+	.uaword	0x3694
 	.uaword	0x30e4
 	.uleb128 0x1c
 	.byte	0x1
@@ -3679,10 +3688,10 @@ m_tMessage:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL14
-	.uaword	0x36a1
+	.uaword	0x36c8
 	.uleb128 0x1b
 	.uaword	.LVL15
-	.uaword	0x36bd
+	.uaword	0x36e4
 	.uaword	0x3101
 	.uleb128 0x1c
 	.byte	0x1
@@ -3693,7 +3702,7 @@ m_tMessage:
 	.byte	0
 	.uleb128 0x1b
 	.uaword	.LVL16
-	.uaword	0x36bd
+	.uaword	0x36e4
 	.uaword	0x3115
 	.uleb128 0x1c
 	.byte	0x1
@@ -3704,7 +3713,7 @@ m_tMessage:
 	.byte	0
 	.uleb128 0x1e
 	.uaword	.LVL17
-	.uaword	0x36eb
+	.uaword	0x3712
 	.uleb128 0x1c
 	.byte	0x1
 	.byte	0x54
@@ -3718,7 +3727,7 @@ m_tMessage:
 	.uleb128 0x19
 	.string	"vDatasetWriteReply"
 	.byte	0x1
-	.byte	0x22
+	.byte	0x27
 	.byte	0x1
 	.uaword	.LFB0
 	.uaword	.LFE0
@@ -3729,27 +3738,27 @@ m_tMessage:
 	.uleb128 0x1f
 	.string	"u64Reply"
 	.byte	0x1
-	.byte	0x24
+	.byte	0x29
 	.uaword	0x3187
 	.uleb128 0x18
 	.string	"eResult"
 	.byte	0x1
-	.byte	0x25
+	.byte	0x2a
 	.uaword	0x59c
 	.uaword	.LLST4
 	.uleb128 0x1d
 	.uaword	.LVL20
-	.uaword	0x36bd
+	.uaword	0x36e4
 	.uleb128 0x1d
 	.uaword	.LVL21
-	.uaword	0x36eb
+	.uaword	0x3712
 	.byte	0
 	.uleb128 0xd
 	.uaword	0x656
 	.uleb128 0x16
 	.string	"eDatasetWriteRestore"
 	.byte	0x1
-	.byte	0x67
+	.byte	0x6c
 	.byte	0x1
 	.uaword	0x59c
 	.uaword	.LFB3
@@ -3757,11 +3766,11 @@ m_tMessage:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x320d
+	.uaword	0x322e
 	.uleb128 0x20
 	.uaword	.LASF6
 	.byte	0x1
-	.byte	0x69
+	.byte	0x6e
 	.uaword	0x6d0
 	.byte	0x2
 	.byte	0x8e
@@ -3769,7 +3778,7 @@ m_tMessage:
 	.uleb128 0x20
 	.uaword	.LASF4
 	.byte	0x1
-	.byte	0x6a
+	.byte	0x6f
 	.uaword	0x1eb2
 	.byte	0x2
 	.byte	0x8e
@@ -3777,14 +3786,21 @@ m_tMessage:
 	.uleb128 0x20
 	.uaword	.LASF7
 	.byte	0x1
-	.byte	0x6b
+	.byte	0x70
 	.uaword	0x5e1
 	.byte	0x2
 	.byte	0x8e
 	.sleb128 -6
-	.uleb128 0x1e
+	.uleb128 0x18
+	.string	"eRestore"
+	.byte	0x1
+	.byte	0x73
+	.uaword	0x322e
+	.uaword	.LLST5
+	.uleb128 0x1b
 	.uaword	.LVL22
-	.uaword	0x3710
+	.uaword	0x3737
+	.uaword	0x3224
 	.uleb128 0x1c
 	.byte	0x1
 	.byte	0x67
@@ -3815,11 +3831,16 @@ m_tMessage:
 	.byte	0x1
 	.byte	0x30
 	.byte	0
+	.uleb128 0x1d
+	.uaword	.LVL24
+	.uaword	0x378a
 	.byte	0
+	.uleb128 0xd
+	.uaword	0x59c
 	.uleb128 0x16
 	.string	"eDatasetWriteStart"
 	.byte	0x1
-	.byte	0x8b
+	.byte	0x96
 	.byte	0x1
 	.uaword	0x2f9f
 	.uaword	.LFB5
@@ -3827,23 +3848,23 @@ m_tMessage:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x33b3
+	.uaword	0x33d9
 	.uleb128 0x18
 	.string	"u16Did"
 	.byte	0x1
-	.byte	0x8e
+	.byte	0x99
 	.uaword	0x252d
-	.uaword	.LLST5
+	.uaword	.LLST6
 	.uleb128 0x18
 	.string	"u8Access"
 	.byte	0x1
-	.byte	0x8f
+	.byte	0x9a
 	.uaword	0x1b92
-	.uaword	.LLST6
+	.uaword	.LLST7
 	.uleb128 0x1a
 	.string	"au8New"
 	.byte	0x1
-	.byte	0x90
+	.byte	0x9b
 	.uaword	0x6d0
 	.byte	0x2
 	.byte	0x8e
@@ -3851,7 +3872,7 @@ m_tMessage:
 	.uleb128 0x20
 	.uaword	.LASF6
 	.byte	0x1
-	.byte	0x91
+	.byte	0x9c
 	.uaword	0x6d0
 	.byte	0x2
 	.byte	0x8e
@@ -3859,7 +3880,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"u8Dim"
 	.byte	0x1
-	.byte	0x92
+	.byte	0x9d
 	.uaword	0x5e1
 	.byte	0x2
 	.byte	0x8e
@@ -3867,7 +3888,7 @@ m_tMessage:
 	.uleb128 0x20
 	.uaword	.LASF7
 	.byte	0x1
-	.byte	0x93
+	.byte	0x9e
 	.uaword	0x5e1
 	.byte	0x2
 	.byte	0x8e
@@ -3875,7 +3896,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"u16AccessCode"
 	.byte	0x1
-	.byte	0x94
+	.byte	0x9f
 	.uaword	0x5fe
 	.byte	0x2
 	.byte	0x8e
@@ -3883,7 +3904,7 @@ m_tMessage:
 	.uleb128 0x20
 	.uaword	.LASF4
 	.byte	0x1
-	.byte	0x95
+	.byte	0xa0
 	.uaword	0x1eb2
 	.byte	0x2
 	.byte	0x8e
@@ -3891,16 +3912,16 @@ m_tMessage:
 	.uleb128 0x18
 	.string	"eResult"
 	.byte	0x1
-	.byte	0x96
+	.byte	0xa1
 	.uaword	0x59c
-	.uaword	.LLST7
+	.uaword	.LLST8
 	.uleb128 0x1d
-	.uaword	.LVL26
-	.uaword	0x36a1
+	.uaword	.LVL28
+	.uaword	0x36c8
 	.uleb128 0x1b
-	.uaword	.LVL27
-	.uaword	0x3763
-	.uaword	0x3316
+	.uaword	.LVL29
+	.uaword	0x37a6
+	.uaword	0x333c
 	.uleb128 0x1c
 	.byte	0x1
 	.byte	0x67
@@ -3947,12 +3968,12 @@ m_tMessage:
 	.sleb128 -12
 	.byte	0
 	.uleb128 0x1d
-	.uaword	.LVL29
+	.uaword	.LVL31
 	.uaword	0x2fc3
 	.uleb128 0x1b
-	.uaword	.LVL30
-	.uaword	0x37a8
-	.uaword	0x3338
+	.uaword	.LVL32
+	.uaword	0x37eb
+	.uaword	0x335e
 	.uleb128 0x1c
 	.byte	0x1
 	.byte	0x55
@@ -3966,9 +3987,9 @@ m_tMessage:
 	.byte	0x32
 	.byte	0
 	.uleb128 0x1b
-	.uaword	.LVL31
-	.uaword	0x37e0
-	.uaword	0x3363
+	.uaword	.LVL33
+	.uaword	0x3823
+	.uaword	0x3389
 	.uleb128 0x1c
 	.byte	0x1
 	.byte	0x67
@@ -4000,9 +4021,9 @@ m_tMessage:
 	.byte	0x30
 	.byte	0
 	.uleb128 0x1b
-	.uaword	.LVL32
-	.uaword	0x3710
-	.uaword	0x338e
+	.uaword	.LVL34
+	.uaword	0x3737
+	.uaword	0x33b4
 	.uleb128 0x1c
 	.byte	0x1
 	.byte	0x67
@@ -4034,33 +4055,33 @@ m_tMessage:
 	.byte	0x30
 	.byte	0
 	.uleb128 0x1d
-	.uaword	.LVL35
+	.uaword	.LVL37
 	.uaword	0x318c
 	.uleb128 0x1d
-	.uaword	.LVL37
-	.uaword	0x3821
-	.uleb128 0x1d
 	.uaword	.LVL39
-	.uaword	0x3847
+	.uaword	0x3864
 	.uleb128 0x1d
 	.uaword	.LVL41
+	.uaword	0x388a
+	.uleb128 0x1d
+	.uaword	.LVL43
 	.uaword	0x318c
 	.byte	0
 	.uleb128 0x21
 	.byte	0x1
 	.string	"vDatasetWriteInit"
 	.byte	0x1
-	.byte	0x5b
+	.byte	0x60
 	.byte	0x1
 	.uaword	.LFB2
 	.uaword	.LFE2
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x33f2
+	.uaword	0x3418
 	.uleb128 0x1e
-	.uaword	.LVL45
-	.uaword	0x3868
+	.uaword	.LVL47
+	.uaword	0x38ab
 	.uleb128 0x1c
 	.byte	0x1
 	.byte	0x54
@@ -4078,22 +4099,22 @@ m_tMessage:
 	.byte	0x1
 	.string	"vDatasetWriteRun"
 	.byte	0x1
-	.byte	0xcf
+	.byte	0xe4
 	.byte	0x1
 	.uaword	.LFB6
 	.uaword	.LFE6
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x3494
+	.uaword	0x34ba
 	.uleb128 0x22
 	.uaword	.LBB2
 	.uaword	.LBE2
-	.uaword	0x3481
+	.uaword	0x34a7
 	.uleb128 0x1a
 	.string	"eStore"
 	.byte	0x1
-	.byte	0xd3
+	.byte	0xe8
 	.uaword	0x59c
 	.byte	0x2
 	.byte	0x8e
@@ -4101,7 +4122,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"u16Request"
 	.byte	0x1
-	.byte	0xd4
+	.byte	0xe9
 	.uaword	0x5fe
 	.byte	0x2
 	.byte	0x8e
@@ -4109,13 +4130,13 @@ m_tMessage:
 	.uleb128 0x18
 	.string	"eServer"
 	.byte	0x1
-	.byte	0xd5
-	.uaword	0x3494
-	.uaword	.LLST8
+	.byte	0xea
+	.uaword	0x34ba
+	.uaword	.LLST9
 	.uleb128 0x1b
-	.uaword	.LVL46
-	.uaword	0x389e
-	.uaword	0x3477
+	.uaword	.LVL48
+	.uaword	0x38e1
+	.uaword	0x349d
 	.uleb128 0x1c
 	.byte	0x1
 	.byte	0x65
@@ -4130,14 +4151,14 @@ m_tMessage:
 	.sleb128 -4
 	.byte	0
 	.uleb128 0x1d
-	.uaword	.LVL47
+	.uaword	.LVL49
 	.uaword	0x318c
 	.byte	0
 	.uleb128 0x1d
-	.uaword	.LVL48
-	.uaword	0x320d
+	.uaword	.LVL50
+	.uaword	0x3233
 	.uleb128 0x1d
-	.uaword	.LVL49
+	.uaword	.LVL51
 	.uaword	0x312b
 	.byte	0
 	.uleb128 0xd
@@ -4146,7 +4167,7 @@ m_tMessage:
 	.byte	0x1
 	.string	"eDatasetWriteShutdown"
 	.byte	0x1
-	.byte	0xfa
+	.uahalf	0x10f
 	.byte	0x1
 	.uaword	0x59c
 	.uaword	.LFB7
@@ -4154,15 +4175,15 @@ m_tMessage:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x34d1
+	.uaword	0x34f8
 	.uleb128 0x1d
-	.uaword	.LVL50
-	.uaword	0x33f2
+	.uaword	.LVL52
+	.uaword	0x3418
 	.byte	0
 	.uleb128 0x1a
 	.string	"m_tMessage"
 	.byte	0x1
-	.byte	0x10
+	.byte	0x15
 	.uaword	0x2cc0
 	.byte	0x5
 	.byte	0x3
@@ -4170,7 +4191,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"m_u64Request"
 	.byte	0x1
-	.byte	0x11
+	.byte	0x16
 	.uaword	0x656
 	.byte	0x5
 	.byte	0x3
@@ -4178,7 +4199,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"m_boQueued"
 	.byte	0x1
-	.byte	0x12
+	.byte	0x17
 	.uaword	0x5d1
 	.byte	0x5
 	.byte	0x3
@@ -4186,7 +4207,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"m_boStoring"
 	.byte	0x1
-	.byte	0x13
+	.byte	0x18
 	.uaword	0x5d1
 	.byte	0x5
 	.byte	0x3
@@ -4194,7 +4215,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"m_boReplyPending"
 	.byte	0x1
-	.byte	0x14
+	.byte	0x19
 	.uaword	0x5d1
 	.byte	0x5
 	.byte	0x3
@@ -4202,7 +4223,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"m_boShuttingDown"
 	.byte	0x1
-	.byte	0x15
+	.byte	0x1a
 	.uaword	0x5d1
 	.byte	0x5
 	.byte	0x3
@@ -4210,7 +4231,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"m_eReply"
 	.byte	0x1
-	.byte	0x16
+	.byte	0x1b
 	.uaword	0x2f9f
 	.byte	0x5
 	.byte	0x3
@@ -4218,7 +4239,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"m_tDbLink"
 	.byte	0x1
-	.byte	0x17
+	.byte	0x1c
 	.uaword	0x2995
 	.byte	0x5
 	.byte	0x3
@@ -4226,7 +4247,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"m_u8PreviousValue"
 	.byte	0x1
-	.byte	0x18
+	.byte	0x1d
 	.uaword	0x5e1
 	.byte	0x5
 	.byte	0x3
@@ -4234,7 +4255,7 @@ m_tMessage:
 	.uleb128 0x1a
 	.string	"m_u16NvRequest"
 	.byte	0x1
-	.byte	0x19
+	.byte	0x1e
 	.uaword	0x5fe
 	.byte	0x5
 	.byte	0x3
@@ -4243,7 +4264,7 @@ m_tMessage:
 	.string	"gDb_ctRoot"
 	.byte	0xb
 	.uahalf	0x1d9
-	.uaword	0x35ed
+	.uaword	0x3614
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0xd
@@ -4263,9 +4284,9 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x2cad
 	.byte	0x1
-	.uaword	0x3636
+	.uaword	0x365d
 	.uleb128 0x15
-	.uaword	0x3636
+	.uaword	0x365d
 	.byte	0
 	.uleb128 0xd
 	.uaword	0x29aa
@@ -4277,11 +4298,11 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x59c
 	.byte	0x1
-	.uaword	0x3667
+	.uaword	0x368e
 	.uleb128 0x15
 	.uaword	0x2cc0
 	.uleb128 0x15
-	.uaword	0x3667
+	.uaword	0x368e
 	.byte	0
 	.uleb128 0xe
 	.byte	0x4
@@ -4294,11 +4315,11 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x59c
 	.byte	0x1
-	.uaword	0x369b
+	.uaword	0x36c2
 	.uleb128 0x15
 	.uaword	0x2cc0
 	.uleb128 0x15
-	.uaword	0x369b
+	.uaword	0x36c2
 	.byte	0
 	.uleb128 0xe
 	.byte	0x4
@@ -4307,7 +4328,7 @@ m_tMessage:
 	.byte	0x1
 	.string	"boDatasetAppReady"
 	.byte	0xd
-	.byte	0xe4
+	.byte	0xe7
 	.byte	0x1
 	.uaword	0x5d1
 	.byte	0x1
@@ -4319,7 +4340,7 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x59c
 	.byte	0x1
-	.uaword	0x36eb
+	.uaword	0x3712
 	.uleb128 0x15
 	.uaword	0x2cc0
 	.uleb128 0x15
@@ -4333,7 +4354,7 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x59c
 	.byte	0x1
-	.uaword	0x3710
+	.uaword	0x3737
 	.uleb128 0x15
 	.uaword	0x2cc0
 	.byte	0
@@ -4345,26 +4366,33 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x59c
 	.byte	0x1
-	.uaword	0x3752
+	.uaword	0x3779
 	.uleb128 0x15
 	.uaword	0x1bc8
 	.uleb128 0x15
-	.uaword	0x3752
+	.uaword	0x3779
 	.uleb128 0x15
 	.uaword	0x2fb7
 	.uleb128 0x15
-	.uaword	0x375d
+	.uaword	0x3784
 	.uleb128 0x15
 	.uaword	0x2fb7
 	.byte	0
 	.uleb128 0xe
 	.byte	0x4
-	.uaword	0x3758
+	.uaword	0x377f
 	.uleb128 0xd
 	.uaword	0x2995
 	.uleb128 0xe
 	.byte	0x4
 	.uaword	0x1eb2
+	.uleb128 0x29
+	.byte	0x1
+	.string	"vDatasetAppInvalidate"
+	.byte	0xd
+	.byte	0xdf
+	.byte	0x1
+	.byte	0x1
 	.uleb128 0x27
 	.byte	0x1
 	.string	"eCoreDbFindComIdx"
@@ -4373,7 +4401,7 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x59c
 	.byte	0x1
-	.uaword	0x37a8
+	.uaword	0x37eb
 	.uleb128 0x15
 	.uaword	0x5fe
 	.uleb128 0x15
@@ -4383,7 +4411,7 @@ m_tMessage:
 	.uleb128 0x15
 	.uaword	0x2fb7
 	.uleb128 0x15
-	.uaword	0x375d
+	.uaword	0x3784
 	.uleb128 0x15
 	.uaword	0x2fbd
 	.uleb128 0x15
@@ -4397,7 +4425,7 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x5d1
 	.byte	0x1
-	.uaword	0x37e0
+	.uaword	0x3823
 	.uleb128 0x15
 	.uaword	0x1fe8
 	.uleb128 0x15
@@ -4413,15 +4441,15 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x59c
 	.byte	0x1
-	.uaword	0x3821
+	.uaword	0x3864
 	.uleb128 0x15
 	.uaword	0x1bc8
 	.uleb128 0x15
-	.uaword	0x3752
+	.uaword	0x3779
 	.uleb128 0x15
 	.uaword	0x2fb7
 	.uleb128 0x15
-	.uaword	0x375d
+	.uaword	0x3784
 	.uleb128 0x15
 	.uaword	0x2fb7
 	.byte	0
@@ -4433,11 +4461,11 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x59c
 	.byte	0x1
-	.uaword	0x3847
+	.uaword	0x388a
 	.uleb128 0x15
 	.uaword	0x288f
 	.byte	0
-	.uleb128 0x29
+	.uleb128 0x2a
 	.byte	0x1
 	.string	"u16CoreNvmServerReqNo"
 	.byte	0xb
@@ -4453,13 +4481,13 @@ m_tMessage:
 	.byte	0x1
 	.uaword	0x59c
 	.byte	0x1
-	.uaword	0x389e
+	.uaword	0x38e1
 	.uleb128 0x15
 	.uaword	0x2cd6
 	.uleb128 0x15
 	.uaword	0x5d1
 	.byte	0
-	.uleb128 0x2a
+	.uleb128 0x2b
 	.byte	0x1
 	.string	"eCoreNvmServerStatus"
 	.byte	0xb
@@ -4923,7 +4951,7 @@ m_tMessage:
 	.uleb128 0x3a
 	.uleb128 0xb
 	.uleb128 0x3b
-	.uleb128 0xb
+	.uleb128 0x5
 	.uleb128 0x27
 	.uleb128 0xc
 	.uleb128 0x49
@@ -5045,6 +5073,23 @@ m_tMessage:
 	.uleb128 0x3a
 	.uleb128 0xb
 	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x27
+	.uleb128 0xc
+	.uleb128 0x3c
+	.uleb128 0xc
+	.byte	0
+	.byte	0
+	.uleb128 0x2a
+	.uleb128 0x2e
+	.byte	0
+	.uleb128 0x3f
+	.uleb128 0xc
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
 	.uleb128 0x5
 	.uleb128 0x27
 	.uleb128 0xc
@@ -5054,7 +5099,7 @@ m_tMessage:
 	.uleb128 0xc
 	.byte	0
 	.byte	0
-	.uleb128 0x2a
+	.uleb128 0x2b
 	.uleb128 0x2e
 	.byte	0x1
 	.uleb128 0x3f
@@ -5152,53 +5197,56 @@ m_tMessage:
 	.uaword	0
 .LLST5:
 	.uaword	.LVL23
-	.uaword	.LVL25
+	.uaword	.LVL24-1
+	.uahalf	0x1
+	.byte	0x52
+	.uaword	.LVL24-1
+	.uaword	.LFE3
 	.uahalf	0x1
 	.byte	0x5f
-	.uaword	.LVL25
-	.uaword	.LVL28
-	.uahalf	0x1
-	.byte	0x58
-	.uaword	.LVL42
-	.uaword	.LVL44
-	.uahalf	0x1
-	.byte	0x58
 	.uaword	0
 	.uaword	0
 .LLST6:
-	.uaword	.LVL24
-	.uaword	.LVL26-1
+	.uaword	.LVL25
+	.uaword	.LVL27
+	.uahalf	0x1
+	.byte	0x5f
+	.uaword	.LVL27
+	.uaword	.LVL30
+	.uahalf	0x1
+	.byte	0x58
+	.uaword	.LVL44
+	.uaword	.LVL46
+	.uahalf	0x1
+	.byte	0x58
+	.uaword	0
+	.uaword	0
+.LLST7:
+	.uaword	.LVL26
+	.uaword	.LVL28-1
 	.uahalf	0x1
 	.byte	0x53
-	.uaword	.LVL26-1
-	.uaword	.LVL42
+	.uaword	.LVL28-1
+	.uaword	.LVL44
 	.uahalf	0x1
 	.byte	0x59
-	.uaword	.LVL42
-	.uaword	.LVL43
+	.uaword	.LVL44
+	.uaword	.LVL45
 	.uahalf	0x1
 	.byte	0x53
-	.uaword	.LVL43
+	.uaword	.LVL45
 	.uaword	.LFE5
 	.uahalf	0x1
 	.byte	0x59
 	.uaword	0
 	.uaword	0
-.LLST7:
-	.uaword	.LVL33
-	.uaword	.LVL34
-	.uahalf	0x1
-	.byte	0x52
-	.uaword	.LVL34
+.LLST8:
+	.uaword	.LVL35
 	.uaword	.LVL36
 	.uahalf	0x1
-	.byte	0x5f
-	.uaword	.LVL38
-	.uaword	.LVL39-1
-	.uahalf	0x1
 	.byte	0x52
-	.uaword	.LVL39-1
-	.uaword	.LVL40
+	.uaword	.LVL36
+	.uaword	.LVL38
 	.uahalf	0x1
 	.byte	0x5f
 	.uaword	.LVL40
@@ -5209,11 +5257,19 @@ m_tMessage:
 	.uaword	.LVL42
 	.uahalf	0x1
 	.byte	0x5f
+	.uaword	.LVL42
+	.uaword	.LVL43-1
+	.uahalf	0x1
+	.byte	0x52
+	.uaword	.LVL43-1
+	.uaword	.LVL44
+	.uahalf	0x1
+	.byte	0x5f
 	.uaword	0
 	.uaword	0
-.LLST8:
-	.uaword	.LVL46
-	.uaword	.LVL47-1
+.LLST9:
+	.uaword	.LVL48
+	.uaword	.LVL49-1
 	.uahalf	0x1
 	.byte	0x52
 	.uaword	0
@@ -6006,13 +6062,13 @@ m_tMessage:
 	.string	"_TTC_BUILD_DATE_MONTH_ 12"
 	.byte	0x1
 	.uleb128 0x3
-	.string	"_TTC_BUILD_DATE_DAY_ 7"
+	.string	"_TTC_BUILD_DATE_DAY_ 8"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 15"
+	.string	"_TTC_BUILD_DATE_HOUR_ 8"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 41"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 5"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -7448,6 +7504,7 @@ m_tMessage:
 	.extern	boCoreCheckVarPermission,STT_FUNC,0
 	.extern	gDb_ctRoot,STT_OBJECT,16
 	.extern	eCoreDbFindComIdx,STT_FUNC,0
+	.extern	vDatasetAppInvalidate,STT_FUNC,0
 	.extern	eDbListVarWriteCanFormat,STT_FUNC,0
 	.extern	eCoreMsgRelease,STT_FUNC,0
 	.extern	eCoreMsgSetMetaData,STT_FUNC,0

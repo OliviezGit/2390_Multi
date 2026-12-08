@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 15
-#define _TTC_BUILD_DATE_MINUTE_ 41
+#define _TTC_BUILD_DATE_DAY_ 8
+#define _TTC_BUILD_DATE_HOUR_ 8
+#define _TTC_BUILD_DATE_MINUTE_ 5
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5054,13 +5054,13 @@ TPtcUds gPtc_tUdsPtcUdsCfg =
 
     {
         { 0, ACC_CUSTOMER },
-        { 0, ACC_DEALER },
-        { 0, ACC_PRODUCTION },
-        { 0, ACC_SERVICE },
-        { 0, ACC_OEM },
-        { 0, ACC_INTEGRATOR },
-        { 0, ACC_ENGINEERING },
-        { 0, ACC_DEVELOPMENT }
+        { 1, ACC_DEALER },
+        { 3, ACC_PRODUCTION },
+        { 5, ACC_SERVICE },
+        { 7, ACC_OEM },
+        { 9, ACC_INTEGRATOR },
+        { 11, ACC_ENGINEERING },
+        { 13, ACC_DEVELOPMENT }
     },
 
     {

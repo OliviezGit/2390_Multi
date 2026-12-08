@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 15
-#define _TTC_BUILD_DATE_MINUTE_ 41
+#define _TTC_BUILD_DATE_DAY_ 8
+#define _TTC_BUILD_DATE_HOUR_ 8
+#define _TTC_BUILD_DATE_MINUTE_ 5
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6151,6 +6151,9 @@ extern void vDatasetAppInit(void);
 extern void vDatasetAppRun(void);
 
 
+extern void vDatasetAppInvalidate(void);
+
+
 
 
 extern ERetVal eDatasetAppShutDown(void);
@@ -6776,6 +6779,11 @@ extern TUint8 u8CoreTaskGetPartitionNumber( TBoolean* pboIsLockStep );
 # 14 "src/apps/App02/Dataset/DatasetWrite.c" 2
 
 
+
+
+
+
+
 static TMessageHandle m_tMessage;
 static TUint64 m_u64Request;
 static TBoolean m_boQueued;
@@ -6786,7 +6794,7 @@ static EUdsResponseCode m_eReply;
 static TDbLink m_tDbLink;
 static TUint8 m_u8PreviousValue;
 static TUint16 m_u16NvRequest;
-# 34 "src/apps/App02/Dataset/DatasetWrite.c"
+# 39 "src/apps/App02/Dataset/DatasetWrite.c"
 static void vDatasetWriteReply(void)
 {
     const TUint64 u64Reply = ((TUint64)DATASET_WRITE_REPLY << DATASET_WRITE_TAG_SHIFT) | (TUint64)m_eReply;
@@ -6863,7 +6871,13 @@ static ERetVal eDatasetWriteRestore(void)
     TUint8 u8ByteCount;
 
 
-    return eDbListVarWriteCanFormat(DATA_INTEL, &m_tDbLink, au8Previous, &eType, &u8ByteCount);
+    const ERetVal eRestore = eDbListVarWriteCanFormat(
+        DATA_INTEL, &m_tDbLink, au8Previous, &eType, &u8ByteCount);
+    if (eRestore != R_OKAY)
+    {
+        vDatasetAppInvalidate();
+    }
+    return eRestore;
 }
 
 
@@ -6945,9 +6959,10 @@ static EUdsResponseCode eDatasetWriteStart(void)
 
         return (eDatasetWriteRestore() == R_OKAY && eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF;
     }
-
-
-    eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].ptListRoot);
+# 213 "src/apps/App02/Dataset/DatasetWrite.c"
+    {
+        eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].ptListRoot);
+    }
     if (eResult == R_OKAY)
     {
 

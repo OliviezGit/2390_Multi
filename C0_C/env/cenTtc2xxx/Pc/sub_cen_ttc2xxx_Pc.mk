@@ -46,7 +46,8 @@ SUB_CC_INCLUDES_SYSTEM = \
 SUB_CC_INCLUDES_APP_App01 = \
 -I$(ROOT_PATH)/src/apps/App01 \
 -I$(ROOT_PATH)/src/apps/App01/AUTO_CEN_TTC2390 \
--I$(ROOT_PATH)/src/apps/App01/Dataset
+-I$(ROOT_PATH)/src/apps/App01/Dataset \
+-I$(ROOT_PATH)/src/apps/App01/UDS
 
 SUB_CC_INCLUDES_APP_App02 = \
 -I$(ROOT_PATH)/src/apps/App02 \
@@ -108,7 +109,11 @@ $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_Ver.o \
 $(OUT_PATH)/src/apps/App01/Dataset/Dataset.o \
 $(OUT_PATH)/src/apps/App01/Dataset/DatasetApp.o \
 $(OUT_PATH)/src/apps/App01/Dataset/DatasetCalibration.o \
-$(OUT_PATH)/src/apps/App01/Dataset/ReadParametersIntFlash.o
+$(OUT_PATH)/src/apps/App01/Dataset/ReadParametersIntFlash.o \
+$(OUT_PATH)/src/apps/App01/UDS/ManageSwitchToBootloader.o \
+$(OUT_PATH)/src/apps/App01/UDS/ReadHardwareInfo.o \
+$(OUT_PATH)/src/apps/App01/UDS/UdsDatasetWrite.o \
+$(OUT_PATH)/src/apps/App01/UDS/UdsMngt.o
 
 SUB_OBJECTS_APP_App02 = \
 $(OUT_PATH)/src/apps/App02/AppCode.o \
@@ -126,6 +131,7 @@ $(OUT_PATH)/src/apps/App02/AUTO_CEN_TTC2390/Cfg_Ver.o \
 $(OUT_PATH)/src/apps/App02/Dataset/Dataset.o \
 $(OUT_PATH)/src/apps/App02/Dataset/DatasetApp.o \
 $(OUT_PATH)/src/apps/App02/Dataset/DatasetCalibration.o \
+$(OUT_PATH)/src/apps/App02/Dataset/DatasetWrite.o \
 $(OUT_PATH)/src/apps/App02/Dataset/ReadParametersIntFlash.o
 
 SUB_LINT_GLOBAL = \
@@ -182,6 +188,7 @@ SUB_LINT_APP_App01 = \
 -I$(LINT_PATH)\src\apps\App01 \
 -I$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390 \
 -I$(LINT_PATH)\src\apps\App01\Dataset \
+-I$(LINT_PATH)\src\apps\App01\UDS \
 	$(LINT_PATH)\src\apps\App01\AppCode.c \
 	$(LINT_PATH)\src\apps\App01\AppMain.c \
 	$(LINT_PATH)\src\apps\App01\AppMem.c \
@@ -201,7 +208,11 @@ SUB_LINT_APP_App01 = \
 	$(LINT_PATH)\src\apps\App01\Dataset\Dataset.c \
 	$(LINT_PATH)\src\apps\App01\Dataset\DatasetApp.c \
 	$(LINT_PATH)\src\apps\App01\Dataset\DatasetCalibration.c \
-	$(LINT_PATH)\src\apps\App01\Dataset\ReadParametersIntFlash.c
+	$(LINT_PATH)\src\apps\App01\Dataset\ReadParametersIntFlash.c \
+	$(LINT_PATH)\src\apps\App01\UDS\ManageSwitchToBootloader.c \
+	$(LINT_PATH)\src\apps\App01\UDS\ReadHardwareInfo.c \
+	$(LINT_PATH)\src\apps\App01\UDS\UdsDatasetWrite.c \
+	$(LINT_PATH)\src\apps\App01\UDS\UdsMngt.c
 
 SUB_LINT_APP_App02 = \
 -I$(LINT_PATH)\src\apps\App02 \
@@ -222,4 +233,5 @@ SUB_LINT_APP_App02 = \
 	$(LINT_PATH)\src\apps\App02\Dataset\Dataset.c \
 	$(LINT_PATH)\src\apps\App02\Dataset\DatasetApp.c \
 	$(LINT_PATH)\src\apps\App02\Dataset\DatasetCalibration.c \
+	$(LINT_PATH)\src\apps\App02\Dataset\DatasetWrite.c \
 	$(LINT_PATH)\src\apps\App02\Dataset\ReadParametersIntFlash.c

@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 7
-#define _TTC_BUILD_DATE_HOUR_ 15
-#define _TTC_BUILD_DATE_MINUTE_ 41
+#define _TTC_BUILD_DATE_DAY_ 8
+#define _TTC_BUILD_DATE_HOUR_ 8
+#define _TTC_BUILD_DATE_MINUTE_ 5
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6104,6 +6104,9 @@ extern void vDatasetAppInit(void);
 extern void vDatasetAppRun(void);
 
 
+extern void vDatasetAppInvalidate(void);
+
+
 
 
 extern ERetVal eDatasetAppShutDown(void);
@@ -6848,8 +6851,9 @@ static TBoolean m_boReady;
 static TBoolean m_boRestartRequested;
 
 static TBoolean m_boRevoked;
+static TBoolean m_boIntegrityLost;
 static TDatasetLifecycle m_tLife;
-# 43 "src/apps/App02/Dataset/DatasetApp.c"
+# 44 "src/apps/App02/Dataset/DatasetApp.c"
 static void vDatasetPublishLifecycle(void)
 {
     gDb_tRamDatasetStatusApp02.u8DatasetLifecycleRequest = (TUint8)eDatasetLifecyclePublished(&m_tLife);
@@ -6895,6 +6899,15 @@ static void vDatasetPublish(void)
 }
 
 
+void vDatasetAppInvalidate(void)
+{
+    m_boIntegrityLost = ((TBoolean)1);
+    m_boReady = ((TBoolean)0);
+    m_eSyncState = DATASET_SYNC_INVALID;
+    vDatasetPublish();
+}
+
+
 
 
 
@@ -6914,7 +6927,8 @@ void vDatasetAppInit(void)
     m_tSync.boRequested = ((TBoolean)0);
     m_boSyncConfigured = (eCoreDbSyncModeSet(m_tSync.pvList, DB_SYNC_MANUAL) == R_OKAY) ? ((TBoolean)1) : ((TBoolean)0);
 
-    m_eSyncState = (m_boRevoked == ((TBoolean)1)) ? DATASET_SYNC_INVALID : DATASET_SYNC_WAIT;
+    m_eSyncState = ((m_boRevoked == ((TBoolean)1)) || (m_boIntegrityLost == ((TBoolean)1)))
+        ? DATASET_SYNC_INVALID : DATASET_SYNC_WAIT;
     m_u16Age = 0U;
     m_boOwnerApplied = ((TBoolean)0);
     m_boReady = ((TBoolean)0);
@@ -6922,7 +6936,7 @@ void vDatasetAppInit(void)
     m_boRestartRequested = ((TBoolean)0);
     vDatasetPublish();
 }
-# 125 "src/apps/App02/Dataset/DatasetApp.c"
+# 136 "src/apps/App02/Dataset/DatasetApp.c"
 static void vDatasetReceive(TBoolean boShutdown)
 {
     ERetVal eResult;
@@ -6957,6 +6971,12 @@ static void vDatasetReceive(TBoolean boShutdown)
     }
     if (boShutdown == ((TBoolean)1))
     {
+        return;
+    }
+    if (m_boIntegrityLost == ((TBoolean)1))
+    {
+
+        m_eSyncState = DATASET_SYNC_INVALID;
         return;
     }
     if (m_boRevoked == ((TBoolean)1))
@@ -7083,7 +7103,7 @@ ERetVal eDatasetAppShutDown(void)
         }
     }
 
-    m_eSyncState = DATASET_SYNC_WAIT;
+    m_eSyncState = (m_boIntegrityLost == ((TBoolean)1)) ? DATASET_SYNC_INVALID : DATASET_SYNC_WAIT;
     vDatasetPublish();
     return R_OKAY;
 }
