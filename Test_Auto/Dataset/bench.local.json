@@ -17,5 +17,6 @@
     "enable_hardware_commissioning":  true,
     "run_pc_cunit": true,
     "uds_load_sweep": true,
-    "vehicle_mode_required": false
+    "vehicle_mode_required": true,
+    "uds_level": 13
 }
