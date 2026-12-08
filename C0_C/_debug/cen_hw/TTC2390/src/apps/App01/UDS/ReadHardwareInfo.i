@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
 #define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 7
+#define _TTC_BUILD_DATE_MINUTE_ 55
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -7550,6 +7550,10 @@ extern EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
 
 
 extern void vUdsDatasetWriteRun(void);
+
+
+
+extern TBoolean boUdsDatasetWriteAllowsCalibrationUse(void);
 
 
 

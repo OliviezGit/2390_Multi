@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
 #define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 7
+#define _TTC_BUILD_DATE_MINUTE_ 55
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -7489,6 +7489,13 @@ static TBoolean boDatasetWriteOwnsList(const TDbListRoot *pctList)
     return ((TBoolean)0);
 }
 
+# 1 "src/apps/App02/Dataset/../../DatasetWriteValidation.inc" 1
+
+
+
+
+
+
 
 static TBoolean boDatasetWriteEnumContains(const TDatasetValueCfg *pctValue,
     const TUint8 *pcu8Data, TUint8 u8ByteCount)
@@ -7513,14 +7520,20 @@ static TBoolean boDatasetWriteEnumContains(const TDatasetValueCfg *pctValue,
 }
 
 
-static ERetVal eDatasetWriteCheckDomains(const void *pcvParameter, TUint8 u8Dim, TUint8 u8ByteCount)
+
+
+
+
+
+static ERetVal eDatasetWriteCheckDomains(const TDatasetCfg *pctCfg, const void *pcvParameter,
+    const TUint8 *pcu8Data, TUint8 u8Dim, TUint8 u8ByteCount)
 {
-    const TDatasetBlockCfg *pctFormat = &g_ctDatasetCfg.tFormat;
+    const TDatasetBlockCfg *pctFormat = &pctCfg->tFormat;
     TUint16 u16Slot = 0U;
     TUint16 u16Element;
 
 
-    while ((u16Slot < pctFormat->u16Count) && (g_ctDatasetCfg.cppvParameters[u16Slot] != pcvParameter))
+    while ((u16Slot < pctFormat->u16Count) && (pctCfg->cppvParameters[u16Slot] != pcvParameter))
     {
         ++u16Slot;
     }
@@ -7541,7 +7554,7 @@ static ERetVal eDatasetWriteCheckDomains(const void *pcvParameter, TUint8 u8Dim,
             {
                 return R_CONFIG;
             }
-            if (boDatasetWriteEnumContains(pctValue, &m_au8RequestData[u16Element * u8ByteCount], u8ByteCount) != ((TBoolean)1))
+            if (boDatasetWriteEnumContains(pctValue, &pcu8Data[u16Element * u8ByteCount], u8ByteCount) != ((TBoolean)1))
             {
                 return R_RANGE;
             }
@@ -7549,6 +7562,7 @@ static ERetVal eDatasetWriteCheckDomains(const void *pcvParameter, TUint8 u8Dim,
     }
     return R_OKAY;
 }
+# 212 "src/apps/App02/Dataset/DatasetWrite.c" 2
 
 
 
@@ -7609,7 +7623,8 @@ static EUdsResponseCode eDatasetWriteStart(void)
     {
         return UDS_COM_NRFSC;
     }
-    eResult = eDatasetWriteCheckDomains(pctList->cptNvmVarTab[m_tDbLink.u8VarIdx].vpVal, u8Dim, u8ByteCount);
+    eResult = eDatasetWriteCheckDomains(&g_ctDatasetCfg, pctList->cptNvmVarTab[m_tDbLink.u8VarIdx].vpVal,
+        m_au8RequestData, u8Dim, u8ByteCount);
     if (eResult != R_OKAY)
     {
         return (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF;
@@ -7651,7 +7666,7 @@ static EUdsResponseCode eDatasetWriteStart(void)
                 (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF);
         }
     }
-# 383 "src/apps/App02/Dataset/DatasetWrite.c"
+# 325 "src/apps/App02/Dataset/DatasetWrite.c"
     {
         eResult = eCoreDbStoreList(pctList->ptListRoot);
     }

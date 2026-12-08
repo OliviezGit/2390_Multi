@@ -293,7 +293,7 @@ vAppRun:
 	call	vUdsDatasetWriteRun
 .LVL22:
 	.loc 1 207 0
-	call	boDatasetAppReady
+	call	boUdsDatasetWriteAllowsCalibrationUse
 .LVL23:
 	ret
 .LFE8:
@@ -515,7 +515,7 @@ vAppTestEnd:
 	.file 11 "src/apps/App01/UDS/UdsDatasetWrite.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x1630
+	.uaword	0x1644
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -1990,16 +1990,16 @@ vAppTestEnd:
 	.uaword	.LLST6
 	.uleb128 0x11
 	.uaword	.LVL25
-	.uaword	0x15db
+	.uaword	0x15ef
 	.uleb128 0x11
 	.uaword	.LVL27
-	.uaword	0x15f9
+	.uaword	0x160d
 	.uleb128 0x11
 	.uaword	.LVL29
 	.uaword	0x154a
 	.uleb128 0x11
 	.uaword	.LVL30
-	.uaword	0x161c
+	.uaword	0x1630
 	.byte	0
 	.uleb128 0xe
 	.uaword	0x5fa
@@ -2153,9 +2153,9 @@ vAppTestEnd:
 	.byte	0x1
 	.uleb128 0x1b
 	.byte	0x1
-	.string	"boDatasetAppReady"
-	.byte	0x6
-	.byte	0xfa
+	.string	"boUdsDatasetWriteAllowsCalibrationUse"
+	.byte	0xb
+	.byte	0x1f
 	.byte	0x1
 	.uaword	0x627
 	.byte	0x1
@@ -2171,7 +2171,7 @@ vAppTestEnd:
 	.byte	0x1
 	.string	"eUdsDatasetWriteShutdown"
 	.byte	0xb
-	.byte	0x21
+	.byte	0x25
 	.byte	0x1
 	.uaword	0x5fa
 	.byte	0x1
@@ -3518,7 +3518,7 @@ vAppTestEnd:
 	.string	"_TTC_BUILD_DATE_HOUR_ 18"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 7"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 55"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -6272,7 +6272,7 @@ vAppTestEnd:
 	.extern	vUdsMngtShutdown,STT_FUNC,0
 	.extern	eUdsDatasetWriteShutdown,STT_FUNC,0
 	.extern	eDatasetAppShutDown,STT_FUNC,0
-	.extern	boDatasetAppReady,STT_FUNC,0
+	.extern	boUdsDatasetWriteAllowsCalibrationUse,STT_FUNC,0
 	.extern	vUdsDatasetWriteRun,STT_FUNC,0
 	.extern	vUdsDatasetReadRun,STT_FUNC,0
 	.extern	vUdsMngtRun,STT_FUNC,0

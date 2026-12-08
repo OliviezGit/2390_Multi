@@ -248,7 +248,7 @@
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
 #define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 7
+#define _TTC_BUILD_DATE_MINUTE_ 55
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5042,6 +5042,10 @@ extern void vUdsDatasetWriteRun(void);
 
 
 
+extern TBoolean boUdsDatasetWriteAllowsCalibrationUse(void);
+
+
+
 
 
 extern ERetVal eUdsDatasetWriteShutdown(void);
@@ -7492,6 +7496,81 @@ size_t strnlen_s(const char *, size_t);
 
 # 19 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
 
+# 1 "src/apps/App01/UDS/../../DatasetWriteValidation.inc" 1
+
+
+
+
+
+
+
+static TBoolean boDatasetWriteEnumContains(const TDatasetValueCfg *pctValue,
+    const TUint8 *pcu8Data, TUint8 u8ByteCount)
+{
+    const TUint32 u32Mask = (TUint32)0xFFFFFFFFUL >> (8U * (DATASET_WRITE_ELEMENT_BYTES - u8ByteCount));
+    TUint32 u32Word = 0U;
+    TUint16 u16Member;
+    TUint8 u8Byte;
+
+    for (u8Byte = 0U; u8Byte < u8ByteCount; ++u8Byte)
+    {
+        u32Word = (u32Word << 8U) | (TUint32)pcu8Data[u8Byte];
+    }
+    for (u16Member = 0U; u16Member < pctValue->u16AllowedCount; ++u16Member)
+    {
+        if ((pctValue->pcu32Allowed[u16Member] & u32Mask) == u32Word)
+        {
+            return ((TBoolean)1);
+        }
+    }
+    return ((TBoolean)0);
+}
+
+
+
+
+
+
+
+static ERetVal eDatasetWriteCheckDomains(const TDatasetCfg *pctCfg, const void *pcvParameter,
+    const TUint8 *pcu8Data, TUint8 u8Dim, TUint8 u8ByteCount)
+{
+    const TDatasetBlockCfg *pctFormat = &pctCfg->tFormat;
+    TUint16 u16Slot = 0U;
+    TUint16 u16Element;
+
+
+    while ((u16Slot < pctFormat->u16Count) && (pctCfg->cppvParameters[u16Slot] != pcvParameter))
+    {
+        ++u16Slot;
+    }
+    if (u16Slot == pctFormat->u16Count)
+    {
+        return R_OKAY;
+    }
+    if (((TUint32)u16Slot + (TUint32)u8Dim) > (TUint32)pctFormat->u16Count)
+    {
+        return R_CONFIG;
+    }
+    for (u16Element = 0U; u16Element < u8Dim; ++u16Element)
+    {
+        const TDatasetValueCfg *pctValue = &pctFormat->pctValues[u16Slot + u16Element];
+        if (pctValue->u16AllowedCount != 0U)
+        {
+            if ((pctValue->pcu32Allowed == ((void *)0)) || (pctValue->u32NativeSize != (TUint32)u8ByteCount))
+            {
+                return R_CONFIG;
+            }
+            if (boDatasetWriteEnumContains(pctValue, &pcu8Data[u16Element * u8ByteCount], u8ByteCount) != ((TBoolean)1))
+            {
+                return R_RANGE;
+            }
+        }
+    }
+    return R_OKAY;
+}
+# 21 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
+
 
 
 enum { UDS_DATASET_MAX_WAIT_CALLS = 200, UDS_DATASET_WAIT_STATE = 1 };
@@ -7516,7 +7595,7 @@ static TDbLink m_tLocalLink;
 static TUint8 m_u8LocalDimension;
 static TUint8 m_au8LocalPrevious[DATASET_WRITE_MAX_ELEMENTS][DATASET_WRITE_ELEMENT_BYTES];
 static TUint16 m_u16LocalRequest;
-# 58 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 60 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static TBoolean boUdsDatasetOwnsList(const TDbListRoot *ptListRoot)
 {
     TUint16 u16Index;
@@ -7563,7 +7642,7 @@ static ERetVal eUdsDatasetRestoreLocal(TUint16 u16Count)
     }
     return eFirst;
 }
-# 113 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 115 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetAbortLocal(TUint16 u16Did, TUint16 u16Count,
     EUdsResponseCode eFailure)
 {
@@ -7592,10 +7671,11 @@ static EUdsResponseCode eUdsDatasetAbortLocal(TUint16 u16Did, TUint16 u16Count,
     }
     return eFailure;
 }
-# 155 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 157 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen,
     const TUint8 au8Data[], TDbLink tLink, TUint8 u8Dimension, TUint8 u8Bytes, TUint16 u16AccessCode)
 {
+    const TDbList *pctList = &gDb_ctRoot.pctListTab[tLink.u8ListIdx];
     const EAccLevel eAccess = ePtcUdsGetAccessLevel(UDS_IDX_PtcUds);
     TUint16 u16Index;
     TUint16 u16Request;
@@ -7618,6 +7698,17 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
     {
         return UDS_COM_BRR;
     }
+    if ((pctList->cptNvmVarTab == ((void *)0)) || (tLink.u8VarIdx >= pctList->u16VarMax))
+    {
+        return UDS_COM_ROOR;
+    }
+    eResult = eDatasetWriteCheckDomains(&g_ctDatasetCfg, pctList->cptNvmVarTab[tLink.u8VarIdx].vpVal,
+        au8Data, u8Dimension, u8Bytes);
+    if (eResult != R_OKAY)
+    {
+        return (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF;
+    }
+
     m_tLocalLink = tLink;
     m_u8LocalDimension = u8Dimension;
 
@@ -7656,9 +7747,9 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
                 (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF);
         }
     }
-# 228 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 242 "src/apps/App01/UDS/UdsDatasetWrite.c"
     {
-        eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[tLink.u8ListIdx].ptListRoot);
+        eResult = eCoreDbStoreList(pctList->ptListRoot);
     }
     if (eResult != R_OKAY)
     {
@@ -7675,7 +7766,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
     m_boReplyReady = ((TBoolean)0);
     return UDS_COM_RCRRP;
 }
-# 255 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 269 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetSend(TUint16 u16Did, TUint16 u16DataLen,
     const TUint8 au8Data[], EAccLevel eAccess)
 {
@@ -7851,6 +7942,15 @@ void vUdsDatasetWriteRun(void)
         ERetVal eStore;
         TUint16 u16Request;
         const ENvmServerSta eServer = eCoreNvmServerStatus(&eStore, &u16Request);
+        if ((eServer != NVM_SERVER_STA_FREE) && (m_boLocalRollbackOnly != ((TBoolean)1))
+            && (u16Request != m_u16LocalRequest))
+        {
+
+            vPrint("ERR Dataset local store: %d (request %u, expected %u)",
+                (int)eStore, (unsigned int)u16Request, (unsigned int)m_u16LocalRequest);
+            m_eLocalFailure = UDS_COM_GPF;
+            m_boLocalRollbackOnly = ((TBoolean)1);
+        }
 
         if ((eServer == NVM_SERVER_STA_FREE)
             && ((m_boLocalRollbackOnly == ((TBoolean)1)) || (u16Request != m_u16LocalRequest) || (eStore != R_BUSY)))
@@ -7884,6 +7984,7 @@ void vUdsDatasetWriteRun(void)
                     m_boReplyReady = ((TBoolean)1);
                 }
             }
+            m_boLocalRollbackOnly = ((TBoolean)0);
             m_boLocalStorePending = ((TBoolean)0);
         }
     }
@@ -7965,4 +8066,10 @@ ERetVal eUdsDatasetWriteShutdown(void)
 TBoolean boUdsDatasetWriteBusy(void)
 {
     return ((m_boOutstanding == ((TBoolean)1)) || (m_boLocalStorePending == ((TBoolean)1))) ? ((TBoolean)1) : ((TBoolean)0);
+}
+
+
+TBoolean boUdsDatasetWriteAllowsCalibrationUse(void)
+{
+    return ((boDatasetAppReady() == ((TBoolean)1)) && (m_boLocalRollbackOnly != ((TBoolean)1))) ? ((TBoolean)1) : ((TBoolean)0);
 }
