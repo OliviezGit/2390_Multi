@@ -39,6 +39,9 @@ ROLLBACK_CASES = (
     "typed_array_rollback",
     "typed_failed_store",
     "typed_length_access_busy",
+    "typed_array_success",
+    "typed_deferred_rollback",
+    "typed_ipc_transport",
 )
 EXPECTED_TESTS = {
     "AppStartUp": {"TransportCreate", "AppLinCreate"},

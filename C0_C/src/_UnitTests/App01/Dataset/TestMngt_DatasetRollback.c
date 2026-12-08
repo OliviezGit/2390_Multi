@@ -59,6 +59,18 @@ static unsigned uWrites;
 static TUint8 au8TestPayload[DATASET_WRITE_PAYLOAD_BYTES];
 static TUint32 u32TestPayloadSize = DATASET_WRITE_PAYLOAD_BYTES;
 static EMsgDataAreaAccess eTestPayloadAccess = MSG_ACC_READ;
+static TBoolean boIpcTest;
+static TBoolean boRemoteLookup;
+static TBoolean boIpcReplyReady;
+static TBoolean boTestPayloadMapped;
+static TBoolean boCompetingStore;
+static TTaskHandle tTestSender = 1U;
+static TUint64 u64TestMetadata;
+static TUint8 *pu8CreatedPayload;
+static unsigned uIpcCreates;
+static unsigned uIpcSends;
+static unsigned uIpcReleases;
+static unsigned uIpcAccessSets;
 
 enum
 {
@@ -118,6 +130,10 @@ ERetVal eCoreDbFindComIdx(TUint16 u16Did, TUint8 *pu8ListIdx, TUint8 *pu8VarIdx,
     TUint8 *pu8VarDim, EVarTyp *peType, TUint16 *pu16Access, TUint8 *pu8Size)
 {
     assert(u16Did == 0x1234U);
+    if (boRemoteLookup == TRUE)
+    {
+        return R_EMPTY;
+    }
     *pu8ListIdx = 0U;
     *pu8VarIdx = 0U;
     *pu8VarDim = u8TestDimension;
@@ -161,6 +177,11 @@ ERetVal eCoreDbStoreList(TDbListRoot *ptRoot)
 {
     assert(ptRoot == &tListRoot);
     ++uStores;
+    if (boCompetingStore == TRUE)
+    {
+        eStoreResult = R_BUSY;
+        u16ResultRequest = 18U;
+    }
     return eStoreRequest;
 }
 
@@ -178,10 +199,17 @@ ERetVal eCoreMsgSetMetaData(TMessageHandle tMessage, TUint64 u64Meta)
     (void)tMessage;
     assert((u64Meta >> DATASET_WRITE_TAG_SHIFT) == DATASET_WRITE_REPLY);
     eRemoteReply = (EUdsResponseCode)(u64Meta & DATASET_WRITE_BYTE_MASK);
+    u64TestMetadata = u64Meta;
     return R_OKAY;
 }
 
-ERetVal eCoreMsgRelease(TMessageHandle tMessage) { (void)tMessage; return R_OKAY; }
+ERetVal eCoreMsgRelease(TMessageHandle tMessage)
+{
+    (void)tMessage;
+    assert(boTestPayloadMapped == FALSE);
+    ++uIpcReleases;
+    return R_OKAY;
+}
 
 ERetVal eCoreDbSyncModeSet(TVoid *pvList, EDbSyncMode eMode)
 {
@@ -242,24 +270,38 @@ TUint16 u16DatasetCallsForMs(TUint32 u32Ms) { (void)u32Ms; return 100U; }
 /* Any unexpected access to the IPC transport or reset resources fails the test. */
 TTaskHandle tCoreTaskHandleFromName(const TChar * const pcchName)
 {
-    (void)pcchName;
-    abort();
+    assert(boIpcTest == TRUE);
+    if (strcmp(pcchName, "App01") == 0)
+    {
+        return 1U;
+    }
+    if (strcmp(pcchName, "App02") == 0)
+    {
+        return 2U;
+    }
+    return IPC_TASK_INVALID_HANDLE;
 }
 
 ERetVal eCoreMsgCreate(TMessageHandle *ptMessage, TVoid *pvData, TUint32 u32Size, TUint64 u64Meta)
 {
-    (void)ptMessage;
-    (void)pvData;
-    (void)u32Size;
-    (void)u64Meta;
-    abort();
+    assert(boIpcTest == TRUE);
+    assert(pvData != NULL);
+    assert(u32Size == DATASET_WRITE_PAYLOAD_BYTES);
+    *ptMessage = 1U;
+    pu8CreatedPayload = (TUint8 *)pvData;
+    u64TestMetadata = u64Meta;
+    ++uIpcCreates;
+    return R_OKAY;
 }
 
 ERetVal eCoreMsgSetAccess(TMessageHandle tMessage, EMsgDataAreaAccess eAccess)
 {
-    (void)tMessage;
-    (void)eAccess;
-    abort();
+    assert(boIpcTest == TRUE);
+    assert(tMessage == 1U);
+    assert(eAccess == MSG_ACC_READ);
+    eTestPayloadAccess = eAccess;
+    ++uIpcAccessSets;
+    return R_OKAY;
 }
 
 EMsgDataAreaAccess eCoreMsgGetDataAccess(TMessageHandle tMessage)
@@ -271,6 +313,8 @@ EMsgDataAreaAccess eCoreMsgGetDataAccess(TMessageHandle tMessage)
 TVoid *pvCoreMsgGetData(TMessageHandle tMessage, TUint32 *pu32Size, ERetVal *peResult)
 {
     (void)tMessage;
+    assert(boTestPayloadMapped == FALSE);
+    boTestPayloadMapped = TRUE;
     *pu32Size = u32TestPayloadSize;
     *peResult = R_OKAY;
     return au8TestPayload;
@@ -279,36 +323,44 @@ TVoid *pvCoreMsgGetData(TMessageHandle tMessage, TUint32 *pu32Size, ERetVal *peR
 ERetVal eCoreMsgRelDataAccess(TMessageHandle tMessage)
 {
     (void)tMessage;
+    assert(boTestPayloadMapped == TRUE);
+    boTestPayloadMapped = FALSE;
     return R_OKAY;
 }
 
 ERetVal eCoreMsgSend(TMessageHandle tMessage, TTaskHandle tTask, TBoolean boAwait)
 {
-    (void)tMessage;
-    (void)tTask;
-    (void)boAwait;
-    abort();
+    assert(boIpcTest == TRUE);
+    assert(tMessage == 1U);
+    assert(tTask == 2U);
+    assert(boAwait == TRUE);
+    assert(uIpcAccessSets == 1U);
+    ++uIpcSends;
+    return R_OKAY;
 }
 
 ERetVal eCoreMsgGetSender(TMessageHandle tMessage, TTaskHandle *ptSender)
 {
-    (void)tMessage;
-    (void)ptSender;
-    abort();
+    assert(boIpcTest == TRUE);
+    assert(tMessage == 1U);
+    *ptSender = tTestSender;
+    return R_OKAY;
 }
 
 ERetVal eCoreMsgGetMetadata(TMessageHandle tMessage, TUint64 *pu64Meta)
 {
-    (void)tMessage;
-    (void)pu64Meta;
-    abort();
+    assert(boIpcTest == TRUE);
+    assert(tMessage == 1U);
+    *pu64Meta = u64TestMetadata;
+    return R_OKAY;
 }
 
 ERetVal eCoreMsgGetResponse(TMessageHandle tMessage, TBoolean boBlock)
 {
-    (void)tMessage;
-    (void)boBlock;
-    abort();
+    assert(boIpcTest == TRUE);
+    assert(tMessage == 1U);
+    assert(boBlock == FALSE);
+    return (boIpcReplyReady == TRUE) ? R_OKAY : R_BUSY;
 }
 
 ERetVal eCoreMsgRegisterRcvCallback(TFpvMessageHandler pfvHandler, TBoolean boAutoRelease)
@@ -506,10 +558,11 @@ static EUdsResponseCode eStartTyped(TUint8 *pu8State, TUint16 u16Length)
     return eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x1234U, u16Length, au8TestPayload, pu8State);
 #else
     (void)pu8State;
-    m_u64Request = 0x1234U | ((TUint64)u16Length << DATASET_WRITE_LENGTH_SHIFT)
+    boIpcTest = TRUE;
+    u64TestMetadata = 0x1234U | ((TUint64)u16Length << DATASET_WRITE_LENGTH_SHIFT)
         | ((TUint64)ACC_DEVELOPMENT << DATASET_WRITE_ACCESS_SHIFT)
         | ((TUint64)DATASET_WRITE_REQUEST << DATASET_WRITE_TAG_SHIFT);
-    m_boQueued = TRUE;
+    vDatasetWriteReceive(1U);
     vDatasetWriteRun();
     return (m_boStoring == TRUE) ? UDS_COM_RCRRP : eRemoteReply;
 #endif
@@ -626,6 +679,126 @@ static TVoid vTestTypedLengthAccessBusy(TVoid)
     CU_ASSERT_EQUAL(uStores, 0U);
 }
 
+static TVoid vTestTypedArraySuccess(TVoid)
+{
+    TUint8 u8State = 0U;
+    vPrepareTyped(2U, 2U, TUINT16);
+    au8TestPayload[0] = 0x12U;
+    au8TestPayload[1] = 0x34U;
+    au8TestPayload[2] = 0x56U;
+    au8TestPayload[3] = 0x78U;
+    CU_ASSERT_FATAL(eStartTyped(&u8State, 4U) == UDS_COM_RCRRP);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0x34U);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][1], 0x12U);
+    CU_ASSERT_EQUAL(aau8TypedRam[1][0], 0x78U);
+    CU_ASSERT_EQUAL(aau8TypedRam[1][1], 0x56U);
+    CU_ASSERT_EQUAL(uStores, 1U);
+    CU_ASSERT_FATAL(eFinishWrite(&u8State) == UDS_COM_PR);
+}
+
+static TVoid vTestTypedDeferredRollback(TVoid)
+{
+    TUint8 u8State = 0U;
+    vPrepareTyped(2U, 1U, TUINT16);
+    au8TestPayload[0] = 0x12U;
+    au8TestPayload[1] = 0x34U;
+    eStoreRequest = R_BUSY;
+    boCompetingStore = TRUE;
+    CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_RCRRP);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0x34U);
+#if defined(OWNER_APP01)
+    vUdsDatasetWriteRun();
+#else
+    vDatasetWriteRun();
+#endif
+    // Do not touch RAM while the competing NvMem job can still read it.
+    CU_ASSERT_EQUAL(uWrites, 1U);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0x34U);
+    eStoreResult = R_OKAY;
+    CU_ASSERT_FATAL(eFinishWrite(&u8State) == UDS_COM_BRR);
+    CU_ASSERT_EQUAL(uWrites, 2U);
+    CU_ASSERT_EQUAL(uStores, 1U);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0x11U);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][1], 0x22U);
+}
+
+static TVoid vTestTypedIpc(TVoid)
+{
+    TUint8 u8State = 0U;
+    vPrepareTyped(2U, 1U, TINT16);
+    boIpcTest = TRUE;
+#if defined(OWNER_APP01)
+    TUint8 au8Data[2] = {0xFFU, 0xFEU};
+    TUint8 u8OtherState = 0U;
+    TUint16 u16Index;
+    boRemoteLookup = TRUE;
+    eTestPayloadAccess = MSG_ACC_READ_WRITE;
+    CU_ASSERT_FATAL(eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x1234U, 2U, au8Data, &u8State) == UDS_COM_RCRRP);
+    CU_ASSERT_EQUAL(uIpcCreates, 1U);
+    CU_ASSERT_EQUAL(uIpcAccessSets, 1U);
+    CU_ASSERT_EQUAL(uIpcSends, 1U);
+    CU_ASSERT_EQUAL(uIpcReleases, 0U);
+    CU_ASSERT_EQUAL(eTestPayloadAccess, MSG_ACC_READ);
+    CU_ASSERT_FATAL(pu8CreatedPayload != NULL);
+    CU_ASSERT(pu8CreatedPayload != au8Data);
+    CU_ASSERT(u64TestMetadata == (((TUint64)DATASET_WRITE_REQUEST << DATASET_WRITE_TAG_SHIFT)
+        | ((TUint64)ACC_DEVELOPMENT << DATASET_WRITE_ACCESS_SHIFT)
+        | ((TUint64)2U << DATASET_WRITE_LENGTH_SHIFT) | 0x1234U));
+    CU_ASSERT_EQUAL(pu8CreatedPayload[0], 0xFFU);
+    CU_ASSERT_EQUAL(pu8CreatedPayload[1], 0xFEU);
+    for (u16Index = 2U; u16Index < DATASET_WRITE_PAYLOAD_BYTES; ++u16Index)
+    {
+        CU_ASSERT_EQUAL(pu8CreatedPayload[u16Index], 0U);
+    }
+    au8Data[0] = 0U;
+    CU_ASSERT_EQUAL(pu8CreatedPayload[0], 0xFFU);
+    vUdsDatasetWriteRun();
+    CU_ASSERT_EQUAL(uIpcReleases, 0U);
+    CU_ASSERT_FATAL(eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x1234U, 2U, au8Data, &u8OtherState) == UDS_COM_BRR);
+    CU_ASSERT_EQUAL(uIpcCreates, 1U);
+    CU_ASSERT_EQUAL(pu8CreatedPayload[0], 0xFFU);
+    boIpcReplyReady = TRUE;
+    u64TestMetadata = ((TUint64)DATASET_WRITE_REPLY << DATASET_WRITE_TAG_SHIFT) | (TUint64)UDS_COM_PR;
+    vUdsDatasetWriteRun();
+    CU_ASSERT_FATAL(eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x1234U, 2U, au8Data, &u8State) == UDS_COM_PR);
+    CU_ASSERT_EQUAL(uIpcReleases, 1U);
+    CU_ASSERT_EQUAL(uStores, 0U);
+#else
+    au8TestPayload[0] = 0xFFU;
+    au8TestPayload[1] = 0xFEU;
+    tTestSender = 2U;
+    u64TestMetadata = ((TUint64)DATASET_WRITE_REQUEST << DATASET_WRITE_TAG_SHIFT)
+        | ((TUint64)ACC_DEVELOPMENT << DATASET_WRITE_ACCESS_SHIFT)
+        | ((TUint64)2U << DATASET_WRITE_LENGTH_SHIFT) | 0x1234U;
+    vDatasetWriteReceive(1U);
+    vDatasetWriteRun();
+    CU_ASSERT_EQUAL(uWrites, 0U);
+    CU_ASSERT_EQUAL(uIpcReleases, 1U);
+    tTestSender = 1U;
+    u64TestMetadata = ((TUint64)0x445354U << DATASET_WRITE_TAG_SHIFT) | 0x1234U;
+    vDatasetWriteReceive(1U);
+    vDatasetWriteRun();
+    CU_ASSERT_EQUAL(uWrites, 0U);
+    CU_ASSERT_EQUAL(uIpcReleases, 2U);
+    eTestPayloadAccess = MSG_ACC_READ_WRITE;
+    CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_NRFSC);
+    CU_ASSERT_EQUAL(uWrites, 0U);
+    eTestPayloadAccess = MSG_ACC_READ;
+    u32TestPayloadSize = DATASET_WRITE_PAYLOAD_BYTES - 1U;
+    CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_NRFSC);
+    CU_ASSERT_EQUAL(boTestPayloadMapped, FALSE);
+    CU_ASSERT_EQUAL(uWrites, 0U);
+    CU_ASSERT_EQUAL(uStores, 0U);
+    u32TestPayloadSize = DATASET_WRITE_PAYLOAD_BYTES;
+    CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_RCRRP);
+    CU_ASSERT_EQUAL(boTestPayloadMapped, FALSE);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0xFEU);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][1], 0xFFU);
+    CU_ASSERT_EQUAL(uStores, 1U);
+    CU_ASSERT_FATAL(eFinishWrite(&u8State) == UDS_COM_PR);
+#endif
+}
+
 /** @details Register the same AppRun cases for each Dataset owner. */
 CU_ErrorCode eTestMngtAddDatasetRollback(CU_pSuite pSuite)
 {
@@ -641,7 +814,10 @@ CU_ErrorCode eTestMngtAddDatasetRollback(CU_pSuite pSuite)
         || (CU_add_test(pSuite, "typed_bit2", vTestTypedBit2) == NULL)
         || (CU_add_test(pSuite, "typed_array_rollback", vTestTypedArrayRollback) == NULL)
         || (CU_add_test(pSuite, "typed_failed_store", vTestTypedFailedStore) == NULL)
-        || (CU_add_test(pSuite, "typed_length_access_busy", vTestTypedLengthAccessBusy) == NULL))
+        || (CU_add_test(pSuite, "typed_length_access_busy", vTestTypedLengthAccessBusy) == NULL)
+        || (CU_add_test(pSuite, "typed_array_success", vTestTypedArraySuccess) == NULL)
+        || (CU_add_test(pSuite, "typed_deferred_rollback", vTestTypedDeferredRollback) == NULL)
+        || (CU_add_test(pSuite, "typed_ipc_transport", vTestTypedIpc) == NULL))
     {
         return CU_get_error();
     }

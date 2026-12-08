@@ -7,7 +7,7 @@ App02 resolves type/dimension/width and permission using its own generated MATCH
 DIDs 0017 (signed 16-bit enum), 0018 (TBIT2), 001A (unsigned 16-bit enum) now have a typed route. Other native types and arrays are eligible within the width/length bounds; generated read-only identity markers remain protected. No new test hook, PDT modification, BSP modification or second UDS instance. V2 requires a single consistent build of both applications.
 
 ## Validation
-Native CUnit rollback suite includes both owners: existing 7 cases plus signed enum byte order, unsigned enum, TBIT2, array rollback after second-element range error, 4-byte rollback on failed store, malformed length / denied access / server busy. Run on the MATCH PC toolchain:
+Native CUnit rollback suite includes both owners: existing 7 cases plus 9 typed cases per owner: signed enum byte order, unsigned enum, TBIT2, array success, array rollback after second-element range error, 4-byte rollback on failed store, malformed length / denied access / server busy, deferred rollback while another NvMem job is active, and IPC lifetime/access/sender/version/length validation. Total 32 isolated CUnit cases on the two owner builds. Run on the MATCH PC toolchain:
 
     python -B .vscode/Run-CUnit.py --dataset-rollback
 
