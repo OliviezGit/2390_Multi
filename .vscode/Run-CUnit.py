@@ -33,6 +33,12 @@ ROLLBACK_CASES = (
     "store_result_ambiguous",
     "ram_write_failed_rollback_failed",
     "store_failed_rollback_succeeded",
+    "typed_signed_enum",
+    "typed_unsigned_enum",
+    "typed_bit2",
+    "typed_array_rollback",
+    "typed_failed_store",
+    "typed_length_access_busy",
 )
 EXPECTED_TESTS = {
     "AppStartUp": {"TransportCreate", "AppLinCreate"},

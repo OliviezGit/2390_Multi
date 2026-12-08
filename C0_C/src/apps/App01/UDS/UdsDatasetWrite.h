@@ -10,11 +10,11 @@
 
 /* FUNCTIONS PROTOTYPES ============================================================================ */
 
-//! @brief Persist a local Dataset DID or forward a remote scalar Dataset DID to App02.
+//! @brief Persist a local Dataset DID or forward a remote typed Dataset DID to App02.
 //! @param[in] cu8Instance App01 UDS instance.
 //! @param[in] u16Did DID carried by the request.
 //! @param[in] u16DataLen Length of the UDS request value in bytes.
-//! @param[in] au8Data Complete Motorola-ordered value. App02 supports scalar U8 only.
+//! @param[in] au8Data Complete Motorola-ordered value. App02 supports native elements up to four bytes.
 //! @param[in,out] pu8State Per-request state provided by the UDS stack, initially zero.
 //! @retval UDS_COM_SFNS The local DID belongs to a non-Dataset list; use MATCH handling.
 //! @retval UDS_COM_RCRRP A local store, deferred rollback or App02 response is pending.

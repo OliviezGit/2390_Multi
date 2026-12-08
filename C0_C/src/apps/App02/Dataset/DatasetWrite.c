@@ -11,6 +11,7 @@
 #include <Dataset.h>
 #include <ItfCoreTask.h>
 #include <ItfPtcUds.h>
+#include <string.h>
 
 /* LOCAL VARIABLE DEFINITIONS ===================================================================== */
 #if defined(COMPILER_SWITCH_TAR_HW) && defined(TTC2390_TEST_NVM_REFUSAL)
@@ -26,7 +27,12 @@ static TBoolean m_boReplyPending;
 static TBoolean m_boShuttingDown;
 static EUdsResponseCode m_eReply;
 static TDbLink m_tDbLink;
-static TUint8 m_u8PreviousValue;
+static TUint8 m_au8RequestData[DATASET_WRITE_MAX_VALUE_BYTES];
+static TUint8 m_au8Previous[DATASET_WRITE_MAX_ELEMENTS][DATASET_WRITE_ELEMENT_BYTES];
+static TUint16 m_u16RestoreCount;
+static TUint8 m_u8ElementBytes;
+static TBoolean m_boRollbackOnly;
+static EUdsResponseCode m_eDeferredFailure;
 static TUint16 m_u16NvRequest;
 
 /* SOURCE CODE ===================================================================================== */
@@ -51,7 +57,7 @@ static TVoid vDatasetWriteReply(TVoid)
 
 /**
  * @brief Queue a request from the App01 task using native message ownership.
- * @param[in] tMessage Native zero-payload IPC message received by App02.
+ * @param[in] tMessage Native typed IPC message received by App02.
  * @pre MATCH dispatches this callback in the recipient task.
  */
 static TVoid vDatasetWriteReceive(TMessageHandle tMessage)
@@ -75,7 +81,7 @@ static TVoid vDatasetWriteReceive(TMessageHandle tMessage)
         else if ((m_boQueued == FALSE) && (m_boStoring == FALSE) && (m_boReplyPending == FALSE))
         {
             // Defer all database changes to AppRun or complete with CNC in Shutdown.
-            // Keep the entire metadata and its native ownership together until Run consumes them.
+            // Keep the metadata and handle together until Run copies the read-only payload.
             m_tMessage = tMessage;
             m_u64Request = u64Request;
             m_boQueued = TRUE;
@@ -101,24 +107,85 @@ TVoid vDatasetWriteInit(TVoid)
 }
 
 /**
- * @brief Restore the App02 RAM value when the native full-list store failed.
- * @pre The former value was captured from the same authorized scalar U8 variable.
- * @return Immediate MATCH write status.
+ * @brief Copy the exact read-only payload before touching owner RAM.
+ * @pre Message is still owned by App02 and length checked against the DID.
+ * @return R_OKAY only after releasing the native data mapping.
+ */
+static ERetVal eDatasetWriteCopyData(TUint16 u16Length)
+{
+    TUint32 u32Size = 0U;
+    ERetVal eResult = R_UNKNOWN;
+    const TUint8 *pcu8Data;
+
+    if (eCoreMsgGetDataAccess(m_tMessage) != MSG_ACC_READ)
+    {
+        return R_PARAMETER;
+    }
+    pcu8Data = (const TUint8 *)pvCoreMsgGetData(m_tMessage, &u32Size, &eResult);
+    if ((eResult != R_OKAY) || (pcu8Data == NULL))
+    {
+        return R_PARAMETER;
+    }
+    // Never retain an App01 pointer or read beyond the fixed message area.
+    if (u32Size == DATASET_WRITE_PAYLOAD_BYTES)
+    {
+        (TVoid)memcpy(m_au8RequestData, pcu8Data, u16Length);
+    }
+    eResult = eCoreMsgRelDataAccess(m_tMessage);
+    if ((eResult != R_OKAY) || (u32Size != DATASET_WRITE_PAYLOAD_BYTES))
+    {
+        return R_PARAMETER;
+    }
+    return R_OKAY;
+}
+
+/**
+ * @brief Restore all affected RAM elements using the native typed accessor.
+ * @pre Previous values captured from the same DID and NvMem server free.
+ * @return First restoration error, or R_OKAY.
  */
 static ERetVal eDatasetWriteRestore(TVoid)
 {
-    TUint8 au8Previous[4] = {m_u8PreviousValue, 0U, 0U, 0U};
-    EVarTyp eType;
-    TUint8 u8ByteCount;
+    ERetVal eFirst = R_OKAY;
+    TUint16 u16Index;
 
-    // Use the same DB accessor as the forward write and keep the Dataset markers intact.
-    const ERetVal eRestore = eDbListVarWriteCanFormat(
-        DATA_INTEL, &m_tDbLink, au8Previous, &eType, &u8ByteCount);
-    if (eRestore != R_OKAY)
+    for (u16Index = 0U; u16Index < m_u16RestoreCount; ++u16Index)
+    {
+        EVarTyp eType;
+        TUint8 u8ByteCount = 0U;
+        ERetVal eResult;
+        m_tDbLink.u8VarArrIdx = (TUint8)u16Index;
+        eResult = eDbListVarWriteCanFormat(DATA_INTEL, &m_tDbLink,
+            m_au8Previous[u16Index], &eType, &u8ByteCount);
+        if ((eResult == R_OKAY) && (u8ByteCount != m_u8ElementBytes))
+        {
+            eResult = R_PARAMETER;
+        }
+        if ((eFirst == R_OKAY) && (eResult != R_OKAY))
+        {
+            eFirst = eResult;
+        }
+    }
+    if (eFirst != R_OKAY)
     {
         vDatasetAppInvalidate();
     }
-    return eRestore;
+    return eFirst;
+}
+
+/** @brief Abort a partial write or refused store without racing an active native NvMem job. */
+static EUdsResponseCode eDatasetWriteAbort(TUint16 u16Count, EUdsResponseCode eFailure)
+{
+    ERetVal eResult;
+    TUint16 u16Request;
+    m_u16RestoreCount = u16Count;
+    if (eCoreNvmServerStatus(&eResult, &u16Request) != NVM_SERVER_STA_FREE)
+    {
+        m_boRollbackOnly = TRUE;
+        m_eDeferredFailure = eFailure;
+        return UDS_COM_RCRRP;
+    }
+    return (eDatasetWriteRestore() == R_OKAY) ? eFailure : UDS_COM_GPF;
 }
 
 /**
@@ -142,66 +209,98 @@ static TBoolean boDatasetWriteOwnsList(const TDbListRoot *pctList)
 }
 
 /**
- * @brief Resolve one scalar U8 in a local Dataset list and submit the addressed list store.
- * @pre The current request is dequeued in AppRun after updating the Dataset gate.
- * @retval UDS_COM_RCRRP MATCH accepted the list store. Wait for its completion status.
- * @return A negative diagnostic response when the requested write cannot be started.
+ * @brief Resolve a complete typed DID in an App02 Dataset list and submit its native list store.
+ * @pre Request dequeued in AppRun after updating the Dataset gate.
+ * @retval UDS_COM_RCRRP Native list store or deferred rollback pending.
+ * @return Negative diagnostic response when the write cannot be started.
  */
 static EUdsResponseCode eDatasetWriteStart(TVoid)
 {
-    // The DID occupies the low 16 bits of the IPC request.
     const TUint16 u16Did = (TUint16)m_u64Request;
+    const TUint16 u16Length = (TUint16)((m_u64Request >> DATASET_WRITE_LENGTH_SHIFT) & DATASET_WRITE_BYTE_MASK);
     const TUint8 u8Access = (TUint8)((m_u64Request >> DATASET_WRITE_ACCESS_SHIFT) & DATASET_WRITE_BYTE_MASK);
-    TUint8 au8New[4] = {(TUint8)(m_u64Request >> DATASET_WRITE_VALUE_SHIFT), 0U, 0U, 0U};
-    TUint8 au8Previous[4];
     TUint8 u8Dim;
     TUint8 u8ByteCount;
     TUint16 u16AccessCode;
+    TUint16 u16Index;
+    TUint16 u16Request;
     EVarTyp eType;
     ERetVal eResult;
+    ERetVal eServerResult;
 
-    // Recheck the gate because it may have closed between native receipt and AppRun.
     if ((m_boShuttingDown == TRUE) || (boDatasetAppReady() != TRUE))
     {
         return UDS_COM_CNC;
     }
-
-    // Only the owner resolves the DID and inspects the generated access mask.
-    // The destination is derived from the DID. Accept only a local Dataset list,
-    // with list CRC enabled and one addressable byte. This also excludes the U32 markers.
+    // Only the owner resolves the DID, native type, width, dimension and PDT access mask.
     m_tDbLink.u8VarArrIdx = 0U;
     if ((eCoreDbFindComIdx(u16Did, &m_tDbLink.u8ListIdx, &m_tDbLink.u8VarIdx,
              &u8Dim, &eType, &u16AccessCode, &u8ByteCount) != R_OKAY)
         || (m_tDbLink.u8ListIdx >= gDb_ctRoot.u8ListMax)
         || (boDatasetWriteOwnsList(gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].ptListRoot) != TRUE)
-        || (gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].boNvmCrc != TRUE)
-        || (u8Dim != 1U) || (eType != TUINT8) || (u8ByteCount != 1U))
+        || (gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].boNvmCrc != TRUE))
     {
-        // Only scalar calibration values are writable through this endpoint.
         return UDS_COM_ROOR;
     }
-    // Apply the generated access mask for the original diagnostic session level.
+    // Preserve native permissions, including read-only Dataset identity markers.
     if ((u8Access < (TUint8)ACC_DEVELOPMENT) || (u8Access > (TUint8)ACC_CUSTOMER)
         || (boCoreCheckVarPermission(VAR_ACCPERM_WRITE, (EAccLevel)u8Access, u16AccessCode) != TRUE))
     {
         return UDS_COM_SAD;
     }
-
-    // Capture the former value before using the MATCH accessor, which enforces the PDT range.
-    if (eDbListVarReadCanFormat(DATA_INTEL, &m_tDbLink, au8Previous, &eType, &u8ByteCount) != R_OKAY)
+    if ((u8Dim == 0U) || (u8ByteCount == 0U) || (u8ByteCount > DATASET_WRITE_ELEMENT_BYTES)
+        || (u16Length == 0U) || (u16Length > DATASET_WRITE_MAX_VALUE_BYTES)
+        || (u16Length != ((TUint16)u8Dim * (TUint16)u8ByteCount)))
     {
-        return UDS_COM_GPF;
+        return UDS_COM_IMLOIF;
     }
-    // Both accessors operate on the owner RAM list. Preserve the old byte for rollback.
-    eResult = eDbListVarWriteCanFormat(DATA_INTEL, &m_tDbLink, au8New, &eType, &u8ByteCount);
-    m_u8PreviousValue = au8Previous[0];
-    if (eResult != R_OKAY)
+    if (eCoreNvmServerStatus(&eServerResult, &u16Request) != NVM_SERVER_STA_FREE)
     {
-        // Keep a rejected write out of the RAM list, including any accessor side effects.
-        return (eDatasetWriteRestore() == R_OKAY && eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF;
+        return UDS_COM_BRR;
+    }
+    if (eDatasetWriteCopyData(u16Length) != R_OKAY)
+    {
+        return UDS_COM_NRFSC;
     }
 
-    // Persist the list actually addressed by this DID so the value and markers share its native CRC.
+    m_u8ElementBytes = u8ByteCount;
+    m_u16RestoreCount = u8Dim;
+    m_boRollbackOnly = FALSE;
+    // Capture every previous element before modifying the first one.
+    for (u16Index = 0U; u16Index < u8Dim; ++u16Index)
+    {
+        TUint8 u8ReadBytes = 0U;
+        m_tDbLink.u8VarArrIdx = (TUint8)u16Index;
+        (TVoid)memset(m_au8Previous[u16Index], 0, DATASET_WRITE_ELEMENT_BYTES);
+        eResult = eDbListVarReadCanFormat(DATA_INTEL, &m_tDbLink,
+            m_au8Previous[u16Index], &eType, &u8ReadBytes);
+        if ((eResult != R_OKAY) || (u8ReadBytes != u8ByteCount))
+        {
+            return UDS_COM_GPF;
+        }
+    }
+    // Convert each element from Motorola UDS order to Intel MATCH accessor order.
+    // The accessor enforces the generated type/range, including signed enums and TBIT2.
+    for (u16Index = 0U; u16Index < u8Dim; ++u16Index)
+    {
+        TUint8 au8Value[DATASET_WRITE_ELEMENT_BYTES] = {0U};
+        TUint8 u8Byte;
+        TUint8 u8WrittenBytes = 0U;
+        for (u8Byte = 0U; u8Byte < u8ByteCount; ++u8Byte)
+        {
+            au8Value[u8Byte] = m_au8RequestData[(u16Index * u8ByteCount) + ((u8ByteCount - 1U) - u8Byte)];
+        }
+        m_tDbLink.u8VarArrIdx = (TUint8)u16Index;
+        eResult = eDbListVarWriteCanFormat(DATA_INTEL, &m_tDbLink, au8Value, &eType, &u8WrittenBytes);
+        if ((eResult != R_OKAY) || (u8WrittenBytes != u8ByteCount))
+        {
+            // Include the failing element: the accessor can have modified RAM before returning an error.
+            return eDatasetWriteAbort(u16Index + 1U,
+                (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF);
+        }
+    }
+
+    // Save the complete addressed list, retaining the native CRC and Dataset identity.
 #if defined(COMPILER_SWITCH_TAR_HW) && defined(TTC2390_TEST_NVM_REFUSAL)
     if ((u16Did != 0U) && (g_u16TestNvRefusalDidApp02 == u16Did))
     {
@@ -213,15 +312,12 @@ static EUdsResponseCode eDatasetWriteStart(TVoid)
     {
         eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].ptListRoot);
     }
-    if (eResult == R_OKAY)
+    if (eResult != R_OKAY)
     {
-        // Capture the number immediately after acceptance, while it refers to this list store.
-        m_u16NvRequest = u16CoreNvmServerReqNo();
-        return UDS_COM_RCRRP;
+        return eDatasetWriteAbort(u8Dim, (eResult == R_BUSY) ? UDS_COM_BRR : UDS_COM_GPF);
     }
-
-    // A refused submission must not expose the requested value to App02 business code.
-    return (eDatasetWriteRestore() == R_OKAY && eResult == R_BUSY) ? UDS_COM_BRR : UDS_COM_GPF;
+    m_u16NvRequest = u16CoreNvmServerReqNo();
+    return UDS_COM_RCRRP;
 }
 
 /** @details Run only in the owner task. Return a positive response for the matching completed store. */
@@ -233,22 +329,24 @@ TVoid vDatasetWriteRun(TVoid)
         TUint16 u16Request;
         const ENvmServerSta eServer = eCoreNvmServerStatus(&eStore, &u16Request);
 
-        // A running store with this number still owns the RAM update until the server finishes.
-        if ((u16Request == m_u16NvRequest) && (eStore == R_BUSY))
+        // Never restore while any native job can still read the list RAM.
+        if ((eServer != NVM_SERVER_STA_FREE)
+            || ((m_boRollbackOnly != TRUE) && (u16Request == m_u16NvRequest) && (eStore == R_BUSY)))
         {
             return;
         }
-        // Only a successful completion of the original request proves that the list was saved.
-        if ((u16Request == m_u16NvRequest) && (eServer == NVM_SERVER_STA_FREE) && (eStore == R_OKAY))
+        // A matching completed store alone can acknowledge the diagnostic write.
+        if ((m_boRollbackOnly != TRUE) && (u16Request == m_u16NvRequest) && (eStore == R_OKAY))
         {
             m_eReply = UDS_COM_PR;
         }
         else
         {
-            // Restore the prior RAM byte on failure. An ambiguous store result stays negative.
-            (TVoid)eDatasetWriteRestore();
-            m_eReply = UDS_COM_GPF;
+            const ERetVal eRestore = eDatasetWriteRestore();
+            m_eReply = ((m_boRollbackOnly == TRUE) && (eRestore == R_OKAY))
+                ? m_eDeferredFailure : UDS_COM_GPF;
         }
+        m_boRollbackOnly = FALSE;
         m_boStoring = FALSE;
         m_boReplyPending = TRUE;
     }

@@ -1,6 +1,6 @@
 //**************************************************************************************************
 //! @file DatasetWrite.h
-//! @brief App02 owner interface for scalar Dataset writes.
+//! @brief App02 owner interface for typed Dataset writes.
 //**************************************************************************************************
 
 #ifndef DATASET_WRITE_H

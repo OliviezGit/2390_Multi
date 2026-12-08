@@ -22,6 +22,12 @@ enum { UDS_DATASET_MAX_WAIT_CALLS = 200, UDS_DATASET_WAIT_STATE = 1 };
 enum { UDS_DATASET_MAX_ELEMENTS = 255, UDS_DATASET_ELEMENT_BYTES = 4 };
 
 /* LOCAL VARIABLE DEFINITIONS ====================================================================== */
+//! Dedicated persistent buffer, reserved until native message release.
+static union
+{
+    TUint64 u64Alignment;
+    TUint8 au8Data[DATASET_WRITE_PAYLOAD_BYTES];
+} m_tRemotePayload;
 static TMessageHandle m_tMessage;
 static TUint16 m_u16Did;
 static TUint16 m_u16Elapsed;
@@ -241,36 +247,56 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
 }
 
 /**
- * @brief Start the one allowed App02 IPC request using a snapshot of the UDS access level.
- * @param[in] u16Did DID outside the App01 database.
- * @param[in] u8Value Raw scalar U8 received from UDS.
+ * @brief Forward the complete Motorola-ordered value through native MATCH IPC.
+ * @param[in] u16Did Remote DID.
+ * @param[in] u16DataLen Validated byte count.
+ * @param[in] au8Data Complete value, copied before handing the message to MATCH.
  * @param[in] eAccess Access authenticated by the App01 UDS stack.
- * @retval UDS_COM_RCRRP The native message was sent.
- * @return A negative response on communication failure.
+ * @return Response pending or negative communication response.
  */
-static EUdsResponseCode eUdsDatasetSend(TUint16 u16Did, TUint8 u8Value, EAccLevel eAccess)
+static EUdsResponseCode eUdsDatasetSend(TUint16 u16Did, TUint16 u16DataLen,
+    const TUint8 au8Data[], EAccLevel eAccess)
 {
     const TTaskHandle tApp02 = tCoreTaskHandleFromName("App02");
     const TUint64 u64Request = ((TUint64)DATASET_WRITE_REQUEST << DATASET_WRITE_TAG_SHIFT)
         | ((TUint64)eAccess << DATASET_WRITE_ACCESS_SHIFT)
-        | ((TUint64)u8Value << DATASET_WRITE_VALUE_SHIFT) | (TUint64)u16Did;
+        | ((TUint64)u16DataLen << DATASET_WRITE_LENGTH_SHIFT) | (TUint64)u16Did;
+    ERetVal eResult;
 
-    // MATCH owns the upper metadata byte. DID, value and access use only the lower
-    // 32 bits, leaving the protocol tag intact for identification at the receiver.
-    // Request no payload mapping because all of the data fits into this metadata.
-    if ((tApp02 == IPC_TASK_INVALID_HANDLE)
-        || (eCoreMsgCreate(&m_tMessage, NULL, 0U, u64Request) != R_OKAY))
+    if (tApp02 == IPC_TASK_INVALID_HANDLE)
     {
         return UDS_COM_NRFSC;
     }
-    // TRUE makes the zero-length message awaitable. Ownership moves only on a successful send.
-    if (eCoreMsgSend(m_tMessage, tApp02, TRUE) != R_OKAY)
+
+    // One outstanding request owns this dedicated buffer until native release.
+    // Zero unused bytes so no previous diagnostic data can be exposed.
+    (TVoid)memset(m_tRemotePayload.au8Data, 0, sizeof(m_tRemotePayload.au8Data));
+    (TVoid)memcpy(m_tRemotePayload.au8Data, au8Data, u16DataLen);
+    if (eCoreMsgCreate(&m_tMessage, m_tRemotePayload.au8Data,
+        (TUint32)sizeof(m_tRemotePayload.au8Data), u64Request) != R_OKAY)
     {
-        // A failed send leaves the message with its creator.
-        (TVoid)eCoreMsgRelease(m_tMessage);
         return UDS_COM_NRFSC;
     }
-    // Initialize the UDS continuation only after MATCH has accepted the transport.
+
+    // The QM receiver needs only read access, never writable App01 RAM.
+    eResult = eCoreMsgSetAccess(m_tMessage, MSG_ACC_READ);
+    if (eResult == R_OKAY)
+    {
+        eResult = eCoreMsgSend(m_tMessage, tApp02, TRUE);
+    }
+    if (eResult != R_OKAY)
+    {
+        // Creation succeeded but access setup or send failed: reclaim the local handle.
+        // On transient release failure reserve the buffer and retry release in Run.
+        eResult = eCoreMsgRelease(m_tMessage);
+        if ((eResult != R_OKAY) && (eResult != R_PARAMETER))
+        {
+            m_boOutstanding = TRUE;
+            m_boReturned = TRUE;
+        }
+        return UDS_COM_NRFSC;
+    }
+
     m_u16Did = u16Did;
     m_u16Elapsed = 0U;
     m_boActive = TRUE;
@@ -356,8 +382,8 @@ EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
     {
         return UDS_COM_GPF;
     }
-    // The remote owner endpoint supports scalar U8 values. Check the buffer before copying it.
-    if ((u16DataLen != 1U) || (au8Data == NULL))
+    // A complete typed remote value must fit into the configured UDS request.
+    if ((u16DataLen == 0U) || (u16DataLen > DATASET_WRITE_MAX_VALUE_BYTES) || (au8Data == NULL))
     {
         return UDS_COM_IMLOIF;
     }
@@ -379,7 +405,7 @@ EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
         return UDS_COM_SAD;
     }
     // Mark the callback as pending only for a request actually handed to MATCH.
-    eResponse = eUdsDatasetSend(u16Did, au8Data[0], eAccess);
+    eResponse = eUdsDatasetSend(u16Did, u16DataLen, au8Data, eAccess);
     if (eResponse == UDS_COM_RCRRP)
     {
         *pu8State = UDS_DATASET_WAIT_STATE;
