@@ -19,15 +19,11 @@
 /* LOCAL DEFINES =================================================================================== */
 //! Bound the diagnostic wait to 200 App01 cycles at the configured period of 10 ms.
 enum { UDS_DATASET_MAX_WAIT_CALLS = 200, UDS_DATASET_WAIT_STATE = 1 };
-enum { UDS_DATASET_MAX_ELEMENTS = 255, UDS_DATASET_ELEMENT_BYTES = 4 };
 
 /* LOCAL VARIABLE DEFINITIONS ====================================================================== */
-//! Dedicated persistent buffer, reserved until native message release.
-static union
-{
-    TUint64 u64Alignment;
-    TUint8 au8Data[DATASET_WRITE_PAYLOAD_BYTES];
-} m_tRemotePayload;
+//! Dedicated persistent buffer, naturally aligned as TUint64 and reserved until native release.
+//! Accessed as a byte area by memcpy/memset and the native MATCH IPC API.
+static TUint64 m_au64RemotePayload[DATASET_WRITE_PAYLOAD_BYTES / sizeof(TUint64)];
 static TMessageHandle m_tMessage;
 static TUint16 m_u16Did;
 static TUint16 m_u16Elapsed;
@@ -41,7 +37,7 @@ static TBoolean m_boLocalRollbackOnly;
 static EUdsResponseCode m_eLocalFailure;
 static TDbLink m_tLocalLink;
 static TUint8 m_u8LocalDimension;
-static TUint8 m_au8LocalPrevious[UDS_DATASET_MAX_ELEMENTS][UDS_DATASET_ELEMENT_BYTES];
+static TUint8 m_au8LocalPrevious[DATASET_WRITE_MAX_ELEMENTS][DATASET_WRITE_ELEMENT_BYTES];
 static TUint16 m_u16LocalRequest;
 
 #if defined(COMPILER_SWITCH_TAR_HW) && defined(TTC2390_TEST_NVM_REFUSAL)
@@ -169,7 +165,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
         return UDS_COM_SAD;
     }
     if ((au8Data == NULL) || (u8Dimension == 0U) || (u8Bytes == 0U)
-        || (u8Bytes > UDS_DATASET_ELEMENT_BYTES)
+        || (u8Bytes > DATASET_WRITE_ELEMENT_BYTES)
         || (u16DataLen != ((TUint16)u8Dimension * (TUint16)u8Bytes)))
     {
         return UDS_COM_IMLOIF;
@@ -188,7 +184,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
         TUint8 u8ReadBytes;
         m_tLocalLink.u8VarArrIdx = (TUint8)u16Index;
         // MATCH fills the native width; clear the unused bytes before any later rollback.
-        (TVoid)memset(m_au8LocalPrevious[u16Index], 0, UDS_DATASET_ELEMENT_BYTES);
+        (TVoid)memset(m_au8LocalPrevious[u16Index], 0, DATASET_WRITE_ELEMENT_BYTES);
         eResult = eDbListVarReadCanFormat(DATA_INTEL, &m_tLocalLink,
             m_au8LocalPrevious[u16Index], &eType, &u8ReadBytes);
         if ((eResult != R_OKAY) || (u8ReadBytes != u8Bytes))
@@ -200,7 +196,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
     // UDS sends each element in Motorola order; the MATCH accessor uses Intel order here.
     for (u16Index = 0U; u16Index < u8Dimension; ++u16Index)
     {
-        TUint8 au8Value[UDS_DATASET_ELEMENT_BYTES] = {0U};
+        TUint8 au8Value[DATASET_WRITE_ELEMENT_BYTES] = {0U};
         TUint8 u8Byte;
         TUint8 u8WrittenBytes;
         EVarTyp eType;
@@ -270,10 +266,10 @@ static EUdsResponseCode eUdsDatasetSend(TUint16 u16Did, TUint16 u16DataLen,
 
     // One outstanding request owns this dedicated buffer until native release.
     // Zero unused bytes so no previous diagnostic data can be exposed.
-    (TVoid)memset(m_tRemotePayload.au8Data, 0, sizeof(m_tRemotePayload.au8Data));
-    (TVoid)memcpy(m_tRemotePayload.au8Data, au8Data, u16DataLen);
-    if (eCoreMsgCreate(&m_tMessage, m_tRemotePayload.au8Data,
-        (TUint32)sizeof(m_tRemotePayload.au8Data), u64Request) != R_OKAY)
+    (TVoid)memset(m_au64RemotePayload, 0, sizeof(m_au64RemotePayload));
+    (TVoid)memcpy(m_au64RemotePayload, au8Data, u16DataLen);
+    if (eCoreMsgCreate(&m_tMessage, m_au64RemotePayload,
+        (TUint32)sizeof(m_au64RemotePayload), u64Request) != R_OKAY)
     {
         return UDS_COM_NRFSC;
     }

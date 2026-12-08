@@ -80,7 +80,7 @@ static TBoolean boRemoteReadEncode(const TRemoteDatasetRead *pctItem, TUint8 au8
     }
     for (u16Index = 0U; u16Index < pctItem->u16Size; ++u16Index)
     {
-        au8Output[pctItem->u16Size - 1U - u16Index] = (TUint8)u32Value;
+        au8Output[(pctItem->u16Size - 1U) - u16Index] = (TUint8)u32Value;
         u32Value >>= 8U;
     }
     return TRUE;

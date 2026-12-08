@@ -18,7 +18,12 @@ enum
     DATASET_WRITE_REQUEST = 0x445432, //!< V2, incompatible with scalar format.
     DATASET_WRITE_REPLY = 0x445232,
     DATASET_WRITE_PAYLOAD_BYTES = 256,
-    DATASET_WRITE_MAX_VALUE_BYTES = 253,
+    DATASET_WRITE_MAX_VALUE_BYTES = 253
+};
+
+//! Native database shape limits, shared by both owners.
+enum
+{
     DATASET_WRITE_MAX_ELEMENTS = 255,
     DATASET_WRITE_ELEMENT_BYTES = 4
 };
