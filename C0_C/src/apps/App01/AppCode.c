@@ -28,6 +28,7 @@
 #include "Dataset/Dataset.h"
 #include "UDS/UdsMngt.h"
 #include "UDS/UdsDatasetWrite.h"
+#include "UDS/ReadHardwareInfo.h"
 
 //--------------------------------------------------------------------------------------------------
 // Define global variables here
@@ -179,6 +180,7 @@ ERetVal eAppInit( TVoid )
     vCoreSetEngineOn(TRUE);
     vUdsMngtInit();
     vDatasetAppInit();
+    vUdsDatasetReadReset();
     return R_OKAY;
 }
 
@@ -199,6 +201,8 @@ TVoid vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 
     vDatasetAppRun();
     vUdsMngtRun();
+    // Invalidate remote diagnostic copies before an outstanding write is collected.
+    vUdsDatasetReadRun();
     vUdsDatasetWriteRun();
     if (boDatasetAppReady() != TRUE)
     {
@@ -226,6 +230,7 @@ ERetVal eAppShutDown( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 
     const ERetVal eDataset = eDatasetAppShutDown();
     const ERetVal eWrite = eUdsDatasetWriteShutdown();
+    vUdsDatasetReadReset();
     vUdsMngtShutdown();
     if ((eDataset == R_BUSY) || (eWrite == R_BUSY))
     {
