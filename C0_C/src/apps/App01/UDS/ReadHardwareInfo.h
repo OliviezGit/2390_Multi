@@ -5,13 +5,14 @@
 #ifndef READHARDWAREINFO_H
 #define READHARDWAREINFO_H
 
-#include <ItfTypes.h>
 #include <ItfPtcUds.h>
 
 //! Diagnostic-only snapshots; do not use their validity as a safety authorization.
 extern TVoid vUdsDatasetReadReset(TVoid);
 //! One bounded, non-blocking native synchronization step per App01 Run.
 extern TVoid vUdsDatasetReadRun(TVoid);
+//! An App02 DID in the read map still needs a fresh, available diagnostic snapshot.
+extern TBoolean boUdsDatasetReadPending(TUint16 u16Did);
 
 #ifndef COMPILER_SWITCH_TAR_PC
 /** @brief Publish DDI identity and version fields in App01 RAM during initialization.

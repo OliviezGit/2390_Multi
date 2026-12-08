@@ -1,5 +1,5 @@
 # 1 "src/apps/App01/UDS/ReadHardwareInfo.c"
-# 1 "C:\\Match\\Projects\\2390_Multi\\C0_C//"
+# 1 "C:\\MATCH\\Projects\\2390_Multi\\C0_C//"
 # 1 "<built-in>"
 #define __STDC__ 1
 #define __STDC_VERSION__ 199901L
@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
-#define _TTC_BUILD_DATE_HOUR_ 8
-#define _TTC_BUILD_DATE_MINUTE_ 5
+#define _TTC_BUILD_DATE_HOUR_ 18
+#define _TTC_BUILD_DATE_MINUTE_ 7
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -293,9 +293,13 @@
 
 #define READHARDWAREINFO_H 
 
-# 1 "./include/ItfTypes.h" 1
-# 11 "./include/ItfTypes.h"
-#define __ITFTYPES__ 
+# 1 "./include/protocol/PtcUds/ItfPtcUds.h" 1
+# 52 "./include/protocol/PtcUds/ItfPtcUds.h"
+#define __ITFPTCUDS__ 
+
+# 1 "./include/core/ItfCore.h" 1
+# 11 "./include/core/ItfCore.h"
+#define __ITFCORE__ 
 
 # 1 "./src/autoconfig.h" 1
 # 9 "./src/autoconfig.h"
@@ -311,7 +315,13 @@
 #define COMPILER_SWITCH_FAM_TTC23XX 
 #define COMPILER_SWITCH_ECU_TTC2390 
 #define COMPILER_SWITCH_MULTICORE 
-# 14 "./include/ItfTypes.h" 2
+# 14 "./include/core/ItfCore.h" 2
+
+# 1 "./include/ItfTypes.h" 1
+# 11 "./include/ItfTypes.h"
+#define __ITFTYPES__ 
+
+
 # 1 "./src/appconfig.h" 1
 # 17 "./src/appconfig.h"
 #define COMPILER_VERIFICATION_FRAMEWORK 
@@ -617,18 +627,7 @@
         TUint16 au16[4];
         TUint8 au8[8];
     }UAto64;
-# 9 "src/apps/App01/UDS/ReadHardwareInfo.h" 2
-# 1 "./include/protocol/PtcUds/ItfPtcUds.h" 1
-# 52 "./include/protocol/PtcUds/ItfPtcUds.h"
-#define __ITFPTCUDS__ 
-
-# 1 "./include/core/ItfCore.h" 1
-# 11 "./include/core/ItfCore.h"
-#define __ITFCORE__ 
-
-
-
-
+# 16 "./include/core/ItfCore.h" 2
 # 1 "./include/core/ItfCoreLibTab.h" 1
 # 11 "./include/core/ItfCoreLibTab.h"
 #define __ITFCOREBLOTAB__ 
@@ -5031,7 +5030,14 @@ enum
 
 
     extern ERetVal ePtcUdsHardReset( void );
-# 10 "src/apps/App01/UDS/ReadHardwareInfo.h" 2
+# 9 "src/apps/App01/UDS/ReadHardwareInfo.h" 2
+
+
+extern void vUdsDatasetReadReset(void);
+
+extern void vUdsDatasetReadRun(void);
+
+extern TBoolean boUdsDatasetReadPending(TUint16 u16Did);
 
 
 
@@ -5045,10 +5051,10 @@ extern void vReadEcuIdentityFromDdi(void);
 
 
 extern void vReadBrblReleaseInfo(void);
-# 36 "src/apps/App01/UDS/ReadHardwareInfo.h"
+# 42 "src/apps/App01/UDS/ReadHardwareInfo.h"
 extern EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
     TUint16 u16MaxLen, TUint8 au8Data[], TUint16 *pu16DataSize);
-# 49 "src/apps/App01/UDS/ReadHardwareInfo.h"
+# 55 "src/apps/App01/UDS/ReadHardwareInfo.h"
 extern EUdsResponseCode eWriteReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
     TUint16 u16DataLen, TUint8 au8Data[], TUint8 *pu8State);
 # 14 "src/apps/App01/UDS/ReadHardwareInfo.c" 2
@@ -7474,6 +7480,328 @@ size_t strnlen_s(const char *, size_t);
 
 # 19 "src/apps/App01/UDS/ReadHardwareInfo.c" 2
 
+# 1 "src/apps/App01/UDS/RemoteDatasetRead.inc" 1
+
+
+
+
+# 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.h" 1
+# 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.h"
+#define __APP_DB_ACC_H__ 
+# 25 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.h"
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint32 u32CrcLastIntFlashParamStored;
+    TUint32 u32RevisionLastIntFlashParamStored;
+    TUint8 u8NewVariable_2;
+    TUint8 u8NewVariable_3;
+    TUint8 u8NewVariable_4;
+    TUint8 u8NewVariable_5;
+    TUint8 u8NewVariable_6;
+}TDbNvParamGeneral_2;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint32 u32CrcLastIntFlashParamStored;
+    TUint32 u32RevisionLastIntFlashParamStored;
+    TUint8 u8NewVariable;
+    TUint8 u8NewVariable_1;
+    TUint8 u8NewVariable_2;
+    TUint8 u8NewVariable_3;
+    EEEnum01 eNewVariable_4;
+    TBit2 bi2NewVariable_5;
+    TUint8 u8NewVariable_6;
+    EEEnum02 eNewVariable_7;
+}TDbNvParamGeneral_2_2;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TBoolean boDatasetValid;
+    TUint32 u32DatasetVersion;
+    TUint8 au8DatasetPairSHA256_1[16];
+    TUint8 au8DatasetPairSHA256_2[16];
+    TUint8 u8DatasetStatus;
+    TUint8 u8DatasetSyncState;
+    TUint8 u8DatasetLifecycleRequest;
+    TUint8 u8DatasetLifecycleAck;
+}TDbRamDatasetStatusApp02;
+
+
+
+extern TDbNvParamGeneral_2 gDbSync_tNvParamGeneral_2;
+extern TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2;
+extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
+# 6 "src/apps/App01/UDS/RemoteDatasetRead.inc" 2
+# 1 "src/apps/App01/UDS/UdsDatasetWrite.h" 1
+
+
+
+
+
+
+#define UDS_DATASET_WRITE_H 
+# 22 "src/apps/App01/UDS/UdsDatasetWrite.h"
+extern EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
+    TUint16 u16DataLen, const TUint8 au8Data[], TUint8 *pu8State);
+
+
+
+extern void vUdsDatasetWriteRun(void);
+
+
+
+
+
+extern ERetVal eUdsDatasetWriteShutdown(void);
+
+
+
+
+
+extern TBoolean boUdsDatasetWriteBusy(void);
+# 7 "src/apps/App01/UDS/RemoteDatasetRead.inc" 2
+
+#define REMOTE_READ_LISTS 2U
+
+
+
+#define REMOTE_READ_REFRESH 5U
+#define REMOTE_READ_EXPIRE 20U
+
+typedef struct
+{
+    TUint16 u16Did;
+    TUint16 u16Access;
+    TUint8 u8List;
+    TUint16 u16Size;
+    const void *pcvValue;
+} TRemoteDatasetRead;
+
+#define REMOTE_READ(did,access,list,value) { (did), (access), (list), (TUint16)sizeof(value), &(value) }
+
+static const TRemoteDatasetRead m_catRemoteRead[] =
+{
+# 1 "src/apps/App01/UDS/RemoteDatasetReadMap.inc" 1
+
+    { (0x000CU), (0x5555U), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored) },
+    { (0x000DU), (0x5555U), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored) },
+    { (0x000EU), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_2), &(gDbSync_tNvParamGeneral_2.u8NewVariable_2) },
+    { (0x000FU), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_3), &(gDbSync_tNvParamGeneral_2.u8NewVariable_3) },
+    { (0x0010U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_4), &(gDbSync_tNvParamGeneral_2.u8NewVariable_4) },
+    { (0x0011U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_5), &(gDbSync_tNvParamGeneral_2.u8NewVariable_5) },
+    { (0x0012U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_6), &(gDbSync_tNvParamGeneral_2.u8NewVariable_6) },
+    { (0x002DU), (0x5555U), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored) },
+    { (0x002EU), (0x5555U), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored) },
+    { (0x0013U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable) },
+    { (0x0014U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1) },
+    { (0x0015U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2) },
+    { (0x0016U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3) },
+    { (0x0017U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_4), &(gDbSync_tNvParamGeneral_2_2.eNewVariable_4) },
+    { (0x0018U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5), &(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5) },
+    { (0x0019U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6) },
+    { (0x001AU), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_7), &(gDbSync_tNvParamGeneral_2_2.eNewVariable_7) },
+# 29 "src/apps/App01/UDS/RemoteDatasetRead.inc" 2
+};
+#undef REMOTE_READ
+#define REMOTE_READ_COUNT (sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0]))
+
+static TDatasetSync m_atRemoteReadSync[2U];
+static TUint8 m_au8RemoteReadAge[2U];
+static TBoolean m_aboRemoteReadValid[2U];
+static TUint8 m_au8RemoteReadSnapshot[(sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0]))][4];
+static TUint8 m_u8RemoteReadNext;
+
+
+void vUdsDatasetReadReset(void)
+{
+    TUint8 u8List;
+    m_atRemoteReadSync[0].pvList = &gDbSync_tNvParamGeneral_2;
+    m_atRemoteReadSync[1].pvList = &gDbSync_tNvParamGeneral_2_2;
+    for (u8List = 0U; u8List < 2U; ++u8List)
+    {
+        m_atRemoteReadSync[u8List].boRequested = ((TBoolean)0);
+        m_atRemoteReadSync[u8List].u8UpdateCount = 0U;
+        m_au8RemoteReadAge[u8List] = 20U;
+        m_aboRemoteReadValid[u8List] = ((TBoolean)0);
+    }
+    m_u8RemoteReadNext = 0U;
+}
+
+
+
+
+
+static TBoolean boRemoteReadEncode(const TRemoteDatasetRead *pctItem, TUint8 au8Output[4])
+{
+    TUint32 u32Value;
+    TUint16 u16Value;
+    TUint8 u8Value;
+    TUint16 u16Index;
+    switch (pctItem->u16Size)
+    {
+        case 1U:
+            (void)memcpy(&u8Value, pctItem->pcvValue, sizeof(u8Value));
+            u32Value = (TUint32)u8Value;
+            break;
+        case 2U:
+            (void)memcpy(&u16Value, pctItem->pcvValue, sizeof(u16Value));
+            u32Value = (TUint32)u16Value;
+            break;
+        case 4U:
+            (void)memcpy(&u32Value, pctItem->pcvValue, sizeof(u32Value));
+            break;
+        default:
+            return ((TBoolean)0);
+    }
+    for (u16Index = 0U; u16Index < pctItem->u16Size; ++u16Index)
+    {
+        au8Output[(pctItem->u16Size - 1U) - u16Index] = (TUint8)u32Value;
+        u32Value >>= 8U;
+    }
+    return ((TBoolean)1);
+}
+
+
+
+
+
+void vUdsDatasetReadRun(void)
+{
+    TUint8 u8List;
+    TUint16 u16Index;
+    ERetVal eResult;
+    if ((boDatasetAppReady() != ((TBoolean)1)) || (boUdsDatasetWriteBusy() == ((TBoolean)1)))
+    {
+        vUdsDatasetReadReset();
+        return;
+    }
+    for (u8List = 0U; u8List < 2U; ++u8List)
+    {
+        if (m_au8RemoteReadAge[u8List] < 20U)
+        {
+            ++m_au8RemoteReadAge[u8List];
+        }
+        if (m_au8RemoteReadAge[u8List] >= 20U)
+        {
+            m_aboRemoteReadValid[u8List] = ((TBoolean)0);
+        }
+    }
+    u8List = m_u8RemoteReadNext;
+    m_u8RemoteReadNext = (TUint8)((u8List + 1U) % 2U);
+    if ((m_au8RemoteReadAge[u8List] < 5U) &&
+        (m_atRemoteReadSync[u8List].boRequested != ((TBoolean)1)))
+    {
+        return;
+    }
+    eResult = eDatasetSync(&m_atRemoteReadSync[u8List]);
+    if (eResult == R_OKAY)
+    {
+
+
+        m_aboRemoteReadValid[u8List] = ((TBoolean)0);
+        for (u16Index = 0U; u16Index < (sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0])); ++u16Index)
+        {
+            if ((m_catRemoteRead[u16Index].u8List == u8List) &&
+                (boRemoteReadEncode(&m_catRemoteRead[u16Index], m_au8RemoteReadSnapshot[u16Index]) != ((TBoolean)1)))
+            {
+                return;
+            }
+        }
+        m_au8RemoteReadAge[u8List] = 0U;
+        m_aboRemoteReadValid[u8List] = ((TBoolean)1);
+    }
+    else if (eResult != R_BUSY)
+    {
+        m_aboRemoteReadValid[u8List] = ((TBoolean)0);
+    }
+}
+
+
+static TUint16 u16RemoteReadIndex(TUint16 u16Did)
+{
+    TUint16 u16Index;
+    for (u16Index = 0U; u16Index < (sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0])); ++u16Index)
+    {
+        if (m_catRemoteRead[u16Index].u16Did == u16Did)
+        {
+            break;
+        }
+    }
+    return u16Index;
+}
+
+
+static TBoolean boRemoteReadAvailable(TUint8 u8List)
+{
+    return ((boDatasetAppReady() == ((TBoolean)1)) && (boUdsDatasetWriteBusy() != ((TBoolean)1))
+        && (m_aboRemoteReadValid[u8List] == ((TBoolean)1))) ? ((TBoolean)1) : ((TBoolean)0);
+}
+
+
+TBoolean boUdsDatasetReadPending(TUint16 u16Did)
+{
+    const TUint16 u16Index = u16RemoteReadIndex(u16Did);
+    return ((u16Index < (sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0]))) && (boRemoteReadAvailable(m_catRemoteRead[u16Index].u8List) != ((TBoolean)1)))
+        ? ((TBoolean)1) : ((TBoolean)0);
+}
+
+
+static EUdsResponseCode eReadRemoteDatasetDid(TUint8 cu8Instance, TUint16 u16Did,
+    TUint16 u16MaxLen, TUint8 au8Data[], TUint16 *pu16DataSize)
+{
+    TUint16 u16Index;
+    const TRemoteDatasetRead *pctItem;
+    TDbLink tLocal;
+    TUint8 u8Dimension;
+    TUint8 u8Bytes;
+    TUint16 u16Access;
+    EVarTyp eType;
+    EAccLevel eAccess;
+    ERetVal eLocal;
+    if ((cu8Instance != UDS_IDX_PtcUds) || (au8Data == ((void *)0)) || (pu16DataSize == ((void *)0)))
+    {
+        return UDS_COM_CNC;
+    }
+    *pu16DataSize = 0U;
+    u16Index = u16RemoteReadIndex(u16Did);
+    if (u16Index >= (sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0])))
+    {
+        return UDS_COM_SFNS;
+    }
+    pctItem = &m_catRemoteRead[u16Index];
+    eLocal = eCoreDbFindComIdx(u16Did, &tLocal.u8ListIdx, &tLocal.u8VarIdx,
+        &u8Dimension, &eType, &u16Access, &u8Bytes);
+    if (eLocal == R_OKAY)
+    {
+        return UDS_COM_SFNS;
+    }
+    if (eLocal != R_EMPTY)
+    {
+        return UDS_COM_GPF;
+    }
+    eAccess = ePtcUdsGetAccessLevel(cu8Instance);
+    if ((eAccess < ACC_DEVELOPMENT) || (eAccess > ACC_CUSTOMER) ||
+        (boCoreCheckVarPermission(VAR_ACCPERM_READ, eAccess, pctItem->u16Access) != ((TBoolean)1)))
+    {
+        return UDS_COM_SAD;
+    }
+    if (boRemoteReadAvailable(pctItem->u8List) != ((TBoolean)1))
+    {
+        return UDS_COM_CNC;
+    }
+    if (pctItem->u16Size > u16MaxLen)
+    {
+        return UDS_COM_RTL;
+    }
+    (void)memcpy(au8Data, m_au8RemoteReadSnapshot[u16Index], pctItem->u16Size);
+    *pu16DataSize = pctItem->u16Size;
+    return UDS_COM_PR;
+}
+# 21 "src/apps/App01/UDS/ReadHardwareInfo.c" 2
+
 
 # 1 "./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/api/IoDdi.h" 1
 # 29 "./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/api/IoDdi.h"
@@ -8089,7 +8417,7 @@ TtErrorType IoDdiAppIdGet(uint32 *const id);
 TtErrorType IoDdiAppVersionGet(TtVersionType *const version);
 # 320 "./env/cenTtc2xxx/Hw/V_01_04/ttc2390/dist/api/IoDdi.h"
 TtErrorType IoDdiAppCustStrGet(char *const buffer, uint32 bufferLength);
-# 22 "src/apps/App01/UDS/ReadHardwareInfo.c" 2
+# 24 "src/apps/App01/UDS/ReadHardwareInfo.c" 2
 
 static TBoolean boBootloaderVersionAvailable = ((TBoolean)0);
 static TBoolean boApplicationVersionAvailable = ((TBoolean)0);
@@ -8106,7 +8434,7 @@ static void vStoreU32BigEndian(TUint8 *pu8Data, TUint32 u32Value)
     pu8Data[2] = (TUint8)(u32Value >> 8U);
     pu8Data[3] = (TUint8)u32Value;
 }
-# 48 "src/apps/App01/UDS/ReadHardwareInfo.c"
+# 50 "src/apps/App01/UDS/ReadHardwareInfo.c"
 static EUdsResponseCode eReadDdiIdentity(TUint16 u16Did, TUint16 u16Capacity,
                                        TUint8 *pu8Data, TUint16 *pu16Length)
 {
@@ -8233,7 +8561,7 @@ EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
         *pu16DataSize = u16Length;
         return UDS_COM_PR;
     }
-# 186 "src/apps/App01/UDS/ReadHardwareInfo.c"
+# 188 "src/apps/App01/UDS/ReadHardwareInfo.c"
     if (u16Did == 0xF182U)
     {
         const TUint16 u16PartNumberSize = (TUint16)sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn);
@@ -8254,9 +8582,9 @@ EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
         return UDS_COM_PR;
     }
 
-    return UDS_COM_SFNS;
+    return eReadRemoteDatasetDid(cu8Instance, u16Did, u16MaxLen, au8Data, pu16DataSize);
 }
-# 217 "src/apps/App01/UDS/ReadHardwareInfo.c"
+# 219 "src/apps/App01/UDS/ReadHardwareInfo.c"
 static void vReadBrblReleaseDid(TUint16 u16Did, TUint8 *pu8Data, TUint16 u16Size,
                                 TUint16 *pu16Length, TUint16 *pu16Response)
 {

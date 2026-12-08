@@ -1,5 +1,5 @@
 # 1 "src/apps/App01/UDS/UdsDatasetWrite.c"
-# 1 "C:\\Match\\Projects\\2390_Multi\\C0_C//"
+# 1 "C:\\MATCH\\Projects\\2390_Multi\\C0_C//"
 # 1 "<built-in>"
 #define __STDC__ 1
 #define __STDC_VERSION__ 199901L
@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
-#define _TTC_BUILD_DATE_HOUR_ 8
-#define _TTC_BUILD_DATE_MINUTE_ 5
+#define _TTC_BUILD_DATE_HOUR_ 18
+#define _TTC_BUILD_DATE_MINUTE_ 7
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5052,6 +5052,42 @@ extern ERetVal eUdsDatasetWriteShutdown(void);
 
 extern TBoolean boUdsDatasetWriteBusy(void);
 # 10 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
+# 1 "src/apps/App01/UDS/ReadHardwareInfo.h" 1
+
+
+
+
+
+#define READHARDWAREINFO_H 
+
+
+
+
+extern void vUdsDatasetReadReset(void);
+
+extern void vUdsDatasetReadRun(void);
+
+extern TBoolean boUdsDatasetReadPending(TUint16 u16Did);
+
+
+
+
+
+
+
+extern void vReadEcuIdentityFromDdi(void);
+
+
+
+
+extern void vReadBrblReleaseInfo(void);
+# 42 "src/apps/App01/UDS/ReadHardwareInfo.h"
+extern EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
+    TUint16 u16MaxLen, TUint8 au8Data[], TUint16 *pu16DataSize);
+# 55 "src/apps/App01/UDS/ReadHardwareInfo.h"
+extern EUdsResponseCode eWriteReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
+    TUint16 u16DataLen, TUint8 au8Data[], TUint8 *pu8State);
+# 11 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
 # 1 "src/apps/App01/UDS/UdsMngt.h" 1
 
 
@@ -5083,7 +5119,7 @@ extern TBoolean boUdsMngtWarmResetRequested(void);
 extern void vUdsMngtRun(void);
 
 extern void vUdsMngtShutdown(void);
-# 11 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
+# 12 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
 # 1 "src/apps/App01/UDS/../../App02/Dataset/DatasetWriteMessage.h" 1
 
 
@@ -5099,15 +5135,24 @@ extern void vUdsMngtShutdown(void);
 enum
 {
     DATASET_WRITE_BYTE_MASK = 0xFF,
-    DATASET_WRITE_VALUE_SHIFT = 16,
+    DATASET_WRITE_LENGTH_SHIFT = 16,
     DATASET_WRITE_ACCESS_SHIFT = 24,
     DATASET_WRITE_TAG_SHIFT = 32,
-    DATASET_WRITE_REQUEST = 0x445354,
-    DATASET_WRITE_REPLY = 0x445352
+    DATASET_WRITE_REQUEST = 0x445432,
+    DATASET_WRITE_REPLY = 0x445232,
+    DATASET_WRITE_PAYLOAD_BYTES = 256,
+    DATASET_WRITE_MAX_VALUE_BYTES = 253
 };
-# 12 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
-# 1 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcUds.h" 1
+
+
+enum
+{
+    DATASET_WRITE_MAX_ELEMENTS = 255,
+    DATASET_WRITE_ELEMENT_BYTES = 4
+};
 # 13 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
+# 1 "./src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcUds.h" 1
+# 14 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
 # 1 "./src/apps/App01/Dataset/Dataset.h" 1
 
 
@@ -6720,7 +6765,7 @@ extern ERetVal eDatasetAppShutDown(void);
 extern TBoolean boDatasetAppReady(void);
 
 extern TBoolean boDatasetAppWarmResetAllowed(void);
-# 14 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
+# 15 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.h"
 #define __APP_DB_ACC_H__ 
@@ -6811,7 +6856,7 @@ typedef struct
 extern TDbNvParamGeneral_2 gDbSync_tNvParamGeneral_2;
 extern TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2;
 extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
-# 15 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
+# 16 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
 
 # 1 "./include/core/ItfCoreTask.h" 1
 # 130 "./include/core/ItfCoreTask.h"
@@ -6935,7 +6980,7 @@ extern ERetVal eCoreMsgRelDataAccess( TMessageHandle tMessageHandle );
 extern ERetVal eCoreMsgGetResponse( TMessageHandle tMessageHandle, TBoolean boDoBlock );
 # 469 "./include/core/ItfCoreTask.h"
 extern TUint8 u8CoreTaskGetPartitionNumber( TBoolean* pboIsLockStep );
-# 17 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
+# 18 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
 # 1 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h" 1 3
 
 
@@ -7445,14 +7490,16 @@ size_t strnlen_s(const char *, size_t);
 
 
 
-# 18 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
+# 19 "src/apps/App01/UDS/UdsDatasetWrite.c" 2
 
 
 
 enum { UDS_DATASET_MAX_WAIT_CALLS = 200, UDS_DATASET_WAIT_STATE = 1 };
-enum { UDS_DATASET_MAX_ELEMENTS = 255, UDS_DATASET_ELEMENT_BYTES = 4 };
 
 
+
+
+static TUint64 m_au64RemotePayload[DATASET_WRITE_PAYLOAD_BYTES / sizeof(TUint64)];
 static TMessageHandle m_tMessage;
 static TUint16 m_u16Did;
 static TUint16 m_u16Elapsed;
@@ -7461,14 +7508,15 @@ static TBoolean m_boOutstanding;
 static TBoolean m_boReturned;
 static TBoolean m_boActive;
 static TBoolean m_boReplyReady;
+static TBoolean m_boReplyNeedsRemoteRead;
 static TBoolean m_boLocalStorePending;
 static TBoolean m_boLocalRollbackOnly;
 static EUdsResponseCode m_eLocalFailure;
 static TDbLink m_tLocalLink;
 static TUint8 m_u8LocalDimension;
-static TUint8 m_au8LocalPrevious[UDS_DATASET_MAX_ELEMENTS][UDS_DATASET_ELEMENT_BYTES];
+static TUint8 m_au8LocalPrevious[DATASET_WRITE_MAX_ELEMENTS][DATASET_WRITE_ELEMENT_BYTES];
 static TUint16 m_u16LocalRequest;
-# 54 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 58 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static TBoolean boUdsDatasetOwnsList(const TDbListRoot *ptListRoot)
 {
     TUint16 u16Index;
@@ -7515,7 +7563,7 @@ static ERetVal eUdsDatasetRestoreLocal(TUint16 u16Count)
     }
     return eFirst;
 }
-# 109 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 113 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetAbortLocal(TUint16 u16Did, TUint16 u16Count,
     EUdsResponseCode eFailure)
 {
@@ -7544,7 +7592,7 @@ static EUdsResponseCode eUdsDatasetAbortLocal(TUint16 u16Did, TUint16 u16Count,
     }
     return eFailure;
 }
-# 151 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 155 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen,
     const TUint8 au8Data[], TDbLink tLink, TUint8 u8Dimension, TUint8 u8Bytes, TUint16 u16AccessCode)
 {
@@ -7560,7 +7608,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
         return UDS_COM_SAD;
     }
     if ((au8Data == ((void *)0)) || (u8Dimension == 0U) || (u8Bytes == 0U)
-        || (u8Bytes > UDS_DATASET_ELEMENT_BYTES)
+        || (u8Bytes > DATASET_WRITE_ELEMENT_BYTES)
         || (u16DataLen != ((TUint16)u8Dimension * (TUint16)u8Bytes)))
     {
         return UDS_COM_IMLOIF;
@@ -7579,7 +7627,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
         TUint8 u8ReadBytes;
         m_tLocalLink.u8VarArrIdx = (TUint8)u16Index;
 
-        (void)memset(m_au8LocalPrevious[u16Index], 0, UDS_DATASET_ELEMENT_BYTES);
+        (void)memset(m_au8LocalPrevious[u16Index], 0, DATASET_WRITE_ELEMENT_BYTES);
         eResult = eDbListVarReadCanFormat(DATA_INTEL, &m_tLocalLink,
             m_au8LocalPrevious[u16Index], &eType, &u8ReadBytes);
         if ((eResult != R_OKAY) || (u8ReadBytes != u8Bytes))
@@ -7591,7 +7639,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
 
     for (u16Index = 0U; u16Index < u8Dimension; ++u16Index)
     {
-        TUint8 au8Value[UDS_DATASET_ELEMENT_BYTES] = {0U};
+        TUint8 au8Value[DATASET_WRITE_ELEMENT_BYTES] = {0U};
         TUint8 u8Byte;
         TUint8 u8WrittenBytes;
         EVarTyp eType;
@@ -7608,7 +7656,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
                 (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF);
         }
     }
-# 224 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 228 "src/apps/App01/UDS/UdsDatasetWrite.c"
     {
         eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[tLink.u8ListIdx].ptListRoot);
     }
@@ -7627,27 +7675,47 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
     m_boReplyReady = ((TBoolean)0);
     return UDS_COM_RCRRP;
 }
-# 251 "src/apps/App01/UDS/UdsDatasetWrite.c"
-static EUdsResponseCode eUdsDatasetSend(TUint16 u16Did, TUint8 u8Value, EAccLevel eAccess)
+# 255 "src/apps/App01/UDS/UdsDatasetWrite.c"
+static EUdsResponseCode eUdsDatasetSend(TUint16 u16Did, TUint16 u16DataLen,
+    const TUint8 au8Data[], EAccLevel eAccess)
 {
     const TTaskHandle tApp02 = tCoreTaskHandleFromName("App02");
     const TUint64 u64Request = ((TUint64)DATASET_WRITE_REQUEST << DATASET_WRITE_TAG_SHIFT)
         | ((TUint64)eAccess << DATASET_WRITE_ACCESS_SHIFT)
-        | ((TUint64)u8Value << DATASET_WRITE_VALUE_SHIFT) | (TUint64)u16Did;
+        | ((TUint64)u16DataLen << DATASET_WRITE_LENGTH_SHIFT) | (TUint64)u16Did;
+    ERetVal eResult;
 
-
-
-
-    if ((tApp02 == 0xFFFF)
-        || (eCoreMsgCreate(&m_tMessage, ((void *)0), 0U, u64Request) != R_OKAY))
+    if (tApp02 == 0xFFFF)
     {
         return UDS_COM_NRFSC;
     }
 
-    if (eCoreMsgSend(m_tMessage, tApp02, ((TBoolean)1)) != R_OKAY)
+
+
+    (void)memset(m_au64RemotePayload, 0, sizeof(m_au64RemotePayload));
+    (void)memcpy(m_au64RemotePayload, au8Data, u16DataLen);
+    if (eCoreMsgCreate(&m_tMessage, m_au64RemotePayload,
+        (TUint32)sizeof(m_au64RemotePayload), u64Request) != R_OKAY)
+    {
+        return UDS_COM_NRFSC;
+    }
+
+
+    eResult = eCoreMsgSetAccess(m_tMessage, MSG_ACC_READ);
+    if (eResult == R_OKAY)
+    {
+        eResult = eCoreMsgSend(m_tMessage, tApp02, ((TBoolean)1));
+    }
+    if (eResult != R_OKAY)
     {
 
-        (void)eCoreMsgRelease(m_tMessage);
+
+        eResult = eCoreMsgRelease(m_tMessage);
+        if ((eResult != R_OKAY) && (eResult != R_PARAMETER))
+        {
+            m_boOutstanding = ((TBoolean)1);
+            m_boReturned = ((TBoolean)1);
+        }
         return UDS_COM_NRFSC;
     }
 
@@ -7658,6 +7726,13 @@ static EUdsResponseCode eUdsDatasetSend(TUint16 u16Did, TUint8 u8Value, EAccLeve
     m_boReturned = ((TBoolean)0);
     m_boReplyReady = ((TBoolean)0);
     return UDS_COM_RCRRP;
+}
+
+
+static TBoolean boUdsDatasetHasFinalReply(void)
+{
+    return ((m_boReplyReady == ((TBoolean)1)) && ((m_boReplyNeedsRemoteRead != ((TBoolean)1))
+        || ((m_boOutstanding != ((TBoolean)1)) && (boUdsDatasetReadPending(m_u16Did) != ((TBoolean)1))))) ? ((TBoolean)1) : ((TBoolean)0);
 }
 
 
@@ -7685,13 +7760,14 @@ EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
         {
             return UDS_COM_RSE;
         }
-        if (m_boReplyReady != ((TBoolean)1))
+        if (boUdsDatasetHasFinalReply() != ((TBoolean)1))
         {
             return UDS_COM_RCRRP;
         }
 
         *pu8State = 0U;
         m_boActive = ((TBoolean)0);
+        m_boReplyNeedsRemoteRead = ((TBoolean)0);
         return m_eReply;
     }
 
@@ -7737,7 +7813,7 @@ EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
         return UDS_COM_GPF;
     }
 
-    if ((u16DataLen != 1U) || (au8Data == ((void *)0)))
+    if ((u16DataLen == 0U) || (u16DataLen > DATASET_WRITE_MAX_VALUE_BYTES) || (au8Data == ((void *)0)))
     {
         return UDS_COM_IMLOIF;
     }
@@ -7759,7 +7835,7 @@ EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
         return UDS_COM_SAD;
     }
 
-    eResponse = eUdsDatasetSend(u16Did, au8Data[0], eAccess);
+    eResponse = eUdsDatasetSend(u16Did, u16DataLen, au8Data, eAccess);
     if (eResponse == UDS_COM_RCRRP)
     {
         *pu8State = UDS_DATASET_WAIT_STATE;
@@ -7829,6 +7905,12 @@ void vUdsDatasetWriteRun(void)
                 {
                     m_eReply = (EUdsResponseCode)(u64Reply & DATASET_WRITE_BYTE_MASK);
                 }
+                if (m_eReply == UDS_COM_PR)
+                {
+
+                    vUdsDatasetReadReset();
+                    m_boReplyNeedsRemoteRead = ((TBoolean)1);
+                }
                 m_boReplyReady = ((TBoolean)1);
             }
         }
@@ -7854,15 +7936,17 @@ void vUdsDatasetWriteRun(void)
     {
 
         ++m_u16Elapsed;
-
-        if (m_u16Elapsed == UDS_DATASET_MAX_WAIT_CALLS && m_boReplyReady == ((TBoolean)0))
-        {
-            m_eReply = UDS_COM_NRFSC;
-            m_boReplyReady = ((TBoolean)1);
-        }
-        else if (m_u16Elapsed == (2U * UDS_DATASET_MAX_WAIT_CALLS))
+        if (m_u16Elapsed >= (2U * UDS_DATASET_MAX_WAIT_CALLS))
         {
             m_boActive = ((TBoolean)0);
+            m_boReplyNeedsRemoteRead = ((TBoolean)0);
+        }
+        else if ((m_u16Elapsed >= UDS_DATASET_MAX_WAIT_CALLS) && (boUdsDatasetHasFinalReply() != ((TBoolean)1)))
+        {
+
+            m_eReply = UDS_COM_NRFSC;
+            m_boReplyReady = ((TBoolean)1);
+            m_boReplyNeedsRemoteRead = ((TBoolean)0);
         }
     }
 }
@@ -7872,6 +7956,7 @@ ERetVal eUdsDatasetWriteShutdown(void)
 {
 
     m_boActive = ((TBoolean)0);
+    m_boReplyNeedsRemoteRead = ((TBoolean)0);
     vUdsDatasetWriteRun();
     return (m_boLocalStorePending == ((TBoolean)1)) ? R_BUSY : R_OKAY;
 }

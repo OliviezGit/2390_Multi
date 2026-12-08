@@ -1,5 +1,5 @@
 # 1 "src/apps/App02/Dataset/DatasetWrite.c"
-# 1 "C:\\Match\\Projects\\2390_Multi\\C0_C//"
+# 1 "C:\\MATCH\\Projects\\2390_Multi\\C0_C//"
 # 1 "<built-in>"
 #define __STDC__ 1
 #define __STDC_VERSION__ 199901L
@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
-#define _TTC_BUILD_DATE_HOUR_ 8
-#define _TTC_BUILD_DATE_MINUTE_ 5
+#define _TTC_BUILD_DATE_HOUR_ 18
+#define _TTC_BUILD_DATE_MINUTE_ 7
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -631,6 +631,10 @@ extern void vDatasetWriteRun(void);
 
 
 
+extern TBoolean boDatasetWriteAllowsCalibrationUse(void);
+
+
+
 
 extern ERetVal eDatasetWriteShutdown(void);
 # 10 "src/apps/App02/Dataset/DatasetWrite.c" 2
@@ -649,11 +653,20 @@ extern ERetVal eDatasetWriteShutdown(void);
 enum
 {
     DATASET_WRITE_BYTE_MASK = 0xFF,
-    DATASET_WRITE_VALUE_SHIFT = 16,
+    DATASET_WRITE_LENGTH_SHIFT = 16,
     DATASET_WRITE_ACCESS_SHIFT = 24,
     DATASET_WRITE_TAG_SHIFT = 32,
-    DATASET_WRITE_REQUEST = 0x445354,
-    DATASET_WRITE_REPLY = 0x445352
+    DATASET_WRITE_REQUEST = 0x445432,
+    DATASET_WRITE_REPLY = 0x445232,
+    DATASET_WRITE_PAYLOAD_BYTES = 256,
+    DATASET_WRITE_MAX_VALUE_BYTES = 253
+};
+
+
+enum
+{
+    DATASET_WRITE_MAX_ELEMENTS = 255,
+    DATASET_WRITE_ELEMENT_BYTES = 4
 };
 # 11 "src/apps/App02/Dataset/DatasetWrite.c" 2
 # 1 "./src/apps/App02/Dataset/Dataset.h" 1
@@ -6777,6 +6790,516 @@ extern TUint8 u8CoreTaskGetPartitionNumber( TBoolean* pboIsLockStep );
 
     extern ERetVal ePtcUdsHardReset( void );
 # 14 "src/apps/App02/Dataset/DatasetWrite.c" 2
+# 1 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h" 1 3
+
+
+#define _STRING 
+
+
+# 1 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 1 3
+
+
+# 1 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\xkeycheck.h" 1 3
+
+
+#define _XKEYCHECK 
+# 4 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 2 3
+# 19 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _YVALS 
+#define _GCC0X (4 <= __GNUC__ && 3 <= __GNUC_MINOR__)
+
+#define _CPPLIB_VER 530
+# 93 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _C99 
+
+
+#define _ECPP 
+
+
+#define _NO_MT 
+# 112 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#undef __STDC_IEC_559__
+
+
+
+
+#undef __STDC_IEC_559_COMPLEX__
+# 127 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define __STDC_LIB_EXT1__ 200509L
+
+
+
+#define __STDC_WANT_LIB_EXT1__ 1
+# 395 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _D0 3
+#define _DLONG 0
+#define _LBIAS 0x3fe
+#define _LOFF 4
+#define _FPP_TYPE _FPP_TRICORE
+
+#define _MACH_PDT __PTRDIFF_TYPE__
+#define _GCC_PTRDIFF_T 
+
+
+#define _MACH_SZT __SIZE_TYPE__
+#define _GCC_SIZE_T 
+
+
+#define _MACH_I32 __INT32_TYPE__
+
+
+
+#define _FARDATA __attribute__((fardata))
+#define _FARBSS __attribute__((fardata))
+# 463 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+typedef long int _Int32t;
+typedef unsigned long int _Uint32t;
+
+
+
+
+
+
+
+typedef long int _Ptrdifft;
+
+
+
+
+
+
+typedef long unsigned int _Sizet;
+
+
+
+
+
+
+#define _LLONG 0
+
+
+
+#define _RSIZE_MAX ((_Sizet)(-1) >> 1)
+# 503 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#undef _HAS_POSIX_C_LIB
+
+#define _BINARY 0x10000
+#define _TEXT 0x0
+
+
+
+
+
+
+
+#define _HAS_C9X 1
+# 525 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _IS_WRS 0
+# 554 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _HAS_C9X_IMAGINARY_TYPE 0
+
+
+
+#define _IS_EMBEDDED 1
+# 578 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _HAS_EXCEPTIONS 1
+# 592 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _HAS_NAMESPACE 1
+# 625 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _MULTI_THREAD 0
+
+
+
+
+
+#define _GLOBAL_LOCALE 0
+#define _FILE_OP_LOCKS 0
+#define _IOSTREAM_OP_LOCKS 0
+
+
+#define _COMPILER_TLS 0
+#define _TLS_QUAL 
+
+
+#define _ADDED_C_LIB 1
+
+
+
+#define _HAS_CHAR16_T_LANGUAGE_SUPPORT (defined(__cplusplus) && 4 <= __GNUC__ && 4 <= __GNUC_MINOR__)
+
+
+
+
+#define _HAS_FIXED_POINT 1
+
+
+
+#define _HAS_IMMUTABLE_SETS 1
+# 662 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _HAS_STRICT_CONFORMANCE 0
+
+
+
+#define _HAS_TRADITIONAL_IOSTREAMS (!_HAS_STRICT_CONFORMANCE)
+
+
+
+
+#define _HAS_TRADITIONAL_ITERATORS 0
+
+
+
+#define _HAS_TRADITIONAL_POS_TYPE 0
+
+
+
+#define _HAS_TRADITIONAL_STL (!_HAS_STRICT_CONFORMANCE)
+
+
+
+
+#define _HAS_TR1 0
+
+
+#define _HAS_TR1_DECLARATIONS _HAS_TR1
+
+
+#define _HAS_TR1_IMPORTS _HAS_TR1
+
+
+
+#define _HAS_CONSTEXPR 0
+
+#define _CONST_DATA const
+#define _CONST_FUN 
+
+
+#define _HAS_CPP0X 0
+
+
+
+#define _HAS_DECLTYPE 0
+
+
+
+#define _HAS_FUNCTION_DELETE 0
+
+
+
+#define _HAS_INITIALIZER_LISTS !_IS_EMBEDDED
+
+
+
+
+
+#define _HAS_RVALUE_REFERENCES 0
+# 730 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _HAS_NEW_RVALUE_REFERENCES 0
+
+
+
+
+
+
+
+#define _REFREF &
+#define _VALREF 
+
+
+
+
+#define _HAS_STATIC_ASSERT 1
+# 756 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _HAS_VARIADIC_TEMPLATES 0
+
+#define _DOTS 
+
+
+
+
+
+#define _EXP_OP 
+
+
+
+#define _USE_EXISTING_SYSTEM_NAMES 1
+# 894 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _STD_BEGIN 
+#define _STD_END 
+#define _STD 
+
+#define _X_STD_BEGIN 
+#define _X_STD_END 
+#define _XSTD 
+
+#define _C_STD_BEGIN 
+#define _C_STD_END 
+#define _CSTD 
+
+#define _C_LIB_DECL 
+#define _END_C_LIB_DECL 
+#define _EXTERN_C 
+#define _END_EXTERN_C 
+
+
+
+
+
+#define _Restrict 
+# 931 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+# 1 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\stdarg.h" 1 3
+
+
+
+
+
+#define _STDARG 
+
+
+
+#undef __need___va_list
+#define __GNUC_VA_LIST 
+  typedef __builtin_va_list va_list;
+#define va_start(v,l) __builtin_va_start(v,l)
+#define va_end(v) __builtin_va_end(v)
+#define va_arg(v,l) __builtin_va_arg(v,l)
+#define va_copy(d,s) __builtin_va_copy(d,s)
+# 39 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\stdarg.h" 3
+
+# 932 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 2 3
+
+
+#define _CDECL 
+#define _CCDECL 
+#define _CRTDECL 
+#define _CTHIS 
+#define _PCDECL 
+#define _THIS 
+
+#define _CRTIMP 
+#define _CRTIMP2 
+#define _CRTIMP2P 
+#define _CRTIMPX 
+#define _MRTIMP2 _CRTIMP2
+#define _MRTIMP2NP 
+
+#define _MRTIMP2_NCEE 
+#define _MRTIMP2_NCEEPURE 
+#define _MRTIMP2_NPURE_NCEEPURE 
+
+#define _THROW_N(x,y) _THROW_NCEE(x, y)
+# 984 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _LONGLONG long long
+#define _ULONGLONG unsigned long long
+#define _LLONG_MAX 0x7fffffffffffffffLL
+#define _ULLONG_MAX 0xffffffffffffffffULL
+# 1034 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _DBIAS 0x3fe
+#define _DOFF 4
+#define _FBIAS 0x7e
+#define _FOFF 7
+
+
+#define _BITS_BYTE 8
+#define _C2 1
+#define _MBMAX 8
+#define _ILONG 1
+
+
+
+
+
+
+#define _CSIGN 1
+
+
+#define _MAX_EXP_DIG 8
+#define _MAX_INT_DIG 32
+#define _MAX_SIG_DIG 48
+
+
+typedef long long _Longlong;
+typedef unsigned long long _ULonglong;
+# 1109 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _WCMIN (-_WCMAX - _C2)
+#define _WCMAX 0x7fffffff
+
+
+typedef int _Wchart;
+typedef unsigned int _Wintt;
+# 1133 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define NULL ((void *)0)
+# 1147 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _SIGABRT 6
+#define _SIGMAX 44
+
+
+
+typedef va_list _Va_list;
+# 1169 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+
+
+#define _EXFAIL 1
+
+
+void _Atexit(void (*)(void));
+
+
+
+#define _FNAMAX 260
+#define _FOPMAX 20
+#define _TNAMAX 16
+
+#define _FD_TYPE signed char
+#undef _FD_TYPE
+#define _FD_TYPE signed long
+#define _FD_NO(str) ((str)->_Handle)
+#define _FD_VALID(fd) (0 <= (fd))
+#define _FD_INVALID (-1)
+#define _SYSCH(x) x
+typedef char _Sysch_t;
+
+
+
+
+
+
+
+#define _MEMBND 3U
+
+
+
+#define _CPS 1000
+#define _TBIAS ((70 * 365LU + 17) * 86400)
+
+# 1229 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _BEGIN_LOCK(kind) {
+#define _END_LOCK() }
+
+#define _Locksyslock(x) (void)0
+#define _Unlocksyslock(x) (void)0
+
+
+
+#define _LOCK_LOCALE 0
+#define _LOCK_MALLOC 1
+#define _LOCK_STREAM 2
+#define _LOCK_DEBUG 3
+#define _MAX_LOCK 4
+
+
+
+
+
+#define _MAYBE_LOCK if (_Locktype == _LOCK_MALLOC || _Locktype == _LOCK_DEBUG)
+# 1353 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _NO_RETURN(fun) void fun __attribute__((__noreturn__))
+# 1370 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\yvals.h" 3
+#define _NO_RETURN_MEMBER(fun) void fun
+
+
+
+#define offsetof(T,M) __builtin_offsetof(T,M)
+# 7 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h" 2 3
+
+
+
+# 19 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h" 3
+#define _SIZE_T 
+#define _SIZET 
+#define _BSD_SIZE_T_DEFINED_ 
+#define _SIZE_T_DEFINED 
+#define _STD_USING_SIZE_T 
+typedef _Sizet size_t;
+
+
+
+
+int memcmp(const void *, const void *, size_t);
+void *memcpy(void *, const void *, size_t);
+void *memset(void *, int, size_t);
+char *strcat(char *, const char *);
+int strcmp(const char *, const char *);
+char *strcpy(char *, const char *);
+size_t strlen(const char *);
+
+void *memmove(void *, const void *, size_t);
+int strcoll(const char *, const char *);
+size_t strcspn(const char *, const char *);
+char *strerror(int);
+char *strncat(char *, const char *, size_t);
+int strncmp(const char *, const char *, size_t);
+char *strncpy(char *, const char *, size_t);
+size_t strspn(const char *, const char *);
+char *strtok(char *, const char *);
+size_t strxfrm(char *, const char *, size_t);
+
+
+char *strdup(const char *);
+int strcasecmp(const char *, const char *);
+int strncasecmp(const char *, const char *, size_t);
+char *strtok_r(char *, const char *, char **);
+
+
+
+# 91 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h" 3
+
+#define _Const_return 
+
+char *strchr(const char *, int);
+char *strpbrk(const char *, const char *);
+char *strrchr(const char *, int);
+char *strstr(const char *, const char *);
+
+
+
+
+#define _MEMCHR 
+# 117 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h" 3
+
+void *memchr(const void *, int, size_t);
+
+
+
+
+
+
+
+
+
+#define _ERRNO_T_DEFINED 
+typedef int errno_t;
+
+
+
+#define _RSIZE_T_DEFINED 
+typedef size_t rsize_t;
+
+
+errno_t memcpy_s(void *, rsize_t,
+ const void *, rsize_t);
+errno_t memmove_s(void *, rsize_t,
+ const void *, rsize_t);
+
+errno_t strcpy_s(char *, rsize_t,
+ const char *);
+errno_t strncpy_s(char *, rsize_t,
+ const char *, rsize_t);
+errno_t strcat_s(char *, rsize_t,
+ const char *);
+errno_t strncat_s(char *, rsize_t,
+ const char *, rsize_t);
+char *strtok_s(char *, rsize_t *,
+ const char *, char **);
+
+errno_t strerror_s(char *, rsize_t, errno_t);
+size_t strerrorlen_s(errno_t);
+
+size_t strnlen_s(const char *, size_t);
+
+
+
+# 15 "src/apps/App02/Dataset/DatasetWrite.c" 2
 
 
 
@@ -6792,9 +7315,14 @@ static TBoolean m_boReplyPending;
 static TBoolean m_boShuttingDown;
 static EUdsResponseCode m_eReply;
 static TDbLink m_tDbLink;
-static TUint8 m_u8PreviousValue;
+static TUint8 m_au8RequestData[DATASET_WRITE_MAX_VALUE_BYTES];
+static TUint8 m_au8Previous[DATASET_WRITE_MAX_ELEMENTS][DATASET_WRITE_ELEMENT_BYTES];
+static TUint16 m_u16RestoreCount;
+static TUint8 m_u8ElementBytes;
+static TBoolean m_boRollbackOnly;
+static EUdsResponseCode m_eDeferredFailure;
 static TUint16 m_u16NvRequest;
-# 39 "src/apps/App02/Dataset/DatasetWrite.c"
+# 45 "src/apps/App02/Dataset/DatasetWrite.c"
 static void vDatasetWriteReply(void)
 {
     const TUint64 u64Reply = ((TUint64)DATASET_WRITE_REPLY << DATASET_WRITE_TAG_SHIFT) | (TUint64)m_eReply;
@@ -6864,20 +7392,81 @@ void vDatasetWriteInit(void)
 
 
 
+static ERetVal eDatasetWriteCopyData(TUint16 u16Length)
+{
+    TUint32 u32Size = 0U;
+    ERetVal eResult = R_UNKNOWN;
+    const TUint8 *pcu8Data;
+
+    if (eCoreMsgGetDataAccess(m_tMessage) != MSG_ACC_READ)
+    {
+        return R_PARAMETER;
+    }
+    pcu8Data = (const TUint8 *)pvCoreMsgGetData(m_tMessage, &u32Size, &eResult);
+    if ((eResult != R_OKAY) || (pcu8Data == ((void *)0)))
+    {
+        return R_PARAMETER;
+    }
+
+    if (u32Size == DATASET_WRITE_PAYLOAD_BYTES)
+    {
+        (void)memcpy(m_au8RequestData, pcu8Data, u16Length);
+    }
+    eResult = eCoreMsgRelDataAccess(m_tMessage);
+    if ((eResult != R_OKAY) || (u32Size != DATASET_WRITE_PAYLOAD_BYTES))
+    {
+        return R_PARAMETER;
+    }
+    return R_OKAY;
+}
+
+
+
+
+
+
 static ERetVal eDatasetWriteRestore(void)
 {
-    TUint8 au8Previous[4] = {m_u8PreviousValue, 0U, 0U, 0U};
-    EVarTyp eType;
-    TUint8 u8ByteCount;
+    ERetVal eFirst = R_OKAY;
+    TUint16 u16Index;
 
-
-    const ERetVal eRestore = eDbListVarWriteCanFormat(
-        DATA_INTEL, &m_tDbLink, au8Previous, &eType, &u8ByteCount);
-    if (eRestore != R_OKAY)
+    for (u16Index = 0U; u16Index < m_u16RestoreCount; ++u16Index)
+    {
+        EVarTyp eType;
+        TUint8 u8ByteCount = 0U;
+        ERetVal eResult;
+        m_tDbLink.u8VarArrIdx = (TUint8)u16Index;
+        eResult = eDbListVarWriteCanFormat(DATA_INTEL, &m_tDbLink,
+            m_au8Previous[u16Index], &eType, &u8ByteCount);
+        if ((eResult == R_OKAY) && (u8ByteCount != m_u8ElementBytes))
+        {
+            eResult = R_PARAMETER;
+        }
+        if ((eFirst == R_OKAY) && (eResult != R_OKAY))
+        {
+            eFirst = eResult;
+        }
+    }
+    if (eFirst != R_OKAY)
     {
         vDatasetAppInvalidate();
     }
-    return eRestore;
+    return eFirst;
+}
+
+
+static EUdsResponseCode eDatasetWriteAbort(TUint16 u16Count, EUdsResponseCode eFailure)
+{
+    ERetVal eResult;
+    TUint16 u16Request;
+    m_u16RestoreCount = u16Count;
+    if (eCoreNvmServerStatus(&eResult, &u16Request) != NVM_SERVER_STA_FREE)
+    {
+        m_boRollbackOnly = ((TBoolean)1);
+        m_eDeferredFailure = eFailure;
+        return UDS_COM_RCRRP;
+    }
+    return (eDatasetWriteRestore() == R_OKAY) ? eFailure : UDS_COM_GPF;
 }
 
 
@@ -6901,6 +7490,67 @@ static TBoolean boDatasetWriteOwnsList(const TDbListRoot *pctList)
 }
 
 
+static TBoolean boDatasetWriteEnumContains(const TDatasetValueCfg *pctValue,
+    const TUint8 *pcu8Data, TUint8 u8ByteCount)
+{
+    const TUint32 u32Mask = (TUint32)0xFFFFFFFFUL >> (8U * (DATASET_WRITE_ELEMENT_BYTES - u8ByteCount));
+    TUint32 u32Word = 0U;
+    TUint16 u16Member;
+    TUint8 u8Byte;
+
+    for (u8Byte = 0U; u8Byte < u8ByteCount; ++u8Byte)
+    {
+        u32Word = (u32Word << 8U) | (TUint32)pcu8Data[u8Byte];
+    }
+    for (u16Member = 0U; u16Member < pctValue->u16AllowedCount; ++u16Member)
+    {
+        if ((pctValue->pcu32Allowed[u16Member] & u32Mask) == u32Word)
+        {
+            return ((TBoolean)1);
+        }
+    }
+    return ((TBoolean)0);
+}
+
+
+static ERetVal eDatasetWriteCheckDomains(const void *pcvParameter, TUint8 u8Dim, TUint8 u8ByteCount)
+{
+    const TDatasetBlockCfg *pctFormat = &g_ctDatasetCfg.tFormat;
+    TUint16 u16Slot = 0U;
+    TUint16 u16Element;
+
+
+    while ((u16Slot < pctFormat->u16Count) && (g_ctDatasetCfg.cppvParameters[u16Slot] != pcvParameter))
+    {
+        ++u16Slot;
+    }
+    if (u16Slot == pctFormat->u16Count)
+    {
+        return R_OKAY;
+    }
+    if (((TUint32)u16Slot + (TUint32)u8Dim) > (TUint32)pctFormat->u16Count)
+    {
+        return R_CONFIG;
+    }
+    for (u16Element = 0U; u16Element < u8Dim; ++u16Element)
+    {
+        const TDatasetValueCfg *pctValue = &pctFormat->pctValues[u16Slot + u16Element];
+        if (pctValue->u16AllowedCount != 0U)
+        {
+            if ((pctValue->pcu32Allowed == ((void *)0)) || (pctValue->u32NativeSize != (TUint32)u8ByteCount))
+            {
+                return R_CONFIG;
+            }
+            if (boDatasetWriteEnumContains(pctValue, &m_au8RequestData[u16Element * u8ByteCount], u8ByteCount) != ((TBoolean)1))
+            {
+                return R_RANGE;
+            }
+        }
+    }
+    return R_OKAY;
+}
+
+
 
 
 
@@ -6908,35 +7558,35 @@ static TBoolean boDatasetWriteOwnsList(const TDbListRoot *pctList)
 
 static EUdsResponseCode eDatasetWriteStart(void)
 {
-
     const TUint16 u16Did = (TUint16)m_u64Request;
+    const TUint16 u16Length = (TUint16)((m_u64Request >> DATASET_WRITE_LENGTH_SHIFT) & DATASET_WRITE_BYTE_MASK);
     const TUint8 u8Access = (TUint8)((m_u64Request >> DATASET_WRITE_ACCESS_SHIFT) & DATASET_WRITE_BYTE_MASK);
-    TUint8 au8New[4] = {(TUint8)(m_u64Request >> DATASET_WRITE_VALUE_SHIFT), 0U, 0U, 0U};
-    TUint8 au8Previous[4];
+    const TDbList *pctList;
     TUint8 u8Dim;
     TUint8 u8ByteCount;
     TUint16 u16AccessCode;
+    TUint16 u16Index;
+    TUint16 u16Request;
     EVarTyp eType;
     ERetVal eResult;
-
+    ERetVal eServerResult;
 
     if ((m_boShuttingDown == ((TBoolean)1)) || (boDatasetAppReady() != ((TBoolean)1)))
     {
         return UDS_COM_CNC;
     }
 
-
-
-
     m_tDbLink.u8VarArrIdx = 0U;
     if ((eCoreDbFindComIdx(u16Did, &m_tDbLink.u8ListIdx, &m_tDbLink.u8VarIdx,
              &u8Dim, &eType, &u16AccessCode, &u8ByteCount) != R_OKAY)
-        || (m_tDbLink.u8ListIdx >= gDb_ctRoot.u8ListMax)
-        || (boDatasetWriteOwnsList(gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].ptListRoot) != ((TBoolean)1))
-        || (gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].boNvmCrc != ((TBoolean)1))
-        || (u8Dim != 1U) || (eType != TUINT8) || (u8ByteCount != 1U))
+        || (m_tDbLink.u8ListIdx >= gDb_ctRoot.u8ListMax))
     {
-
+        return UDS_COM_ROOR;
+    }
+    pctList = &gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx];
+    if ((boDatasetWriteOwnsList(pctList->ptListRoot) != ((TBoolean)1)) || (pctList->boNvmCrc != ((TBoolean)1))
+        || (pctList->cptNvmVarTab == ((void *)0)) || (m_tDbLink.u8VarIdx >= pctList->u16VarMax))
+    {
         return UDS_COM_ROOR;
     }
 
@@ -6945,33 +7595,72 @@ static EUdsResponseCode eDatasetWriteStart(void)
     {
         return UDS_COM_SAD;
     }
-
-
-    if (eDbListVarReadCanFormat(DATA_INTEL, &m_tDbLink, au8Previous, &eType, &u8ByteCount) != R_OKAY)
+    if ((u8Dim == 0U) || (u8ByteCount == 0U) || (u8ByteCount > DATASET_WRITE_ELEMENT_BYTES)
+        || (u16Length == 0U) || (u16Length > DATASET_WRITE_MAX_VALUE_BYTES)
+        || (u16Length != ((TUint16)u8Dim * (TUint16)u8ByteCount)))
     {
-        return UDS_COM_GPF;
+        return UDS_COM_IMLOIF;
     }
-
-    eResult = eDbListVarWriteCanFormat(DATA_INTEL, &m_tDbLink, au8New, &eType, &u8ByteCount);
-    m_u8PreviousValue = au8Previous[0];
+    if (eCoreNvmServerStatus(&eServerResult, &u16Request) != NVM_SERVER_STA_FREE)
+    {
+        return UDS_COM_BRR;
+    }
+    if (eDatasetWriteCopyData(u16Length) != R_OKAY)
+    {
+        return UDS_COM_NRFSC;
+    }
+    eResult = eDatasetWriteCheckDomains(pctList->cptNvmVarTab[m_tDbLink.u8VarIdx].vpVal, u8Dim, u8ByteCount);
     if (eResult != R_OKAY)
     {
-
-        return (eDatasetWriteRestore() == R_OKAY && eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF;
+        return (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF;
     }
-# 213 "src/apps/App02/Dataset/DatasetWrite.c"
+
+    m_u8ElementBytes = u8ByteCount;
+    m_u16RestoreCount = u8Dim;
+    m_boRollbackOnly = ((TBoolean)0);
+
+    for (u16Index = 0U; u16Index < u8Dim; ++u16Index)
     {
-        eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].ptListRoot);
+        TUint8 u8ReadBytes = 0U;
+        m_tDbLink.u8VarArrIdx = (TUint8)u16Index;
+        (void)memset(m_au8Previous[u16Index], 0, DATASET_WRITE_ELEMENT_BYTES);
+        eResult = eDbListVarReadCanFormat(DATA_INTEL, &m_tDbLink,
+            m_au8Previous[u16Index], &eType, &u8ReadBytes);
+        if ((eResult != R_OKAY) || (u8ReadBytes != u8ByteCount))
+        {
+            return UDS_COM_GPF;
+        }
     }
-    if (eResult == R_OKAY)
+
+
+    for (u16Index = 0U; u16Index < u8Dim; ++u16Index)
     {
+        TUint8 au8Value[DATASET_WRITE_ELEMENT_BYTES] = {0U};
+        TUint8 u8Byte;
+        TUint8 u8WrittenBytes = 0U;
+        for (u8Byte = 0U; u8Byte < u8ByteCount; ++u8Byte)
+        {
+            au8Value[u8Byte] = m_au8RequestData[(u16Index * u8ByteCount) + ((u8ByteCount - 1U) - u8Byte)];
+        }
+        m_tDbLink.u8VarArrIdx = (TUint8)u16Index;
+        eResult = eDbListVarWriteCanFormat(DATA_INTEL, &m_tDbLink, au8Value, &eType, &u8WrittenBytes);
+        if ((eResult != R_OKAY) || (u8WrittenBytes != u8ByteCount))
+        {
 
-        m_u16NvRequest = u16CoreNvmServerReqNo();
-        return UDS_COM_RCRRP;
+            return eDatasetWriteAbort(u16Index + 1U,
+                (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF);
+        }
     }
-
-
-    return (eDatasetWriteRestore() == R_OKAY && eResult == R_BUSY) ? UDS_COM_BRR : UDS_COM_GPF;
+# 383 "src/apps/App02/Dataset/DatasetWrite.c"
+    {
+        eResult = eCoreDbStoreList(pctList->ptListRoot);
+    }
+    if (eResult != R_OKAY)
+    {
+        return eDatasetWriteAbort(u8Dim, (eResult == R_BUSY) ? UDS_COM_BRR : UDS_COM_GPF);
+    }
+    m_u16NvRequest = u16CoreNvmServerReqNo();
+    return UDS_COM_RCRRP;
 }
 
 
@@ -6984,21 +7673,32 @@ void vDatasetWriteRun(void)
         const ENvmServerSta eServer = eCoreNvmServerStatus(&eStore, &u16Request);
 
 
-        if ((u16Request == m_u16NvRequest) && (eStore == R_BUSY))
+        if (eServer != NVM_SERVER_STA_FREE)
+        {
+            if ((m_boRollbackOnly != ((TBoolean)1)) && (u16Request != m_u16NvRequest))
+            {
+
+                m_boRollbackOnly = ((TBoolean)1);
+                m_eDeferredFailure = UDS_COM_GPF;
+            }
+            return;
+        }
+        if ((m_boRollbackOnly != ((TBoolean)1)) && (u16Request == m_u16NvRequest) && (eStore == R_BUSY))
         {
             return;
         }
 
-        if ((u16Request == m_u16NvRequest) && (eServer == NVM_SERVER_STA_FREE) && (eStore == R_OKAY))
+        if ((m_boRollbackOnly != ((TBoolean)1)) && (u16Request == m_u16NvRequest) && (eStore == R_OKAY))
         {
             m_eReply = UDS_COM_PR;
         }
         else
         {
-
-            (void)eDatasetWriteRestore();
-            m_eReply = UDS_COM_GPF;
+            const ERetVal eRestore = eDatasetWriteRestore();
+            m_eReply = ((m_boRollbackOnly == ((TBoolean)1)) && (eRestore == R_OKAY))
+                ? m_eDeferredFailure : UDS_COM_GPF;
         }
+        m_boRollbackOnly = ((TBoolean)0);
         m_boStoring = ((TBoolean)0);
         m_boReplyPending = ((TBoolean)1);
     }
@@ -7015,6 +7715,12 @@ void vDatasetWriteRun(void)
     {
         vDatasetWriteReply();
     }
+}
+
+
+TBoolean boDatasetWriteAllowsCalibrationUse(void)
+{
+    return ((boDatasetAppReady() == ((TBoolean)1)) && (m_boRollbackOnly != ((TBoolean)1))) ? ((TBoolean)1) : ((TBoolean)0);
 }
 
 

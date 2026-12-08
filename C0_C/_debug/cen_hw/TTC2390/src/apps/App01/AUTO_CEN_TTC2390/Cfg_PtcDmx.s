@@ -120,7 +120,7 @@ gPtc_tDmxPtcDmxCfg:
 	.string	"fgcse-after-reload -ffast-math -funswitch-loops -fpredictive-commoning -fipa-cp-clone -fpeel-loops -fmove-loop-invariants -funroll-loops -finline-is-always-inline -fno-strict-aliasing -fno-builtin -fno-common -ffunction-sections -fstrict-volatile-bitfields"
 	.byte	0x1
 	.string	"src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcDmx.c"
-	.string	"C:\\\\Match\\\\Projects\\\\2390_Multi\\\\C0_C"
+	.string	"C:\\\\MATCH\\\\Projects\\\\2390_Multi\\\\C0_C"
 	.uaword	.Ldebug_line0
 	.uaword	.Ldebug_macro0
 	.uleb128 0x2
@@ -2719,10 +2719,10 @@ gPtc_tDmxPtcDmxCfg:
 	.string	"_TTC_BUILD_DATE_DAY_ 8"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 8"
+	.string	"_TTC_BUILD_DATE_HOUR_ 18"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 5"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 7"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

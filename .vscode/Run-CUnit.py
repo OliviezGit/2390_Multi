@@ -43,6 +43,10 @@ ROLLBACK_CASES = (
     "typed_deferred_rollback",
     "typed_ipc_transport",
 )
+OWNER_ROLLBACK_CASES = {
+    "App01": ("remote_write_readback", "remote_write_readback_timeout"),
+    "App02": ("typed_enum_domain", "typed_deferred_ambiguous_store"),
+}
 EXPECTED_TESTS = {
     "AppStartUp": {"TransportCreate", "AppLinCreate"},
     "AppInit": {"ScheduleThreeBranches", "ScheduleInvalidConfiguration",
@@ -241,6 +245,11 @@ def run_dataset_rollback(timeout):
     with tempfile.TemporaryDirectory(prefix="match-dataset-rollback-") as directory:
         for app in ("App01", "App02"):
             executable = Path(directory) / f"{app}.exe"
+            app_sources = sources.copy()
+            if app == "App02":
+                app_root = FIRMWARE / "src/apps/App02"
+                app_sources.extend((app_root / "AUTO_CEN_TTC2390/App_Db.c",
+                                    app_root / "Dataset/DatasetCalibration.c"))
             includes = []
             for name in (f"APP_{app}", "GLOBAL", "ITF", "SYSTEM"):
                 if name not in sections:
@@ -248,14 +257,14 @@ def run_dataset_rollback(timeout):
                 includes.extend(sections[name].replace("$(ROOT_PATH)", ".").split())
             compiled = subprocess.run(
                 [str(gcc), *flags, *includes, f"-DOWNER_{app.upper()}",
-                 *(str(source) for source in sources), str(cunit), "-o", str(executable)],
+                 *(str(source) for source in app_sources), str(cunit), "-o", str(executable)],
                 cwd=FIRMWARE, timeout=timeout, capture_output=True, text=True, errors="replace")
             if compiled.returncode:
                 report["status"] = "FAIL"
                 report["cases"].append(dict(app=app, case="build", status="FAIL",
                                             detail=compiled.stderr.strip()))
                 continue
-            for name in ROLLBACK_CASES:
+            for name in ROLLBACK_CASES + OWNER_ROLLBACK_CASES[app]:
                 result = subprocess.run(
                     [str(executable), name], cwd=FIRMWARE, timeout=timeout,
                     capture_output=True, text=True, errors="replace")

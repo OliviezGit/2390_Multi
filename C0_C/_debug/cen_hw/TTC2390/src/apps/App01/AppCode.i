@@ -1,5 +1,5 @@
 # 1 "src/apps/App01/AppCode.c"
-# 1 "C:\\Match\\Projects\\2390_Multi\\C0_C//"
+# 1 "C:\\MATCH\\Projects\\2390_Multi\\C0_C//"
 # 1 "<built-in>"
 #define __STDC__ 1
 #define __STDC_VERSION__ 199901L
@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
-#define _TTC_BUILD_DATE_HOUR_ 8
-#define _TTC_BUILD_DATE_MINUTE_ 5
+#define _TTC_BUILD_DATE_HOUR_ 18
+#define _TTC_BUILD_DATE_MINUTE_ 7
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -11408,10 +11408,46 @@ extern ERetVal eUdsDatasetWriteShutdown(void);
 
 extern TBoolean boUdsDatasetWriteBusy(void);
 # 31 "src/apps/App01/AppCode.c" 2
-# 46 "src/apps/App01/AppCode.c"
+# 1 "src/apps/App01/UDS/ReadHardwareInfo.h" 1
+
+
+
+
+
+#define READHARDWAREINFO_H 
+
+
+
+
+extern void vUdsDatasetReadReset(void);
+
+extern void vUdsDatasetReadRun(void);
+
+extern TBoolean boUdsDatasetReadPending(TUint16 u16Did);
+
+
+
+
+
+
+
+extern void vReadEcuIdentityFromDdi(void);
+
+
+
+
+extern void vReadBrblReleaseInfo(void);
+# 42 "src/apps/App01/UDS/ReadHardwareInfo.h"
+extern EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
+    TUint16 u16MaxLen, TUint8 au8Data[], TUint16 *pu16DataSize);
+# 55 "src/apps/App01/UDS/ReadHardwareInfo.h"
+extern EUdsResponseCode eWriteReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
+    TUint16 u16DataLen, TUint8 au8Data[], TUint8 *pu8State);
+# 32 "src/apps/App01/AppCode.c" 2
+# 47 "src/apps/App01/AppCode.c"
 void vAppTestStart( void )
 {
-# 60 "src/apps/App01/AppCode.c"
+# 61 "src/apps/App01/AppCode.c"
 }
 
 
@@ -11422,7 +11458,7 @@ void vAppTestStart( void )
 
 void vAppFixInit( void )
 {
-# 81 "src/apps/App01/AppCode.c"
+# 82 "src/apps/App01/AppCode.c"
 }
 
 
@@ -11435,14 +11471,14 @@ void vAppSafetyInit( void )
 {
 
 }
-# 101 "src/apps/App01/AppCode.c"
+# 102 "src/apps/App01/AppCode.c"
 ERetVal eAppPreStart( void )
 {
-# 113 "src/apps/App01/AppCode.c"
+# 114 "src/apps/App01/AppCode.c"
     vDatasetAppTrapCheck();
     return R_OKAY;
 }
-# 124 "src/apps/App01/AppCode.c"
+# 125 "src/apps/App01/AppCode.c"
 ERetVal eAppStartUp( void )
 {
     return eDatasetAppStartUp();
@@ -11487,16 +11523,17 @@ void vGetVersionInfo( TVerInf *ptVer )
                                        ptVer->tEcuMem.u8RestartReaInfo );
     vPrint("--");
 }
-# 176 "src/apps/App01/AppCode.c"
+# 177 "src/apps/App01/AppCode.c"
 ERetVal eAppInit( void )
 {
 
     vCoreSetEngineOn(((TBoolean)1));
     vUdsMngtInit();
     vDatasetAppInit();
+    vUdsDatasetReadReset();
     return R_OKAY;
 }
-# 194 "src/apps/App01/AppCode.c"
+# 196 "src/apps/App01/AppCode.c"
 void vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 {
 
@@ -11505,6 +11542,8 @@ void vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 
     vDatasetAppRun();
     vUdsMngtRun();
+
+    vUdsDatasetReadRun();
     vUdsDatasetWriteRun();
     if (boDatasetAppReady() != ((TBoolean)1))
     {
@@ -11512,7 +11551,7 @@ void vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
     }
 
 }
-# 221 "src/apps/App01/AppCode.c"
+# 225 "src/apps/App01/AppCode.c"
 ERetVal eAppShutDown( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 {
 
@@ -11521,6 +11560,7 @@ ERetVal eAppShutDown( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 
     const ERetVal eDataset = eDatasetAppShutDown();
     const ERetVal eWrite = eUdsDatasetWriteShutdown();
+    vUdsDatasetReadReset();
     vUdsMngtShutdown();
     if ((eDataset == R_BUSY) || (eWrite == R_BUSY))
     {

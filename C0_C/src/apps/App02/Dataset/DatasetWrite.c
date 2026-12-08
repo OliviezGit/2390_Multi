@@ -208,6 +208,67 @@ static TBoolean boDatasetWriteOwnsList(const TDbListRoot *pctList)
     return FALSE;
 }
 
+/** @brief Compare a Motorola-ordered value with the native-width bits of the DST enum members. */
+static TBoolean boDatasetWriteEnumContains(const TDatasetValueCfg *pctValue,
+    const TUint8 *pcu8Data, TUint8 u8ByteCount)
+{
+    const TUint32 u32Mask = (TUint32)0xFFFFFFFFUL >> (8U * (DATASET_WRITE_ELEMENT_BYTES - u8ByteCount));
+    TUint32 u32Word = 0U;
+    TUint16 u16Member;
+    TUint8 u8Byte;
+
+    for (u8Byte = 0U; u8Byte < u8ByteCount; ++u8Byte)
+    {
+        u32Word = (u32Word << 8U) | (TUint32)pcu8Data[u8Byte];
+    }
+    for (u16Member = 0U; u16Member < pctValue->u16AllowedCount; ++u16Member)
+    {
+        if ((pctValue->pcu32Allowed[u16Member] & u32Mask) == u32Word)
+        {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+/** @brief Check the generated enum domains before writing any element of the DID. */
+static ERetVal eDatasetWriteCheckDomains(const TVoid *pcvParameter, TUint8 u8Dim, TUint8 u8ByteCount)
+{
+    const TDatasetBlockCfg *pctFormat = &g_ctDatasetCfg.tFormat;
+    TUint16 u16Slot = 0U;
+    TUint16 u16Element;
+
+    // The generated mapping stores a slot per element, starting at the native DB address.
+    while ((u16Slot < pctFormat->u16Count) && (g_ctDatasetCfg.cppvParameters[u16Slot] != pcvParameter))
+    {
+        ++u16Slot;
+    }
+    if (u16Slot == pctFormat->u16Count)
+    {
+        return R_OKAY;
+    }
+    if (((TUint32)u16Slot + (TUint32)u8Dim) > (TUint32)pctFormat->u16Count)
+    {
+        return R_CONFIG;
+    }
+    for (u16Element = 0U; u16Element < u8Dim; ++u16Element)
+    {
+        const TDatasetValueCfg *pctValue = &pctFormat->pctValues[u16Slot + u16Element];
+        if (pctValue->u16AllowedCount != 0U)
+        {
+            if ((pctValue->pcu32Allowed == NULL) || (pctValue->u32NativeSize != (TUint32)u8ByteCount))
+            {
+                return R_CONFIG;
+            }
+            if (boDatasetWriteEnumContains(pctValue, &m_au8RequestData[u16Element * u8ByteCount], u8ByteCount) != TRUE)
+            {
+                return R_RANGE;
+            }
+        }
+    }
+    return R_OKAY;
+}
+
 /**
  * @brief Resolve a complete typed DID in an App02 Dataset list and submit its native list store.
  * @pre Request dequeued in AppRun after updating the Dataset gate.
@@ -219,6 +280,7 @@ static EUdsResponseCode eDatasetWriteStart(TVoid)
     const TUint16 u16Did = (TUint16)m_u64Request;
     const TUint16 u16Length = (TUint16)((m_u64Request >> DATASET_WRITE_LENGTH_SHIFT) & DATASET_WRITE_BYTE_MASK);
     const TUint8 u8Access = (TUint8)((m_u64Request >> DATASET_WRITE_ACCESS_SHIFT) & DATASET_WRITE_BYTE_MASK);
+    const TDbList *pctList;
     TUint8 u8Dim;
     TUint8 u8ByteCount;
     TUint16 u16AccessCode;
@@ -236,9 +298,13 @@ static EUdsResponseCode eDatasetWriteStart(TVoid)
     m_tDbLink.u8VarArrIdx = 0U;
     if ((eCoreDbFindComIdx(u16Did, &m_tDbLink.u8ListIdx, &m_tDbLink.u8VarIdx,
              &u8Dim, &eType, &u16AccessCode, &u8ByteCount) != R_OKAY)
-        || (m_tDbLink.u8ListIdx >= gDb_ctRoot.u8ListMax)
-        || (boDatasetWriteOwnsList(gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].ptListRoot) != TRUE)
-        || (gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].boNvmCrc != TRUE))
+        || (m_tDbLink.u8ListIdx >= gDb_ctRoot.u8ListMax))
+    {
+        return UDS_COM_ROOR;
+    }
+    pctList = &gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx];
+    if ((boDatasetWriteOwnsList(pctList->ptListRoot) != TRUE) || (pctList->boNvmCrc != TRUE)
+        || (pctList->cptNvmVarTab == NULL) || (m_tDbLink.u8VarIdx >= pctList->u16VarMax))
     {
         return UDS_COM_ROOR;
     }
@@ -262,6 +328,11 @@ static EUdsResponseCode eDatasetWriteStart(TVoid)
     {
         return UDS_COM_NRFSC;
     }
+    eResult = eDatasetWriteCheckDomains(pctList->cptNvmVarTab[m_tDbLink.u8VarIdx].vpVal, u8Dim, u8ByteCount);
+    if (eResult != R_OKAY)
+    {
+        return (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF;
+    }
 
     m_u8ElementBytes = u8ByteCount;
     m_u16RestoreCount = u8Dim;
@@ -280,7 +351,7 @@ static EUdsResponseCode eDatasetWriteStart(TVoid)
         }
     }
     // Convert each element from Motorola UDS order to Intel MATCH accessor order.
-    // The accessor enforces the generated type/range, including signed enums and TBIT2.
+    // The accessor enforces the native type and range after the enum-domain check.
     for (u16Index = 0U; u16Index < u8Dim; ++u16Index)
     {
         TUint8 au8Value[DATASET_WRITE_ELEMENT_BYTES] = {0U};
@@ -310,7 +381,7 @@ static EUdsResponseCode eDatasetWriteStart(TVoid)
     else
 #endif
     {
-        eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[m_tDbLink.u8ListIdx].ptListRoot);
+        eResult = eCoreDbStoreList(pctList->ptListRoot);
     }
     if (eResult != R_OKAY)
     {
@@ -330,8 +401,17 @@ TVoid vDatasetWriteRun(TVoid)
         const ENvmServerSta eServer = eCoreNvmServerStatus(&eStore, &u16Request);
 
         // Never restore while any native job can still read the list RAM.
-        if ((eServer != NVM_SERVER_STA_FREE)
-            || ((m_boRollbackOnly != TRUE) && (u16Request == m_u16NvRequest) && (eStore == R_BUSY)))
+        if (eServer != NVM_SERVER_STA_FREE)
+        {
+            if ((m_boRollbackOnly != TRUE) && (u16Request != m_u16NvRequest))
+            {
+                // A different job replaced the store result. Restore once the server is free.
+                m_boRollbackOnly = TRUE;
+                m_eDeferredFailure = UDS_COM_GPF;
+            }
+            return;
+        }
+        if ((m_boRollbackOnly != TRUE) && (u16Request == m_u16NvRequest) && (eStore == R_BUSY))
         {
             return;
         }
@@ -363,6 +443,12 @@ TVoid vDatasetWriteRun(TVoid)
     {
         vDatasetWriteReply();
     }
+}
+
+/** @details Defer business use during rollback without revoking the published Dataset state. */
+TBoolean boDatasetWriteAllowsCalibrationUse(TVoid)
+{
+    return ((boDatasetAppReady() == TRUE) && (m_boRollbackOnly != TRUE)) ? TRUE : FALSE;
 }
 
 /** @details Close admission, then give MATCH time to finish a store that has already started. */

@@ -1345,7 +1345,7 @@ m_aau32Keys:
 	.string	"fgcse-after-reload -ffast-math -funswitch-loops -fpredictive-commoning -fipa-cp-clone -fpeel-loops -fmove-loop-invariants -funroll-loops -finline-is-always-inline -fno-strict-aliasing -fno-builtin -fno-common -ffunction-sections -fstrict-volatile-bitfields"
 	.byte	0x1
 	.string	"src/apps/App01/UDS/UdsMngt.c"
-	.string	"C:\\\\Match\\\\Projects\\\\2390_Multi\\\\C0_C"
+	.string	"C:\\\\MATCH\\\\Projects\\\\2390_Multi\\\\C0_C"
 	.uaword	.Ldebug_ranges0+0
 	.uaword	0
 	.uaword	0
@@ -5395,7 +5395,7 @@ m_aau32Keys:
 	.byte	0x1
 	.string	"eWriteReleaseDid"
 	.byte	0x1c
-	.byte	0x31
+	.byte	0x37
 	.byte	0x1
 	.uaword	0x21e1
 	.byte	0x1
@@ -5465,7 +5465,7 @@ m_aau32Keys:
 	.byte	0x1
 	.string	"vReadEcuIdentityFromDdi"
 	.byte	0x1c
-	.byte	0x11
+	.byte	0x17
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x2e
@@ -5480,7 +5480,7 @@ m_aau32Keys:
 	.byte	0x1
 	.string	"vReadBrblReleaseInfo"
 	.byte	0x1c
-	.byte	0x16
+	.byte	0x1c
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x2b
@@ -8037,10 +8037,10 @@ m_aau32Keys:
 	.string	"_TTC_BUILD_DATE_DAY_ 8"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 8"
+	.string	"_TTC_BUILD_DATE_HOUR_ 18"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 5"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 7"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -8111,7 +8111,7 @@ m_aau32Keys:
 	.uleb128 0x6
 	.string	"READHARDWAREINFO_H "
 	.byte	0x3
-	.uleb128 0x9
+	.uleb128 0x8
 	.uleb128 0xb
 	.byte	0x1
 	.uleb128 0x34

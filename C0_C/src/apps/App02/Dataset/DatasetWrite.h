@@ -17,6 +17,10 @@ extern TVoid vDatasetWriteInit(TVoid);
 //! @pre Call in AppRun after updating the Dataset authorization.
 extern TVoid vDatasetWriteRun(TVoid);
 
+//! @brief Authorize local business use after the Dataset and write processing for this cycle.
+//! @retval FALSE The Dataset is unavailable or a rollback must restore the calibration first.
+extern TBoolean boDatasetWriteAllowsCalibrationUse(TVoid);
+
 //! @brief Reject queued writes and finish a store already accepted by MATCH.
 //! @retval R_BUSY A store already submitted to NvMem is still running.
 //! @retval R_OKAY App02 can leave the shutdown phase.

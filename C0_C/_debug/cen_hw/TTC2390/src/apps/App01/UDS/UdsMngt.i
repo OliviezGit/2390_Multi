@@ -1,5 +1,5 @@
 # 1 "src/apps/App01/UDS/UdsMngt.c"
-# 1 "C:\\Match\\Projects\\2390_Multi\\C0_C//"
+# 1 "C:\\MATCH\\Projects\\2390_Multi\\C0_C//"
 # 1 "<built-in>"
 #define __STDC__ 1
 #define __STDC_VERSION__ 199901L
@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
-#define _TTC_BUILD_DATE_HOUR_ 8
-#define _TTC_BUILD_DATE_MINUTE_ 5
+#define _TTC_BUILD_DATE_HOUR_ 18
+#define _TTC_BUILD_DATE_MINUTE_ 7
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -648,7 +648,6 @@ extern void vUdsMngtShutdown(void);
 
 
 #define READHARDWAREINFO_H 
-
 
 # 1 "./include/protocol/PtcUds/ItfPtcUds.h" 1
 # 52 "./include/protocol/PtcUds/ItfPtcUds.h"
@@ -5063,7 +5062,14 @@ enum
 
 
     extern ERetVal ePtcUdsHardReset( void );
-# 10 "src/apps/App01/UDS/ReadHardwareInfo.h" 2
+# 9 "src/apps/App01/UDS/ReadHardwareInfo.h" 2
+
+
+extern void vUdsDatasetReadReset(void);
+
+extern void vUdsDatasetReadRun(void);
+
+extern TBoolean boUdsDatasetReadPending(TUint16 u16Did);
 
 
 
@@ -5077,10 +5083,10 @@ extern void vReadEcuIdentityFromDdi(void);
 
 
 extern void vReadBrblReleaseInfo(void);
-# 36 "src/apps/App01/UDS/ReadHardwareInfo.h"
+# 42 "src/apps/App01/UDS/ReadHardwareInfo.h"
 extern EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
     TUint16 u16MaxLen, TUint8 au8Data[], TUint16 *pu16DataSize);
-# 49 "src/apps/App01/UDS/ReadHardwareInfo.h"
+# 55 "src/apps/App01/UDS/ReadHardwareInfo.h"
 extern EUdsResponseCode eWriteReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
     TUint16 u16DataLen, TUint8 au8Data[], TUint8 *pu8State);
 # 12 "src/apps/App01/UDS/UdsMngt.c" 2

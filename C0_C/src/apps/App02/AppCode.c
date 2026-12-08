@@ -197,7 +197,7 @@ TVoid vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 
     vDatasetAppRun();
     vDatasetWriteRun();
-    if (boDatasetAppReady() != TRUE)
+    if (boDatasetWriteAllowsCalibrationUse() != TRUE)
     {
         return;
     }

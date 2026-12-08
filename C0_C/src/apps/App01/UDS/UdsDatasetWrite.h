@@ -17,8 +17,8 @@
 //! @param[in] au8Data Complete Motorola-ordered value. App02 supports native elements up to four bytes.
 //! @param[in,out] pu8State Per-request state provided by the UDS stack, initially zero.
 //! @retval UDS_COM_SFNS The local DID belongs to a non-Dataset list; use MATCH handling.
-//! @retval UDS_COM_RCRRP A local store, deferred rollback or App02 response is pending.
-//! @return Positive response only after the owner confirms the save, or the appropriate NRC.
+//! @retval UDS_COM_RCRRP Store, rollback, IPC response or remote diagnostic synchronization pending.
+//! @return Positive response after the save and, for readable App02 DIDs, a fresh diagnostic copy.
 extern EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
     TUint16 u16DataLen, const TUint8 au8Data[], TUint8 *pu8State);
 

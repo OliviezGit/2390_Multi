@@ -281,7 +281,7 @@ vAppRun:
 	call	vDatasetWriteRun
 .LVL18:
 	.loc 1 200 0
-	call	boDatasetAppReady
+	call	boDatasetWriteAllowsCalibrationUse
 .LVL19:
 	ret
 .LFE8:
@@ -494,7 +494,7 @@ vAppTestEnd:
 	.file 9 "src/apps/App02/Dataset/DatasetWrite.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x157c
+	.uaword	0x158d
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -507,7 +507,7 @@ vAppTestEnd:
 	.string	"fgcse-after-reload -ffast-math -funswitch-loops -fpredictive-commoning -fipa-cp-clone -fpeel-loops -fmove-loop-invariants -funroll-loops -finline-is-always-inline -fno-strict-aliasing -fno-builtin -fno-common -ffunction-sections -fstrict-volatile-bitfields"
 	.byte	0x1
 	.string	"src/apps/App02/AppCode.c"
-	.string	"C:\\\\Match\\\\Projects\\\\2390_Multi\\\\C0_C"
+	.string	"C:\\\\MATCH\\\\Projects\\\\2390_Multi\\\\C0_C"
 	.uaword	.Ldebug_ranges0+0
 	.uaword	0
 	.uaword	0
@@ -1955,10 +1955,10 @@ vAppTestEnd:
 	.uaword	.LLST6
 	.uleb128 0x12
 	.uaword	.LVL21
-	.uaword	0x1541
+	.uaword	0x1552
 	.uleb128 0x12
 	.uaword	.LVL23
-	.uaword	0x155f
+	.uaword	0x1570
 	.byte	0
 	.uleb128 0xe
 	.uaword	0x5fa
@@ -2084,9 +2084,9 @@ vAppTestEnd:
 	.byte	0x1
 	.uleb128 0x1b
 	.byte	0x1
-	.string	"boDatasetAppReady"
-	.byte	0x6
-	.byte	0xe7
+	.string	"boDatasetWriteAllowsCalibrationUse"
+	.byte	0x9
+	.byte	0x16
 	.byte	0x1
 	.uaword	0x627
 	.byte	0x1
@@ -2102,7 +2102,7 @@ vAppTestEnd:
 	.byte	0x1
 	.string	"eDatasetWriteShutdown"
 	.byte	0x9
-	.byte	0x17
+	.byte	0x1b
 	.byte	0x1
 	.uaword	0x5fa
 	.byte	0x1
@@ -3464,10 +3464,10 @@ vAppTestEnd:
 	.string	"_TTC_BUILD_DATE_DAY_ 8"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 8"
+	.string	"_TTC_BUILD_DATE_HOUR_ 18"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 5"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 7"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -6033,7 +6033,7 @@ vAppTestEnd:
 	.string	"u32SetCondBits"
 	.extern	eDatasetWriteShutdown,STT_FUNC,0
 	.extern	eDatasetAppShutDown,STT_FUNC,0
-	.extern	boDatasetAppReady,STT_FUNC,0
+	.extern	boDatasetWriteAllowsCalibrationUse,STT_FUNC,0
 	.extern	vDatasetWriteRun,STT_FUNC,0
 	.extern	vDatasetAppRun,STT_FUNC,0
 	.extern	vDatasetWriteInit,STT_FUNC,0

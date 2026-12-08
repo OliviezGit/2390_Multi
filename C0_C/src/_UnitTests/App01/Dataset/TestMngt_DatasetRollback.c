@@ -12,6 +12,7 @@
 #if defined(OWNER_APP01)
 #include "src/apps/App01/Dataset/DatasetApp.c"
 #include "src/apps/App01/UDS/UdsDatasetWrite.c"
+#include "src/apps/App01/UDS/RemoteDatasetRead.inc"
 #define PUBLISHED gDb_tRamSharedParameters
 TDbRamSharedParameters gDb_tRamSharedParameters;
 TDbRamReturnValues gDb_tRamReturnValues;
@@ -21,6 +22,9 @@ TBoolean boUdsMngtBrblReady(TVoid) { return TRUE; }
 EAccLevel ePtcUdsGetAccessLevel(TUint8 u8Instance) { (void)u8Instance; return ACC_DEVELOPMENT; }
 TVoid vPrint(const TChar *pcchText, ...) { (void)pcchText; }
 TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
+TDbNvParamGeneral_2 gDbSync_tNvParamGeneral_2;
+TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2;
+static TBoolean aboRemoteCopyReady[REMOTE_READ_LISTS];
 TBloErr gErr_tDST_InvalidApp01Err;
 TBloErr gErr_tDST_Bank1_InvalidApp02Err;
 TBloErr gErr_tDST_Bank2_InvalidApp02Err;
@@ -36,18 +40,20 @@ TVoid vBloErrSetInpBit(TBloErr *ptBlock, TUint8 u8Bit, TBoolean boSet)
 #include "src/apps/App02/Dataset/DatasetApp.c"
 #include "src/apps/App02/Dataset/DatasetWrite.c"
 #define PUBLISHED gDb_tRamDatasetStatusApp02
-TDbRamDatasetStatusApp02 gDb_tRamDatasetStatusApp02;
 TDbRamSharedParameters gDbSync_tRamSharedParameters;
+static TUint16 u16TestDid = 0x1234U;
 TVoid vCoreShutDownByCommand(TVoid) {}
 #else
 #error Select App01 or App02 for the PC Dataset rollback suite.
 #endif
 
+#if defined(OWNER_APP01)
 static TDbListRoot tListRoot;
 static const TDbList ctDbList = { .ptListRoot = &tListRoot, .boNvmCrc = TRUE };
 static const TDatasetListCfg ctList = { .ptList = &tListRoot };
 const TDbRoot gDb_ctRoot = { .u8ListMax = 1U, .pctListTab = &ctDbList };
 const TDatasetCfg g_ctDatasetCfg = { .pctLists = &ctList, .u16ListCount = 1U };
+#endif
 static ERetVal eStoreRequest = R_OKAY;
 static ERetVal eStoreResult = R_OKAY;
 static TUint16 u16ResultRequest = 17U;
@@ -129,7 +135,6 @@ ERetVal eDbListVarWriteCanFormat(ECanFormat eFormat, const TDbLink *pctDb,
 ERetVal eCoreDbFindComIdx(TUint16 u16Did, TUint8 *pu8ListIdx, TUint8 *pu8VarIdx,
     TUint8 *pu8VarDim, EVarTyp *peType, TUint16 *pu16Access, TUint8 *pu8Size)
 {
-    assert(u16Did == 0x1234U);
     if (boRemoteLookup == TRUE)
     {
         return R_EMPTY;
@@ -140,6 +145,39 @@ ERetVal eCoreDbFindComIdx(TUint16 u16Did, TUint8 *pu8ListIdx, TUint8 *pu8VarIdx,
     *peType = eTestType;
     *pu16Access = 0U;
     *pu8Size = u8TestWidth;
+#if defined(OWNER_APP02)
+    // Keep the synthetic array cases and resolve enum tests against the live PDT tables.
+    if (u16Did != 0x1234U)
+    {
+        TUint8 u8List;
+        for (u8List = 0U; u8List < gDb_ctRoot.u8ListMax; ++u8List)
+        {
+            const TDbList *pctList = &gDb_ctRoot.pctListTab[u8List];
+            TUint16 u16Var;
+            if (pctList->cptNvmVarTab == NULL)
+            {
+                continue;
+            }
+            for (u16Var = 0U; u16Var < pctList->u16VarMax; ++u16Var)
+            {
+                const TDbVarInf *pctInfo = pctList->cptNvmVarTab[u16Var].cptInf;
+                if (pctInfo->u16ComId == u16Did)
+                {
+                    *pu8ListIdx = u8List;
+                    *pu8VarIdx = (TUint8)u16Var;
+                    *pu8VarDim = pctInfo->u8FctVarDim;
+                    *peType = pctInfo->eType;
+                    *pu16Access = pctInfo->u16AccCode;
+                    return R_OKAY;
+                }
+            }
+        }
+        return R_EMPTY;
+    }
+    *pu8VarIdx = 2U; // First writable slot in NvParamGeneral_2.
+#else
+    assert(u16Did == 0x1234U);
+#endif
     return R_OKAY;
 }
 
@@ -147,7 +185,7 @@ TBoolean boCoreCheckVarPermission(EVarRwPerm ePerm, EAccLevel eAccess, TUint16 u
 {
     (void)eAccess;
     (void)u16Access;
-    assert(ePerm == VAR_ACCPERM_WRITE);
+    assert((ePerm == VAR_ACCPERM_WRITE) || (ePerm == VAR_ACCPERM_READ));
     return boPermission;
 }
 
@@ -175,7 +213,12 @@ ERetVal eDbListVarReadCanFormat(ECanFormat eFormat, const TDbLink *pctDb,
 
 ERetVal eCoreDbStoreList(TDbListRoot *ptRoot)
 {
+#if defined(OWNER_APP01)
     assert(ptRoot == &tListRoot);
+#else
+    const TUint8 u8List = (u16TestDid == 0x1234U) ? 0U : 1U;
+    assert(ptRoot == g_ctDatasetCfg.pctLists[u8List].ptList);
+#endif
     ++uStores;
     if (boCompetingStore == TRUE)
     {
@@ -218,7 +261,28 @@ ERetVal eCoreDbSyncModeSet(TVoid *pvList, EDbSyncMode eMode)
     return R_OKAY;
 }
 
-ERetVal eDatasetSync(TDatasetSync *ptSync) { (void)ptSync; return R_OKAY; }
+ERetVal eDatasetSync(TDatasetSync *ptSync)
+{
+#if defined(OWNER_APP01)
+    if ((ptSync->pvList == &gDbSync_tNvParamGeneral_2) || (ptSync->pvList == &gDbSync_tNvParamGeneral_2_2))
+    {
+        const TUint8 u8List = (ptSync->pvList == &gDbSync_tNvParamGeneral_2) ? 0U : 1U;
+        if (ptSync->boRequested != TRUE)
+        {
+            ptSync->boRequested = TRUE;
+            return R_BUSY;
+        }
+        if (aboRemoteCopyReady[u8List] != TRUE)
+        {
+            return R_BUSY;
+        }
+        ptSync->boRequested = FALSE;
+    }
+#else
+    (void)ptSync;
+#endif
+    return R_OKAY;
+}
 
 TVoid vDatasetInit(TDataset *ptDataset, const TDatasetCfg *pctCfg)
 {
@@ -482,6 +546,9 @@ static TVoid vTestRollback(int scenario)
     CU_ASSERT_FATAL(eResponse == UDS_COM_GPF);
     CU_ASSERT_FATAL(u8RamValue == ((boFailWrite == TRUE) ? 20U : 30U));
     CU_ASSERT_FATAL(boDatasetAppReady() == FALSE);
+#if defined(OWNER_APP02)
+    CU_ASSERT_FALSE(boDatasetWriteAllowsCalibrationUse());
+#endif
     CU_ASSERT_FATAL(PUBLISHED.boDatasetValid == FALSE);
     CU_ASSERT_FATAL(PUBLISHED.u32DatasetVersion == 0U);
 #if defined(OWNER_APP01)
@@ -559,7 +626,7 @@ static EUdsResponseCode eStartTyped(TUint8 *pu8State, TUint16 u16Length)
 #else
     (void)pu8State;
     boIpcTest = TRUE;
-    u64TestMetadata = 0x1234U | ((TUint64)u16Length << DATASET_WRITE_LENGTH_SHIFT)
+    u64TestMetadata = (TUint64)u16TestDid | ((TUint64)u16Length << DATASET_WRITE_LENGTH_SHIFT)
         | ((TUint64)ACC_DEVELOPMENT << DATASET_WRITE_ACCESS_SHIFT)
         | ((TUint64)DATASET_WRITE_REQUEST << DATASET_WRITE_TAG_SHIFT);
     vDatasetWriteReceive(1U);
@@ -596,6 +663,9 @@ static TVoid vTestTypedSignedEnum(TVoid)
 {
     TUint8 u8State = 0U;
     vPrepareTyped(2U, 1U, EEENUM01_TYPE);
+#if defined(OWNER_APP02)
+    u16TestDid = 0x0017U;
+#endif
     au8TestPayload[0] = 0xFFU;
     au8TestPayload[1] = 0xFEU;
     CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_RCRRP);
@@ -609,6 +679,9 @@ static TVoid vTestTypedUnsignedEnum(TVoid)
 {
     TUint8 u8State = 0U;
     vPrepareTyped(2U, 1U, EEENUM02_TYPE);
+#if defined(OWNER_APP02)
+    u16TestDid = 0x001AU;
+#endif
     au8TestPayload[0] = 0U;
     au8TestPayload[1] = 6U;
     CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_RCRRP);
@@ -710,6 +783,9 @@ static TVoid vTestTypedDeferredRollback(TVoid)
     vUdsDatasetWriteRun();
 #else
     vDatasetWriteRun();
+    CU_ASSERT_TRUE(boDatasetAppReady());
+    CU_ASSERT_TRUE(PUBLISHED.boDatasetValid);
+    CU_ASSERT_FALSE(boDatasetWriteAllowsCalibrationUse());
 #endif
     // Do not touch RAM while the competing NvMem job can still read it.
     CU_ASSERT_EQUAL(uWrites, 1U);
@@ -720,6 +796,9 @@ static TVoid vTestTypedDeferredRollback(TVoid)
     CU_ASSERT_EQUAL(uStores, 1U);
     CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0x11U);
     CU_ASSERT_EQUAL(aau8TypedRam[0][1], 0x22U);
+#if defined(OWNER_APP02)
+    CU_ASSERT_TRUE(boDatasetWriteAllowsCalibrationUse());
+#endif
 }
 
 static TVoid vTestTypedIpc(TVoid)
@@ -799,7 +878,149 @@ static TVoid vTestTypedIpc(TVoid)
 #endif
 }
 
-/** @details Register the same AppRun cases for each Dataset owner. */
+#if defined(OWNER_APP01)
+static TVoid vTestRemoteWriteReadback(TVoid)
+{
+    TUint8 u8State = 0U;
+    const TUint8 au8Request[] = {0xFFU, 0xFFU}; // EEEnum01 value -1.
+    TUint8 au8Readback[4];
+    TUint16 u16Length;
+    TUint8 u8Cycle;
+
+    vPrepareTyped(2U, 1U, EEENUM01_TYPE);
+    boRemoteLookup = TRUE;
+    boIpcTest = TRUE;
+    gDbSync_tNvParamGeneral_2_2.eNewVariable_4 = GE_EEnum01_3;
+    aboRemoteCopyReady[0] = TRUE;
+    aboRemoteCopyReady[1] = TRUE;
+    vUdsDatasetReadReset();
+    for (u8Cycle = 0U; u8Cycle < 4U; ++u8Cycle)
+    {
+        vUdsDatasetReadRun();
+    }
+    CU_ASSERT_FATAL(eReadRemoteDatasetDid(UDS_IDX_PtcUds, 0x0017U, sizeof(au8Readback),
+        au8Readback, &u16Length) == UDS_COM_PR);
+    CU_ASSERT_EQUAL(au8Readback[1], 3U);
+
+    CU_ASSERT_FATAL(eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x0017U, sizeof(au8Request),
+        au8Request, &u8State) == UDS_COM_RCRRP);
+    // Collect the confirmed store while the old copy is still present.
+    boIpcReplyReady = TRUE;
+    u64TestMetadata = ((TUint64)DATASET_WRITE_REPLY << DATASET_WRITE_TAG_SHIFT) | (TUint64)UDS_COM_PR;
+    aboRemoteCopyReady[1] = FALSE;
+    vUdsDatasetWriteRun();
+    CU_ASSERT_EQUAL(uIpcReleases, 1U);
+    CU_ASSERT_FALSE(boUdsDatasetWriteBusy());
+    CU_ASSERT_FATAL(eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x0017U, sizeof(au8Request),
+        au8Request, &u8State) == UDS_COM_RCRRP);
+
+    for (u8Cycle = 0U; u8Cycle < 3U; ++u8Cycle)
+    {
+        vUdsDatasetReadRun();
+        vUdsDatasetWriteRun();
+    }
+    CU_ASSERT_FALSE(boUdsDatasetReadPending(0x000EU));
+    CU_ASSERT_TRUE(boUdsDatasetReadPending(0x0017U));
+    CU_ASSERT_FATAL(eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x0017U, sizeof(au8Request),
+        au8Request, &u8State) == UDS_COM_RCRRP);
+
+    gDbSync_tNvParamGeneral_2_2.eNewVariable_4 = GE_EEnum01_1;
+    aboRemoteCopyReady[1] = TRUE;
+    vUdsDatasetReadRun();
+    vUdsDatasetWriteRun();
+    CU_ASSERT_FATAL(eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x0017U, sizeof(au8Request),
+        au8Request, &u8State) == UDS_COM_PR);
+    CU_ASSERT_FATAL(eReadRemoteDatasetDid(UDS_IDX_PtcUds, 0x0017U, sizeof(au8Readback),
+        au8Readback, &u16Length) == UDS_COM_PR);
+    CU_ASSERT_EQUAL(u16Length, sizeof(au8Request));
+    CU_ASSERT_EQUAL(memcmp(au8Readback, au8Request, sizeof(au8Request)), 0);
+    CU_ASSERT_EQUAL(uIpcSends, 1U);
+}
+
+static TVoid vTestRemoteWriteReadbackTimeout(TVoid)
+{
+    TUint8 u8State = 0U;
+    const TUint8 u8Value = 30U;
+    TUint16 u16Cycle;
+
+    vPrepareTyped(1U, 1U, TUINT8);
+    boRemoteLookup = TRUE;
+    boIpcTest = TRUE;
+    vUdsDatasetReadReset();
+    CU_ASSERT_FATAL(eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x000EU, sizeof(u8Value),
+        &u8Value, &u8State) == UDS_COM_RCRRP);
+    boIpcReplyReady = TRUE;
+    u64TestMetadata = ((TUint64)DATASET_WRITE_REPLY << DATASET_WRITE_TAG_SHIFT) | (TUint64)UDS_COM_PR;
+    for (u16Cycle = 1U; u16Cycle < UDS_DATASET_MAX_WAIT_CALLS; ++u16Cycle)
+    {
+        vUdsDatasetReadRun();
+        vUdsDatasetWriteRun();
+    }
+    CU_ASSERT_FATAL(eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x000EU, sizeof(u8Value),
+        &u8Value, &u8State) == UDS_COM_RCRRP);
+    vUdsDatasetReadRun();
+    vUdsDatasetWriteRun();
+    CU_ASSERT_FATAL(eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x000EU, sizeof(u8Value),
+        &u8Value, &u8State) == UDS_COM_NRFSC);
+    CU_ASSERT_EQUAL(u8State, 0U);
+    CU_ASSERT_EQUAL(uIpcReleases, 1U);
+    CU_ASSERT_EQUAL(uIpcSends, 1U);
+}
+#else
+static TVoid vTestTypedEnumDomain(TVoid)
+{
+    TUint8 u8State = 0U;
+    vPrepareTyped(2U, 1U, EEENUM01_TYPE);
+    u16TestDid = 0x0017U;
+    aau8TypedRam[0][0] = 3U;
+    aau8TypedRam[0][1] = 0U;
+    au8TestPayload[0] = 0U;
+    au8TestPayload[1] = 1U;
+    CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_ROOR);
+    au8TestPayload[1] = 2U;
+    CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_ROOR);
+    CU_ASSERT_EQUAL(uWrites, 0U);
+    CU_ASSERT_EQUAL(uStores, 0U);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][0], 3U);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][1], 0U);
+    CU_ASSERT_TRUE(boDatasetWriteAllowsCalibrationUse());
+
+    au8TestPayload[0] = 0xFFU;
+    au8TestPayload[1] = 0xFFU;
+    CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_RCRRP);
+    CU_ASSERT_FATAL(eFinishWrite(&u8State) == UDS_COM_PR);
+    CU_ASSERT_EQUAL(uWrites, 1U);
+    CU_ASSERT_EQUAL(uStores, 1U);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0xFFU);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][1], 0xFFU);
+}
+
+static TVoid vTestTypedDeferredAmbiguousStore(TVoid)
+{
+    TUint8 u8State = 0U;
+    vPrepareTyped(2U, 1U, TUINT16);
+    au8TestPayload[0] = 0x12U;
+    au8TestPayload[1] = 0x34U;
+    CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_RCRRP);
+    CU_ASSERT_TRUE(boDatasetWriteAllowsCalibrationUse());
+    eStoreResult = R_BUSY;
+    u16ResultRequest = 18U;
+    vDatasetWriteRun();
+    CU_ASSERT_TRUE(boDatasetAppReady());
+    CU_ASSERT_FALSE(boDatasetWriteAllowsCalibrationUse());
+    CU_ASSERT_EQUAL(uWrites, 1U);
+
+    eStoreResult = R_OKAY;
+    CU_ASSERT_FATAL(eFinishWrite(&u8State) == UDS_COM_GPF);
+    CU_ASSERT_TRUE(boDatasetWriteAllowsCalibrationUse());
+    CU_ASSERT_EQUAL(uWrites, 2U);
+    CU_ASSERT_EQUAL(uStores, 1U);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0x11U);
+    CU_ASSERT_EQUAL(aau8TypedRam[0][1], 0x22U);
+}
+#endif
+
+/** @details Register shared AppRun cases and the cases specific to each owner. */
 CU_ErrorCode eTestMngtAddDatasetRollback(CU_pSuite pSuite)
 {
     if ((CU_add_test(pSuite, "store_succeeded", vTestStoreSucceeded) == NULL)
@@ -817,7 +1038,15 @@ CU_ErrorCode eTestMngtAddDatasetRollback(CU_pSuite pSuite)
         || (CU_add_test(pSuite, "typed_length_access_busy", vTestTypedLengthAccessBusy) == NULL)
         || (CU_add_test(pSuite, "typed_array_success", vTestTypedArraySuccess) == NULL)
         || (CU_add_test(pSuite, "typed_deferred_rollback", vTestTypedDeferredRollback) == NULL)
-        || (CU_add_test(pSuite, "typed_ipc_transport", vTestTypedIpc) == NULL))
+        || (CU_add_test(pSuite, "typed_ipc_transport", vTestTypedIpc) == NULL)
+#if defined(OWNER_APP01)
+        || (CU_add_test(pSuite, "remote_write_readback", vTestRemoteWriteReadback) == NULL)
+        || (CU_add_test(pSuite, "remote_write_readback_timeout", vTestRemoteWriteReadbackTimeout) == NULL)
+#else
+        || (CU_add_test(pSuite, "typed_enum_domain", vTestTypedEnumDomain) == NULL)
+        || (CU_add_test(pSuite, "typed_deferred_ambiguous_store", vTestTypedDeferredAmbiguousStore) == NULL)
+#endif
+        )
     {
         return CU_get_error();
     }

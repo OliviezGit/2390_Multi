@@ -141,13 +141,41 @@ TVoid vUdsDatasetReadRun(TVoid)
     }
 }
 
-/** Return a diagnostic snapshot only. Local MATCH lookup keeps precedence.
- * No write, no blocking, no safety state change, no forwarding of raw pointers.
- */
+/** @brief Resolve a DID in the diagnostic read map. */
+static TUint16 u16RemoteReadIndex(TUint16 u16Did)
+{
+    TUint16 u16Index;
+    for (u16Index = 0U; u16Index < REMOTE_READ_COUNT; ++u16Index)
+    {
+        if (m_catRemoteRead[u16Index].u16Did == u16Did)
+        {
+            break;
+        }
+    }
+    return u16Index;
+}
+
+/** @brief Check the read gate for a list declared in the diagnostic map. */
+static TBoolean boRemoteReadAvailable(TUint8 u8List)
+{
+    return ((boDatasetAppReady() == TRUE) && (boUdsDatasetWriteBusy() != TRUE)
+        && (m_aboRemoteReadValid[u8List] == TRUE)) ? TRUE : FALSE;
+}
+
+/** @details Only DIDs served from a diagnostic snapshot require this synchronization. */
+TBoolean boUdsDatasetReadPending(TUint16 u16Did)
+{
+    const TUint16 u16Index = u16RemoteReadIndex(u16Did);
+    return ((u16Index < REMOTE_READ_COUNT) && (boRemoteReadAvailable(m_catRemoteRead[u16Index].u8List) != TRUE))
+        ? TRUE : FALSE;
+}
+
+/** Return a diagnostic snapshot only. Local MATCH lookup keeps precedence. */
 static EUdsResponseCode eReadRemoteDatasetDid(TUint8 cu8Instance, TUint16 u16Did,
     TUint16 u16MaxLen, TUint8 au8Data[], TUint16 *pu16DataSize)
 {
     TUint16 u16Index;
+    const TRemoteDatasetRead *pctItem;
     TDbLink tLocal;
     TUint8 u8Dimension;
     TUint8 u8Bytes;
@@ -160,41 +188,37 @@ static EUdsResponseCode eReadRemoteDatasetDid(TUint8 cu8Instance, TUint16 u16Did
         return UDS_COM_CNC;
     }
     *pu16DataSize = 0U;
-    for (u16Index = 0U; u16Index < REMOTE_READ_COUNT; ++u16Index)
+    u16Index = u16RemoteReadIndex(u16Did);
+    if (u16Index >= REMOTE_READ_COUNT)
     {
-        const TRemoteDatasetRead *pctItem = &m_catRemoteRead[u16Index];
-        if (pctItem->u16Did != u16Did)
-        {
-            continue;
-        }
-        eLocal = eCoreDbFindComIdx(u16Did, &tLocal.u8ListIdx, &tLocal.u8VarIdx,
-            &u8Dimension, &eType, &u16Access, &u8Bytes);
-        if (eLocal == R_OKAY)
-        {
-            return UDS_COM_SFNS;
-        }
-        if (eLocal != R_EMPTY)
-        {
-            return UDS_COM_GPF;
-        }
-        eAccess = ePtcUdsGetAccessLevel(cu8Instance);
-        if ((eAccess < ACC_DEVELOPMENT) || (eAccess > ACC_CUSTOMER) ||
-            (boCoreCheckVarPermission(VAR_ACCPERM_READ, eAccess, pctItem->u16Access) != TRUE))
-        {
-            return UDS_COM_SAD;
-        }
-        if ((boDatasetAppReady() != TRUE) || (boUdsDatasetWriteBusy() == TRUE) ||
-            (m_aboRemoteReadValid[pctItem->u8List] != TRUE))
-        {
-            return UDS_COM_CNC;
-        }
-        if (pctItem->u16Size > u16MaxLen)
-        {
-            return UDS_COM_RTL;
-        }
-        (TVoid)memcpy(au8Data, m_au8RemoteReadSnapshot[u16Index], pctItem->u16Size);
-        *pu16DataSize = pctItem->u16Size;
-        return UDS_COM_PR;
+        return UDS_COM_SFNS;
     }
-    return UDS_COM_SFNS;
+    pctItem = &m_catRemoteRead[u16Index];
+    eLocal = eCoreDbFindComIdx(u16Did, &tLocal.u8ListIdx, &tLocal.u8VarIdx,
+        &u8Dimension, &eType, &u16Access, &u8Bytes);
+    if (eLocal == R_OKAY)
+    {
+        return UDS_COM_SFNS;
+    }
+    if (eLocal != R_EMPTY)
+    {
+        return UDS_COM_GPF;
+    }
+    eAccess = ePtcUdsGetAccessLevel(cu8Instance);
+    if ((eAccess < ACC_DEVELOPMENT) || (eAccess > ACC_CUSTOMER) ||
+        (boCoreCheckVarPermission(VAR_ACCPERM_READ, eAccess, pctItem->u16Access) != TRUE))
+    {
+        return UDS_COM_SAD;
+    }
+    if (boRemoteReadAvailable(pctItem->u8List) != TRUE)
+    {
+        return UDS_COM_CNC;
+    }
+    if (pctItem->u16Size > u16MaxLen)
+    {
+        return UDS_COM_RTL;
+    }
+    (TVoid)memcpy(au8Data, m_au8RemoteReadSnapshot[u16Index], pctItem->u16Size);
+    *pu16DataSize = pctItem->u16Size;
+    return UDS_COM_PR;
 }

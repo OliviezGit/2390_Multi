@@ -7,6 +7,7 @@
 
 /* INCLUDES ======================================================================================== */
 #include "UdsDatasetWrite.h"
+#include "ReadHardwareInfo.h"
 #include "UdsMngt.h"
 #include "../../App02/Dataset/DatasetWriteMessage.h"
 #include <Cfg_PtcUds.h>
@@ -32,6 +33,7 @@ static TBoolean m_boOutstanding;
 static TBoolean m_boReturned;
 static TBoolean m_boActive;
 static TBoolean m_boReplyReady;
+static TBoolean m_boReplyNeedsRemoteRead;
 static TBoolean m_boLocalStorePending;
 static TBoolean m_boLocalRollbackOnly;
 static EUdsResponseCode m_eLocalFailure;
@@ -302,6 +304,13 @@ static EUdsResponseCode eUdsDatasetSend(TUint16 u16Did, TUint16 u16DataLen,
     return UDS_COM_RCRRP;
 }
 
+/** @brief Check the owner result and, on remote success, the post-store diagnostic copy. */
+static TBoolean boUdsDatasetHasFinalReply(TVoid)
+{
+    return ((m_boReplyReady == TRUE) && ((m_boReplyNeedsRemoteRead != TRUE)
+        || ((m_boOutstanding != TRUE) && (boUdsDatasetReadPending(m_u16Did) != TRUE)))) ? TRUE : FALSE;
+}
+
 /** @details Keep local lookup precedence and bind each asynchronous reply to its original DID. */
 EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
     TUint16 u16DataLen, const TUint8 au8Data[], TUint8 *pu8State)
@@ -327,13 +336,14 @@ EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
         {
             return UDS_COM_RSE;
         }
-        if (m_boReplyReady != TRUE)
+        if (boUdsDatasetHasFinalReply() != TRUE)
         {
             return UDS_COM_RCRRP;
         }
         // The UDS stack can now finish the service. Transport cleanup remains independent.
         *pu8State = 0U;
         m_boActive = FALSE;
+        m_boReplyNeedsRemoteRead = FALSE;
         return m_eReply;
     }
 
@@ -471,6 +481,12 @@ TVoid vUdsDatasetWriteRun(TVoid)
                 {
                     m_eReply = (EUdsResponseCode)(u64Reply & DATASET_WRITE_BYTE_MASK);
                 }
+                if (m_eReply == UDS_COM_PR)
+                {
+                    // Copy the owner list after the confirmed store and IPC release.
+                    vUdsDatasetReadReset();
+                    m_boReplyNeedsRemoteRead = TRUE;
+                }
                 m_boReplyReady = TRUE;
             }
         }
@@ -496,15 +512,17 @@ TVoid vUdsDatasetWriteRun(TVoid)
     {
         // Retain a completed reply for one more window so the UDS stack can collect its final status.
         ++m_u16Elapsed;
-        // A timeout ends the UDS wait. MATCH still owns the outstanding message until it returns.
-        if (m_u16Elapsed == UDS_DATASET_MAX_WAIT_CALLS && m_boReplyReady == FALSE)
-        {
-            m_eReply = UDS_COM_NRFSC;
-            m_boReplyReady = TRUE;
-        }
-        else if (m_u16Elapsed == (2U * UDS_DATASET_MAX_WAIT_CALLS))
+        if (m_u16Elapsed >= (2U * UDS_DATASET_MAX_WAIT_CALLS))
         {
             m_boActive = FALSE;
+            m_boReplyNeedsRemoteRead = FALSE;
+        }
+        else if ((m_u16Elapsed >= UDS_DATASET_MAX_WAIT_CALLS) && (boUdsDatasetHasFinalReply() != TRUE))
+        {
+            // End the diagnostic wait. The owner retains any confirmed NvMem store.
+            m_eReply = UDS_COM_NRFSC;
+            m_boReplyReady = TRUE;
+            m_boReplyNeedsRemoteRead = FALSE;
         }
     }
 }
@@ -514,6 +532,7 @@ ERetVal eUdsDatasetWriteShutdown(TVoid)
 {
     // Never release a handle still owned by App02. Poll it again after restarting if needed.
     m_boActive = FALSE;
+    m_boReplyNeedsRemoteRead = FALSE;
     vUdsDatasetWriteRun();
     return (m_boLocalStorePending == TRUE) ? R_BUSY : R_OKAY;
 }
