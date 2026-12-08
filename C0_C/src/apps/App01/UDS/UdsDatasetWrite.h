@@ -26,6 +26,10 @@ extern EUdsResponseCode eUdsDatasetWriteDid(TUint8 cu8Instance, TUint16 u16Did,
 //! @pre Called by App01 in AppRun after the Dataset authorization has been evaluated.
 extern TVoid vUdsDatasetWriteRun(TVoid);
 
+//! @brief Authorize local business use after the Dataset and write processing for this cycle.
+//! @retval FALSE The Dataset is unavailable or a local rollback must restore the calibration first.
+extern TBoolean boUdsDatasetWriteAllowsCalibrationUse(TVoid);
+
 //! @brief Abandon the UDS reply and wait for a local store or deferred rollback during Shutdown.
 //! @pre Called by App01 in Shutdown.
 //! @retval R_BUSY A local store or deferred rollback is still pending.

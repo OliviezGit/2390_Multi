@@ -204,7 +204,7 @@ TVoid vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
     // Invalidate remote diagnostic copies before an outstanding write is collected.
     vUdsDatasetReadRun();
     vUdsDatasetWriteRun();
-    if (boDatasetAppReady() != TRUE)
+    if (boUdsDatasetWriteAllowsCalibrationUse() != TRUE)
     {
         return;
     }

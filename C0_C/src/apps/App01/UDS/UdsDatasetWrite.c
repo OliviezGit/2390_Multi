@@ -17,6 +17,8 @@
 #include <ItfCoreTask.h>
 #include <string.h>
 
+#include "../../DatasetWriteValidation.inc"
+
 /* LOCAL DEFINES =================================================================================== */
 //! Bound the diagnostic wait to 200 App01 cycles at the configured period of 10 ms.
 enum { UDS_DATASET_MAX_WAIT_CALLS = 200, UDS_DATASET_WAIT_STATE = 1 };
@@ -155,6 +157,7 @@ static EUdsResponseCode eUdsDatasetAbortLocal(TUint16 u16Did, TUint16 u16Count,
 static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen,
     const TUint8 au8Data[], TDbLink tLink, TUint8 u8Dimension, TUint8 u8Bytes, TUint16 u16AccessCode)
 {
+    const TDbList *pctList = &gDb_ctRoot.pctListTab[tLink.u8ListIdx];
     const EAccLevel eAccess = ePtcUdsGetAccessLevel(UDS_IDX_PtcUds);
     TUint16 u16Index;
     TUint16 u16Request;
@@ -177,6 +180,17 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
     {
         return UDS_COM_BRR;
     }
+    if ((pctList->cptNvmVarTab == NULL) || (tLink.u8VarIdx >= pctList->u16VarMax))
+    {
+        return UDS_COM_ROOR;
+    }
+    eResult = eDatasetWriteCheckDomains(&g_ctDatasetCfg, pctList->cptNvmVarTab[tLink.u8VarIdx].vpVal,
+        au8Data, u8Dimension, u8Bytes);
+    if (eResult != R_OKAY)
+    {
+        return (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF;
+    }
+
     m_tLocalLink = tLink;
     m_u8LocalDimension = u8Dimension;
     // Capture all old elements before changing any, so an invalid array can be rolled back.
@@ -226,7 +240,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
     else
 #endif
     {
-        eResult = eCoreDbStoreList(gDb_ctRoot.pctListTab[tLink.u8ListIdx].ptListRoot);
+        eResult = eCoreDbStoreList(pctList->ptListRoot);
     }
     if (eResult != R_OKAY)
     {
@@ -427,6 +441,15 @@ TVoid vUdsDatasetWriteRun(TVoid)
         ERetVal eStore;
         TUint16 u16Request;
         const ENvmServerSta eServer = eCoreNvmServerStatus(&eStore, &u16Request);
+        if ((eServer != NVM_SERVER_STA_FREE) && (m_boLocalRollbackOnly != TRUE)
+            && (u16Request != m_u16LocalRequest))
+        {
+            // A different job replaced the store result. Restore once the server is free.
+            vPrint("ERR Dataset local store: %d (request %u, expected %u)",
+                (int)eStore, (unsigned int)u16Request, (unsigned int)m_u16LocalRequest);
+            m_eLocalFailure = UDS_COM_GPF;
+            m_boLocalRollbackOnly = TRUE;
+        }
         // Never restore RAM while any server request could still be reading a list.
         if ((eServer == NVM_SERVER_STA_FREE)
             && ((m_boLocalRollbackOnly == TRUE) || (u16Request != m_u16LocalRequest) || (eStore != R_BUSY)))
@@ -460,6 +483,7 @@ TVoid vUdsDatasetWriteRun(TVoid)
                     m_boReplyReady = TRUE;
                 }
             }
+            m_boLocalRollbackOnly = FALSE;
             m_boLocalStorePending = FALSE;
         }
     }
@@ -541,4 +565,10 @@ ERetVal eUdsDatasetWriteShutdown(TVoid)
 TBoolean boUdsDatasetWriteBusy(TVoid)
 {
     return ((m_boOutstanding == TRUE) || (m_boLocalStorePending == TRUE)) ? TRUE : FALSE;
+}
+
+/** @details Defer business use during local rollback while retaining the published Dataset state. */
+TBoolean boUdsDatasetWriteAllowsCalibrationUse(TVoid)
+{
+    return ((boDatasetAppReady() == TRUE) && (m_boLocalRollbackOnly != TRUE)) ? TRUE : FALSE;
 }

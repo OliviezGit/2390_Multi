@@ -14,9 +14,9 @@
 #include "src/apps/App01/UDS/UdsDatasetWrite.c"
 #include "src/apps/App01/UDS/RemoteDatasetRead.inc"
 #define PUBLISHED gDb_tRamSharedParameters
-TDbRamSharedParameters gDb_tRamSharedParameters;
-TDbRamReturnValues gDb_tRamReturnValues;
-TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
+#define TEST_SIGNED_ENUM_DID 0x0004U
+#define TEST_UNSIGNED_ENUM_DID 0x000AU
+#define CALIBRATION_USE_ALLOWED() boUdsDatasetWriteAllowsCalibrationUse()
 TBoolean boUdsMngtWarmResetRequested(TVoid) { return FALSE; }
 TBoolean boUdsMngtBrblReady(TVoid) { return TRUE; }
 EAccLevel ePtcUdsGetAccessLevel(TUint8 u8Instance) { (void)u8Instance; return ACC_DEVELOPMENT; }
@@ -40,20 +40,17 @@ TVoid vBloErrSetInpBit(TBloErr *ptBlock, TUint8 u8Bit, TBoolean boSet)
 #include "src/apps/App02/Dataset/DatasetApp.c"
 #include "src/apps/App02/Dataset/DatasetWrite.c"
 #define PUBLISHED gDb_tRamDatasetStatusApp02
+#define TEST_SIGNED_ENUM_DID 0x0017U
+#define TEST_UNSIGNED_ENUM_DID 0x001AU
+#define CALIBRATION_USE_ALLOWED() boDatasetWriteAllowsCalibrationUse()
 TDbRamSharedParameters gDbSync_tRamSharedParameters;
-static TUint16 u16TestDid = 0x1234U;
 TVoid vCoreShutDownByCommand(TVoid) {}
 #else
 #error Select App01 or App02 for the PC Dataset rollback suite.
 #endif
 
-#if defined(OWNER_APP01)
-static TDbListRoot tListRoot;
-static const TDbList ctDbList = { .ptListRoot = &tListRoot, .boNvmCrc = TRUE };
-static const TDatasetListCfg ctList = { .ptList = &tListRoot };
-const TDbRoot gDb_ctRoot = { .u8ListMax = 1U, .pctListTab = &ctDbList };
-const TDatasetCfg g_ctDatasetCfg = { .pctLists = &ctList, .u16ListCount = 1U };
-#endif
+static TUint16 u16TestDid = 0x1234U;
+static const TDbListRoot *pctTestStoreList;
 static ERetVal eStoreRequest = R_OKAY;
 static ERetVal eStoreResult = R_OKAY;
 static TUint16 u16ResultRequest = 17U;
@@ -140,13 +137,11 @@ ERetVal eCoreDbFindComIdx(TUint16 u16Did, TUint8 *pu8ListIdx, TUint8 *pu8VarIdx,
         return R_EMPTY;
     }
     *pu8ListIdx = 0U;
-    *pu8VarIdx = 0U;
     *pu8VarDim = u8TestDimension;
     *peType = eTestType;
     *pu16Access = 0U;
     *pu8Size = u8TestWidth;
-#if defined(OWNER_APP02)
-    // Keep the synthetic array cases and resolve enum tests against the live PDT tables.
+    // Keep the synthetic array cases and resolve enum tests against the generated PDT tables.
     if (u16Did != 0x1234U)
     {
         TUint8 u8List;
@@ -168,16 +163,15 @@ ERetVal eCoreDbFindComIdx(TUint16 u16Did, TUint8 *pu8ListIdx, TUint8 *pu8VarIdx,
                     *pu8VarDim = pctInfo->u8FctVarDim;
                     *peType = pctInfo->eType;
                     *pu16Access = pctInfo->u16AccCode;
+                    pctTestStoreList = pctList->ptListRoot;
                     return R_OKAY;
                 }
             }
         }
         return R_EMPTY;
     }
-    *pu8VarIdx = 2U; // First writable slot in NvParamGeneral_2.
-#else
-    assert(u16Did == 0x1234U);
-#endif
+    *pu8VarIdx = 2U; // First ordinary parameter after the two markers in both lists.
+    pctTestStoreList = gDb_ctRoot.pctListTab[0].ptListRoot;
     return R_OKAY;
 }
 
@@ -213,12 +207,7 @@ ERetVal eDbListVarReadCanFormat(ECanFormat eFormat, const TDbLink *pctDb,
 
 ERetVal eCoreDbStoreList(TDbListRoot *ptRoot)
 {
-#if defined(OWNER_APP01)
-    assert(ptRoot == &tListRoot);
-#else
-    const TUint8 u8List = (u16TestDid == 0x1234U) ? 0U : 1U;
-    assert(ptRoot == g_ctDatasetCfg.pctLists[u8List].ptList);
-#endif
+    assert((ptRoot != NULL) && (ptRoot == pctTestStoreList));
     ++uStores;
     if (boCompetingStore == TRUE)
     {
@@ -460,7 +449,7 @@ static EUdsResponseCode eStartWrite(TUint8 *pu8State)
 {
 #if defined(OWNER_APP01)
     const TUint8 u8Value = 30U;
-    return eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x1234U, 1U, &u8Value, pu8State);
+    return eUdsDatasetWriteDid(UDS_IDX_PtcUds, u16TestDid, 1U, &u8Value, pu8State);
 #else
     (void)pu8State;
     au8TestPayload[0] = 30U;
@@ -546,9 +535,7 @@ static TVoid vTestRollback(int scenario)
     CU_ASSERT_FATAL(eResponse == UDS_COM_GPF);
     CU_ASSERT_FATAL(u8RamValue == ((boFailWrite == TRUE) ? 20U : 30U));
     CU_ASSERT_FATAL(boDatasetAppReady() == FALSE);
-#if defined(OWNER_APP02)
-    CU_ASSERT_FALSE(boDatasetWriteAllowsCalibrationUse());
-#endif
+    CU_ASSERT_FALSE(CALIBRATION_USE_ALLOWED());
     CU_ASSERT_FATAL(PUBLISHED.boDatasetValid == FALSE);
     CU_ASSERT_FATAL(PUBLISHED.u32DatasetVersion == 0U);
 #if defined(OWNER_APP01)
@@ -622,7 +609,7 @@ static TVoid vTestStoreFailedRestored(TVoid)
 static EUdsResponseCode eStartTyped(TUint8 *pu8State, TUint16 u16Length)
 {
 #if defined(OWNER_APP01)
-    return eUdsDatasetWriteDid(UDS_IDX_PtcUds, 0x1234U, u16Length, au8TestPayload, pu8State);
+    return eUdsDatasetWriteDid(UDS_IDX_PtcUds, u16TestDid, u16Length, au8TestPayload, pu8State);
 #else
     (void)pu8State;
     boIpcTest = TRUE;
@@ -663,9 +650,7 @@ static TVoid vTestTypedSignedEnum(TVoid)
 {
     TUint8 u8State = 0U;
     vPrepareTyped(2U, 1U, EEENUM01_TYPE);
-#if defined(OWNER_APP02)
-    u16TestDid = 0x0017U;
-#endif
+    u16TestDid = TEST_SIGNED_ENUM_DID;
     au8TestPayload[0] = 0xFFU;
     au8TestPayload[1] = 0xFEU;
     CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_RCRRP);
@@ -679,9 +664,7 @@ static TVoid vTestTypedUnsignedEnum(TVoid)
 {
     TUint8 u8State = 0U;
     vPrepareTyped(2U, 1U, EEENUM02_TYPE);
-#if defined(OWNER_APP02)
-    u16TestDid = 0x001AU;
-#endif
+    u16TestDid = TEST_UNSIGNED_ENUM_DID;
     au8TestPayload[0] = 0U;
     au8TestPayload[1] = 6U;
     CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_RCRRP);
@@ -783,10 +766,10 @@ static TVoid vTestTypedDeferredRollback(TVoid)
     vUdsDatasetWriteRun();
 #else
     vDatasetWriteRun();
+#endif
     CU_ASSERT_TRUE(boDatasetAppReady());
     CU_ASSERT_TRUE(PUBLISHED.boDatasetValid);
-    CU_ASSERT_FALSE(boDatasetWriteAllowsCalibrationUse());
-#endif
+    CU_ASSERT_FALSE(CALIBRATION_USE_ALLOWED());
     // Do not touch RAM while the competing NvMem job can still read it.
     CU_ASSERT_EQUAL(uWrites, 1U);
     CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0x34U);
@@ -796,9 +779,7 @@ static TVoid vTestTypedDeferredRollback(TVoid)
     CU_ASSERT_EQUAL(uStores, 1U);
     CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0x11U);
     CU_ASSERT_EQUAL(aau8TypedRam[0][1], 0x22U);
-#if defined(OWNER_APP02)
-    CU_ASSERT_TRUE(boDatasetWriteAllowsCalibrationUse());
-#endif
+    CU_ASSERT_TRUE(CALIBRATION_USE_ALLOWED());
 }
 
 static TVoid vTestTypedIpc(TVoid)
@@ -966,12 +947,13 @@ static TVoid vTestRemoteWriteReadbackTimeout(TVoid)
     CU_ASSERT_EQUAL(uIpcReleases, 1U);
     CU_ASSERT_EQUAL(uIpcSends, 1U);
 }
-#else
+#endif
+
 static TVoid vTestTypedEnumDomain(TVoid)
 {
     TUint8 u8State = 0U;
     vPrepareTyped(2U, 1U, EEENUM01_TYPE);
-    u16TestDid = 0x0017U;
+    u16TestDid = TEST_SIGNED_ENUM_DID;
     aau8TypedRam[0][0] = 3U;
     aau8TypedRam[0][1] = 0U;
     au8TestPayload[0] = 0U;
@@ -983,7 +965,7 @@ static TVoid vTestTypedEnumDomain(TVoid)
     CU_ASSERT_EQUAL(uStores, 0U);
     CU_ASSERT_EQUAL(aau8TypedRam[0][0], 3U);
     CU_ASSERT_EQUAL(aau8TypedRam[0][1], 0U);
-    CU_ASSERT_TRUE(boDatasetWriteAllowsCalibrationUse());
+    CU_ASSERT_TRUE(CALIBRATION_USE_ALLOWED());
 
     au8TestPayload[0] = 0xFFU;
     au8TestPayload[1] = 0xFFU;
@@ -1002,23 +984,26 @@ static TVoid vTestTypedDeferredAmbiguousStore(TVoid)
     au8TestPayload[0] = 0x12U;
     au8TestPayload[1] = 0x34U;
     CU_ASSERT_FATAL(eStartTyped(&u8State, 2U) == UDS_COM_RCRRP);
-    CU_ASSERT_TRUE(boDatasetWriteAllowsCalibrationUse());
+    CU_ASSERT_TRUE(CALIBRATION_USE_ALLOWED());
     eStoreResult = R_BUSY;
     u16ResultRequest = 18U;
+#if defined(OWNER_APP01)
+    vUdsDatasetWriteRun();
+#else
     vDatasetWriteRun();
+#endif
     CU_ASSERT_TRUE(boDatasetAppReady());
-    CU_ASSERT_FALSE(boDatasetWriteAllowsCalibrationUse());
+    CU_ASSERT_FALSE(CALIBRATION_USE_ALLOWED());
     CU_ASSERT_EQUAL(uWrites, 1U);
 
     eStoreResult = R_OKAY;
     CU_ASSERT_FATAL(eFinishWrite(&u8State) == UDS_COM_GPF);
-    CU_ASSERT_TRUE(boDatasetWriteAllowsCalibrationUse());
+    CU_ASSERT_TRUE(CALIBRATION_USE_ALLOWED());
     CU_ASSERT_EQUAL(uWrites, 2U);
     CU_ASSERT_EQUAL(uStores, 1U);
     CU_ASSERT_EQUAL(aau8TypedRam[0][0], 0x11U);
     CU_ASSERT_EQUAL(aau8TypedRam[0][1], 0x22U);
 }
-#endif
 
 /** @details Register shared AppRun cases and the cases specific to each owner. */
 CU_ErrorCode eTestMngtAddDatasetRollback(CU_pSuite pSuite)
@@ -1039,12 +1024,11 @@ CU_ErrorCode eTestMngtAddDatasetRollback(CU_pSuite pSuite)
         || (CU_add_test(pSuite, "typed_array_success", vTestTypedArraySuccess) == NULL)
         || (CU_add_test(pSuite, "typed_deferred_rollback", vTestTypedDeferredRollback) == NULL)
         || (CU_add_test(pSuite, "typed_ipc_transport", vTestTypedIpc) == NULL)
+        || (CU_add_test(pSuite, "typed_enum_domain", vTestTypedEnumDomain) == NULL)
+        || (CU_add_test(pSuite, "typed_deferred_ambiguous_store", vTestTypedDeferredAmbiguousStore) == NULL)
 #if defined(OWNER_APP01)
         || (CU_add_test(pSuite, "remote_write_readback", vTestRemoteWriteReadback) == NULL)
         || (CU_add_test(pSuite, "remote_write_readback_timeout", vTestRemoteWriteReadbackTimeout) == NULL)
-#else
-        || (CU_add_test(pSuite, "typed_enum_domain", vTestTypedEnumDomain) == NULL)
-        || (CU_add_test(pSuite, "typed_deferred_ambiguous_store", vTestTypedDeferredAmbiguousStore) == NULL)
 #endif
         )
     {

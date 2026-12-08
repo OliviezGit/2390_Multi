@@ -42,10 +42,11 @@ ROLLBACK_CASES = (
     "typed_array_success",
     "typed_deferred_rollback",
     "typed_ipc_transport",
+    "typed_enum_domain",
+    "typed_deferred_ambiguous_store",
 )
 OWNER_ROLLBACK_CASES = {
     "App01": ("remote_write_readback", "remote_write_readback_timeout"),
-    "App02": ("typed_enum_domain", "typed_deferred_ambiguous_store"),
 }
 EXPECTED_TESTS = {
     "AppStartUp": {"TransportCreate", "AppLinCreate"},
@@ -245,11 +246,9 @@ def run_dataset_rollback(timeout):
     with tempfile.TemporaryDirectory(prefix="match-dataset-rollback-") as directory:
         for app in ("App01", "App02"):
             executable = Path(directory) / f"{app}.exe"
-            app_sources = sources.copy()
-            if app == "App02":
-                app_root = FIRMWARE / "src/apps/App02"
-                app_sources.extend((app_root / "AUTO_CEN_TTC2390/App_Db.c",
-                                    app_root / "Dataset/DatasetCalibration.c"))
+            app_root = FIRMWARE / "src/apps" / app
+            app_sources = [*sources, app_root / "AUTO_CEN_TTC2390/App_Db.c",
+                           app_root / "Dataset/DatasetCalibration.c"]
             includes = []
             for name in (f"APP_{app}", "GLOBAL", "ITF", "SYSTEM"):
                 if name not in sections:
@@ -264,7 +263,7 @@ def run_dataset_rollback(timeout):
                 report["cases"].append(dict(app=app, case="build", status="FAIL",
                                             detail=compiled.stderr.strip()))
                 continue
-            for name in ROLLBACK_CASES + OWNER_ROLLBACK_CASES[app]:
+            for name in ROLLBACK_CASES + OWNER_ROLLBACK_CASES.get(app, ()):
                 result = subprocess.run(
                     [str(executable), name], cwd=FIRMWARE, timeout=timeout,
                     capture_output=True, text=True, errors="replace")
