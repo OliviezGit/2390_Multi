@@ -2,10 +2,10 @@
 <MachineDataErrorList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.1</FileVersion>
-    <FileChecksum>d2a2442b70287d3a50429f26f943545ca39d0d3b12344b6ef1d612e4dce3179a</FileChecksum>
+    <FileChecksum>bf8cbd7f1cf46ec4dda95fe054c464b0d252ab5967f9c8c1958806084df3a907</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-08T19:53:54.9904984Z</Date>
+    <Date>2026-12-08T20:13:01.0063254Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -3478,6 +3478,105 @@
         <Application>App01</Application>
         <BlockType>ERR_LIST</BlockType>
         <BlockName>NvParamGeneral_2_2</BlockName>
+      </DetectionMethod>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>1064</Spn>
+      <CodeDescription>Message buffer overflow</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <AccessLevels>
+        <Ide>CL1</Ide>
+        <Engineering>CL1</Engineering>
+        <Integration>CL1</Integration>
+        <Oem>CL1</Oem>
+        <Service>CL1</Service>
+        <Production>CL1</Production>
+        <Dealer>CL1</Dealer>
+        <Customer>CL1</Customer>
+      </AccessLevels>
+    </Error>
+    <Error>
+      <Spn>1065</Spn>
+      <CodeDescription>Message buffer overflow</CodeDescription>
+      <Descriptions />
+      <ErrorType>ERR_TYPE_ERROR</ErrorType>
+      <Severity>ERR_CAT0_NOT</Severity>
+      <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
+      <FailureModeIdentifier>
+        <Name>FMI_31_CONDITION_EXISTS</Name>
+        <Bit>31</Bit>
+        <Descriptions>
+          <Description Language="EN">Error condition exists according to SPN </Description>
+        </Descriptions>
+      </FailureModeIdentifier>
+      <FailureModeIdentifierExtended>
+        <Name>FMIEX_NONE</Name>
+        <Bit>255</Bit>
+        <Descriptions />
+      </FailureModeIdentifierExtended>
+      <SetProperties>
+        <DebounceTime>500</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>500</Threshold>
+      </SetProperties>
+      <ReleaseProperties>
+        <DebounceTime>1000</DebounceTime>
+        <IsDebounceEnabled>false</IsDebounceEnabled>
+        <Threshold>1000</Threshold>
+      </ReleaseProperties>
+      <ReactionProperties>
+        <AdvancedErrorInformation>0</AdvancedErrorInformation>
+      </ReactionProperties>
+      <Assembly>ASM_NONE</Assembly>
+      <Component>COMP_NONE</Component>
+      <MachineFunction>FUNC_NONE</MachineFunction>
+      <DetectionMethod>
+        <Name>DM_CSND_BOVERF</Name>
+        <Ecu>C0</Ecu>
+        <Application>App01</Application>
+        <BlockType>CSND</BlockType>
+        <BlockName>Test_1</BlockName>
       </DetectionMethod>
       <AccessLevels>
         <Ide>CL1</Ide>

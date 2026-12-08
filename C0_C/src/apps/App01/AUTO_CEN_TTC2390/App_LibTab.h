@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3340117091
+//! @crc        2902505346
 //! @file       App_LibTab.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-08 20:53:53   HYDAC/HCP-CC
+//! @created    2026-12-08 21:12:59   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_LIBTAB_H__
@@ -38,6 +38,8 @@ extern        TBloErr gErr_tSYS_TrapApp01Err;
 extern const TErrCfg gErr_ctCfg_SYS_TrapApp01Err;
 extern        TBloErr gErr_tBrblUDSErr;
 extern const TErrCfg gErr_ctCfg_BrblUDSErr;
+extern        TBloCSnd gCSnd_tTest_1;
+extern const TCSndCfg gCSnd_ctCfg_Test_1;
 extern        TBloSil gSil_tEcu0_Safety;
 extern const TSilCfg gSil_ctCfg_Ecu0_Safety;
 extern        TBloSil gSil_tEcu1_Safety;
