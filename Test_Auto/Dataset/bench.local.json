@@ -18,5 +18,9 @@
     "run_pc_cunit": true,
     "uds_load_sweep": true,
     "vehicle_mode_required": true,
-    "uds_level": 13
+    "uds_security_policy": {
+        "s3_seconds": 5
+    },
+    "uds_level": 13,
+    "uds_key_json": "Brbl/Output/customjson/Test_CCU_Multi.json"
 }

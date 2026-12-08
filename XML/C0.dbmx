@@ -2,10 +2,10 @@
 <MachineDataDBM xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.7</FileVersion>
-    <FileChecksum>5f617311caee0ffd761f93dd5c473ccf0ace7a19dc81789400dabdd580128c25</FileChecksum>
+    <FileChecksum>06dd600bcc14d625f240b3fb82b52b37c15413199c5e0fb13ae48010ae12a56d</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-08T11:14:48.1574874Z</Date>
+    <Date>2026-12-08T19:53:54.9738239Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -15,7 +15,7 @@
     <ID>C0</ID>
     <Number>0</Number>
     <Symbol>C0</Symbol>
-    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="32" />
+    <FrameInfo Version="0.0" SwIdx="0" ParmIdx="0" SwDevStep="35" />
   </EcuInfo>
   <MatchInfo>
     <CoreVersion>10.0.6.2</CoreVersion>
@@ -4714,6 +4714,1426 @@
           <RamMode>SINGLE</RamMode>
           <RamCrcProtectionActive>false</RamCrcProtectionActive>
           <MainApplication>App01</MainApplication>
+          <ReadOnlyApplications />
+          <SoftwareModule>SWMain</SoftwareModule>
+          <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>
+          <LoadDefaultSetNumberIfErrorFound>1</LoadDefaultSetNumberIfErrorFound>
+          <LoadDefaultIfParamIdxChanged>true</LoadDefaultIfParamIdxChanged>
+          <LoadFlashSetIfFlashParamIndexChanged>true</LoadFlashSetIfFlashParamIndexChanged>
+          <LoadFlashSetIfErrorFound>true</LoadFlashSetIfErrorFound>
+          <LoadDefaultIfFlashSettingChanged>true</LoadDefaultIfFlashSettingChanged>
+          <VersionIndexDefaultValueNumber>0</VersionIndexDefaultValueNumber>
+          <ParamIndexDefaultSetNumber>1</ParamIndexDefaultSetNumber>
+          <MirroredOnEcus />
+          <ActiveDefaultDataSet>1</ActiveDefaultDataSet>
+        </HeaderRam>
+      </ListRam>
+      <ListRam>
+        <Variables>
+          <Variable>
+            <Id>820db5c8-ab2a-4f97-b3f5-bc9645b87839</Id>
+            <Index>1</Index>
+            <ComId>56</ComId>
+            <Name>LifeByteAppTestStart</Name>
+            <DisplayName>u8LifeByteAppTestStart</DisplayName>
+            <CodeName>u8LifeByteAppTestStart</CodeName>
+            <VariableDescription>LifeByteApp1TestStart</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>0f181755-478b-45be-8292-c53734da8a1b</Id>
+            <Index>2</Index>
+            <ComId>59</ComId>
+            <Name>LifeByteAppFixInit</Name>
+            <DisplayName>u8LifeByteAppFixInit</DisplayName>
+            <CodeName>u8LifeByteAppFixInit</CodeName>
+            <VariableDescription>LifeByteApp1FixInit</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>fd0ee568-2b26-4111-bcb2-817e1fab6c73</Id>
+            <Index>3</Index>
+            <ComId>60</ComId>
+            <Name>LifeByteAppSafetyInit</Name>
+            <DisplayName>u8LifeByteAppSafetyInit</DisplayName>
+            <CodeName>u8LifeByteAppSafetyInit</CodeName>
+            <VariableDescription>LifeByteApp1SafetyInit</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>c6944713-2fc1-40c5-ac23-2970cd52cbac</Id>
+            <Index>4</Index>
+            <ComId>61</ComId>
+            <Name>LifeByteAppPreStart</Name>
+            <DisplayName>u8LifeByteAppPreStart</DisplayName>
+            <CodeName>u8LifeByteAppPreStart</CodeName>
+            <VariableDescription>LifeByteApp1PreStart</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>df2e3d41-493d-4de4-928c-e468066fa954</Id>
+            <Index>5</Index>
+            <ComId>62</ComId>
+            <Name>LifeByteAppStartUp</Name>
+            <DisplayName>u8LifeByteAppStartUp</DisplayName>
+            <CodeName>u8LifeByteAppStartUp</CodeName>
+            <VariableDescription>LifeByteApp1StartUp</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>86254696-b0e9-4e85-b1a1-1581fa58f6bf</Id>
+            <Index>6</Index>
+            <ComId>63</ComId>
+            <Name>LifeByteSetAppVersion</Name>
+            <DisplayName>u8LifeByteSetAppVersion</DisplayName>
+            <CodeName>u8LifeByteSetAppVersion</CodeName>
+            <VariableDescription>LifeByteSetApp1Version</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>6999b8e2-3917-44d7-9c3b-3670d20550dc</Id>
+            <Index>7</Index>
+            <ComId>64</ComId>
+            <Name>LifeByteGetVersionInfo</Name>
+            <DisplayName>u8LifeByteGetVersionInfo</DisplayName>
+            <CodeName>u8LifeByteGetVersionInfo</CodeName>
+            <VariableDescription>LifeByteGetVersionInfoApp1</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>e9f9b155-e3d5-4532-a075-30ab05cb0a20</Id>
+            <Index>8</Index>
+            <ComId>65</ComId>
+            <Name>LifeByteAppInit</Name>
+            <DisplayName>u8LifeByteAppInit</DisplayName>
+            <CodeName>u8LifeByteAppInit</CodeName>
+            <VariableDescription>LifeByteApp1Init</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>88c5bca3-060f-4dc6-99a3-71db4c5836bc</Id>
+            <Index>9</Index>
+            <ComId>67</ComId>
+            <Name>LifeByteAppRun</Name>
+            <DisplayName>u8LifeByteAppRun</DisplayName>
+            <CodeName>u8LifeByteAppRun</CodeName>
+            <VariableDescription>LifeByteApp1Run</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>f304619d-0ab7-46db-80e7-2acefeaf2351</Id>
+            <Index>10</Index>
+            <ComId>68</ComId>
+            <Name>LifeByteAppShutDown</Name>
+            <DisplayName>u8LifeByteAppShutDown</DisplayName>
+            <CodeName>u8LifeByteAppShutDown</CodeName>
+            <VariableDescription>LifeByteApp1ShutDown</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>e8b9faf1-d0d5-4e1e-ab68-f8240f1561b5</Id>
+            <Index>11</Index>
+            <ComId>69</ComId>
+            <Name>LifeByteAppTestEnd</Name>
+            <DisplayName>u8LifeByteAppTestEnd</DisplayName>
+            <CodeName>u8LifeByteAppTestEnd</CodeName>
+            <VariableDescription>LifeByteApp1TestEnd</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+        </Variables>
+        <HeaderRam>
+          <Index>9</Index>
+          <Name>RamGeneralApp1_1</Name>
+          <Type>DB_RAM</Type>
+          <Class>DB_RAM_ECU</Class>
+          <RamMode>SINGLE</RamMode>
+          <RamCrcProtectionActive>false</RamCrcProtectionActive>
+          <MainApplication>App01</MainApplication>
+          <ReadOnlyApplications />
+          <SoftwareModule>SWMain</SoftwareModule>
+          <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>
+          <LoadDefaultSetNumberIfErrorFound>1</LoadDefaultSetNumberIfErrorFound>
+          <LoadDefaultIfParamIdxChanged>true</LoadDefaultIfParamIdxChanged>
+          <LoadFlashSetIfFlashParamIndexChanged>true</LoadFlashSetIfFlashParamIndexChanged>
+          <LoadFlashSetIfErrorFound>true</LoadFlashSetIfErrorFound>
+          <LoadDefaultIfFlashSettingChanged>true</LoadDefaultIfFlashSettingChanged>
+          <VersionIndexDefaultValueNumber>0</VersionIndexDefaultValueNumber>
+          <ParamIndexDefaultSetNumber>1</ParamIndexDefaultSetNumber>
+          <MirroredOnEcus />
+          <ActiveDefaultDataSet>1</ActiveDefaultDataSet>
+        </HeaderRam>
+      </ListRam>
+      <ListRam>
+        <Variables>
+          <Variable>
+            <Id>3c57aeac-6574-4020-90de-3856ed7e6381</Id>
+            <Index>1</Index>
+            <ComId>47</ComId>
+            <Name>NewVariable</Name>
+            <DisplayName>u8NewVariable</DisplayName>
+            <CodeName>u8NewVariable</CodeName>
+            <VariableDescription />
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[custom]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>e7f2a78c-03a8-45e3-83f8-cef5379875e1</Id>
+            <Index>2</Index>
+            <ComId>48</ComId>
+            <Name>NewVariable_1</Name>
+            <DisplayName>u8NewVariable_1</DisplayName>
+            <CodeName>u8NewVariable_1</CodeName>
+            <VariableDescription />
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[custom]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>e355646d-0b0d-4d6c-9f31-407fb675626d</Id>
+            <Index>3</Index>
+            <ComId>49</ComId>
+            <Name>NewVariable_2</Name>
+            <DisplayName>u8NewVariable_2</DisplayName>
+            <CodeName>u8NewVariable_2</CodeName>
+            <VariableDescription />
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[custom]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>cf9a18b0-f93f-45e6-81a4-f24ea8a9908c</Id>
+            <Index>4</Index>
+            <ComId>54</ComId>
+            <Name>NewVariable_3</Name>
+            <DisplayName>u8NewVariable_3</DisplayName>
+            <CodeName>u8NewVariable_3</CodeName>
+            <VariableDescription />
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[custom]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>7b14ce5c-91d7-4544-8aa9-d021157d2fee</Id>
+            <Index>5</Index>
+            <ComId>55</ComId>
+            <Name>NewVariable_4</Name>
+            <DisplayName>u8NewVariable_4</DisplayName>
+            <CodeName>u8NewVariable_4</CodeName>
+            <VariableDescription />
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[custom]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+        </Variables>
+        <HeaderRam>
+          <Index>10</Index>
+          <Name>RamGeneralApp1_2</Name>
+          <Type>DB_RAM</Type>
+          <Class>DB_RAM_ECU</Class>
+          <RamMode>SINGLE</RamMode>
+          <RamCrcProtectionActive>false</RamCrcProtectionActive>
+          <MainApplication>App01</MainApplication>
+          <ReadOnlyApplications />
+          <SoftwareModule>SWMain</SoftwareModule>
+          <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>
+          <LoadDefaultSetNumberIfErrorFound>1</LoadDefaultSetNumberIfErrorFound>
+          <LoadDefaultIfParamIdxChanged>true</LoadDefaultIfParamIdxChanged>
+          <LoadFlashSetIfFlashParamIndexChanged>true</LoadFlashSetIfFlashParamIndexChanged>
+          <LoadFlashSetIfErrorFound>true</LoadFlashSetIfErrorFound>
+          <LoadDefaultIfFlashSettingChanged>true</LoadDefaultIfFlashSettingChanged>
+          <VersionIndexDefaultValueNumber>0</VersionIndexDefaultValueNumber>
+          <ParamIndexDefaultSetNumber>1</ParamIndexDefaultSetNumber>
+          <MirroredOnEcus />
+          <ActiveDefaultDataSet>1</ActiveDefaultDataSet>
+        </HeaderRam>
+      </ListRam>
+      <ListRam>
+        <Variables>
+          <Variable>
+            <Id>bf83f6a0-0db9-4e73-a17f-47fa2bad069d</Id>
+            <Index>1</Index>
+            <ComId>0</ComId>
+            <Name>LifeByteAppTestStart</Name>
+            <DisplayName>u8LifeByteAppTestStart</DisplayName>
+            <CodeName>u8LifeByteAppTestStart</CodeName>
+            <VariableDescription>LifeByteApp2TestStart</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>7e81a259-57d0-46be-88bb-6e8aa946e4d3</Id>
+            <Index>2</Index>
+            <ComId>7</ComId>
+            <Name>LifeByteAppFixInit</Name>
+            <DisplayName>u8LifeByteAppFixInit</DisplayName>
+            <CodeName>u8LifeByteAppFixInit</CodeName>
+            <VariableDescription>LifeByteApp2FixInit</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>59d8ddf2-462f-45ed-9d52-10dc1964b129</Id>
+            <Index>3</Index>
+            <ComId>8</ComId>
+            <Name>LifeByteAppSafetyInit</Name>
+            <DisplayName>u8LifeByteAppSafetyInit</DisplayName>
+            <CodeName>u8LifeByteAppSafetyInit</CodeName>
+            <VariableDescription>LifeByteApp2SafetyInit</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>c84f0eab-3def-4952-b8ec-2aeb564af755</Id>
+            <Index>4</Index>
+            <ComId>70</ComId>
+            <Name>LifeByteAppPreStart</Name>
+            <DisplayName>u8LifeByteAppPreStart</DisplayName>
+            <CodeName>u8LifeByteAppPreStart</CodeName>
+            <VariableDescription>LifeByteApp2PreStart</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>5b19053d-f1bf-4d70-9178-1da02a768dc7</Id>
+            <Index>5</Index>
+            <ComId>71</ComId>
+            <Name>LifeByteAppStartUp</Name>
+            <DisplayName>u8LifeByteAppStartUp</DisplayName>
+            <CodeName>u8LifeByteAppStartUp</CodeName>
+            <VariableDescription>LifeByteApp2StartUp</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>e0ad5adc-6474-4806-862b-edeb2e97ace0</Id>
+            <Index>6</Index>
+            <ComId>72</ComId>
+            <Name>LifeByteSetAppVersion</Name>
+            <DisplayName>u8LifeByteSetAppVersion</DisplayName>
+            <CodeName>u8LifeByteSetAppVersion</CodeName>
+            <VariableDescription>LifeByteSetApp2Version</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>3076f8fc-9084-4fed-815c-b3019354a766</Id>
+            <Index>7</Index>
+            <ComId>73</ComId>
+            <Name>LifeByteGetVersionInfo</Name>
+            <DisplayName>u8LifeByteGetVersionInfo</DisplayName>
+            <CodeName>u8LifeByteGetVersionInfo</CodeName>
+            <VariableDescription>LifeByteGetVersionInfoApp2</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>575d6bb4-92ef-4c19-b952-c7d09ad3194f</Id>
+            <Index>8</Index>
+            <ComId>74</ComId>
+            <Name>LifeByteAppInit</Name>
+            <DisplayName>u8LifeByteAppInit</DisplayName>
+            <CodeName>u8LifeByteAppInit</CodeName>
+            <VariableDescription>LifeByteApp2Init</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>f5c8b5c0-775b-4fd5-afdb-c72f14d3fd70</Id>
+            <Index>9</Index>
+            <ComId>75</ComId>
+            <Name>LifeByteAppRun</Name>
+            <DisplayName>u8LifeByteAppRun</DisplayName>
+            <CodeName>u8LifeByteAppRun</CodeName>
+            <VariableDescription>LifeByteApp2Run</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>e2b3b7bc-dac2-45dc-ae21-346fb39f4c04</Id>
+            <Index>10</Index>
+            <ComId>76</ComId>
+            <Name>LifeByteAppShutDown</Name>
+            <DisplayName>u8LifeByteAppShutDown</DisplayName>
+            <CodeName>u8LifeByteAppShutDown</CodeName>
+            <VariableDescription>LifeByteApp2ShutDown</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>aa693fc3-d6d3-4a73-be17-542ef02140ea</Id>
+            <Index>11</Index>
+            <ComId>77</ComId>
+            <Name>LifeByteAppTestEnd</Name>
+            <DisplayName>u8LifeByteAppTestEnd</DisplayName>
+            <CodeName>u8LifeByteAppTestEnd</CodeName>
+            <VariableDescription>LifeByteApp2TestEnd</VariableDescription>
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[-]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>U8_MIN</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+        </Variables>
+        <HeaderRam>
+          <Index>11</Index>
+          <Name>RamGeneralApp2_1</Name>
+          <Type>DB_RAM</Type>
+          <Class>DB_RAM_ECU</Class>
+          <RamMode>SINGLE</RamMode>
+          <RamCrcProtectionActive>false</RamCrcProtectionActive>
+          <MainApplication>App02</MainApplication>
+          <ReadOnlyApplications />
+          <SoftwareModule>SWMain</SoftwareModule>
+          <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>
+          <LoadDefaultSetNumberIfErrorFound>1</LoadDefaultSetNumberIfErrorFound>
+          <LoadDefaultIfParamIdxChanged>true</LoadDefaultIfParamIdxChanged>
+          <LoadFlashSetIfFlashParamIndexChanged>true</LoadFlashSetIfFlashParamIndexChanged>
+          <LoadFlashSetIfErrorFound>true</LoadFlashSetIfErrorFound>
+          <LoadDefaultIfFlashSettingChanged>true</LoadDefaultIfFlashSettingChanged>
+          <VersionIndexDefaultValueNumber>0</VersionIndexDefaultValueNumber>
+          <ParamIndexDefaultSetNumber>1</ParamIndexDefaultSetNumber>
+          <MirroredOnEcus />
+          <ActiveDefaultDataSet>1</ActiveDefaultDataSet>
+        </HeaderRam>
+      </ListRam>
+      <ListRam>
+        <Variables>
+          <Variable>
+            <Id>cec49999-3f33-4911-8c5c-2a438cf47b8b</Id>
+            <Index>1</Index>
+            <ComId>78</ComId>
+            <Name>NewVariable</Name>
+            <DisplayName>u8NewVariable</DisplayName>
+            <CodeName>u8NewVariable</CodeName>
+            <VariableDescription />
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[custom]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>9fd431c3-60b2-489e-a921-8200505519dc</Id>
+            <Index>2</Index>
+            <ComId>79</ComId>
+            <Name>NewVariable_1</Name>
+            <DisplayName>u8NewVariable_1</DisplayName>
+            <CodeName>u8NewVariable_1</CodeName>
+            <VariableDescription />
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[custom]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+          <Variable>
+            <Id>1d457194-63f8-421c-80b9-aa44cb3f2969</Id>
+            <Index>3</Index>
+            <ComId>80</ComId>
+            <Name>NewVariable_2</Name>
+            <DisplayName>u8NewVariable_2</DisplayName>
+            <CodeName>u8NewVariable_2</CodeName>
+            <VariableDescription />
+            <Type>U8TUINT8</Type>
+            <Kind>VAR</Kind>
+            <Dimension>1</Dimension>
+            <UnitEcu>[custom]</UnitEcu>
+            <NvmemAdr>0</NvmemAdr>
+            <Min>U8_MIN</Min>
+            <Max>U8_MAX</Max>
+            <ServiceToolOffset>0</ServiceToolOffset>
+            <ServiceToolFactor>1</ServiceToolFactor>
+            <ServiceToolUnit>[-]</ServiceToolUnit>
+            <MachineFunction>FUNC_NONE</MachineFunction>
+            <Assembly>ASM_NONE</Assembly>
+            <Component>COMP_NONE</Component>
+            <DefaultDatasets>
+              <DefaultDataset Index="0">
+                <DefaultValues>
+                  <DefaultValue Index="0">
+                    <Value>1</Value>
+                    <ServiceToolDescriptions />
+                  </DefaultValue>
+                </DefaultValues>
+              </DefaultDataset>
+            </DefaultDatasets>
+            <AccessRights>
+              <AccessRight Name="IDE_DEVELOPMENT">RW</AccessRight>
+              <AccessRight Name="ENGINEERING">RW</AccessRight>
+              <AccessRight Name="INTEGRATION">RW</AccessRight>
+              <AccessRight Name="OEM">RW</AccessRight>
+              <AccessRight Name="SERVICE">RW</AccessRight>
+              <AccessRight Name="PRODUCTION">RW</AccessRight>
+              <AccessRight Name="DEALER">RW</AccessRight>
+              <AccessRight Name="CUSTOMER">RW</AccessRight>
+            </AccessRights>
+            <Descriptions />
+            <CustomFields />
+          </Variable>
+        </Variables>
+        <HeaderRam>
+          <Index>12</Index>
+          <Name>RamGeneralApp2_2</Name>
+          <Type>DB_RAM</Type>
+          <Class>DB_RAM_ECU</Class>
+          <RamMode>SINGLE</RamMode>
+          <RamCrcProtectionActive>false</RamCrcProtectionActive>
+          <MainApplication>App02</MainApplication>
           <ReadOnlyApplications />
           <SoftwareModule>SWMain</SoftwareModule>
           <VersionIndexDataFlashValues>0</VersionIndexDataFlashValues>

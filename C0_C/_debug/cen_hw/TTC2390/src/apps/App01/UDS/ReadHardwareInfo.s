@@ -5992,21 +5992,21 @@ m_catRemoteRead:
 	.uleb128 0x2a
 	.string	"gDb_tNvParamGeneral_1"
 	.byte	0xe
-	.uahalf	0x10d
+	.uahalf	0x15f
 	.uaword	0x2559
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x2a
 	.string	"gDb_tRamReturnValues"
 	.byte	0xe
-	.uahalf	0x110
+	.uahalf	0x162
 	.uaword	0x2702
 	.byte	0x1
 	.byte	0x1
 	.uleb128 0x2a
 	.string	"gDb_tRam_ReleaseInfo"
 	.byte	0xe
-	.uahalf	0x111
+	.uahalf	0x163
 	.uaword	0x28fa
 	.byte	0x1
 	.byte	0x1
@@ -8871,10 +8871,10 @@ m_catRemoteRead:
 	.string	"_TTC_BUILD_DATE_DAY_ 8"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 18"
+	.string	"_TTC_BUILD_DATE_HOUR_ 21"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 55"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 4"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"

@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3801674423
+//! @crc        1228404970
 //! @file       App_Db.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-08 12:14:46   HYDAC/HCP-CC
+//! @created    2026-12-08 20:53:53   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #include <ItfCoreDb.h>
@@ -111,6 +111,32 @@ TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic =
     {0, 0, 0, 0, 0, 0, 0, 0, 
     0, 0, 0, 0, 0, 0, 0, 0, 
     0, 0, 0, 0}                                             //!< au8EcuTrapInfo
+};
+
+TDbRamGeneralApp1_1 gDb_tRamGeneralApp1_1 =
+{
+    {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,FALSE,0,0,FALSE,FALSE,FALSE},{0,0,0,0,0,0}},{6,(TVoid*)&gDb_catList[6],{NULL,0},DB_STAMP}}, //!< tListRoot
+    U8_MIN,                                                 //!< u8LifeByteAppTestStart
+    U8_MIN,                                                 //!< u8LifeByteAppFixInit
+    U8_MIN,                                                 //!< u8LifeByteAppSafetyInit
+    U8_MIN,                                                 //!< u8LifeByteAppPreStart
+    U8_MIN,                                                 //!< u8LifeByteAppStartUp
+    U8_MIN,                                                 //!< u8LifeByteSetAppVersion
+    U8_MIN,                                                 //!< u8LifeByteGetVersionInfo
+    U8_MIN,                                                 //!< u8LifeByteAppInit
+    U8_MIN,                                                 //!< u8LifeByteAppRun
+    U8_MIN,                                                 //!< u8LifeByteAppShutDown
+    U8_MIN                                                  //!< u8LifeByteAppTestEnd
+};
+
+TDbRamGeneralApp1_2 gDb_tRamGeneralApp1_2 =
+{
+    {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,FALSE,0,0,FALSE,FALSE,FALSE},{0,0,0,0,0,0}},{7,(TVoid*)&gDb_catList[7],{NULL,0},DB_STAMP}}, //!< tListRoot
+    1,                                                      //!< u8NewVariable
+    1,                                                      //!< u8NewVariable_1
+    1,                                                      //!< u8NewVariable_2
+    1,                                                      //!< u8NewVariable_3
+    1                                                       //!< u8NewVariable_4
 };
 
 //List Set-Struct---------------------------------------------------------------------------------
@@ -570,6 +596,62 @@ const TDbSetRamEcuDiagnostic gDb_ctSetRamEcuDiagnostic=
     0, 0, 0, 0}                                             //!< au8Def_EcuTrapInfo[20]
 };
 
+const TDbSetRamGeneralApp1_1 gDb_ctSetRamGeneralApp1_1=
+{
+    {0xffff, 56, TUINT8, DB_VAR},                           //!< tInf_LifeByteAppTestStart
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteAppTestStart[2]
+    U8_MIN,                                                 //!< u8Def_LifeByteAppTestStart
+    {0xffff, 59, TUINT8, DB_VAR},                           //!< tInf_LifeByteAppFixInit
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteAppFixInit[2]
+    U8_MIN,                                                 //!< u8Def_LifeByteAppFixInit
+    {0xffff, 60, TUINT8, DB_VAR},                           //!< tInf_LifeByteAppSafetyInit
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteAppSafetyInit[2]
+    U8_MIN,                                                 //!< u8Def_LifeByteAppSafetyInit
+    {0xffff, 61, TUINT8, DB_VAR},                           //!< tInf_LifeByteAppPreStart
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteAppPreStart[2]
+    U8_MIN,                                                 //!< u8Def_LifeByteAppPreStart
+    {0xffff, 62, TUINT8, DB_VAR},                           //!< tInf_LifeByteAppStartUp
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteAppStartUp[2]
+    U8_MIN,                                                 //!< u8Def_LifeByteAppStartUp
+    {0xffff, 63, TUINT8, DB_VAR},                           //!< tInf_LifeByteSetAppVersion
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteSetAppVersion[2]
+    U8_MIN,                                                 //!< u8Def_LifeByteSetAppVersion
+    {0xffff, 64, TUINT8, DB_VAR},                           //!< tInf_LifeByteGetVersionInfo
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteGetVersionInfo[2]
+    U8_MIN,                                                 //!< u8Def_LifeByteGetVersionInfo
+    {0xffff, 65, TUINT8, DB_VAR},                           //!< tInf_LifeByteAppInit
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteAppInit[2]
+    U8_MIN,                                                 //!< u8Def_LifeByteAppInit
+    {0xffff, 67, TUINT8, DB_VAR},                           //!< tInf_LifeByteAppRun
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteAppRun[2]
+    U8_MIN,                                                 //!< u8Def_LifeByteAppRun
+    {0xffff, 68, TUINT8, DB_VAR},                           //!< tInf_LifeByteAppShutDown
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteAppShutDown[2]
+    U8_MIN,                                                 //!< u8Def_LifeByteAppShutDown
+    {0xffff, 69, TUINT8, DB_VAR},                           //!< tInf_LifeByteAppTestEnd
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_LifeByteAppTestEnd[2]
+    U8_MIN                                                  //!< u8Def_LifeByteAppTestEnd
+};
+
+const TDbSetRamGeneralApp1_2 gDb_ctSetRamGeneralApp1_2=
+{
+    {0xffff, 47, TUINT8, DB_VAR},                           //!< tInf_NewVariable
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_NewVariable[2]
+    1,                                                      //!< u8Def_NewVariable
+    {0xffff, 48, TUINT8, DB_VAR},                           //!< tInf_NewVariable_1
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_NewVariable_1[2]
+    1,                                                      //!< u8Def_NewVariable_1
+    {0xffff, 49, TUINT8, DB_VAR},                           //!< tInf_NewVariable_2
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_NewVariable_2[2]
+    1,                                                      //!< u8Def_NewVariable_2
+    {0xffff, 54, TUINT8, DB_VAR},                           //!< tInf_NewVariable_3
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_NewVariable_3[2]
+    1,                                                      //!< u8Def_NewVariable_3
+    {0xffff, 55, TUINT8, DB_VAR},                           //!< tInf_NewVariable_4
+    {U8_MIN, U8_MAX},                                       //!< au8Rng_NewVariable_4[2]
+    1                                                       //!< u8Def_NewVariable_4
+};
+
 // LIST-TABEL ------------------------------------------------------------------------------------
 
 
@@ -644,20 +726,44 @@ const TDbVarTabRam gDb_catVarTabRamEcuDiagnostic[1] =
     { &gDb_ctSetRamEcuDiagnostic.tInf_EcuTrapInfo, (TVoid*)&gDb_tRamEcuDiagnostic.au8EcuTrapInfo[0], (TVoid*)&gDb_ctSetRamEcuDiagnostic.au8Def_EcuTrapInfo[0], (TVoid*)&gDb_ctSetRamEcuDiagnostic.aau8Rng_EcuTrapInfo[0][0]}
 };
 
+const TDbVarTabRam gDb_catVarTabRamGeneralApp1_1[11] =
+{    //!< *cptInf *vpVal *cvpDataDef 
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteAppTestStart, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteAppTestStart, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteAppTestStart, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteAppTestStart[0]},
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteAppFixInit, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteAppFixInit, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteAppFixInit, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteAppFixInit[0]},
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteAppSafetyInit, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteAppSafetyInit, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteAppSafetyInit, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteAppSafetyInit[0]},
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteAppPreStart, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteAppPreStart, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteAppPreStart, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteAppPreStart[0]},
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteAppStartUp, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteAppStartUp, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteAppStartUp, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteAppStartUp[0]},
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteSetAppVersion, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteSetAppVersion, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteSetAppVersion, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteSetAppVersion[0]},
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteGetVersionInfo, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteGetVersionInfo, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteGetVersionInfo, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteGetVersionInfo[0]},
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteAppInit, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteAppInit, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteAppInit, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteAppInit[0]},
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteAppRun, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteAppRun, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteAppRun, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteAppRun[0]},
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteAppShutDown, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteAppShutDown, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteAppShutDown, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteAppShutDown[0]},
+    { &gDb_ctSetRamGeneralApp1_1.tInf_LifeByteAppTestEnd, (TVoid*)&gDb_tRamGeneralApp1_1.u8LifeByteAppTestEnd, (TVoid*)&gDb_ctSetRamGeneralApp1_1.u8Def_LifeByteAppTestEnd, (TVoid*)&gDb_ctSetRamGeneralApp1_1.au8Rng_LifeByteAppTestEnd[0]}
+};
+
+const TDbVarTabRam gDb_catVarTabRamGeneralApp1_2[5] =
+{    //!< *cptInf *vpVal *cvpDataDef 
+    { &gDb_ctSetRamGeneralApp1_2.tInf_NewVariable, (TVoid*)&gDb_tRamGeneralApp1_2.u8NewVariable, (TVoid*)&gDb_ctSetRamGeneralApp1_2.u8Def_NewVariable, (TVoid*)&gDb_ctSetRamGeneralApp1_2.au8Rng_NewVariable[0]},
+    { &gDb_ctSetRamGeneralApp1_2.tInf_NewVariable_1, (TVoid*)&gDb_tRamGeneralApp1_2.u8NewVariable_1, (TVoid*)&gDb_ctSetRamGeneralApp1_2.u8Def_NewVariable_1, (TVoid*)&gDb_ctSetRamGeneralApp1_2.au8Rng_NewVariable_1[0]},
+    { &gDb_ctSetRamGeneralApp1_2.tInf_NewVariable_2, (TVoid*)&gDb_tRamGeneralApp1_2.u8NewVariable_2, (TVoid*)&gDb_ctSetRamGeneralApp1_2.u8Def_NewVariable_2, (TVoid*)&gDb_ctSetRamGeneralApp1_2.au8Rng_NewVariable_2[0]},
+    { &gDb_ctSetRamGeneralApp1_2.tInf_NewVariable_3, (TVoid*)&gDb_tRamGeneralApp1_2.u8NewVariable_3, (TVoid*)&gDb_ctSetRamGeneralApp1_2.u8Def_NewVariable_3, (TVoid*)&gDb_ctSetRamGeneralApp1_2.au8Rng_NewVariable_3[0]},
+    { &gDb_ctSetRamGeneralApp1_2.tInf_NewVariable_4, (TVoid*)&gDb_tRamGeneralApp1_2.u8NewVariable_4, (TVoid*)&gDb_ctSetRamGeneralApp1_2.u8Def_NewVariable_4, (TVoid*)&gDb_ctSetRamGeneralApp1_2.au8Rng_NewVariable_4[0]}
+};
+
 // Database Entry --------------------------------------------------------------------------------
 
 const TDbRoot gDb_ctRoot = 
 {
     2,                                                      //u8VersMajor - [NUM] Database Versionnumber Major
     1,                                                      //u8VerMinor - [NUM] Database Versionnumber Minor
-    1810804913U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
-    6,                                                      //u8ListMax - [NUM] Count of Lists
+    3427665339U,                                            //u32DbmCheckNo - [NUM] Database Check-Number
+    8,                                                      //u8ListMax - [NUM] Count of Lists
     &gDb_catList[0]                                         //pctListTab - [STC] Pointer to the first list entry
 };
 
 // Database List's -------------------------------------------------------------------------------
 
-const TDbList gDb_catList[6] = 
+const TDbList gDb_catList[8] = 
 {
     {
     //!< ** General List Setting
@@ -703,7 +809,7 @@ const TDbList gDb_catList[6] =
             },
             { //!<  NVMEM Load
                 ERR_TYPE_ERROR,                             //!< u8ErrType
-                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ERR_CAT3_AMB,                               //!< u8ErrCat
                 0xAAAA,                                     //!< u16ErrAccLevel
                 1056,                                       //!< u32ErrNum
                 FMI_31_CONDITION_EXISTS,                    //!< u8ErrMode
@@ -712,7 +818,7 @@ const TDbList gDb_catList[6] =
             },
             { //!< NVMEM Store
                 ERR_TYPE_ERROR,                             //!< u8ErrType
-                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ERR_CAT3_AMB,                               //!< u8ErrCat
                 0xAAAA,                                     //!< u16ErrAccLevel
                 1057,                                       //!< u32ErrNum
                 FMI_31_CONDITION_EXISTS,                    //!< u8ErrMode
@@ -774,7 +880,7 @@ const TDbList gDb_catList[6] =
             },
             { //!<  NVMEM Load
                 ERR_TYPE_ERROR,                             //!< u8ErrType
-                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ERR_CAT3_AMB,                               //!< u8ErrCat
                 0xAAAA,                                     //!< u16ErrAccLevel
                 1058,                                       //!< u32ErrNum
                 FMI_31_CONDITION_EXISTS,                    //!< u8ErrMode
@@ -783,7 +889,7 @@ const TDbList gDb_catList[6] =
             },
             { //!< NVMEM Store
                 ERR_TYPE_ERROR,                             //!< u8ErrType
-                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ERR_CAT3_AMB,                               //!< u8ErrCat
                 0xAAAA,                                     //!< u16ErrAccLevel
                 1059,                                       //!< u32ErrNum
                 FMI_31_CONDITION_EXISTS,                    //!< u8ErrMode
@@ -1028,6 +1134,148 @@ const TDbList gDb_catList[6] =
         &gDb_tRamEcuDiagnostic.tListRoot,                   //!< cptListRoot - [NUM] ListRoot
     //!< ** RAM General Setting
         &gDb_catVarTabRamEcuDiagnostic[0],                  //!< cptRamVarTab - [STC] Pointer of RAM
+        DB_SINGLE,                                          //!< u8RamMode - [DEF] Single/Double
+        FALSE,                                              //!< boRamCrc - [DEF] with CRC
+    //!< ** NVMEM General Setting
+        NULL,                                               //!< cptNvmVarTab - [STC] Pointer of NVMEM
+        1,                                                  //!< u8NvmDfltSet;             - [NUM] Count of Maximal Default Sets
+        0,                                                  //!< u16NvmDfltParamIdx;       - [NUM] Dflt Param Idx for the Default Sets
+        0,                                                  //!< u16NvmFlashParamIdx;      - [NUM] Flash Param Idx for the Flash Sets
+        1,                                                  //!< u8NvmLoadDfltSetChaParIdx - [NUM] Dflt Param Idx has change - load that default set
+        1,                                                  //!< u8NvmLoadDfltSetFoundErr  - [NUM] List Error is there - load that default set
+        TRUE,                                               //!< boNvmLoadFlashChaParIdx   - [NUM] Flash Param Idx has change - load that Flash Setting
+        TRUE,                                               //!< boNvmLoadFlashFoundErr    - [NUM] List Error is there - load that Flash Setting
+        TRUE,                                               //!< boNvmLoadFlashChaFlaSet   - [NUM] Flash Setting has change - load that Flash Setting
+        TRUE,                                               //!< boNvmValueRangeCheck   - [NUM] List Range Check
+        DB_SINGLE,                                          //!< u8NvmNvmListMode - [DEF] Single/Double
+        FALSE,                                              //!< boNvmCrc - [DEF] with CRC
+        0,                                                  //!< u16NvmAutoStartAdr - [NUM] Autostart Adr
+        0,                                                  //!< u16NvmHeadAddr - [NUM] - only for NVMEM
+    //!< ** Error (RAM/NvMem)
+        { //!< List Error definition
+            { //!< RAM Error
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            },
+            { //!<  NVMEM Load
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            },
+            { //!< NVMEM Store
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            },
+            { //!<  NVMEM Backup
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            }
+        }
+    },
+    {
+    //!< ** General List Setting
+        "RamGeneralApp1_1",                                 //!< achName[16]
+        DB_RAM_ECU,                                         //!< u8ListClass - [DEF] RAM/NVMEM
+        DB_RAM,                                             //!< u8ListType  - [DEF] RAM/NVMEM
+        6,                                                  //!< u8ListIdx - List Index
+        11,                                                 //!< u16VarMax - [NUM] Max Variable
+        11,                                                 //!< u16NumValues - [NUM] Number of addressable values in list(counting each array value)
+        11,                                                 //!< u16ShadowBytes - [NUM] need Shadow RAM in Byte
+        200U,                                               //!< u32Password - [NUM] DbList unique key
+        ACC_APP_NA,                                         //!< u32AccessControl - [FLA] access control mask
+        &gDb_tRamGeneralApp1_1.tListRoot,                   //!< cptListRoot - [NUM] ListRoot
+    //!< ** RAM General Setting
+        &gDb_catVarTabRamGeneralApp1_1[0],                  //!< cptRamVarTab - [STC] Pointer of RAM
+        DB_SINGLE,                                          //!< u8RamMode - [DEF] Single/Double
+        FALSE,                                              //!< boRamCrc - [DEF] with CRC
+    //!< ** NVMEM General Setting
+        NULL,                                               //!< cptNvmVarTab - [STC] Pointer of NVMEM
+        1,                                                  //!< u8NvmDfltSet;             - [NUM] Count of Maximal Default Sets
+        0,                                                  //!< u16NvmDfltParamIdx;       - [NUM] Dflt Param Idx for the Default Sets
+        0,                                                  //!< u16NvmFlashParamIdx;      - [NUM] Flash Param Idx for the Flash Sets
+        1,                                                  //!< u8NvmLoadDfltSetChaParIdx - [NUM] Dflt Param Idx has change - load that default set
+        1,                                                  //!< u8NvmLoadDfltSetFoundErr  - [NUM] List Error is there - load that default set
+        TRUE,                                               //!< boNvmLoadFlashChaParIdx   - [NUM] Flash Param Idx has change - load that Flash Setting
+        TRUE,                                               //!< boNvmLoadFlashFoundErr    - [NUM] List Error is there - load that Flash Setting
+        TRUE,                                               //!< boNvmLoadFlashChaFlaSet   - [NUM] Flash Setting has change - load that Flash Setting
+        TRUE,                                               //!< boNvmValueRangeCheck   - [NUM] List Range Check
+        DB_SINGLE,                                          //!< u8NvmNvmListMode - [DEF] Single/Double
+        FALSE,                                              //!< boNvmCrc - [DEF] with CRC
+        0,                                                  //!< u16NvmAutoStartAdr - [NUM] Autostart Adr
+        0,                                                  //!< u16NvmHeadAddr - [NUM] - only for NVMEM
+    //!< ** Error (RAM/NvMem)
+        { //!< List Error definition
+            { //!< RAM Error
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            },
+            { //!<  NVMEM Load
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            },
+            { //!< NVMEM Store
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            },
+            { //!<  NVMEM Backup
+                ERR_TYPE_ERROR,                             //!< u8ErrType
+                ERR_CAT0_NOT,                               //!< u8ErrCat
+                ACC_ALL_NO,                                 //!< u16ErrAccLevel
+                0,                                          //!< u32ErrNum
+                FMI_NONE,                                   //!< u8ErrMode
+                FMIEX_NONE,                                 //!< u8ErrModeExt
+                RM_NONE                                     //!< u8ErrRmi
+            }
+        }
+    },
+    {
+    //!< ** General List Setting
+        "RamGeneralApp1_2",                                 //!< achName[16]
+        DB_RAM_ECU,                                         //!< u8ListClass - [DEF] RAM/NVMEM
+        DB_RAM,                                             //!< u8ListType  - [DEF] RAM/NVMEM
+        7,                                                  //!< u8ListIdx - List Index
+        5,                                                  //!< u16VarMax - [NUM] Max Variable
+        5,                                                  //!< u16NumValues - [NUM] Number of addressable values in list(counting each array value)
+        5,                                                  //!< u16ShadowBytes - [NUM] need Shadow RAM in Byte
+        86U,                                                //!< u32Password - [NUM] DbList unique key
+        ACC_APP_NA,                                         //!< u32AccessControl - [FLA] access control mask
+        &gDb_tRamGeneralApp1_2.tListRoot,                   //!< cptListRoot - [NUM] ListRoot
+    //!< ** RAM General Setting
+        &gDb_catVarTabRamGeneralApp1_2[0],                  //!< cptRamVarTab - [STC] Pointer of RAM
         DB_SINGLE,                                          //!< u8RamMode - [DEF] Single/Double
         FALSE,                                              //!< boRamCrc - [DEF] with CRC
     //!< ** NVMEM General Setting

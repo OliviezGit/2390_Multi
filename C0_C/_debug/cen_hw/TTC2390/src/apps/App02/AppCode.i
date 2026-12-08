@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
-#define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 55
+#define _TTC_BUILD_DATE_HOUR_ 21
+#define _TTC_BUILD_DATE_MINUTE_ 4
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6943,6 +6943,30 @@ typedef struct
     TUint8 u8DatasetLifecycleAck;
 }TDbRamDatasetStatusApp02;
 
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8LifeByteAppTestStart;
+    TUint8 u8LifeByteAppFixInit;
+    TUint8 u8LifeByteAppSafetyInit;
+    TUint8 u8LifeByteAppPreStart;
+    TUint8 u8LifeByteAppStartUp;
+    TUint8 u8LifeByteSetAppVersion;
+    TUint8 u8LifeByteGetVersionInfo;
+    TUint8 u8LifeByteAppInit;
+    TUint8 u8LifeByteAppRun;
+    TUint8 u8LifeByteAppShutDown;
+    TUint8 u8LifeByteAppTestEnd;
+}TDbRamGeneralApp2_1;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8NewVariable;
+    TUint8 u8NewVariable_1;
+    TUint8 u8NewVariable_2;
+}TDbRamGeneralApp2_2;
+
 
 
 typedef struct
@@ -7032,10 +7056,62 @@ typedef struct
     TUint8 u8Def_DatasetLifecycleAck;
 }TDbSetRamDatasetStatusApp02;
 
+typedef struct
+{
+    TDbVarInf tInf_LifeByteAppTestStart;
+    TUint8 au8Rng_LifeByteAppTestStart[2];
+    TUint8 u8Def_LifeByteAppTestStart;
+    TDbVarInf tInf_LifeByteAppFixInit;
+    TUint8 au8Rng_LifeByteAppFixInit[2];
+    TUint8 u8Def_LifeByteAppFixInit;
+    TDbVarInf tInf_LifeByteAppSafetyInit;
+    TUint8 au8Rng_LifeByteAppSafetyInit[2];
+    TUint8 u8Def_LifeByteAppSafetyInit;
+    TDbVarInf tInf_LifeByteAppPreStart;
+    TUint8 au8Rng_LifeByteAppPreStart[2];
+    TUint8 u8Def_LifeByteAppPreStart;
+    TDbVarInf tInf_LifeByteAppStartUp;
+    TUint8 au8Rng_LifeByteAppStartUp[2];
+    TUint8 u8Def_LifeByteAppStartUp;
+    TDbVarInf tInf_LifeByteSetAppVersion;
+    TUint8 au8Rng_LifeByteSetAppVersion[2];
+    TUint8 u8Def_LifeByteSetAppVersion;
+    TDbVarInf tInf_LifeByteGetVersionInfo;
+    TUint8 au8Rng_LifeByteGetVersionInfo[2];
+    TUint8 u8Def_LifeByteGetVersionInfo;
+    TDbVarInf tInf_LifeByteAppInit;
+    TUint8 au8Rng_LifeByteAppInit[2];
+    TUint8 u8Def_LifeByteAppInit;
+    TDbVarInf tInf_LifeByteAppRun;
+    TUint8 au8Rng_LifeByteAppRun[2];
+    TUint8 u8Def_LifeByteAppRun;
+    TDbVarInf tInf_LifeByteAppShutDown;
+    TUint8 au8Rng_LifeByteAppShutDown[2];
+    TUint8 u8Def_LifeByteAppShutDown;
+    TDbVarInf tInf_LifeByteAppTestEnd;
+    TUint8 au8Rng_LifeByteAppTestEnd[2];
+    TUint8 u8Def_LifeByteAppTestEnd;
+}TDbSetRamGeneralApp2_1;
+
+typedef struct
+{
+    TDbVarInf tInf_NewVariable;
+    TUint8 au8Rng_NewVariable[2];
+    TUint8 u8Def_NewVariable;
+    TDbVarInf tInf_NewVariable_1;
+    TUint8 au8Rng_NewVariable_1[2];
+    TUint8 u8Def_NewVariable_1;
+    TDbVarInf tInf_NewVariable_2;
+    TUint8 au8Rng_NewVariable_2[2];
+    TUint8 u8Def_NewVariable_2;
+}TDbSetRamGeneralApp2_2;
+
 
 extern TDbNvParamGeneral_2 gDb_tNvParamGeneral_2;
 extern TDbNvParamGeneral_2_2 gDb_tNvParamGeneral_2_2;
 extern TDbRamDatasetStatusApp02 gDb_tRamDatasetStatusApp02;
+extern TDbRamGeneralApp2_1 gDb_tRamGeneralApp2_1;
+extern TDbRamGeneralApp2_2 gDb_tRamGeneralApp2_2;
 # 18 "./include/library/standard/ItfBloFla.h" 2
 
 
@@ -10463,7 +10539,13 @@ extern ERetVal eDatasetWriteShutdown(void);
 # 45 "src/apps/App02/AppCode.c"
 void vAppTestStart( void )
 {
-# 59 "src/apps/App02/AppCode.c"
+
+
+
+    gDb_tRamGeneralApp2_1.u8LifeByteAppTestStart++;
+
+    vPrint("AppCode.c vAppTestStart entered\n");
+# 66 "src/apps/App02/AppCode.c"
 }
 
 
@@ -10474,7 +10556,11 @@ void vAppTestStart( void )
 
 void vAppFixInit( void )
 {
-# 80 "src/apps/App02/AppCode.c"
+
+ gDb_tRamGeneralApp2_1.u8LifeByteAppFixInit++;
+
+ vPrint("AppCode.c vAppFixInit entered\n");
+# 92 "src/apps/App02/AppCode.c"
 }
 
 
@@ -10486,16 +10572,29 @@ void vAppFixInit( void )
 void vAppSafetyInit( void )
 {
 
+ gDb_tRamGeneralApp2_1.u8LifeByteAppSafetyInit++;
+
+ vPrint("AppCode.c vAppSafetyInit entered\n");
 }
-# 100 "src/apps/App02/AppCode.c"
+# 115 "src/apps/App02/AppCode.c"
 ERetVal eAppPreStart( void )
 {
-# 112 "src/apps/App02/AppCode.c"
+# 128 "src/apps/App02/AppCode.c"
+ gDb_tRamGeneralApp2_1.u8LifeByteAppPreStart++;
+
+ vPrint("AppCode.c eAppPreStart entered\n");
+
+
     return R_OKAY;
 }
-# 122 "src/apps/App02/AppCode.c"
+# 143 "src/apps/App02/AppCode.c"
 ERetVal eAppStartUp( void )
 {
+
+ gDb_tRamGeneralApp2_1.u8LifeByteAppStartUp++;
+
+ vPrint("AppCode.c eAppStartUp entered\n");
+
     return eDatasetAppStartUp();
 }
 
@@ -10505,6 +10604,12 @@ ERetVal eAppStartUp( void )
 
 void vSetAppVersion( void )
 {
+
+ gDb_tRamGeneralApp2_1.u8LifeByteSetAppVersion++;
+
+ vPrint("AppCode.c vSetAppVersion entered\n");
+
+
 
     TVerChapCom tAppVer = { 0,0,0,1, "2023/05/15", "00:00" };
     eCoreVersSetAppInfo( &tAppVer );
@@ -10522,6 +10627,11 @@ void vSetAppVersion( void )
 void vGetVersionInfo( TVerInf *ptVer )
 {
 
+ gDb_tRamGeneralApp2_1.u8LifeByteGetVersionInfo++;
+
+ vPrint("AppCode.c vGetVersionInfo entered\n");
+
+
     vPrint("-- APP-VERSION --");
     vPrint("EcuType: %s / %s-Version", cpchCoreEcuType(), cpchCoreEnvType() );
     vPrint("AppVer:  %d %d %d %d", ptVer->tAppVersion.u8Major,
@@ -10538,21 +10648,30 @@ void vGetVersionInfo( TVerInf *ptVer )
                                        ptVer->tEcuMem.u8RestartReaInfo );
     vPrint("--");
 }
-# 174 "src/apps/App02/AppCode.c"
+# 211 "src/apps/App02/AppCode.c"
 ERetVal eAppInit( void )
 {
+
+ gDb_tRamGeneralApp2_1.u8LifeByteAppInit++;
+
+ vPrint("AppCode.c eAppInit entered\n");
+
 
     vCoreSetEngineOn(((TBoolean)1));
     vDatasetAppInit();
     vDatasetWriteInit();
     return R_OKAY;
 }
-# 192 "src/apps/App02/AppCode.c"
+# 234 "src/apps/App02/AppCode.c"
 void vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 {
 
     if((ptCoreInp) != 0){ };
     if((ptCoreOut) != 0){ };
+
+    gDb_tRamGeneralApp2_1.u8LifeByteAppRun++;
+
+    vPrint("AppCode.c vAppRun entered\n");
 
     vDatasetAppRun();
     vDatasetWriteRun();
@@ -10562,12 +10681,18 @@ void vAppRun( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
     }
 
 }
-# 218 "src/apps/App02/AppCode.c"
+# 264 "src/apps/App02/AppCode.c"
 ERetVal eAppShutDown( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 {
 
     if((ptCoreInp) != 0){ };
     if((ptCoreOut) != 0){ };
+
+
+
+    gDb_tRamGeneralApp2_1.u8LifeByteAppShutDown++;
+
+    vPrint("AppCode.c eAppShutDown entered\n");
 
     const ERetVal eDataset = eDatasetAppShutDown();
     const ERetVal eWrite = eDatasetWriteShutdown();
@@ -10585,4 +10710,7 @@ ERetVal eAppShutDown( TCoreInp *ptCoreInp, TCoreOut *ptCoreOut )
 void vAppTestEnd( void )
 {
 
+ gDb_tRamGeneralApp2_1.u8LifeByteAppTestEnd++;
+
+ vPrint("AppCode.c vAppTestEnd entered\n");
 }

@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        2983417003
+//! @crc        3835917097
 //! @file       App_Db.h
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -9,7 +9,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-08 12:14:46   HYDAC/HCP-CC
+//! @created    2026-12-08 20:53:53   HYDAC/HCP-CC
 //**************************************************************************************************
 
 #ifndef __APP_DB_H__
@@ -97,6 +97,32 @@ typedef struct
     TDbListRoot tListRoot;
     TUint8 au8EcuTrapInfo[20];                               //!< [[-]] Last ECU trap information DID 0xFD10
 }TDbRamEcuDiagnostic;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8LifeByteAppTestStart;                           //!< [[-]] LifeByteApp1TestStart
+    TUint8 u8LifeByteAppFixInit;                             //!< [[-]] LifeByteApp1FixInit
+    TUint8 u8LifeByteAppSafetyInit;                          //!< [[-]] LifeByteApp1SafetyInit
+    TUint8 u8LifeByteAppPreStart;                            //!< [[-]] LifeByteApp1PreStart
+    TUint8 u8LifeByteAppStartUp;                             //!< [[-]] LifeByteApp1StartUp
+    TUint8 u8LifeByteSetAppVersion;                          //!< [[-]] LifeByteSetApp1Version
+    TUint8 u8LifeByteGetVersionInfo;                         //!< [[-]] LifeByteGetVersionInfoApp1
+    TUint8 u8LifeByteAppInit;                                //!< [[-]] LifeByteApp1Init
+    TUint8 u8LifeByteAppRun;                                 //!< [[-]] LifeByteApp1Run
+    TUint8 u8LifeByteAppShutDown;                            //!< [[-]] LifeByteApp1ShutDown
+    TUint8 u8LifeByteAppTestEnd;                             //!< [[-]] LifeByteApp1TestEnd
+}TDbRamGeneralApp1_1;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8NewVariable;                                    //!< [[custom]] 
+    TUint8 u8NewVariable_1;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_2;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_3;                                  //!< [[custom]] 
+    TUint8 u8NewVariable_4;                                  //!< [[custom]] 
+}TDbRamGeneralApp1_2;
 
 // constant values -------------------------------------------------------------------------------
 
@@ -265,6 +291,62 @@ typedef struct
     TUint8 au8Def_EcuTrapInfo[20];
 }TDbSetRamEcuDiagnostic;
 
+typedef struct
+{
+    TDbVarInf  tInf_LifeByteAppTestStart;
+    TUint8 au8Rng_LifeByteAppTestStart[2];
+    TUint8 u8Def_LifeByteAppTestStart;
+    TDbVarInf  tInf_LifeByteAppFixInit;
+    TUint8 au8Rng_LifeByteAppFixInit[2];
+    TUint8 u8Def_LifeByteAppFixInit;
+    TDbVarInf  tInf_LifeByteAppSafetyInit;
+    TUint8 au8Rng_LifeByteAppSafetyInit[2];
+    TUint8 u8Def_LifeByteAppSafetyInit;
+    TDbVarInf  tInf_LifeByteAppPreStart;
+    TUint8 au8Rng_LifeByteAppPreStart[2];
+    TUint8 u8Def_LifeByteAppPreStart;
+    TDbVarInf  tInf_LifeByteAppStartUp;
+    TUint8 au8Rng_LifeByteAppStartUp[2];
+    TUint8 u8Def_LifeByteAppStartUp;
+    TDbVarInf  tInf_LifeByteSetAppVersion;
+    TUint8 au8Rng_LifeByteSetAppVersion[2];
+    TUint8 u8Def_LifeByteSetAppVersion;
+    TDbVarInf  tInf_LifeByteGetVersionInfo;
+    TUint8 au8Rng_LifeByteGetVersionInfo[2];
+    TUint8 u8Def_LifeByteGetVersionInfo;
+    TDbVarInf  tInf_LifeByteAppInit;
+    TUint8 au8Rng_LifeByteAppInit[2];
+    TUint8 u8Def_LifeByteAppInit;
+    TDbVarInf  tInf_LifeByteAppRun;
+    TUint8 au8Rng_LifeByteAppRun[2];
+    TUint8 u8Def_LifeByteAppRun;
+    TDbVarInf  tInf_LifeByteAppShutDown;
+    TUint8 au8Rng_LifeByteAppShutDown[2];
+    TUint8 u8Def_LifeByteAppShutDown;
+    TDbVarInf  tInf_LifeByteAppTestEnd;
+    TUint8 au8Rng_LifeByteAppTestEnd[2];
+    TUint8 u8Def_LifeByteAppTestEnd;
+}TDbSetRamGeneralApp1_1;
+
+typedef struct
+{
+    TDbVarInf  tInf_NewVariable;
+    TUint8 au8Rng_NewVariable[2];
+    TUint8 u8Def_NewVariable;
+    TDbVarInf  tInf_NewVariable_1;
+    TUint8 au8Rng_NewVariable_1[2];
+    TUint8 u8Def_NewVariable_1;
+    TDbVarInf  tInf_NewVariable_2;
+    TUint8 au8Rng_NewVariable_2[2];
+    TUint8 u8Def_NewVariable_2;
+    TDbVarInf  tInf_NewVariable_3;
+    TUint8 au8Rng_NewVariable_3[2];
+    TUint8 u8Def_NewVariable_3;
+    TDbVarInf  tInf_NewVariable_4;
+    TUint8 au8Rng_NewVariable_4[2];
+    TUint8 u8Def_NewVariable_4;
+}TDbSetRamGeneralApp1_2;
+
 //extern List Access ----------------------------------------------------------------------------
 extern TDbNvParamGeneral_1 gDb_tNvParamGeneral_1;
 extern TDbNvParamGeneral_1_1 gDb_tNvParamGeneral_1_1;
@@ -272,5 +354,7 @@ extern TDbRamSharedParameters gDb_tRamSharedParameters;
 extern TDbRamReturnValues gDb_tRamReturnValues;
 extern TDbRam_ReleaseInfo gDb_tRam_ReleaseInfo;
 extern TDbRamEcuDiagnostic gDb_tRamEcuDiagnostic;
+extern TDbRamGeneralApp1_1 gDb_tRamGeneralApp1_1;
+extern TDbRamGeneralApp1_2 gDb_tRamGeneralApp1_2;
 
 #endif // __APP_DB_H__

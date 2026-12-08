@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
-#define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 55
+#define _TTC_BUILD_DATE_HOUR_ 21
+#define _TTC_BUILD_DATE_MINUTE_ 4
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5408,7 +5408,7 @@ enum
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -5428,7 +5428,7 @@ enum
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -5448,7 +5448,7 @@ enum
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -5468,7 +5468,7 @@ enum
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -5488,7 +5488,7 @@ enum
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,
@@ -5508,7 +5508,7 @@ enum
             0xFF,
             0xAAAA,
             ERR_TYPE_ERROR,
-            ERR_CAT0_NOT,
+            ERR_CAT3_AMB,
             ERR_STORE_ALL,
             0xFF,
             0xFF,

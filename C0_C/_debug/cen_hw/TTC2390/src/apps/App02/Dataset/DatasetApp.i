@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
-#define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 55
+#define _TTC_BUILD_DATE_HOUR_ 21
+#define _TTC_BUILD_DATE_MINUTE_ 4
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6198,6 +6198,30 @@ typedef struct
     TUint8 u8DatasetLifecycleAck;
 }TDbRamDatasetStatusApp02;
 
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8LifeByteAppTestStart;
+    TUint8 u8LifeByteAppFixInit;
+    TUint8 u8LifeByteAppSafetyInit;
+    TUint8 u8LifeByteAppPreStart;
+    TUint8 u8LifeByteAppStartUp;
+    TUint8 u8LifeByteSetAppVersion;
+    TUint8 u8LifeByteGetVersionInfo;
+    TUint8 u8LifeByteAppInit;
+    TUint8 u8LifeByteAppRun;
+    TUint8 u8LifeByteAppShutDown;
+    TUint8 u8LifeByteAppTestEnd;
+}TDbRamGeneralApp2_1;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8NewVariable;
+    TUint8 u8NewVariable_1;
+    TUint8 u8NewVariable_2;
+}TDbRamGeneralApp2_2;
+
 
 
 typedef struct
@@ -6287,10 +6311,62 @@ typedef struct
     TUint8 u8Def_DatasetLifecycleAck;
 }TDbSetRamDatasetStatusApp02;
 
+typedef struct
+{
+    TDbVarInf tInf_LifeByteAppTestStart;
+    TUint8 au8Rng_LifeByteAppTestStart[2];
+    TUint8 u8Def_LifeByteAppTestStart;
+    TDbVarInf tInf_LifeByteAppFixInit;
+    TUint8 au8Rng_LifeByteAppFixInit[2];
+    TUint8 u8Def_LifeByteAppFixInit;
+    TDbVarInf tInf_LifeByteAppSafetyInit;
+    TUint8 au8Rng_LifeByteAppSafetyInit[2];
+    TUint8 u8Def_LifeByteAppSafetyInit;
+    TDbVarInf tInf_LifeByteAppPreStart;
+    TUint8 au8Rng_LifeByteAppPreStart[2];
+    TUint8 u8Def_LifeByteAppPreStart;
+    TDbVarInf tInf_LifeByteAppStartUp;
+    TUint8 au8Rng_LifeByteAppStartUp[2];
+    TUint8 u8Def_LifeByteAppStartUp;
+    TDbVarInf tInf_LifeByteSetAppVersion;
+    TUint8 au8Rng_LifeByteSetAppVersion[2];
+    TUint8 u8Def_LifeByteSetAppVersion;
+    TDbVarInf tInf_LifeByteGetVersionInfo;
+    TUint8 au8Rng_LifeByteGetVersionInfo[2];
+    TUint8 u8Def_LifeByteGetVersionInfo;
+    TDbVarInf tInf_LifeByteAppInit;
+    TUint8 au8Rng_LifeByteAppInit[2];
+    TUint8 u8Def_LifeByteAppInit;
+    TDbVarInf tInf_LifeByteAppRun;
+    TUint8 au8Rng_LifeByteAppRun[2];
+    TUint8 u8Def_LifeByteAppRun;
+    TDbVarInf tInf_LifeByteAppShutDown;
+    TUint8 au8Rng_LifeByteAppShutDown[2];
+    TUint8 u8Def_LifeByteAppShutDown;
+    TDbVarInf tInf_LifeByteAppTestEnd;
+    TUint8 au8Rng_LifeByteAppTestEnd[2];
+    TUint8 u8Def_LifeByteAppTestEnd;
+}TDbSetRamGeneralApp2_1;
+
+typedef struct
+{
+    TDbVarInf tInf_NewVariable;
+    TUint8 au8Rng_NewVariable[2];
+    TUint8 u8Def_NewVariable;
+    TDbVarInf tInf_NewVariable_1;
+    TUint8 au8Rng_NewVariable_1[2];
+    TUint8 u8Def_NewVariable_1;
+    TDbVarInf tInf_NewVariable_2;
+    TUint8 au8Rng_NewVariable_2[2];
+    TUint8 u8Def_NewVariable_2;
+}TDbSetRamGeneralApp2_2;
+
 
 extern TDbNvParamGeneral_2 gDb_tNvParamGeneral_2;
 extern TDbNvParamGeneral_2_2 gDb_tNvParamGeneral_2_2;
 extern TDbRamDatasetStatusApp02 gDb_tRamDatasetStatusApp02;
+extern TDbRamGeneralApp2_1 gDb_tRamGeneralApp2_1;
+extern TDbRamGeneralApp2_2 gDb_tRamGeneralApp2_2;
 # 16 "src/apps/App02/Dataset/DatasetApp.c" 2
 # 1 "./src/apps/App02/AUTO_CEN_TTC2390/App_Db_Acc.h" 1
 # 16 "./src/apps/App02/AUTO_CEN_TTC2390/App_Db_Acc.h"

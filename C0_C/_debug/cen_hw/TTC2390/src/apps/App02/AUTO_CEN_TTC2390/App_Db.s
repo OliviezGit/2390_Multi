@@ -5,7 +5,7 @@
 .section .rodata.a4,"a",@progbits
 	.align 2
 	.type	gDb_catList, @object
-	.size	gDb_catList, 408
+	.size	gDb_catList, 680
 gDb_catList:
 	.string	"NvParamGeneral_2"
 	.zero	16
@@ -48,7 +48,7 @@ gDb_catList:
 	.byte	-1
 	.zero	1
 	.byte	3
-	.byte	0
+	.byte	3
 	.short	-21846
 	.word	1060
 	.byte	31
@@ -56,7 +56,7 @@ gDb_catList:
 	.byte	-1
 	.zero	1
 	.byte	3
-	.byte	0
+	.byte	3
 	.short	-21846
 	.word	1061
 	.byte	31
@@ -112,7 +112,7 @@ gDb_catList:
 	.byte	-1
 	.zero	1
 	.byte	3
-	.byte	0
+	.byte	3
 	.short	-21846
 	.word	1062
 	.byte	31
@@ -120,7 +120,7 @@ gDb_catList:
 	.byte	-1
 	.zero	1
 	.byte	3
-	.byte	0
+	.byte	3
 	.short	-21846
 	.word	1063
 	.byte	31
@@ -199,6 +199,134 @@ gDb_catList:
 	.byte	-1
 	.byte	-1
 	.zero	1
+	.string	"RamGeneralApp2_1"
+	.zero	16
+	.byte	1
+	.byte	0
+	.byte	3
+	.short	11
+	.short	11
+	.short	11
+	.zero	2
+	.word	200
+	.word	0
+	.word	gDb_tRamGeneralApp2_1
+	.word	gDb_catVarTabRamGeneralApp2_1
+	.byte	0
+	.byte	0
+	.zero	2
+	.word	0
+	.byte	1
+	.zero	1
+	.short	0
+	.short	0
+	.byte	1
+	.byte	1
+	.byte	1
+	.byte	1
+	.byte	1
+	.byte	1
+	.byte	0
+	.byte	0
+	.short	0
+	.short	0
+	.zero	2
+	.byte	3
+	.byte	0
+	.short	0
+	.word	0
+	.byte	-1
+	.byte	-1
+	.byte	-1
+	.zero	1
+	.byte	3
+	.byte	0
+	.short	0
+	.word	0
+	.byte	-1
+	.byte	-1
+	.byte	-1
+	.zero	1
+	.byte	3
+	.byte	0
+	.short	0
+	.word	0
+	.byte	-1
+	.byte	-1
+	.byte	-1
+	.zero	1
+	.byte	3
+	.byte	0
+	.short	0
+	.word	0
+	.byte	-1
+	.byte	-1
+	.byte	-1
+	.zero	1
+	.string	"RamGeneralApp2_2"
+	.zero	16
+	.byte	1
+	.byte	0
+	.byte	4
+	.short	3
+	.short	3
+	.short	3
+	.zero	2
+	.word	57
+	.word	0
+	.word	gDb_tRamGeneralApp2_2
+	.word	gDb_catVarTabRamGeneralApp2_2
+	.byte	0
+	.byte	0
+	.zero	2
+	.word	0
+	.byte	1
+	.zero	1
+	.short	0
+	.short	0
+	.byte	1
+	.byte	1
+	.byte	1
+	.byte	1
+	.byte	1
+	.byte	1
+	.byte	0
+	.byte	0
+	.short	0
+	.short	0
+	.zero	2
+	.byte	3
+	.byte	0
+	.short	0
+	.word	0
+	.byte	-1
+	.byte	-1
+	.byte	-1
+	.zero	1
+	.byte	3
+	.byte	0
+	.short	0
+	.word	0
+	.byte	-1
+	.byte	-1
+	.byte	-1
+	.zero	1
+	.byte	3
+	.byte	0
+	.short	0
+	.word	0
+	.byte	-1
+	.byte	-1
+	.byte	-1
+	.zero	1
+	.byte	3
+	.byte	0
+	.short	0
+	.word	0
+	.byte	-1
+	.byte	-1
+	.byte	-1
+	.zero	1
 	.global	gDb_ctRoot
 	.align 2
 	.type	gDb_ctRoot, @object
@@ -207,10 +335,76 @@ gDb_ctRoot:
 	.byte	2
 	.byte	1
 	.zero	2
-	.word	413761791
-	.byte	3
+	.word	-160322686
+	.byte	5
 	.zero	3
 	.word	gDb_catList
+	.global	gDb_catVarTabRamGeneralApp2_2
+	.align 2
+	.type	gDb_catVarTabRamGeneralApp2_2, @object
+	.size	gDb_catVarTabRamGeneralApp2_2, 48
+gDb_catVarTabRamGeneralApp2_2:
+	.word	gDb_ctSetRamGeneralApp2_2
+	.word	gDb_tRamGeneralApp2_2+60
+	.word	gDb_ctSetRamGeneralApp2_2+8
+	.word	gDb_ctSetRamGeneralApp2_2+6
+	.word	gDb_ctSetRamGeneralApp2_2+10
+	.word	gDb_tRamGeneralApp2_2+61
+	.word	gDb_ctSetRamGeneralApp2_2+18
+	.word	gDb_ctSetRamGeneralApp2_2+16
+	.word	gDb_ctSetRamGeneralApp2_2+20
+	.word	gDb_tRamGeneralApp2_2+62
+	.word	gDb_ctSetRamGeneralApp2_2+28
+	.word	gDb_ctSetRamGeneralApp2_2+26
+	.global	gDb_catVarTabRamGeneralApp2_1
+	.align 2
+	.type	gDb_catVarTabRamGeneralApp2_1, @object
+	.size	gDb_catVarTabRamGeneralApp2_1, 176
+gDb_catVarTabRamGeneralApp2_1:
+	.word	gDb_ctSetRamGeneralApp2_1
+	.word	gDb_tRamGeneralApp2_1+60
+	.word	gDb_ctSetRamGeneralApp2_1+8
+	.word	gDb_ctSetRamGeneralApp2_1+6
+	.word	gDb_ctSetRamGeneralApp2_1+10
+	.word	gDb_tRamGeneralApp2_1+61
+	.word	gDb_ctSetRamGeneralApp2_1+18
+	.word	gDb_ctSetRamGeneralApp2_1+16
+	.word	gDb_ctSetRamGeneralApp2_1+20
+	.word	gDb_tRamGeneralApp2_1+62
+	.word	gDb_ctSetRamGeneralApp2_1+28
+	.word	gDb_ctSetRamGeneralApp2_1+26
+	.word	gDb_ctSetRamGeneralApp2_1+30
+	.word	gDb_tRamGeneralApp2_1+63
+	.word	gDb_ctSetRamGeneralApp2_1+38
+	.word	gDb_ctSetRamGeneralApp2_1+36
+	.word	gDb_ctSetRamGeneralApp2_1+40
+	.word	gDb_tRamGeneralApp2_1+64
+	.word	gDb_ctSetRamGeneralApp2_1+48
+	.word	gDb_ctSetRamGeneralApp2_1+46
+	.word	gDb_ctSetRamGeneralApp2_1+50
+	.word	gDb_tRamGeneralApp2_1+65
+	.word	gDb_ctSetRamGeneralApp2_1+58
+	.word	gDb_ctSetRamGeneralApp2_1+56
+	.word	gDb_ctSetRamGeneralApp2_1+60
+	.word	gDb_tRamGeneralApp2_1+66
+	.word	gDb_ctSetRamGeneralApp2_1+68
+	.word	gDb_ctSetRamGeneralApp2_1+66
+	.word	gDb_ctSetRamGeneralApp2_1+70
+	.word	gDb_tRamGeneralApp2_1+67
+	.word	gDb_ctSetRamGeneralApp2_1+78
+	.word	gDb_ctSetRamGeneralApp2_1+76
+	.word	gDb_ctSetRamGeneralApp2_1+80
+	.word	gDb_tRamGeneralApp2_1+68
+	.word	gDb_ctSetRamGeneralApp2_1+88
+	.word	gDb_ctSetRamGeneralApp2_1+86
+	.word	gDb_ctSetRamGeneralApp2_1+90
+	.word	gDb_tRamGeneralApp2_1+69
+	.word	gDb_ctSetRamGeneralApp2_1+98
+	.word	gDb_ctSetRamGeneralApp2_1+96
+	.word	gDb_ctSetRamGeneralApp2_1+100
+	.word	gDb_tRamGeneralApp2_1+70
+	.word	gDb_ctSetRamGeneralApp2_1+108
+	.word	gDb_ctSetRamGeneralApp2_1+106
 	.global	gDb_catVarTabRamDatasetStatusApp02
 	.align 2
 	.type	gDb_catVarTabRamDatasetStatusApp02, @object
@@ -360,7 +554,131 @@ gDb_catVarTabNvParamGeneral_2:
 	.word	gDb_ctSetNvParamGeneral_2+86
 	.short	2024
 	.short	6
+	.global	gDb_ctSetRamGeneralApp2_2
+.section .rodata.a2,"a",@progbits
+	.align 1
+	.type	gDb_ctSetRamGeneralApp2_2, @object
+	.size	gDb_ctSetRamGeneralApp2_2, 30
+gDb_ctSetRamGeneralApp2_2:
+	.short	-1
+	.short	78
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	1
+	.zero	1
+	.short	-1
+	.short	79
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	1
+	.zero	1
+	.short	-1
+	.short	80
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	1
+	.zero	1
+	.global	gDb_ctSetRamGeneralApp2_1
+	.align 1
+	.type	gDb_ctSetRamGeneralApp2_1, @object
+	.size	gDb_ctSetRamGeneralApp2_1, 110
+gDb_ctSetRamGeneralApp2_1:
+	.short	-1
+	.short	0
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
+	.short	-1
+	.short	7
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
+	.short	-1
+	.short	8
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
+	.short	-1
+	.short	70
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
+	.short	-1
+	.short	71
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
+	.short	-1
+	.short	72
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
+	.short	-1
+	.short	73
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
+	.short	-1
+	.short	74
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
+	.short	-1
+	.short	75
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
+	.short	-1
+	.short	76
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
+	.short	-1
+	.short	77
+	.byte	9
+	.byte	1
+	.byte	0
+	.byte	-1
+	.byte	0
+	.zero	1
 	.global	gDb_ctSetRamDatasetStatusApp02
+.section .rodata.a4,"a",@progbits
 	.align 2
 	.type	gDb_ctSetRamDatasetStatusApp02, @object
 	.size	gDb_ctSetRamDatasetStatusApp02, 176
@@ -660,8 +978,100 @@ gDb_ctSetNvParamGeneral_2:
 	.byte	-1
 	.byte	21
 	.zero	3
-	.global	gDb_tRamDatasetStatusApp02
+	.global	gDb_tRamGeneralApp2_2
 .section .data.a4,"aw",@progbits
+	.align 2
+	.type	gDb_tRamGeneralApp2_2, @object
+	.size	gDb_tRamGeneralApp2_2, 64
+gDb_tRamGeneralApp2_2:
+	.byte	0
+	.zero	1
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.zero	1
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.zero	2
+	.byte	4
+	.zero	3
+	.word	gDb_catList+544
+	.word	0
+	.short	0
+	.zero	2
+	.short	-24486
+	.zero	2
+	.byte	1
+	.byte	1
+	.byte	1
+	.zero	1
+	.global	gDb_tRamGeneralApp2_1
+	.align 2
+	.type	gDb_tRamGeneralApp2_1, @object
+	.size	gDb_tRamGeneralApp2_1, 72
+gDb_tRamGeneralApp2_1:
+	.byte	0
+	.zero	1
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.zero	1
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.short	0
+	.zero	2
+	.byte	3
+	.zero	3
+	.word	gDb_catList+408
+	.word	0
+	.short	0
+	.zero	2
+	.short	-24486
+	.zero	2
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.byte	0
+	.zero	1
+	.global	gDb_tRamDatasetStatusApp02
 	.align 2
 	.type	gDb_tRamDatasetStatusApp02, @object
 	.size	gDb_tRamDatasetStatusApp02, 104
@@ -848,7 +1258,7 @@ gDb_tNvParamGeneral_2:
 	.file 11 "src/apps/App02/AUTO_CEN_TTC2390/App_Db.c"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x32ef
+	.uaword	0x3a84
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -3077,7 +3487,7 @@ gDb_tNvParamGeneral_2:
 	.byte	0x50
 	.byte	0xa
 	.byte	0x24
-	.uaword	0x2851
+	.uaword	0x283b
 	.uleb128 0xa
 	.uaword	.LASF4
 	.byte	0xa
@@ -3096,14 +3506,14 @@ gDb_tNvParamGeneral_2:
 	.byte	0x28
 	.uaword	0x318
 	.byte	0x40
-	.uleb128 0x9
-	.string	"u8NewVariable"
+	.uleb128 0xa
+	.uaword	.LASF10
 	.byte	0xa
 	.byte	0x29
 	.uaword	0x2bb
 	.byte	0x44
-	.uleb128 0x9
-	.string	"u8NewVariable_1"
+	.uleb128 0xa
+	.uaword	.LASF11
 	.byte	0xa
 	.byte	0x2a
 	.uaword	0x2bb
@@ -3154,7 +3564,7 @@ gDb_tNvParamGeneral_2:
 	.byte	0x68
 	.byte	0xa
 	.byte	0x33
-	.uaword	0x2965
+	.uaword	0x294f
 	.uleb128 0xa
 	.uaword	.LASF4
 	.byte	0xa
@@ -3177,13 +3587,13 @@ gDb_tNvParamGeneral_2:
 	.string	"au8DatasetPairSHA256_1"
 	.byte	0xa
 	.byte	0x38
-	.uaword	0x2965
+	.uaword	0x294f
 	.byte	0x44
 	.uleb128 0x9
 	.string	"au8DatasetPairSHA256_2"
 	.byte	0xa
 	.byte	0x39
-	.uaword	0x2965
+	.uaword	0x294f
 	.byte	0x54
 	.uleb128 0x9
 	.string	"u8DatasetStatus"
@@ -3212,7 +3622,7 @@ gDb_tNvParamGeneral_2:
 	.byte	0
 	.uleb128 0x4
 	.uaword	0x2bb
-	.uaword	0x2975
+	.uaword	0x295f
 	.uleb128 0x5
 	.uaword	0x3ad
 	.byte	0xf
@@ -3221,347 +3631,465 @@ gDb_tNvParamGeneral_2:
 	.string	"TDbRamDatasetStatusApp02"
 	.byte	0xa
 	.byte	0x3e
-	.uaword	0x286e
+	.uaword	0x2858
 	.uleb128 0x8
-	.byte	0x5c
+	.byte	0x48
+	.byte	0xa
+	.byte	0x40
+	.uaword	0x2ada
+	.uleb128 0xa
+	.uaword	.LASF4
 	.byte	0xa
 	.byte	0x42
-	.uaword	0x2adc
-	.uleb128 0xa
-	.uaword	.LASF10
+	.uaword	0x207a
+	.byte	0
+	.uleb128 0x9
+	.string	"u8LifeByteAppTestStart"
+	.byte	0xa
+	.byte	0x43
+	.uaword	0x2bb
+	.byte	0x3c
+	.uleb128 0x9
+	.string	"u8LifeByteAppFixInit"
 	.byte	0xa
 	.byte	0x44
-	.uaword	0x20dc
-	.byte	0
-	.uleb128 0xa
-	.uaword	.LASF11
+	.uaword	0x2bb
+	.byte	0x3d
+	.uleb128 0x9
+	.string	"u8LifeByteAppSafetyInit"
 	.byte	0xa
 	.byte	0x45
-	.uaword	0x3b9
-	.byte	0x8
-	.uleb128 0xa
-	.uaword	.LASF12
+	.uaword	0x2bb
+	.byte	0x3e
+	.uleb128 0x9
+	.string	"u8LifeByteAppPreStart"
 	.byte	0xa
 	.byte	0x46
-	.uaword	0x318
-	.byte	0x10
-	.uleb128 0xa
-	.uaword	.LASF13
+	.uaword	0x2bb
+	.byte	0x3f
+	.uleb128 0x9
+	.string	"u8LifeByteAppStartUp"
 	.byte	0xa
 	.byte	0x47
-	.uaword	0x20dc
-	.byte	0x14
-	.uleb128 0xa
-	.uaword	.LASF14
+	.uaword	0x2bb
+	.byte	0x40
+	.uleb128 0x9
+	.string	"u8LifeByteSetAppVersion"
 	.byte	0xa
 	.byte	0x48
-	.uaword	0x3b9
-	.byte	0x1c
-	.uleb128 0xa
-	.uaword	.LASF15
+	.uaword	0x2bb
+	.byte	0x41
+	.uleb128 0x9
+	.string	"u8LifeByteGetVersionInfo"
 	.byte	0xa
 	.byte	0x49
-	.uaword	0x318
-	.byte	0x24
-	.uleb128 0xa
-	.uaword	.LASF16
+	.uaword	0x2bb
+	.byte	0x42
+	.uleb128 0x9
+	.string	"u8LifeByteAppInit"
 	.byte	0xa
 	.byte	0x4a
-	.uaword	0x20dc
-	.byte	0x28
-	.uleb128 0xa
-	.uaword	.LASF17
+	.uaword	0x2bb
+	.byte	0x43
+	.uleb128 0x9
+	.string	"u8LifeByteAppRun"
 	.byte	0xa
 	.byte	0x4b
-	.uaword	0x39d
-	.byte	0x2e
-	.uleb128 0xa
-	.uaword	.LASF18
+	.uaword	0x2bb
+	.byte	0x44
+	.uleb128 0x9
+	.string	"u8LifeByteAppShutDown"
 	.byte	0xa
 	.byte	0x4c
 	.uaword	0x2bb
-	.byte	0x30
+	.byte	0x45
+	.uleb128 0x9
+	.string	"u8LifeByteAppTestEnd"
+	.byte	0xa
+	.byte	0x4d
+	.uaword	0x2bb
+	.byte	0x46
+	.byte	0
+	.uleb128 0x2
+	.string	"TDbRamGeneralApp2_1"
+	.byte	0xa
+	.byte	0x4e
+	.uaword	0x297f
+	.uleb128 0x8
+	.byte	0x40
+	.byte	0xa
+	.byte	0x50
+	.uaword	0x2b2e
+	.uleb128 0xa
+	.uaword	.LASF4
+	.byte	0xa
+	.byte	0x52
+	.uaword	0x207a
+	.byte	0
+	.uleb128 0xa
+	.uaword	.LASF10
+	.byte	0xa
+	.byte	0x53
+	.uaword	0x2bb
+	.byte	0x3c
+	.uleb128 0xa
+	.uaword	.LASF11
+	.byte	0xa
+	.byte	0x54
+	.uaword	0x2bb
+	.byte	0x3d
+	.uleb128 0xa
+	.uaword	.LASF7
+	.byte	0xa
+	.byte	0x55
+	.uaword	0x2bb
+	.byte	0x3e
+	.byte	0
+	.uleb128 0x2
+	.string	"TDbRamGeneralApp2_2"
+	.byte	0xa
+	.byte	0x56
+	.uaword	0x2af5
+	.uleb128 0x8
+	.byte	0x5c
+	.byte	0xa
+	.byte	0x5a
+	.uaword	0x2c90
+	.uleb128 0xa
+	.uaword	.LASF12
+	.byte	0xa
+	.byte	0x5c
+	.uaword	0x20dc
+	.byte	0
+	.uleb128 0xa
+	.uaword	.LASF13
+	.byte	0xa
+	.byte	0x5d
+	.uaword	0x3b9
+	.byte	0x8
+	.uleb128 0xa
+	.uaword	.LASF14
+	.byte	0xa
+	.byte	0x5e
+	.uaword	0x318
+	.byte	0x10
+	.uleb128 0xa
+	.uaword	.LASF15
+	.byte	0xa
+	.byte	0x5f
+	.uaword	0x20dc
+	.byte	0x14
+	.uleb128 0xa
+	.uaword	.LASF16
+	.byte	0xa
+	.byte	0x60
+	.uaword	0x3b9
+	.byte	0x1c
+	.uleb128 0xa
+	.uaword	.LASF17
+	.byte	0xa
+	.byte	0x61
+	.uaword	0x318
+	.byte	0x24
+	.uleb128 0xa
+	.uaword	.LASF18
+	.byte	0xa
+	.byte	0x62
+	.uaword	0x20dc
+	.byte	0x28
 	.uleb128 0xa
 	.uaword	.LASF19
 	.byte	0xa
-	.byte	0x4d
-	.uaword	0x20dc
-	.byte	0x32
+	.byte	0x63
+	.uaword	0x39d
+	.byte	0x2e
 	.uleb128 0xa
 	.uaword	.LASF20
 	.byte	0xa
-	.byte	0x4e
-	.uaword	0x39d
-	.byte	0x38
+	.byte	0x64
+	.uaword	0x2bb
+	.byte	0x30
 	.uleb128 0xa
 	.uaword	.LASF21
 	.byte	0xa
-	.byte	0x4f
-	.uaword	0x2bb
-	.byte	0x3a
+	.byte	0x65
+	.uaword	0x20dc
+	.byte	0x32
 	.uleb128 0xa
 	.uaword	.LASF22
 	.byte	0xa
-	.byte	0x50
+	.byte	0x66
+	.uaword	0x39d
+	.byte	0x38
+	.uleb128 0xa
+	.uaword	.LASF23
+	.byte	0xa
+	.byte	0x67
+	.uaword	0x2bb
+	.byte	0x3a
+	.uleb128 0xa
+	.uaword	.LASF24
+	.byte	0xa
+	.byte	0x68
 	.uaword	0x20dc
 	.byte	0x3c
 	.uleb128 0x9
 	.string	"au8Rng_NewVariable_4"
 	.byte	0xa
-	.byte	0x51
+	.byte	0x69
 	.uaword	0x39d
 	.byte	0x42
 	.uleb128 0x9
 	.string	"u8Def_NewVariable_4"
 	.byte	0xa
-	.byte	0x52
+	.byte	0x6a
 	.uaword	0x2bb
 	.byte	0x44
 	.uleb128 0xa
-	.uaword	.LASF23
+	.uaword	.LASF25
 	.byte	0xa
-	.byte	0x53
+	.byte	0x6b
 	.uaword	0x20dc
 	.byte	0x46
 	.uleb128 0x9
 	.string	"au8Rng_NewVariable_5"
 	.byte	0xa
-	.byte	0x54
+	.byte	0x6c
 	.uaword	0x39d
 	.byte	0x4c
 	.uleb128 0x9
 	.string	"u8Def_NewVariable_5"
 	.byte	0xa
-	.byte	0x55
+	.byte	0x6d
 	.uaword	0x2bb
 	.byte	0x4e
 	.uleb128 0xa
-	.uaword	.LASF24
+	.uaword	.LASF26
 	.byte	0xa
-	.byte	0x56
+	.byte	0x6e
 	.uaword	0x20dc
 	.byte	0x50
 	.uleb128 0xa
-	.uaword	.LASF25
+	.uaword	.LASF27
 	.byte	0xa
-	.byte	0x57
+	.byte	0x6f
 	.uaword	0x39d
 	.byte	0x56
 	.uleb128 0xa
-	.uaword	.LASF26
+	.uaword	.LASF28
 	.byte	0xa
-	.byte	0x58
+	.byte	0x70
 	.uaword	0x2bb
 	.byte	0x58
 	.byte	0
 	.uleb128 0x2
 	.string	"TDbSetNvParamGeneral_2"
 	.byte	0xa
-	.byte	0x59
-	.uaword	0x2995
+	.byte	0x71
+	.uaword	0x2b49
 	.uleb128 0x8
 	.byte	0x7c
 	.byte	0xa
-	.byte	0x5b
-	.uaword	0x2d35
-	.uleb128 0xa
-	.uaword	.LASF10
-	.byte	0xa
-	.byte	0x5d
-	.uaword	0x20dc
-	.byte	0
-	.uleb128 0xa
-	.uaword	.LASF11
-	.byte	0xa
-	.byte	0x5e
-	.uaword	0x3b9
-	.byte	0x8
+	.byte	0x73
+	.uaword	0x2e8f
 	.uleb128 0xa
 	.uaword	.LASF12
 	.byte	0xa
-	.byte	0x5f
-	.uaword	0x318
-	.byte	0x10
+	.byte	0x75
+	.uaword	0x20dc
+	.byte	0
 	.uleb128 0xa
 	.uaword	.LASF13
 	.byte	0xa
-	.byte	0x60
-	.uaword	0x20dc
-	.byte	0x14
+	.byte	0x76
+	.uaword	0x3b9
+	.byte	0x8
 	.uleb128 0xa
 	.uaword	.LASF14
 	.byte	0xa
-	.byte	0x61
-	.uaword	0x3b9
-	.byte	0x1c
+	.byte	0x77
+	.uaword	0x318
+	.byte	0x10
 	.uleb128 0xa
 	.uaword	.LASF15
 	.byte	0xa
-	.byte	0x62
-	.uaword	0x318
-	.byte	0x24
-	.uleb128 0x9
-	.string	"tInf_NewVariable"
-	.byte	0xa
-	.byte	0x63
+	.byte	0x78
 	.uaword	0x20dc
-	.byte	0x28
-	.uleb128 0x9
-	.string	"au8Rng_NewVariable"
-	.byte	0xa
-	.byte	0x64
-	.uaword	0x39d
-	.byte	0x2e
-	.uleb128 0x9
-	.string	"u8Def_NewVariable"
-	.byte	0xa
-	.byte	0x65
-	.uaword	0x2bb
-	.byte	0x30
-	.uleb128 0x9
-	.string	"tInf_NewVariable_1"
-	.byte	0xa
-	.byte	0x66
-	.uaword	0x20dc
-	.byte	0x32
-	.uleb128 0x9
-	.string	"au8Rng_NewVariable_1"
-	.byte	0xa
-	.byte	0x67
-	.uaword	0x39d
-	.byte	0x38
-	.uleb128 0x9
-	.string	"u8Def_NewVariable_1"
-	.byte	0xa
-	.byte	0x68
-	.uaword	0x2bb
-	.byte	0x3a
+	.byte	0x14
 	.uleb128 0xa
 	.uaword	.LASF16
 	.byte	0xa
-	.byte	0x69
-	.uaword	0x20dc
-	.byte	0x3c
+	.byte	0x79
+	.uaword	0x3b9
+	.byte	0x1c
 	.uleb128 0xa
 	.uaword	.LASF17
 	.byte	0xa
-	.byte	0x6a
+	.byte	0x7a
+	.uaword	0x318
+	.byte	0x24
+	.uleb128 0xa
+	.uaword	.LASF29
+	.byte	0xa
+	.byte	0x7b
+	.uaword	0x20dc
+	.byte	0x28
+	.uleb128 0xa
+	.uaword	.LASF30
+	.byte	0xa
+	.byte	0x7c
 	.uaword	0x39d
-	.byte	0x42
+	.byte	0x2e
+	.uleb128 0xa
+	.uaword	.LASF31
+	.byte	0xa
+	.byte	0x7d
+	.uaword	0x2bb
+	.byte	0x30
+	.uleb128 0xa
+	.uaword	.LASF32
+	.byte	0xa
+	.byte	0x7e
+	.uaword	0x20dc
+	.byte	0x32
+	.uleb128 0xa
+	.uaword	.LASF33
+	.byte	0xa
+	.byte	0x7f
+	.uaword	0x39d
+	.byte	0x38
+	.uleb128 0xa
+	.uaword	.LASF34
+	.byte	0xa
+	.byte	0x80
+	.uaword	0x2bb
+	.byte	0x3a
 	.uleb128 0xa
 	.uaword	.LASF18
 	.byte	0xa
-	.byte	0x6b
-	.uaword	0x2bb
-	.byte	0x44
+	.byte	0x81
+	.uaword	0x20dc
+	.byte	0x3c
 	.uleb128 0xa
 	.uaword	.LASF19
 	.byte	0xa
-	.byte	0x6c
-	.uaword	0x20dc
-	.byte	0x46
+	.byte	0x82
+	.uaword	0x39d
+	.byte	0x42
 	.uleb128 0xa
 	.uaword	.LASF20
 	.byte	0xa
-	.byte	0x6d
-	.uaword	0x39d
-	.byte	0x4c
+	.byte	0x83
+	.uaword	0x2bb
+	.byte	0x44
 	.uleb128 0xa
 	.uaword	.LASF21
 	.byte	0xa
-	.byte	0x6e
-	.uaword	0x2bb
-	.byte	0x4e
+	.byte	0x84
+	.uaword	0x20dc
+	.byte	0x46
 	.uleb128 0xa
 	.uaword	.LASF22
 	.byte	0xa
-	.byte	0x6f
+	.byte	0x85
+	.uaword	0x39d
+	.byte	0x4c
+	.uleb128 0xa
+	.uaword	.LASF23
+	.byte	0xa
+	.byte	0x86
+	.uaword	0x2bb
+	.byte	0x4e
+	.uleb128 0xa
+	.uaword	.LASF24
+	.byte	0xa
+	.byte	0x87
 	.uaword	0x20dc
 	.byte	0x50
 	.uleb128 0x9
 	.string	"aeRng_NewVariable_4"
 	.byte	0xa
-	.byte	0x70
-	.uaword	0x2d35
+	.byte	0x88
+	.uaword	0x2e8f
 	.byte	0x56
 	.uleb128 0x9
 	.string	"eDef_NewVariable_4"
 	.byte	0xa
-	.byte	0x71
+	.byte	0x89
 	.uaword	0x2647
 	.byte	0x5a
 	.uleb128 0xa
-	.uaword	.LASF23
+	.uaword	.LASF25
 	.byte	0xa
-	.byte	0x72
+	.byte	0x8a
 	.uaword	0x20dc
 	.byte	0x5c
 	.uleb128 0x9
 	.string	"abi2Rng_NewVariable_5"
 	.byte	0xa
-	.byte	0x73
-	.uaword	0x2d45
+	.byte	0x8b
+	.uaword	0x2e9f
 	.byte	0x62
 	.uleb128 0x9
 	.string	"bi2Def_NewVariable_5"
 	.byte	0xa
-	.byte	0x74
+	.byte	0x8c
 	.uaword	0x2ae
 	.byte	0x64
 	.uleb128 0xa
-	.uaword	.LASF24
+	.uaword	.LASF26
 	.byte	0xa
-	.byte	0x75
+	.byte	0x8d
 	.uaword	0x20dc
 	.byte	0x66
 	.uleb128 0xa
-	.uaword	.LASF25
+	.uaword	.LASF27
 	.byte	0xa
-	.byte	0x76
+	.byte	0x8e
 	.uaword	0x39d
 	.byte	0x6c
 	.uleb128 0xa
-	.uaword	.LASF26
+	.uaword	.LASF28
 	.byte	0xa
-	.byte	0x77
+	.byte	0x8f
 	.uaword	0x2bb
 	.byte	0x6e
 	.uleb128 0x9
 	.string	"tInf_NewVariable_7"
 	.byte	0xa
-	.byte	0x78
+	.byte	0x90
 	.uaword	0x20dc
 	.byte	0x70
 	.uleb128 0x9
 	.string	"aeRng_NewVariable_7"
 	.byte	0xa
-	.byte	0x79
-	.uaword	0x2d55
+	.byte	0x91
+	.uaword	0x2eaf
 	.byte	0x76
 	.uleb128 0x9
 	.string	"eDef_NewVariable_7"
 	.byte	0xa
-	.byte	0x7a
+	.byte	0x92
 	.uaword	0x26df
 	.byte	0x7a
 	.byte	0
 	.uleb128 0x4
 	.uaword	0x2647
-	.uaword	0x2d45
+	.uaword	0x2e9f
 	.uleb128 0x5
 	.uaword	0x3ad
 	.byte	0x1
 	.byte	0
 	.uleb128 0x4
 	.uaword	0x2ae
-	.uaword	0x2d55
+	.uaword	0x2eaf
 	.uleb128 0x5
 	.uaword	0x3ad
 	.byte	0x1
 	.byte	0
 	.uleb128 0x4
 	.uaword	0x26df
-	.uaword	0x2d65
+	.uaword	0x2ebf
 	.uleb128 0x5
 	.uaword	0x3ad
 	.byte	0x1
@@ -3569,168 +4097,168 @@ gDb_tNvParamGeneral_2:
 	.uleb128 0x2
 	.string	"TDbSetNvParamGeneral_2_2"
 	.byte	0xa
-	.byte	0x7b
-	.uaword	0x2afa
+	.byte	0x93
+	.uaword	0x2cae
 	.uleb128 0x8
 	.byte	0xb0
 	.byte	0xa
-	.byte	0x7d
-	.uaword	0x3091
+	.byte	0x95
+	.uaword	0x31eb
 	.uleb128 0x9
 	.string	"tInf_DatasetValid"
 	.byte	0xa
-	.byte	0x7f
+	.byte	0x97
 	.uaword	0x20dc
 	.byte	0
 	.uleb128 0x9
 	.string	"aboRng_DatasetValid"
 	.byte	0xa
-	.byte	0x80
-	.uaword	0x3091
+	.byte	0x98
+	.uaword	0x31eb
 	.byte	0x6
 	.uleb128 0x9
 	.string	"boDef_DatasetValid"
 	.byte	0xa
-	.byte	0x81
+	.byte	0x99
 	.uaword	0x29e
 	.byte	0x8
 	.uleb128 0x9
 	.string	"tInf_DatasetVersion"
 	.byte	0xa
-	.byte	0x82
+	.byte	0x9a
 	.uaword	0x20dc
 	.byte	0xa
 	.uleb128 0x9
 	.string	"au32Rng_DatasetVersion"
 	.byte	0xa
-	.byte	0x83
+	.byte	0x9b
 	.uaword	0x3b9
 	.byte	0x10
 	.uleb128 0x9
 	.string	"u32Def_DatasetVersion"
 	.byte	0xa
-	.byte	0x84
+	.byte	0x9c
 	.uaword	0x318
 	.byte	0x18
 	.uleb128 0x9
 	.string	"tInf_DatasetPairSHA256_1"
 	.byte	0xa
-	.byte	0x85
+	.byte	0x9d
 	.uaword	0x20dc
 	.byte	0x1c
 	.uleb128 0x9
 	.string	"aau8Rng_DatasetPairSHA256_1"
 	.byte	0xa
-	.byte	0x86
-	.uaword	0x30a1
+	.byte	0x9e
+	.uaword	0x31fb
 	.byte	0x22
 	.uleb128 0x9
 	.string	"au8Def_DatasetPairSHA256_1"
 	.byte	0xa
-	.byte	0x87
-	.uaword	0x2965
+	.byte	0x9f
+	.uaword	0x294f
 	.byte	0x42
 	.uleb128 0x9
 	.string	"tInf_DatasetPairSHA256_2"
 	.byte	0xa
-	.byte	0x88
+	.byte	0xa0
 	.uaword	0x20dc
 	.byte	0x52
 	.uleb128 0x9
 	.string	"aau8Rng_DatasetPairSHA256_2"
 	.byte	0xa
-	.byte	0x89
-	.uaword	0x30a1
+	.byte	0xa1
+	.uaword	0x31fb
 	.byte	0x58
 	.uleb128 0x9
 	.string	"au8Def_DatasetPairSHA256_2"
 	.byte	0xa
-	.byte	0x8a
-	.uaword	0x2965
+	.byte	0xa2
+	.uaword	0x294f
 	.byte	0x78
 	.uleb128 0x9
 	.string	"tInf_DatasetStatus"
 	.byte	0xa
-	.byte	0x8b
+	.byte	0xa3
 	.uaword	0x20dc
 	.byte	0x88
 	.uleb128 0x9
 	.string	"au8Rng_DatasetStatus"
 	.byte	0xa
-	.byte	0x8c
+	.byte	0xa4
 	.uaword	0x39d
 	.byte	0x8e
 	.uleb128 0x9
 	.string	"u8Def_DatasetStatus"
 	.byte	0xa
-	.byte	0x8d
+	.byte	0xa5
 	.uaword	0x2bb
 	.byte	0x90
 	.uleb128 0x9
 	.string	"tInf_DatasetSyncState"
 	.byte	0xa
-	.byte	0x8e
+	.byte	0xa6
 	.uaword	0x20dc
 	.byte	0x92
 	.uleb128 0x9
 	.string	"au8Rng_DatasetSyncState"
 	.byte	0xa
-	.byte	0x8f
+	.byte	0xa7
 	.uaword	0x39d
 	.byte	0x98
 	.uleb128 0x9
 	.string	"u8Def_DatasetSyncState"
 	.byte	0xa
-	.byte	0x90
+	.byte	0xa8
 	.uaword	0x2bb
 	.byte	0x9a
 	.uleb128 0x9
 	.string	"tInf_DatasetLifecycleRequest"
 	.byte	0xa
-	.byte	0x91
+	.byte	0xa9
 	.uaword	0x20dc
 	.byte	0x9c
 	.uleb128 0x9
 	.string	"au8Rng_DatasetLifecycleRequest"
 	.byte	0xa
-	.byte	0x92
+	.byte	0xaa
 	.uaword	0x39d
 	.byte	0xa2
 	.uleb128 0x9
 	.string	"u8Def_DatasetLifecycleRequest"
 	.byte	0xa
-	.byte	0x93
+	.byte	0xab
 	.uaword	0x2bb
 	.byte	0xa4
 	.uleb128 0x9
 	.string	"tInf_DatasetLifecycleAck"
 	.byte	0xa
-	.byte	0x94
+	.byte	0xac
 	.uaword	0x20dc
 	.byte	0xa6
 	.uleb128 0x9
 	.string	"au8Rng_DatasetLifecycleAck"
 	.byte	0xa
-	.byte	0x95
+	.byte	0xad
 	.uaword	0x39d
 	.byte	0xac
 	.uleb128 0x9
 	.string	"u8Def_DatasetLifecycleAck"
 	.byte	0xa
-	.byte	0x96
+	.byte	0xae
 	.uaword	0x2bb
 	.byte	0xae
 	.byte	0
 	.uleb128 0x4
 	.uaword	0x29e
-	.uaword	0x30a1
+	.uaword	0x31fb
 	.uleb128 0x5
 	.uaword	0x3ad
 	.byte	0x1
 	.byte	0
 	.uleb128 0x4
 	.uaword	0x2bb
-	.uaword	0x30b7
+	.uaword	0x3211
 	.uleb128 0x5
 	.uaword	0x3ad
 	.byte	0xf
@@ -3741,13 +4269,287 @@ gDb_tNvParamGeneral_2:
 	.uleb128 0x2
 	.string	"TDbSetRamDatasetStatusApp02"
 	.byte	0xa
-	.byte	0x97
-	.uaword	0x2d85
+	.byte	0xaf
+	.uaword	0x2edf
+	.uleb128 0x8
+	.byte	0x6e
+	.byte	0xa
+	.byte	0xb1
+	.uaword	0x3693
+	.uleb128 0x9
+	.string	"tInf_LifeByteAppTestStart"
+	.byte	0xa
+	.byte	0xb3
+	.uaword	0x20dc
+	.byte	0
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteAppTestStart"
+	.byte	0xa
+	.byte	0xb4
+	.uaword	0x39d
+	.byte	0x6
+	.uleb128 0x9
+	.string	"u8Def_LifeByteAppTestStart"
+	.byte	0xa
+	.byte	0xb5
+	.uaword	0x2bb
+	.byte	0x8
+	.uleb128 0x9
+	.string	"tInf_LifeByteAppFixInit"
+	.byte	0xa
+	.byte	0xb6
+	.uaword	0x20dc
+	.byte	0xa
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteAppFixInit"
+	.byte	0xa
+	.byte	0xb7
+	.uaword	0x39d
+	.byte	0x10
+	.uleb128 0x9
+	.string	"u8Def_LifeByteAppFixInit"
+	.byte	0xa
+	.byte	0xb8
+	.uaword	0x2bb
+	.byte	0x12
+	.uleb128 0x9
+	.string	"tInf_LifeByteAppSafetyInit"
+	.byte	0xa
+	.byte	0xb9
+	.uaword	0x20dc
+	.byte	0x14
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteAppSafetyInit"
+	.byte	0xa
+	.byte	0xba
+	.uaword	0x39d
+	.byte	0x1a
+	.uleb128 0x9
+	.string	"u8Def_LifeByteAppSafetyInit"
+	.byte	0xa
+	.byte	0xbb
+	.uaword	0x2bb
+	.byte	0x1c
+	.uleb128 0x9
+	.string	"tInf_LifeByteAppPreStart"
+	.byte	0xa
+	.byte	0xbc
+	.uaword	0x20dc
+	.byte	0x1e
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteAppPreStart"
+	.byte	0xa
+	.byte	0xbd
+	.uaword	0x39d
+	.byte	0x24
+	.uleb128 0x9
+	.string	"u8Def_LifeByteAppPreStart"
+	.byte	0xa
+	.byte	0xbe
+	.uaword	0x2bb
+	.byte	0x26
+	.uleb128 0x9
+	.string	"tInf_LifeByteAppStartUp"
+	.byte	0xa
+	.byte	0xbf
+	.uaword	0x20dc
+	.byte	0x28
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteAppStartUp"
+	.byte	0xa
+	.byte	0xc0
+	.uaword	0x39d
+	.byte	0x2e
+	.uleb128 0x9
+	.string	"u8Def_LifeByteAppStartUp"
+	.byte	0xa
+	.byte	0xc1
+	.uaword	0x2bb
+	.byte	0x30
+	.uleb128 0x9
+	.string	"tInf_LifeByteSetAppVersion"
+	.byte	0xa
+	.byte	0xc2
+	.uaword	0x20dc
+	.byte	0x32
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteSetAppVersion"
+	.byte	0xa
+	.byte	0xc3
+	.uaword	0x39d
+	.byte	0x38
+	.uleb128 0x9
+	.string	"u8Def_LifeByteSetAppVersion"
+	.byte	0xa
+	.byte	0xc4
+	.uaword	0x2bb
+	.byte	0x3a
+	.uleb128 0x9
+	.string	"tInf_LifeByteGetVersionInfo"
+	.byte	0xa
+	.byte	0xc5
+	.uaword	0x20dc
+	.byte	0x3c
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteGetVersionInfo"
+	.byte	0xa
+	.byte	0xc6
+	.uaword	0x39d
+	.byte	0x42
+	.uleb128 0x9
+	.string	"u8Def_LifeByteGetVersionInfo"
+	.byte	0xa
+	.byte	0xc7
+	.uaword	0x2bb
+	.byte	0x44
+	.uleb128 0x9
+	.string	"tInf_LifeByteAppInit"
+	.byte	0xa
+	.byte	0xc8
+	.uaword	0x20dc
+	.byte	0x46
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteAppInit"
+	.byte	0xa
+	.byte	0xc9
+	.uaword	0x39d
+	.byte	0x4c
+	.uleb128 0x9
+	.string	"u8Def_LifeByteAppInit"
+	.byte	0xa
+	.byte	0xca
+	.uaword	0x2bb
+	.byte	0x4e
+	.uleb128 0x9
+	.string	"tInf_LifeByteAppRun"
+	.byte	0xa
+	.byte	0xcb
+	.uaword	0x20dc
+	.byte	0x50
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteAppRun"
+	.byte	0xa
+	.byte	0xcc
+	.uaword	0x39d
+	.byte	0x56
+	.uleb128 0x9
+	.string	"u8Def_LifeByteAppRun"
+	.byte	0xa
+	.byte	0xcd
+	.uaword	0x2bb
+	.byte	0x58
+	.uleb128 0x9
+	.string	"tInf_LifeByteAppShutDown"
+	.byte	0xa
+	.byte	0xce
+	.uaword	0x20dc
+	.byte	0x5a
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteAppShutDown"
+	.byte	0xa
+	.byte	0xcf
+	.uaword	0x39d
+	.byte	0x60
+	.uleb128 0x9
+	.string	"u8Def_LifeByteAppShutDown"
+	.byte	0xa
+	.byte	0xd0
+	.uaword	0x2bb
+	.byte	0x62
+	.uleb128 0x9
+	.string	"tInf_LifeByteAppTestEnd"
+	.byte	0xa
+	.byte	0xd1
+	.uaword	0x20dc
+	.byte	0x64
+	.uleb128 0x9
+	.string	"au8Rng_LifeByteAppTestEnd"
+	.byte	0xa
+	.byte	0xd2
+	.uaword	0x39d
+	.byte	0x6a
+	.uleb128 0x9
+	.string	"u8Def_LifeByteAppTestEnd"
+	.byte	0xa
+	.byte	0xd3
+	.uaword	0x2bb
+	.byte	0x6c
+	.byte	0
+	.uleb128 0x2
+	.string	"TDbSetRamGeneralApp2_1"
+	.byte	0xa
+	.byte	0xd4
+	.uaword	0x3234
+	.uleb128 0x8
+	.byte	0x1e
+	.byte	0xa
+	.byte	0xd6
+	.uaword	0x3726
+	.uleb128 0xa
+	.uaword	.LASF29
+	.byte	0xa
+	.byte	0xd8
+	.uaword	0x20dc
+	.byte	0
+	.uleb128 0xa
+	.uaword	.LASF30
+	.byte	0xa
+	.byte	0xd9
+	.uaword	0x39d
+	.byte	0x6
+	.uleb128 0xa
+	.uaword	.LASF31
+	.byte	0xa
+	.byte	0xda
+	.uaword	0x2bb
+	.byte	0x8
+	.uleb128 0xa
+	.uaword	.LASF32
+	.byte	0xa
+	.byte	0xdb
+	.uaword	0x20dc
+	.byte	0xa
+	.uleb128 0xa
+	.uaword	.LASF33
+	.byte	0xa
+	.byte	0xdc
+	.uaword	0x39d
+	.byte	0x10
+	.uleb128 0xa
+	.uaword	.LASF34
+	.byte	0xa
+	.byte	0xdd
+	.uaword	0x2bb
+	.byte	0x12
+	.uleb128 0xa
+	.uaword	.LASF18
+	.byte	0xa
+	.byte	0xde
+	.uaword	0x20dc
+	.byte	0x14
+	.uleb128 0xa
+	.uaword	.LASF19
+	.byte	0xa
+	.byte	0xdf
+	.uaword	0x39d
+	.byte	0x1a
+	.uleb128 0xa
+	.uaword	.LASF20
+	.byte	0xa
+	.byte	0xe0
+	.uaword	0x2bb
+	.byte	0x1c
+	.byte	0
+	.uleb128 0x2
+	.string	"TDbSetRamGeneralApp2_2"
+	.byte	0xa
+	.byte	0xe1
+	.uaword	0x36b1
 	.uleb128 0x14
 	.string	"gDb_ctRoot"
 	.byte	0xb
-	.byte	0xe6
-	.uaword	0x30f3
+	.uahalf	0x146
+	.uaword	0x375e
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
@@ -3756,23 +4558,23 @@ gDb_tNvParamGeneral_2:
 	.uaword	0x25dc
 	.uleb128 0x4
 	.uaword	0x2550
-	.uaword	0x3108
+	.uaword	0x3773
 	.uleb128 0x5
 	.uaword	0x3ad
-	.byte	0x2
+	.byte	0x4
 	.byte	0
 	.uleb128 0x14
 	.string	"gDb_catList"
 	.byte	0xb
-	.byte	0xf1
-	.uaword	0x3122
+	.uahalf	0x151
+	.uaword	0x378e
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gDb_catList
 	.uleb128 0xd
-	.uaword	0x30f8
-	.uleb128 0x14
+	.uaword	0x3763
+	.uleb128 0x15
 	.string	"gDb_tNvParamGeneral_2"
 	.byte	0xb
 	.byte	0x15
@@ -3781,60 +4583,100 @@ gDb_tNvParamGeneral_2:
 	.byte	0x5
 	.byte	0x3
 	.uaword	gDb_tNvParamGeneral_2
-	.uleb128 0x14
+	.uleb128 0x15
 	.string	"gDb_tNvParamGeneral_2_2"
 	.byte	0xb
 	.byte	0x21
-	.uaword	0x2851
+	.uaword	0x283b
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gDb_tNvParamGeneral_2_2
-	.uleb128 0x14
+	.uleb128 0x15
 	.string	"gDb_tRamDatasetStatusApp02"
 	.byte	0xb
 	.byte	0x30
-	.uaword	0x2975
+	.uaword	0x295f
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gDb_tRamDatasetStatusApp02
-	.uleb128 0x14
+	.uleb128 0x15
+	.string	"gDb_tRamGeneralApp2_1"
+	.byte	0xb
+	.byte	0x3f
+	.uaword	0x2ada
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gDb_tRamGeneralApp2_1
+	.uleb128 0x15
+	.string	"gDb_tRamGeneralApp2_2"
+	.byte	0xb
+	.byte	0x4f
+	.uaword	0x2b2e
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gDb_tRamGeneralApp2_2
+	.uleb128 0x15
 	.string	"gDb_ctSetNvParamGeneral_2"
 	.byte	0xb
-	.byte	0x41
-	.uaword	0x31c2
+	.byte	0x59
+	.uaword	0x3876
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gDb_ctSetNvParamGeneral_2
 	.uleb128 0xd
-	.uaword	0x2adc
-	.uleb128 0x14
+	.uaword	0x2c90
+	.uleb128 0x15
 	.string	"gDb_ctSetNvParamGeneral_2_2"
 	.byte	0xb
-	.byte	0x5a
-	.uaword	0x31f1
+	.byte	0x72
+	.uaword	0x38a5
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gDb_ctSetNvParamGeneral_2_2
 	.uleb128 0xd
-	.uaword	0x2d65
-	.uleb128 0x14
+	.uaword	0x2ebf
+	.uleb128 0x15
 	.string	"gDb_ctSetRamDatasetStatusApp02"
 	.byte	0xb
-	.byte	0x7c
-	.uaword	0x3223
+	.byte	0x94
+	.uaword	0x38d7
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gDb_ctSetRamDatasetStatusApp02
 	.uleb128 0xd
-	.uaword	0x30b7
+	.uaword	0x3211
+	.uleb128 0x15
+	.string	"gDb_ctSetRamGeneralApp2_1"
+	.byte	0xb
+	.byte	0xd4
+	.uaword	0x3904
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gDb_ctSetRamGeneralApp2_1
+	.uleb128 0xd
+	.uaword	0x3693
+	.uleb128 0x15
+	.string	"gDb_ctSetRamGeneralApp2_2"
+	.byte	0xb
+	.byte	0xf9
+	.uaword	0x3931
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gDb_ctSetRamGeneralApp2_2
+	.uleb128 0xd
+	.uaword	0x3726
 	.uleb128 0x4
 	.uaword	0x21c7
-	.uaword	0x3238
+	.uaword	0x3946
 	.uleb128 0x5
 	.uaword	0x3ad
 	.byte	0x6
@@ -3842,17 +4684,17 @@ gDb_tNvParamGeneral_2:
 	.uleb128 0x14
 	.string	"gDb_catVarTabNvParamGeneral_2"
 	.byte	0xb
-	.byte	0xbf
-	.uaword	0x3264
+	.uahalf	0x109
+	.uaword	0x3973
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gDb_catVarTabNvParamGeneral_2
 	.uleb128 0xd
-	.uaword	0x3228
+	.uaword	0x3936
 	.uleb128 0x4
 	.uaword	0x21c7
-	.uaword	0x3279
+	.uaword	0x3988
 	.uleb128 0x5
 	.uaword	0x3ad
 	.byte	0x9
@@ -3860,17 +4702,17 @@ gDb_tNvParamGeneral_2:
 	.uleb128 0x14
 	.string	"gDb_catVarTabNvParamGeneral_2_2"
 	.byte	0xb
-	.byte	0xca
-	.uaword	0x32a7
+	.uahalf	0x114
+	.uaword	0x39b7
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gDb_catVarTabNvParamGeneral_2_2
 	.uleb128 0xd
-	.uaword	0x3269
+	.uaword	0x3978
 	.uleb128 0x4
 	.uaword	0x2143
-	.uaword	0x32bc
+	.uaword	0x39cc
 	.uleb128 0x5
 	.uaword	0x3ad
 	.byte	0x7
@@ -3878,14 +4720,50 @@ gDb_tNvParamGeneral_2:
 	.uleb128 0x14
 	.string	"gDb_catVarTabRamDatasetStatusApp02"
 	.byte	0xb
-	.byte	0xd8
-	.uaword	0x32ed
+	.uahalf	0x122
+	.uaword	0x39fe
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
 	.uaword	gDb_catVarTabRamDatasetStatusApp02
 	.uleb128 0xd
-	.uaword	0x32ac
+	.uaword	0x39bc
+	.uleb128 0x4
+	.uaword	0x2143
+	.uaword	0x3a13
+	.uleb128 0x5
+	.uaword	0x3ad
+	.byte	0xa
+	.byte	0
+	.uleb128 0x14
+	.string	"gDb_catVarTabRamGeneralApp2_1"
+	.byte	0xb
+	.uahalf	0x12e
+	.uaword	0x3a40
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gDb_catVarTabRamGeneralApp2_1
+	.uleb128 0xd
+	.uaword	0x3a03
+	.uleb128 0x4
+	.uaword	0x2143
+	.uaword	0x3a55
+	.uleb128 0x5
+	.uaword	0x3ad
+	.byte	0x2
+	.byte	0
+	.uleb128 0x14
+	.string	"gDb_catVarTabRamGeneralApp2_2"
+	.byte	0xb
+	.uahalf	0x13d
+	.uaword	0x3a82
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.uaword	gDb_catVarTabRamGeneralApp2_2
+	.uleb128 0xd
+	.uaword	0x3a45
 	.byte	0
 .section .debug_abbrev,"",@progbits
 .Ldebug_abbrev0:
@@ -4111,6 +4989,23 @@ gDb_tNvParamGeneral_2:
 	.byte	0
 	.byte	0
 	.uleb128 0x14
+	.uleb128 0x34
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0x5
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x3f
+	.uleb128 0xc
+	.uleb128 0x2
+	.uleb128 0xa
+	.byte	0
+	.byte	0
+	.uleb128 0x15
 	.uleb128 0x34
 	.byte	0
 	.uleb128 0x3
@@ -4883,10 +5778,10 @@ gDb_tNvParamGeneral_2:
 	.string	"_TTC_BUILD_DATE_DAY_ 8"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 18"
+	.string	"_TTC_BUILD_DATE_HOUR_ 21"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 55"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 4"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -6172,58 +7067,74 @@ gDb_tNvParamGeneral_2:
 .section .debug_line,"",@progbits
 .Ldebug_line0:
 .section .debug_str,"",@progbits
-.LASF18:
+.LASF20:
 	.string	"u8Def_NewVariable_2"
+.LASF29:
+	.string	"tInf_NewVariable"
 .LASF2:
 	.string	"u16ShadowBytes"
 .LASF3:
 	.string	"u8ListIdx"
-.LASF19:
+.LASF21:
 	.string	"tInf_NewVariable_3"
-.LASF22:
-	.string	"tInf_NewVariable_4"
-.LASF23:
-	.string	"tInf_NewVariable_5"
 .LASF24:
+	.string	"tInf_NewVariable_4"
+.LASF25:
+	.string	"tInf_NewVariable_5"
+.LASF26:
 	.string	"tInf_NewVariable_6"
-.LASF14:
+.LASF16:
 	.string	"au32Rng_RevisionLastIntFlashParamStored"
-.LASF10:
+.LASF12:
 	.string	"tInf_CrcLastIntFlashParamStored"
+.LASF11:
+	.string	"u8NewVariable_1"
 .LASF5:
 	.string	"u32CrcLastIntFlashParamStored"
 .LASF8:
 	.string	"u8NewVariable_3"
-.LASF12:
+.LASF32:
+	.string	"tInf_NewVariable_1"
+.LASF14:
 	.string	"u32Def_CrcLastIntFlashParamStored"
-.LASF16:
+.LASF18:
 	.string	"tInf_NewVariable_2"
 .LASF9:
 	.string	"u8NewVariable_6"
+.LASF34:
+	.string	"u8Def_NewVariable_1"
 .LASF1:
 	.string	"u16VarMax"
-.LASF21:
+.LASF23:
 	.string	"u8Def_NewVariable_3"
-.LASF26:
-	.string	"u8Def_NewVariable_6"
-.LASF17:
+.LASF33:
+	.string	"au8Rng_NewVariable_1"
+.LASF19:
 	.string	"au8Rng_NewVariable_2"
-.LASF20:
+.LASF22:
 	.string	"au8Rng_NewVariable_3"
-.LASF25:
+.LASF27:
 	.string	"au8Rng_NewVariable_6"
 .LASF4:
 	.string	"tListRoot"
-.LASF13:
+.LASF30:
+	.string	"au8Rng_NewVariable"
+.LASF28:
+	.string	"u8Def_NewVariable_6"
+.LASF15:
 	.string	"tInf_RevisionLastIntFlashParamStored"
-.LASF11:
+.LASF13:
 	.string	"au32Rng_CrcLastIntFlashParamStored"
+.LASF31:
+	.string	"u8Def_NewVariable"
 .LASF7:
 	.string	"u8NewVariable_2"
 .LASF6:
 	.string	"u32RevisionLastIntFlashParamStored"
 .LASF0:
 	.string	"u16Stamp"
-.LASF15:
+.LASF17:
 	.string	"u32Def_RevisionLastIntFlashParamStored"
+.LASF10:
+	.string	"u8NewVariable"
 	.ident	"GCC: (HighTec Release HDP-v4.9.4.1-11fcedf) 4.9.4 build on 2020-09-01"

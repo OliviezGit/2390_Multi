@@ -2,10 +2,10 @@
 <MachineDataErrorList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:space="preserve">
   <FileMetadata>
     <FileVersion>1.1</FileVersion>
-    <FileChecksum>6e1bef75f57003ce48af7bd0efa0d7e454a7bbfd9ca4241e513bd3580e763365</FileChecksum>
+    <FileChecksum>d2a2442b70287d3a50429f26f943545ca39d0d3b12344b6ef1d612e4dce3179a</FileChecksum>
   </FileMetadata>
   <ExportInfo>
-    <Date>2026-12-08T11:14:48.1714871Z</Date>
+    <Date>2026-12-08T19:53:54.9904984Z</Date>
     <PDTVersion>2.12.102.42</PDTVersion>
     <Languages>
       <ELanguage>EN</ELanguage>
@@ -1534,7 +1534,7 @@
       <CodeDescription>Sensor Supply S0 Low</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1587,7 +1587,7 @@
       <CodeDescription>Sensor Supply S0 High</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1640,7 +1640,7 @@
       <CodeDescription>Sensor Supply S1 Low</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1693,7 +1693,7 @@
       <CodeDescription>Sensor Supply S1 High</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1746,7 +1746,7 @@
       <CodeDescription>Sensor Supply SV Low</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -1799,7 +1799,7 @@
       <CodeDescription>Sensor Supply SV High</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -3071,7 +3071,7 @@
       <CodeDescription>DB Nv Load Error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -3124,7 +3124,7 @@
       <CodeDescription>DB Nv Store Error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -3177,7 +3177,7 @@
       <CodeDescription>DB Nv Load Error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -3230,7 +3230,7 @@
       <CodeDescription>DB Nv Store Error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -3283,7 +3283,7 @@
       <CodeDescription>DB Nv Load Error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -3336,7 +3336,7 @@
       <CodeDescription>DB Nv Store Error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -3389,7 +3389,7 @@
       <CodeDescription>DB Nv Load Error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>
@@ -3442,7 +3442,7 @@
       <CodeDescription>DB Nv Store Error</CodeDescription>
       <Descriptions />
       <ErrorType>ERR_TYPE_ERROR</ErrorType>
-      <Severity>ERR_CAT0_NOT</Severity>
+      <Severity>ERR_CAT3_AMB</Severity>
       <ErrorStoreBehaviour>ERR_STORE_ALL</ErrorStoreBehaviour>
       <FailureModeIdentifier>
         <Name>FMI_31_CONDITION_EXISTS</Name>

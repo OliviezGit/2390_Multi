@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 8
-#define _TTC_BUILD_DATE_HOUR_ 18
-#define _TTC_BUILD_DATE_MINUTE_ 55
+#define _TTC_BUILD_DATE_HOUR_ 21
+#define _TTC_BUILD_DATE_MINUTE_ 4
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5325,6 +5325,30 @@ typedef struct
     TUint8 u8DatasetLifecycleAck;
 }TDbRamDatasetStatusApp02;
 
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8LifeByteAppTestStart;
+    TUint8 u8LifeByteAppFixInit;
+    TUint8 u8LifeByteAppSafetyInit;
+    TUint8 u8LifeByteAppPreStart;
+    TUint8 u8LifeByteAppStartUp;
+    TUint8 u8LifeByteSetAppVersion;
+    TUint8 u8LifeByteGetVersionInfo;
+    TUint8 u8LifeByteAppInit;
+    TUint8 u8LifeByteAppRun;
+    TUint8 u8LifeByteAppShutDown;
+    TUint8 u8LifeByteAppTestEnd;
+}TDbRamGeneralApp2_1;
+
+typedef struct
+{
+    TDbListRoot tListRoot;
+    TUint8 u8NewVariable;
+    TUint8 u8NewVariable_1;
+    TUint8 u8NewVariable_2;
+}TDbRamGeneralApp2_2;
+
 
 
 typedef struct
@@ -5414,10 +5438,62 @@ typedef struct
     TUint8 u8Def_DatasetLifecycleAck;
 }TDbSetRamDatasetStatusApp02;
 
+typedef struct
+{
+    TDbVarInf tInf_LifeByteAppTestStart;
+    TUint8 au8Rng_LifeByteAppTestStart[2];
+    TUint8 u8Def_LifeByteAppTestStart;
+    TDbVarInf tInf_LifeByteAppFixInit;
+    TUint8 au8Rng_LifeByteAppFixInit[2];
+    TUint8 u8Def_LifeByteAppFixInit;
+    TDbVarInf tInf_LifeByteAppSafetyInit;
+    TUint8 au8Rng_LifeByteAppSafetyInit[2];
+    TUint8 u8Def_LifeByteAppSafetyInit;
+    TDbVarInf tInf_LifeByteAppPreStart;
+    TUint8 au8Rng_LifeByteAppPreStart[2];
+    TUint8 u8Def_LifeByteAppPreStart;
+    TDbVarInf tInf_LifeByteAppStartUp;
+    TUint8 au8Rng_LifeByteAppStartUp[2];
+    TUint8 u8Def_LifeByteAppStartUp;
+    TDbVarInf tInf_LifeByteSetAppVersion;
+    TUint8 au8Rng_LifeByteSetAppVersion[2];
+    TUint8 u8Def_LifeByteSetAppVersion;
+    TDbVarInf tInf_LifeByteGetVersionInfo;
+    TUint8 au8Rng_LifeByteGetVersionInfo[2];
+    TUint8 u8Def_LifeByteGetVersionInfo;
+    TDbVarInf tInf_LifeByteAppInit;
+    TUint8 au8Rng_LifeByteAppInit[2];
+    TUint8 u8Def_LifeByteAppInit;
+    TDbVarInf tInf_LifeByteAppRun;
+    TUint8 au8Rng_LifeByteAppRun[2];
+    TUint8 u8Def_LifeByteAppRun;
+    TDbVarInf tInf_LifeByteAppShutDown;
+    TUint8 au8Rng_LifeByteAppShutDown[2];
+    TUint8 u8Def_LifeByteAppShutDown;
+    TDbVarInf tInf_LifeByteAppTestEnd;
+    TUint8 au8Rng_LifeByteAppTestEnd[2];
+    TUint8 u8Def_LifeByteAppTestEnd;
+}TDbSetRamGeneralApp2_1;
+
+typedef struct
+{
+    TDbVarInf tInf_NewVariable;
+    TUint8 au8Rng_NewVariable[2];
+    TUint8 u8Def_NewVariable;
+    TDbVarInf tInf_NewVariable_1;
+    TUint8 au8Rng_NewVariable_1[2];
+    TUint8 u8Def_NewVariable_1;
+    TDbVarInf tInf_NewVariable_2;
+    TUint8 au8Rng_NewVariable_2[2];
+    TUint8 u8Def_NewVariable_2;
+}TDbSetRamGeneralApp2_2;
+
 
 extern TDbNvParamGeneral_2 gDb_tNvParamGeneral_2;
 extern TDbNvParamGeneral_2_2 gDb_tNvParamGeneral_2_2;
 extern TDbRamDatasetStatusApp02 gDb_tRamDatasetStatusApp02;
+extern TDbRamGeneralApp2_1 gDb_tRamGeneralApp2_1;
+extern TDbRamGeneralApp2_2 gDb_tRamGeneralApp2_2;
 # 17 "src/apps/App02/AUTO_CEN_TTC2390/App_Db.c" 2
 # 1 "./src/apps/App02/AUTO_CEN_TTC2390/App_AppAcc.h" 1
 # 16 "./src/apps/App02/AUTO_CEN_TTC2390/App_AppAcc.h"
@@ -5481,6 +5557,30 @@ TDbRamDatasetStatusApp02 gDb_tRamDatasetStatusApp02 =
     0,
     0,
     0
+};
+
+TDbRamGeneralApp2_1 gDb_tRamGeneralApp2_1 =
+{
+    {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,((TBoolean)0),0,0,((TBoolean)0),((TBoolean)0),((TBoolean)0)},{0,0,0,0,0,0}},{3,(void*)&gDb_catList[3],{(0L),0},0xA05A}},
+    ((TUint8)( 0)),
+    ((TUint8)( 0)),
+    ((TUint8)( 0)),
+    ((TUint8)( 0)),
+    ((TUint8)( 0)),
+    ((TUint8)( 0)),
+    ((TUint8)( 0)),
+    ((TUint8)( 0)),
+    ((TUint8)( 0)),
+    ((TUint8)( 0)),
+    ((TUint8)( 0))
+};
+
+TDbRamGeneralApp2_2 gDb_tRamGeneralApp2_2 =
+{
+    {DB_LIST_DFLT,{{{0,0,0,0,0,0},{0,0}},{0,((TBoolean)0),0,0,((TBoolean)0),((TBoolean)0),((TBoolean)0)},{0,0,0,0,0,0}},{4,(void*)&gDb_catList[4],{(0L),0},0xA05A}},
+    1,
+    1,
+    1
 };
 
 
@@ -5608,6 +5708,56 @@ const TDbSetRamDatasetStatusApp02 gDb_ctSetRamDatasetStatusApp02=
     0
 };
 
+const TDbSetRamGeneralApp2_1 gDb_ctSetRamGeneralApp2_1=
+{
+    {0xffff, 0, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0)),
+    {0xffff, 7, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0)),
+    {0xffff, 8, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0)),
+    {0xffff, 70, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0)),
+    {0xffff, 71, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0)),
+    {0xffff, 72, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0)),
+    {0xffff, 73, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0)),
+    {0xffff, 74, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0)),
+    {0xffff, 75, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0)),
+    {0xffff, 76, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0)),
+    {0xffff, 77, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    ((TUint8)( 0))
+};
+
+const TDbSetRamGeneralApp2_2 gDb_ctSetRamGeneralApp2_2=
+{
+    {0xffff, 78, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    1,
+    {0xffff, 79, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    1,
+    {0xffff, 80, TUINT8, 1},
+    {((TUint8)( 0)), ((TUint8)( 255))},
+    1
+};
+
 
 
 
@@ -5648,20 +5798,42 @@ const TDbVarTabRam gDb_catVarTabRamDatasetStatusApp02[8] =
     { &gDb_ctSetRamDatasetStatusApp02.tInf_DatasetLifecycleAck, (void*)&gDb_tRamDatasetStatusApp02.u8DatasetLifecycleAck, (void*)&gDb_ctSetRamDatasetStatusApp02.u8Def_DatasetLifecycleAck, (void*)&gDb_ctSetRamDatasetStatusApp02.au8Rng_DatasetLifecycleAck[0]}
 };
 
+const TDbVarTabRam gDb_catVarTabRamGeneralApp2_1[11] =
+{
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteAppTestStart, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteAppTestStart, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteAppTestStart, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteAppTestStart[0]},
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteAppFixInit, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteAppFixInit, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteAppFixInit, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteAppFixInit[0]},
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteAppSafetyInit, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteAppSafetyInit, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteAppSafetyInit, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteAppSafetyInit[0]},
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteAppPreStart, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteAppPreStart, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteAppPreStart, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteAppPreStart[0]},
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteAppStartUp, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteAppStartUp, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteAppStartUp, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteAppStartUp[0]},
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteSetAppVersion, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteSetAppVersion, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteSetAppVersion, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteSetAppVersion[0]},
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteGetVersionInfo, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteGetVersionInfo, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteGetVersionInfo, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteGetVersionInfo[0]},
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteAppInit, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteAppInit, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteAppInit, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteAppInit[0]},
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteAppRun, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteAppRun, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteAppRun, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteAppRun[0]},
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteAppShutDown, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteAppShutDown, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteAppShutDown, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteAppShutDown[0]},
+    { &gDb_ctSetRamGeneralApp2_1.tInf_LifeByteAppTestEnd, (void*)&gDb_tRamGeneralApp2_1.u8LifeByteAppTestEnd, (void*)&gDb_ctSetRamGeneralApp2_1.u8Def_LifeByteAppTestEnd, (void*)&gDb_ctSetRamGeneralApp2_1.au8Rng_LifeByteAppTestEnd[0]}
+};
+
+const TDbVarTabRam gDb_catVarTabRamGeneralApp2_2[3] =
+{
+    { &gDb_ctSetRamGeneralApp2_2.tInf_NewVariable, (void*)&gDb_tRamGeneralApp2_2.u8NewVariable, (void*)&gDb_ctSetRamGeneralApp2_2.u8Def_NewVariable, (void*)&gDb_ctSetRamGeneralApp2_2.au8Rng_NewVariable[0]},
+    { &gDb_ctSetRamGeneralApp2_2.tInf_NewVariable_1, (void*)&gDb_tRamGeneralApp2_2.u8NewVariable_1, (void*)&gDb_ctSetRamGeneralApp2_2.u8Def_NewVariable_1, (void*)&gDb_ctSetRamGeneralApp2_2.au8Rng_NewVariable_1[0]},
+    { &gDb_ctSetRamGeneralApp2_2.tInf_NewVariable_2, (void*)&gDb_tRamGeneralApp2_2.u8NewVariable_2, (void*)&gDb_ctSetRamGeneralApp2_2.u8Def_NewVariable_2, (void*)&gDb_ctSetRamGeneralApp2_2.au8Rng_NewVariable_2[0]}
+};
+
 
 
 const TDbRoot gDb_ctRoot =
 {
     2,
     1,
-    413761791U,
-    3,
+    4134644610U,
+    5,
     &gDb_catList[0]
 };
 
 
 
-const TDbList gDb_catList[3] =
+const TDbList gDb_catList[5] =
 {
     {
 
@@ -5707,7 +5879,7 @@ const TDbList gDb_catList[3] =
             },
             {
                 ERR_TYPE_ERROR,
-                ERR_CAT0_NOT,
+                ERR_CAT3_AMB,
                 0xAAAA,
                 1060,
                 FMI_31_CONDITION_EXISTS,
@@ -5716,7 +5888,7 @@ const TDbList gDb_catList[3] =
             },
             {
                 ERR_TYPE_ERROR,
-                ERR_CAT0_NOT,
+                ERR_CAT3_AMB,
                 0xAAAA,
                 1061,
                 FMI_31_CONDITION_EXISTS,
@@ -5778,7 +5950,7 @@ const TDbList gDb_catList[3] =
             },
             {
                 ERR_TYPE_ERROR,
-                ERR_CAT0_NOT,
+                ERR_CAT3_AMB,
                 0xAAAA,
                 1062,
                 FMI_31_CONDITION_EXISTS,
@@ -5787,7 +5959,7 @@ const TDbList gDb_catList[3] =
             },
             {
                 ERR_TYPE_ERROR,
-                ERR_CAT0_NOT,
+                ERR_CAT3_AMB,
                 0xAAAA,
                 1063,
                 FMI_31_CONDITION_EXISTS,
@@ -5819,6 +5991,148 @@ const TDbList gDb_catList[3] =
         &gDb_tRamDatasetStatusApp02.tListRoot,
 
         &gDb_catVarTabRamDatasetStatusApp02[0],
+        0,
+        ((TBoolean)0),
+
+        (0L),
+        1,
+        0,
+        0,
+        1,
+        1,
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        0,
+        ((TBoolean)0),
+        0,
+        0,
+
+        {
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            }
+        }
+    },
+    {
+
+        "RamGeneralApp2_1",
+        DB_RAM_ECU,
+        DB_RAM,
+        3,
+        11,
+        11,
+        11,
+        200U,
+        0x00000000,
+        &gDb_tRamGeneralApp2_1.tListRoot,
+
+        &gDb_catVarTabRamGeneralApp2_1[0],
+        0,
+        ((TBoolean)0),
+
+        (0L),
+        1,
+        0,
+        0,
+        1,
+        1,
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        ((TBoolean)1),
+        0,
+        ((TBoolean)0),
+        0,
+        0,
+
+        {
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            },
+            {
+                ERR_TYPE_ERROR,
+                ERR_CAT0_NOT,
+                0x0000,
+                0,
+                0xFF,
+                0xFF,
+                0xFF
+            }
+        }
+    },
+    {
+
+        "RamGeneralApp2_2",
+        DB_RAM_ECU,
+        DB_RAM,
+        4,
+        3,
+        3,
+        3,
+        57U,
+        0x00000000,
+        &gDb_tRamGeneralApp2_2.tListRoot,
+
+        &gDb_catVarTabRamGeneralApp2_2[0],
         0,
         ((TBoolean)0),
 
