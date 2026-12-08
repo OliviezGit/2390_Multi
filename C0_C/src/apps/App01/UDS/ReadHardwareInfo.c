@@ -17,6 +17,8 @@
 #include <Cfg_PtcUds.h>
 #include <string.h>
 
+#include "RemoteDatasetRead.inc"
+
 #ifndef COMPILER_SWITCH_TAR_PC
 #include <IoDdi.h>
 
@@ -202,8 +204,8 @@ EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
         *pu16DataSize = u16PartNumberSize;
         return UDS_COM_PR;
     }
-    // Let the MATCH database lookup handle every DID outside this module's contract.
-    return UDS_COM_SFNS;
+    // Remote Dataset calibration reads only; unknown/local DIDs keep native MATCH handling.
+    return eReadRemoteDatasetDid(cu8Instance, u16Did, u16MaxLen, au8Data, pu16DataSize);
 }
 
 #ifndef COMPILER_SWITCH_TAR_PC
