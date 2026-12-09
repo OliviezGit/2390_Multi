@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 9
-#define _TTC_BUILD_DATE_HOUR_ 7
-#define _TTC_BUILD_DATE_MINUTE_ 50
+#define _TTC_BUILD_DATE_HOUR_ 8
+#define _TTC_BUILD_DATE_MINUTE_ 25
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -2112,7 +2112,7 @@ TVerInf gVer_tInf =
     "Demo Machine",
     "0",
     "09.12.2026",
-    "07:50:00",
+    "08:25:00",
     "20 km/h",
     "Production Code",
     "425-01",
@@ -2144,9 +2144,9 @@ TVerInf gVer_tInf =
         0,
         0,
         0,
-        40,
+        41,
         "09.12.2026",
-        "07:50:00"
+        "08:25:00"
     },
     {
         0xFF,

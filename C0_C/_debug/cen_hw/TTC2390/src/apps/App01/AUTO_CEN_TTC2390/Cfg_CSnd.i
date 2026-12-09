@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 9
-#define _TTC_BUILD_DATE_HOUR_ 7
-#define _TTC_BUILD_DATE_MINUTE_ 50
+#define _TTC_BUILD_DATE_HOUR_ 8
+#define _TTC_BUILD_DATE_MINUTE_ 25
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6240,7 +6240,7 @@ enum
 
     (TUint8)CBUS0_HWBUF_SND0,
     SNDTYP_CYCLIC,
-    SNDSTART_NA,
+    SNDSTART_ACTIVE,
     0,
     ((TBoolean)0),
     50,

@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        1003265779
+//! @crc        3768550097
 //! @file       Cfg_CSnd.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -11,7 +11,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-09 07:50:00   HYDAC/HCP-CC
+//! @created    2026-12-09 08:25:01   HYDAC/HCP-CC
 //**************************************************************************************************
 
 // INCLUDES ========================================================================================
@@ -29,7 +29,7 @@ PUBLIC_VAR const TCSndCfg gCSnd_ctCfg_Test_1 =
     // Fixed settings
     (TUint8)CBUS0_HWBUF_SND0,                               //u8SwHwBufNo            - [DEF] CAN send buffer position connection link  
     SNDTYP_CYCLIC,                                          //u8Type                 - [DEF] Send type
-    SNDSTART_NA,                                            //u8Start                - [DEF] Start transmission
+    SNDSTART_ACTIVE,                                        //u8Start                - [DEF] Start transmission
     0,                                                      //u8MsgBufSize           - [DEF] Message buffer size
     FALSE,                                                  //boBufferCheck          - [DEF] Buffer overflow check 
     50,                                                     //u16CycTim              - [DEF] Cycle time [ms]   

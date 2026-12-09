@@ -20,7 +20,6 @@
     "vehicle_mode_required": true,
     "vehicle_can_id": "0x18FF0111",
     "vehicle_can_period_s": 0.05,
-    "business_can_ids": ["0x18FF0111"],
     "uds_security_policy": {
         "s3_seconds": 5
     },
