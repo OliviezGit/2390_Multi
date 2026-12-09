@@ -1,5 +1,5 @@
 # 1 "src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.c"
-# 1 "C:\\MATCH\\Projects\\2390_Multi\\C0_C//"
+# 1 "C:\\Match\\Projects\\2390_Multi\\C0_C//"
 # 1 "<built-in>"
 #define __STDC__ 1
 #define __STDC_VERSION__ 199901L
@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 8
-#define _TTC_BUILD_DATE_HOUR_ 21
-#define _TTC_BUILD_DATE_MINUTE_ 4
+#define _TTC_BUILD_DATE_DAY_ 9
+#define _TTC_BUILD_DATE_HOUR_ 7
+#define _TTC_BUILD_DATE_MINUTE_ 50
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -10528,6 +10528,8 @@ extern TBloErr gErr_tSYS_TrapApp01Err;
 extern const TErrCfg gErr_ctCfg_SYS_TrapApp01Err;
 extern TBloErr gErr_tBrblUDSErr;
 extern const TErrCfg gErr_ctCfg_BrblUDSErr;
+extern TBloCSnd gCSnd_tTest_1;
+extern const TCSndCfg gCSnd_ctCfg_Test_1;
 extern TBloSil gSil_tEcu0_Safety;
 extern const TSilCfg gSil_ctCfg_Ecu0_Safety;
 extern TBloSil gSil_tEcu1_Safety;
@@ -10548,15 +10550,16 @@ TBloErr gErr_tDST_Bank1_InvalidApp02Err;
 TBloErr gErr_tDST_Bank2_InvalidApp02Err;
 TBloErr gErr_tSYS_TrapApp01Err;
 TBloErr gErr_tBrblUDSErr;
+TBloCSnd gCSnd_tTest_1;
 TBloSil gSil_tEcu0_Safety;
 TBloSil gSil_tEcu1_Safety;
 TBloSil gSil_tEcuSil;
 TBloSil gSil_tSensorSupply;
 
-#define OBJ_TAB_MAX 17
+#define OBJ_TAB_MAX 19
 
-TObjTab g_atObjTab[17];
-TUint16 g_u16ObjTabMax = 17;
+TObjTab g_atObjTab[19];
+TUint16 g_u16ObjTabMax = 19;
 
 void vAppAutoLibTable( void )
 {
@@ -10564,60 +10567,67 @@ void vAppAutoLibTable( void )
     g_atObjTab[0].u16Type = (TUint16)STD_BLO_CBUS;
     g_atObjTab[0].pvBloAdr = &gCBus_tCAN_BUS0;
 
+    gCSnd_tTest_1.tXAdr.cptCfg = &gCSnd_ctCfg_Test_1;
+    g_atObjTab[1].u16Type = (TUint16)STD_BLO_CSND;
+    g_atObjTab[1].pvBloAdr = &gCSnd_tTest_1;
+
     gErr_tDST_InvalidApp01Err.tXAdr.cptCfg = &gErr_ctCfg_DST_InvalidApp01Err;
-    g_atObjTab[1].u16Type = (TUint16)STD_BLO_ERR;
-    g_atObjTab[1].pvBloAdr = &gErr_tDST_InvalidApp01Err;
+    g_atObjTab[2].u16Type = (TUint16)STD_BLO_ERR;
+    g_atObjTab[2].pvBloAdr = &gErr_tDST_InvalidApp01Err;
 
     gErr_tDST_Bank1_InvalidApp02Err.tXAdr.cptCfg = &gErr_ctCfg_DST_Bank1_InvalidApp02Err;
-    g_atObjTab[2].u16Type = (TUint16)STD_BLO_ERR;
-    g_atObjTab[2].pvBloAdr = &gErr_tDST_Bank1_InvalidApp02Err;
+    g_atObjTab[3].u16Type = (TUint16)STD_BLO_ERR;
+    g_atObjTab[3].pvBloAdr = &gErr_tDST_Bank1_InvalidApp02Err;
 
     gErr_tDST_Bank2_InvalidApp02Err.tXAdr.cptCfg = &gErr_ctCfg_DST_Bank2_InvalidApp02Err;
-    g_atObjTab[3].u16Type = (TUint16)STD_BLO_ERR;
-    g_atObjTab[3].pvBloAdr = &gErr_tDST_Bank2_InvalidApp02Err;
+    g_atObjTab[4].u16Type = (TUint16)STD_BLO_ERR;
+    g_atObjTab[4].pvBloAdr = &gErr_tDST_Bank2_InvalidApp02Err;
 
     gErr_tSYS_TrapApp01Err.tXAdr.cptCfg = &gErr_ctCfg_SYS_TrapApp01Err;
-    g_atObjTab[4].u16Type = (TUint16)STD_BLO_ERR;
-    g_atObjTab[4].pvBloAdr = &gErr_tSYS_TrapApp01Err;
+    g_atObjTab[5].u16Type = (TUint16)STD_BLO_ERR;
+    g_atObjTab[5].pvBloAdr = &gErr_tSYS_TrapApp01Err;
 
     gErr_tBrblUDSErr.tXAdr.cptCfg = &gErr_ctCfg_BrblUDSErr;
-    g_atObjTab[5].u16Type = (TUint16)STD_BLO_ERR;
-    g_atObjTab[5].pvBloAdr = &gErr_tBrblUDSErr;
+    g_atObjTab[6].u16Type = (TUint16)STD_BLO_ERR;
+    g_atObjTab[6].pvBloAdr = &gErr_tBrblUDSErr;
 
     gSil_tEcu0_Safety.tXAdr.cptCfg = &gSil_ctCfg_Ecu0_Safety;
-    g_atObjTab[6].u16Type = (TUint16)STD_BLO_SIL;
-    g_atObjTab[6].pvBloAdr = &gSil_tEcu0_Safety;
+    g_atObjTab[7].u16Type = (TUint16)STD_BLO_SIL;
+    g_atObjTab[7].pvBloAdr = &gSil_tEcu0_Safety;
 
     gSil_tEcu1_Safety.tXAdr.cptCfg = &gSil_ctCfg_Ecu1_Safety;
-    g_atObjTab[7].u16Type = (TUint16)STD_BLO_SIL;
-    g_atObjTab[7].pvBloAdr = &gSil_tEcu1_Safety;
+    g_atObjTab[8].u16Type = (TUint16)STD_BLO_SIL;
+    g_atObjTab[8].pvBloAdr = &gSil_tEcu1_Safety;
 
     gSil_tEcuSil.tXAdr.cptCfg = &gSil_ctCfg_EcuSil;
-    g_atObjTab[8].u16Type = (TUint16)STD_BLO_SIL;
-    g_atObjTab[8].pvBloAdr = &gSil_tEcuSil;
+    g_atObjTab[9].u16Type = (TUint16)STD_BLO_SIL;
+    g_atObjTab[9].pvBloAdr = &gSil_tEcuSil;
 
     gSil_tSensorSupply.tXAdr.cptCfg = &gSil_ctCfg_SensorSupply;
-    g_atObjTab[9].u16Type = (TUint16)STD_BLO_SIL;
-    g_atObjTab[9].pvBloAdr = &gSil_tSensorSupply;
+    g_atObjTab[10].u16Type = (TUint16)STD_BLO_SIL;
+    g_atObjTab[10].pvBloAdr = &gSil_tSensorSupply;
 
-    g_atObjTab[10].u16Type = (TUint16)STD_STU_DB_SYNC;
-    g_atObjTab[10].pvBloAdr = (void*)&gDb_ctSyncRoot;
+    g_atObjTab[11].u16Type = (TUint16)STD_STU_CREC;
+    g_atObjTab[11].pvBloAdr = (void*)&g_ctCanSigRecRootTab;
 
-    g_atObjTab[11].u16Type = (TUint16)STD_STU_DB;
-    g_atObjTab[11].pvBloAdr = (void*)&gDb_ctRoot;
+    g_atObjTab[12].u16Type = (TUint16)STD_STU_DB_SYNC;
+    g_atObjTab[12].pvBloAdr = (void*)&gDb_ctSyncRoot;
 
-    g_atObjTab[12].u16Type = (TUint16)STD_STU_VER;
-    g_atObjTab[12].pvBloAdr = (void*)&gVer_tInf;
+    g_atObjTab[13].u16Type = (TUint16)STD_STU_DB;
+    g_atObjTab[13].pvBloAdr = (void*)&gDb_ctRoot;
 
-    g_atObjTab[13].u16Type = (TUint16)STD_STU_PIN;
-    g_atObjTab[13].pvBloAdr = (void*)&gPinInfo_ctAppPin;
+    g_atObjTab[14].u16Type = (TUint16)STD_STU_VER;
+    g_atObjTab[14].pvBloAdr = (void*)&gVer_tInf;
 
-    g_atObjTab[14].u16Type = (TUint16)STD_STU_APP;
-    g_atObjTab[14].pvBloAdr = (void*)&gApp_tCfg;
+    g_atObjTab[15].u16Type = (TUint16)STD_STU_PIN;
+    g_atObjTab[15].pvBloAdr = (void*)&gPinInfo_ctAppPin;
 
-    g_atObjTab[15].u16Type = (TUint16)STD_STU_HCP_OUT;
-    g_atObjTab[15].pvBloAdr = (void*)&gCore_tOut;
+    g_atObjTab[16].u16Type = (TUint16)STD_STU_APP;
+    g_atObjTab[16].pvBloAdr = (void*)&gApp_tCfg;
 
-    g_atObjTab[16].u16Type = (TUint16)STD_STU_HCP_INP;
-    g_atObjTab[16].pvBloAdr = (void*)&gCore_tInp;
+    g_atObjTab[17].u16Type = (TUint16)STD_STU_HCP_OUT;
+    g_atObjTab[17].pvBloAdr = (void*)&gCore_tOut;
+
+    g_atObjTab[18].u16Type = (TUint16)STD_STU_HCP_INP;
+    g_atObjTab[18].pvBloAdr = (void*)&gCore_tInp;
 }

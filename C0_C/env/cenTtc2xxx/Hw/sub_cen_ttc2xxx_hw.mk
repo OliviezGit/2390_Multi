@@ -98,12 +98,14 @@ $(OUT_PATH)/src/apps/App01/AppCode.obj \
 $(OUT_PATH)/src/apps/App01/AppMain.obj \
 $(OUT_PATH)/src/apps/App01/AppMem.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/App_CanAcc.obj \
+$(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/App_CanSigRec.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/App_Cfg.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/App_Db.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/App_LibTab.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/App_Pin.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_CBus.obj \
+$(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_CSnd.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_Err.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_LibRegistry.obj \
 $(OUT_PATH)/src/apps/App01/AUTO_CEN_TTC2390/Cfg_PtcDmx.obj \
@@ -200,12 +202,14 @@ SUB_LINT_APP_App01 = \
 	$(LINT_PATH)\src\apps\App01\AppMain.c \
 	$(LINT_PATH)\src\apps\App01\AppMem.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\App_CanAcc.c \
+	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\App_CanSigRec.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\App_Cfg.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\App_Db.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\App_Db_Acc.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\App_LibTab.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\App_Pin.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_CBus.c \
+	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_CSnd.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_Err.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_LibRegistry.c \
 	$(LINT_PATH)\src\apps\App01\AUTO_CEN_TTC2390\Cfg_PtcDmx.c \

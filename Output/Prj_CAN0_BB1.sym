@@ -2,7 +2,7 @@ FormatVersion=5.0
 Title=CAN0_BB1
 
 // @DESCRIPTION  CAN0
-// @CREATED      2026-12-08 21:12:59 HYDAC/PdtCodeBuilder
+// @CREATED      2026-12-09 07:50:00 HYDAC/PdtCodeBuilder
 // @CODEBUILDER  4.1.1 (Build: 015)
 // @PDT          2.12.102.42
 // @PROJECTVER   0.0.0
@@ -39,7 +39,7 @@ enum EEENUM02(0="GE_EEnum02_0",1="GE_EEnum02_1",2="GE_EEnum02_2",3="GE_EEnum02_3
 [Test_1]
 // @boSafeInvMsg=FALSE
 // @boSafeCnt=FALSE
-ID=18FF0000h // Test_1
+ID=18FF0111h // Test_1
 Type=Extended
 CycleTime=50
 DLC=8

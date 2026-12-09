@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        3403179215
+//! @crc        968086444
 //! @file       Cfg_Ver.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App02
@@ -11,7 +11,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-08 21:12:59   HYDAC/HCP-CC
+//! @created    2026-12-09 07:50:00   HYDAC/HCP-CC
 //**************************************************************************************************
 
 // INCLUDES ========================================================================================
@@ -35,8 +35,8 @@ TVerInf gVer_tInf =
     "SAP 001",                                              //achVehPartNo           - Vehicle Part Number / SAP Materialnummer Fahrzeuggrupp (SAP)       
     "Demo Machine",                                         //achVehSalesName        - Vehicle Sales Name / Verkaufsbezeichnung (z.B: Zero Emission 803)  
     "0",                                                    //achVehSerNo            - Vehicle Serial Number / Fahrgestellnummer                          
-    "08.12.2026",                                           //achVehProdDate         - Production Date / Produktionsdatum                                 
-    "21:12:59",                                             //achVehProdTime         - Production Time / Produktionszeit                                  
+    "09.12.2026",                                           //achVehProdDate         - Production Date / Produktionsdatum                                 
+    "07:50:00",                                             //achVehProdTime         - Production Time / Produktionszeit                                  
     "20 km/h",                                              //achVehMaxSpeed         - Vehicle Maximum Speed / Maximale Fahrgeschwindigkeit               
     "Production Code",                                      //achVehProdCode         - Complete Production Code / Vollstaendiger Produktionskode
     "425-01",                                               //achVehProdType         - SAP Product Type Customer / SAP Produkttyp Kunde    
@@ -68,9 +68,9 @@ TVerInf gVer_tInf =
         0,                                                  //u8Index                - Software Version Index
         0,                                                  //u8DbParIdx             - Database Parameter Index
         0,                                                  //u8FlaParIdx            - Factory Flash Data Index
-        38,                                                 //u16DevStp              - Software Development Step    
-        "08.12.2026",                                       //achDate[10+1]          - Creation Date - eg: '01.01.2011'
-        "21:12:59"                                          //achTime[8+1]           - Creation Time - eg: '00:00:00'
+        40,                                                 //u16DevStp              - Software Development Step    
+        "09.12.2026",                                       //achDate[10+1]          - Creation Date - eg: '01.01.2011'
+        "07:50:00"                                          //achTime[8+1]           - Creation Time - eg: '00:00:00'
     },
     {   // Software Hcp-Bios Version Information
         0xFF,                                               //u8Major                - Major Software Version Number

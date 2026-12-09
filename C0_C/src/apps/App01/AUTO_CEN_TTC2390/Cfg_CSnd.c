@@ -1,5 +1,5 @@
 //**************************************************************************************************
-//! @crc        4269237067
+//! @crc        1003265779
 //! @file       Cfg_CSnd.c
 //! @brief      Generate by: HYDAC Controller Project - Code Builder Tool Chain
 //! @AppName    App01
@@ -11,7 +11,7 @@
 //! @Match      10-00-06-02
 //! @PDT        2.12.102.42
 //! @PdtProjVer 0.0.0
-//! @created    2026-12-08 21:12:59   HYDAC/HCP-CC
+//! @created    2026-12-09 07:50:00   HYDAC/HCP-CC
 //**************************************************************************************************
 
 // INCLUDES ========================================================================================
@@ -36,7 +36,7 @@ PUBLIC_VAR const TCSndCfg gCSnd_ctCfg_Test_1 =
     10,                                                     //u16MinCycTime          - [DEF] Minimum cycle time[ms]
     50,                                                     //u16OffTim              - [DEF]1st offset time [ms]
     TRUE,                                                   //boExtId                - [DEF] Can extended identifier (11/29 Bit)
-    0x18FF0000,                                             //u32Id                  - [DEF] Can identifier   
+    0x18FF0111,                                             //u32Id                  - [DEF] Can identifier   
     (TUint16)eCSR_Test_1,                                   //u16CanSigRecLink       - [DEF] Can Signal Record Position Link 
     //Fixed safety feature settings
     FALSE,                                                  //boSafeInvMsg           - [DEF] Add bit inverse message
