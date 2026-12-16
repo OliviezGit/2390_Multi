@@ -1,5 +1,5 @@
 # 1 "src/apps/App01/UDS/ReadHardwareInfo.c"
-# 1 "C:\\Match\\Projects\\2390_Multi\\C0_C//"
+# 1 "C:\\MATCH\\Projects\\2390_Multi\\C0_C//"
 # 1 "<built-in>"
 #define __STDC__ 1
 #define __STDC_VERSION__ 199901L
@@ -247,8 +247,8 @@
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
 #define _TTC_BUILD_DATE_DAY_ 16
-#define _TTC_BUILD_DATE_HOUR_ 15
-#define _TTC_BUILD_DATE_MINUTE_ 19
+#define _TTC_BUILD_DATE_HOUR_ 19
+#define _TTC_BUILD_DATE_MINUTE_ 6
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -7690,22 +7690,29 @@ extern TBoolean boUdsDatasetWriteBusy(void);
 #define REMOTE_READ_REFRESH 5U
 #define REMOTE_READ_EXPIRE 20U
 
+#define REMOTE_READ_MAX_BYTES 4U
+
+
 typedef struct
 {
     TUint16 u16Did;
     TUint16 u16Access;
     TUint8 u8List;
     TUint16 u16Size;
+    TUint16 u16ElementSize;
     const void *pcvValue;
 } TRemoteDatasetRead;
 
-#define REMOTE_READ(did,access,list,value) { (did), (access), (list), (TUint16)sizeof(value), &(value) }
+#define REMOTE_READ(did,access,list,value) { (did), (access), (list), (TUint16)sizeof(value), (TUint16)sizeof(value), &(value) }
+
+#define REMOTE_READ_ARRAY(did,access,list,value,count) { (did), (access), (list), (TUint16)((sizeof(value) / sizeof((value)[0]) == (count)) ? sizeof(value) : 0U), (TUint16)sizeof((value)[0]), &(value)[0] }
 
 static const TRemoteDatasetRead m_catRemoteRead[] =
 {
-    { (0x000CU), (0x5555U), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored) }, { (0x000DU), (0x5555U), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored) }, { (0x000EU), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_2), &(gDbSync_tNvParamGeneral_2.u8NewVariable_2) }, { (0x000FU), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_3), &(gDbSync_tNvParamGeneral_2.u8NewVariable_3) }, { (0x0010U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_4), &(gDbSync_tNvParamGeneral_2.u8NewVariable_4) }, { (0x0011U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_5), &(gDbSync_tNvParamGeneral_2.u8NewVariable_5) }, { (0x0012U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_6), &(gDbSync_tNvParamGeneral_2.u8NewVariable_6) }, { (0x002DU), (0x5555U), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored) }, { (0x002EU), (0x5555U), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored) }, { (0x0013U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable) }, { (0x0014U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1) }, { (0x0015U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2) }, { (0x0016U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3) }, { (0x0017U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_4), &(gDbSync_tNvParamGeneral_2_2.eNewVariable_4) }, { (0x0018U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5), &(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5) }, { (0x0019U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6) }, { (0x001AU), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_7), &(gDbSync_tNvParamGeneral_2_2.eNewVariable_7) },
+    { (0x000CU), (0x5555U), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored) }, { (0x000DU), (0x5555U), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored) }, { (0x000EU), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_2), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_2), &(gDbSync_tNvParamGeneral_2.u8NewVariable_2) }, { (0x000FU), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_3), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_3), &(gDbSync_tNvParamGeneral_2.u8NewVariable_3) }, { (0x0010U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_4), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_4), &(gDbSync_tNvParamGeneral_2.u8NewVariable_4) }, { (0x0011U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_5), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_5), &(gDbSync_tNvParamGeneral_2.u8NewVariable_5) }, { (0x0012U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_6), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_6), &(gDbSync_tNvParamGeneral_2.u8NewVariable_6) }, { (0x002DU), (0x5555U), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored) }, { (0x002EU), (0x5555U), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored) }, { (0x0013U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable) }, { (0x0014U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1) }, { (0x0015U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2) }, { (0x0016U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3) }, { (0x0017U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_4), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_4), &(gDbSync_tNvParamGeneral_2_2.eNewVariable_4) }, { (0x0018U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5), &(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5) }, { (0x0019U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6) }, { (0x001AU), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_7), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_7), &(gDbSync_tNvParamGeneral_2_2.eNewVariable_7) },
 };
 #undef REMOTE_READ
+#undef REMOTE_READ_ARRAY
 #define REMOTE_READ_COUNT (sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0]))
 
 #define REMOTE_LIST(list) &(list)
@@ -7718,7 +7725,7 @@ static void * const m_capvRemoteReadLists[2U] =
 static TDatasetSync m_atRemoteReadSync[2U];
 static TUint8 m_au8RemoteReadAge[2U];
 static TBoolean m_aboRemoteReadValid[2U];
-static TUint8 m_au8RemoteReadSnapshot[(sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0]))][4];
+static TUint8 m_au8RemoteReadSnapshot[(sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0]))][4U];
 static TUint8 m_u8RemoteReadNext;
 
 
@@ -7736,37 +7743,48 @@ void vUdsDatasetReadReset(void)
     }
     m_u8RemoteReadNext = 0U;
 }
-
-
-
-
-
-static TBoolean boRemoteReadEncode(const TRemoteDatasetRead *pctItem, TUint8 au8Output[4])
+# 82 "src/apps/App01/UDS/RemoteDatasetRead.inc"
+static TBoolean boRemoteReadEncode(const TRemoteDatasetRead *pctItem, TUint8 au8Output[4U])
 {
     TUint32 u32Value;
     TUint16 u16Value;
     TUint8 u8Value;
+    TUint16 u16Offset;
     TUint16 u16Index;
-    switch (pctItem->u16Size)
+    const TUint8 *pcu8Value = (const TUint8 *)pctItem->pcvValue;
+
+
+    if (((pctItem->u16ElementSize != 1U) && (pctItem->u16ElementSize != 2U) &&
+         (pctItem->u16ElementSize != 4U)) || (pctItem->u16Size == 0U) ||
+        (pctItem->u16Size > 4U) ||
+        ((pctItem->u16Size % pctItem->u16ElementSize) != 0U))
     {
-        case 1U:
-            (void)memcpy(&u8Value, pctItem->pcvValue, sizeof(u8Value));
-            u32Value = (TUint32)u8Value;
-            break;
-        case 2U:
-            (void)memcpy(&u16Value, pctItem->pcvValue, sizeof(u16Value));
-            u32Value = (TUint32)u16Value;
-            break;
-        case 4U:
-            (void)memcpy(&u32Value, pctItem->pcvValue, sizeof(u32Value));
-            break;
-        default:
-            return ((TBoolean)0);
+        return ((TBoolean)0);
     }
-    for (u16Index = 0U; u16Index < pctItem->u16Size; ++u16Index)
+    for (u16Offset = 0U; u16Offset < pctItem->u16Size; u16Offset += pctItem->u16ElementSize)
     {
-        au8Output[(pctItem->u16Size - 1U) - u16Index] = (TUint8)u32Value;
-        u32Value >>= 8U;
+
+
+        switch (pctItem->u16ElementSize)
+        {
+            case 1U:
+                (void)memcpy(&u8Value, &pcu8Value[u16Offset], sizeof(u8Value));
+                u32Value = (TUint32)u8Value;
+                break;
+            case 2U:
+                (void)memcpy(&u16Value, &pcu8Value[u16Offset], sizeof(u16Value));
+                u32Value = (TUint32)u16Value;
+                break;
+            default:
+                (void)memcpy(&u32Value, &pcu8Value[u16Offset], sizeof(u32Value));
+                break;
+        }
+
+        for (u16Index = 0U; u16Index < pctItem->u16ElementSize; ++u16Index)
+        {
+            au8Output[u16Offset + (pctItem->u16ElementSize - 1U) - u16Index] = (TUint8)u32Value;
+            u32Value >>= 8U;
+        }
     }
     return ((TBoolean)1);
 }

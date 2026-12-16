@@ -1,5 +1,12 @@
 ﻿Analyse PC-lint MATCH - 2390_Multi
-Resultat : Analyse terminee, aucun diagnostic signale
+Resultat : Echec de l'analyse (code Make 2)
 Profil : HW / Debug
-Etapes lancees : App01, App02, systeme
-Date : 16/12/2026 15:20:44 (Paris)
+Etapes lancees : App01
+Date : 16/12/2026 19:06:24 (Paris)
+Diagnostics : 0 erreur(s), 0 avertissement(s), 1 information(s)
+
+Messages :
+[App01]
+Info 755: global macro 'REMOTE_READ_ARRAY' (line 35, file .\src\apps\App01\UDS\RemoteDatasetRead.inc) not referenced
+.\src\apps\App01\UDS\RemoteDatasetRead.inc  35  Info 830: Location cited in prior message
+make: *** [vscode-lint] Error 2
