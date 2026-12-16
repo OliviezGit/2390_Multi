@@ -15,6 +15,9 @@
  */
 #define REMOTE_READ_REFRESH 5U
 #define REMOTE_READ_EXPIRE 20U
+#ifndef REMOTE_READ_MAX_BYTES
+#define REMOTE_READ_MAX_BYTES 4U
+#endif
 
 typedef struct
 {
@@ -22,16 +25,20 @@ typedef struct
     TUint16 u16Access;
     TUint8 u8List;
     TUint16 u16Size;
+    TUint16 u16ElementSize;
     const TVoid *pcvValue;
 } TRemoteDatasetRead;
 
 #define REMOTE_READ(did, access, list, value) \
-    { (did), (access), (list), (TUint16)sizeof(value), &(value) }
+    { (did), (access), (list), (TUint16)sizeof(value), (TUint16)sizeof(value), &(value) }
+#define REMOTE_READ_ARRAY(did, access, list, value, count) \
+    { (did), (access), (list), (TUint16)((sizeof(value) / sizeof((value)[0]) == (count)) ? sizeof(value) : 0U), (TUint16)sizeof((value)[0]), &(value)[0] }
 static const TRemoteDatasetRead m_catRemoteRead[] =
 {
     REMOTE_READ_FIELDS
 };
 #undef REMOTE_READ
+#undef REMOTE_READ_ARRAY
 #define REMOTE_READ_COUNT (sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0]))
 
 #define REMOTE_LIST(list) &(list)
@@ -44,7 +51,7 @@ static TVoid * const m_capvRemoteReadLists[REMOTE_READ_LISTS] =
 static TDatasetSync m_atRemoteReadSync[REMOTE_READ_LISTS];
 static TUint8 m_au8RemoteReadAge[REMOTE_READ_LISTS];
 static TBoolean m_aboRemoteReadValid[REMOTE_READ_LISTS];
-static TUint8 m_au8RemoteReadSnapshot[REMOTE_READ_COUNT][4];
+static TUint8 m_au8RemoteReadSnapshot[REMOTE_READ_COUNT][REMOTE_READ_MAX_BYTES];
 static TUint8 m_u8RemoteReadNext;
 
 /** Invalidate diagnostic snapshots, including any pre-write sync completion. */
@@ -63,36 +70,56 @@ TVoid vUdsDatasetReadReset(TVoid)
     m_u8RemoteReadNext = 0U;
 }
 
-/** Serialize only a statically bounded local scalar, in UDS Motorola order.
- * Read its native object representation using a same-width unsigned object.
- * This preserves signed/enum bits; no address or length comes from App02.
+/** @brief Serialize one native scalar or array into a bounded diagnostic snapshot.
+ * @param[in] pctItem Static descriptor of a local synchronized field.
+ * @param[out] au8Output Snapshot buffer of REMOTE_READ_MAX_BYTES bytes.
+ * @retval TRUE All elements encoded in Motorola order.
+ * @retval FALSE Invalid native size or snapshot capacity; caller invalidates list.
+ * @pre Called only after native list synchronization completes in App01 Run.
+ * @details Preserve integer, enum and float bit patterns; reverse the byte order
+ *          per element, not across the whole array. No remote address is used.
  */
-static TBoolean boRemoteReadEncode(const TRemoteDatasetRead *pctItem, TUint8 au8Output[4])
+static TBoolean boRemoteReadEncode(const TRemoteDatasetRead *pctItem, TUint8 au8Output[REMOTE_READ_MAX_BYTES])
 {
     TUint32 u32Value;
     TUint16 u16Value;
     TUint8 u8Value;
+    TUint16 u16Offset;
     TUint16 u16Index;
-    switch (pctItem->u16Size)
+    const TUint8 *pcu8Value = (const TUint8 *)pctItem->pcvValue;
+
+    // Reject invalid descriptors before touching the destination snapshot.
+    if (((pctItem->u16ElementSize != 1U) && (pctItem->u16ElementSize != 2U) &&
+         (pctItem->u16ElementSize != 4U)) || (pctItem->u16Size == 0U) ||
+        (pctItem->u16Size > REMOTE_READ_MAX_BYTES) ||
+        ((pctItem->u16Size % pctItem->u16ElementSize) != 0U))
     {
-        case 1U:
-            (TVoid)memcpy(&u8Value, pctItem->pcvValue, sizeof(u8Value));
-            u32Value = (TUint32)u8Value;
-            break;
-        case 2U:
-            (TVoid)memcpy(&u16Value, pctItem->pcvValue, sizeof(u16Value));
-            u32Value = (TUint32)u16Value;
-            break;
-        case 4U:
-            (TVoid)memcpy(&u32Value, pctItem->pcvValue, sizeof(u32Value));
-            break;
-        default:
-            return FALSE;
+        return FALSE;
     }
-    for (u16Index = 0U; u16Index < pctItem->u16Size; ++u16Index)
+    for (u16Offset = 0U; u16Offset < pctItem->u16Size; u16Offset += pctItem->u16ElementSize)
     {
-        au8Output[(pctItem->u16Size - 1U) - u16Index] = (TUint8)u32Value;
-        u32Value >>= 8U;
+        // Copy to a same-width unsigned object: no numeric float conversion,
+        // unaligned typed access or dependency on the enum compiler ABI.
+        switch (pctItem->u16ElementSize)
+        {
+            case 1U:
+                (TVoid)memcpy(&u8Value, &pcu8Value[u16Offset], sizeof(u8Value));
+                u32Value = (TUint32)u8Value;
+                break;
+            case 2U:
+                (TVoid)memcpy(&u16Value, &pcu8Value[u16Offset], sizeof(u16Value));
+                u32Value = (TUint32)u16Value;
+                break;
+            default:
+                (TVoid)memcpy(&u32Value, &pcu8Value[u16Offset], sizeof(u32Value));
+                break;
+        }
+        // Each element has its own Motorola representation in array order.
+        for (u16Index = 0U; u16Index < pctItem->u16ElementSize; ++u16Index)
+        {
+            au8Output[u16Offset + (pctItem->u16ElementSize - 1U) - u16Index] = (TUint8)u32Value;
+            u32Value >>= 8U;
+        }
     }
     return TRUE;
 }

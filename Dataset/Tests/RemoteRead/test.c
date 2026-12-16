@@ -5,7 +5,20 @@
 static TUint8 data[4]; static TUint16 len;
 static int read_did(TUint16 did, TUint16 max) { len=99; memset(data,0xCC,sizeof(data)); return eReadRemoteDatasetDid(0,did,max,data,&len); }
 static void tick(unsigned n) { while(n--) { int before=calls; vUdsDatasetReadRun(); assert(calls-before<=1); } }
+/* Regression of the common encoder: Motorola order is per array element. */
+static void test_array_encoding(void) {
+    const TUint16 values[2]={0x1234,0xabcd};
+    TRemoteDatasetRead item={0,0xffff,0,sizeof(values),sizeof(values[0]),values};
+    TUint8 encoded[REMOTE_READ_MAX_BYTES];
+    assert(boRemoteReadEncode(&item,encoded)==TRUE);
+    assert(!memcmp(encoded,"\x12\x34\xab\xcd",4));
+    item.u16Size=REMOTE_READ_MAX_BYTES+1U;
+    assert(boRemoteReadEncode(&item,encoded)==FALSE);
+    item.u16Size=4; item.u16ElementSize=0;
+    assert(boRemoteReadEncode(&item,encoded)==FALSE);
+}
 int main(void) {
+    test_array_encoding();
     gDbSync_tNvParamGeneral_2.u8NewVariable_2=21;
     gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored=0x12345678;
     gDbSync_tNvParamGeneral_2_2.u8NewVariable=22;

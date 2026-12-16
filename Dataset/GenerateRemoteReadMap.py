@@ -47,6 +47,7 @@ def render():
     ]
     roots = []
     result = []
+    max_bytes = 4
     seen = set()
     for i, name in enumerate(lists):
         if not re.search(r"\bgDbSync_t" + name + r"\b", acc):
@@ -69,14 +70,36 @@ def render():
         for mask, did_text, kind, shape, var_name in (m.groups() for m in descriptors):
             did = int(did_text)
             v = vars_by_did[did]
+            dimension = int(v.findtext("Dimension"))
+            pdt_shape = v.findtext("Kind")
             if (did in seen or did in local_dids or v.findtext("Name") != var_name
-                    or shape != "DB_VAR" or v.findtext("Dimension") != "1"):
-                raise ValueError("Duplicate, local collision or unsupported remote scalar: " + str(did))
+                    or (pdt_shape == "VAR" and (shape != "DB_VAR" or dimension != 1))
+                    or (pdt_shape == "ARR" and shape != str(dimension))
+                    or pdt_shape not in ("VAR", "ARR") or not 1 <= dimension <= 63):
+                raise ValueError("Duplicate, local collision or unsupported remote DID: " + str(did))
             field = v.findtext("CodeName")
-            if not re.fullmatch(r"[A-Za-z_]\w*", field):
-                raise ValueError("Invalid generated field")
+            # Native MATCH can scalarize ARR[1]. Resolve the true C member
+            # from the generated owner variable table, never from a prefix guess.
+            pointer = (r"\{\s*&gDb_ctSet" + re.escape(name) + r"\.tInf_" + re.escape(var_name)
+                       + r"\s*,\s*\(TVoid\s*\*\)\s*&gDb_t" + re.escape(name)
+                       + r"\.(\w+)(\[0\])?\s*,")
+            matches = re.findall(pointer, native)
+            if len(matches) != 1:
+                raise ValueError("Missing or ambiguous native field: " + var_name)
+            member, indexed = matches[0]
+            if (member != field and not (pdt_shape == "ARR" and dimension == 1 and not indexed and field == "a" + member)):
+                raise ValueError("PDT / generated field mismatch: " + var_name)
+            if (dimension > 1 and not indexed) or (pdt_shape == "VAR" and indexed):
+                raise ValueError("PDT / native array storage mismatch: " + var_name)
             seen.add(did)
-            result.append(f"    REMOTE_READ(0x{did:04X}U, 0x{int(mask,16):04X}U, {i}U, gDbSync_t{name}.{field}),")
+            args = f"0x{did:04X}U, 0x{int(mask,16):04X}U, {i}U, gDbSync_t{name}.{member}"
+            if indexed:
+                max_bytes = max(max_bytes, 4 * dimension)
+                result.append(f"    REMOTE_READ_ARRAY({args}, {dimension}U),")
+            else:
+                result.append(f"    REMOTE_READ({args}),")
+    if max_bytes > 4:
+        prefix.append(f"#define REMOTE_READ_MAX_BYTES {max_bytes}U")
     for label, rows in (("REMOTE_READ_ROOTS", roots), ("REMOTE_READ_FIELDS", result)):
         if rows:
             prefix.append(f"#define {label} \\")
