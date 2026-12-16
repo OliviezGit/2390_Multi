@@ -15,9 +15,6 @@
  */
 #define REMOTE_READ_REFRESH 5U
 #define REMOTE_READ_EXPIRE 20U
-#ifndef REMOTE_READ_MAX_BYTES
-#define REMOTE_READ_MAX_BYTES 4U
-#endif
 
 typedef struct
 {
@@ -31,14 +28,21 @@ typedef struct
 
 #define REMOTE_READ(did, access, list, value) \
     { (did), (access), (list), (TUint16)sizeof(value), (TUint16)sizeof(value), &(value) }
+// The generator emits the capacity only when the map contains native arrays.
+#ifdef REMOTE_READ_MAX_BYTES
 #define REMOTE_READ_ARRAY(did, access, list, value, count) \
     { (did), (access), (list), (TUint16)((sizeof(value) / sizeof((value)[0]) == (count)) ? sizeof(value) : 0U), (TUint16)sizeof((value)[0]), &(value)[0] }
+#endif
 static const TRemoteDatasetRead m_catRemoteRead[] =
 {
     REMOTE_READ_FIELDS
 };
 #undef REMOTE_READ
+#ifdef REMOTE_READ_MAX_BYTES
 #undef REMOTE_READ_ARRAY
+#else
+#define REMOTE_READ_MAX_BYTES 4U
+#endif
 #define REMOTE_READ_COUNT (sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0]))
 
 #define REMOTE_LIST(list) &(list)

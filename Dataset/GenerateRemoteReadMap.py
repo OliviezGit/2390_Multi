@@ -48,6 +48,7 @@ def render():
     roots = []
     result = []
     max_bytes = 4
+    has_arrays = False
     seen = set()
     for i, name in enumerate(lists):
         if not re.search(r"\bgDbSync_t" + name + r"\b", acc):
@@ -94,11 +95,12 @@ def render():
             seen.add(did)
             args = f"0x{did:04X}U, 0x{int(mask,16):04X}U, {i}U, gDbSync_t{name}.{member}"
             if indexed:
+                has_arrays = True
                 max_bytes = max(max_bytes, 4 * dimension)
                 result.append(f"    REMOTE_READ_ARRAY({args}, {dimension}U),")
             else:
                 result.append(f"    REMOTE_READ({args}),")
-    if max_bytes > 4:
+    if has_arrays:
         prefix.append(f"#define REMOTE_READ_MAX_BYTES {max_bytes}U")
     for label, rows in (("REMOTE_READ_ROOTS", roots), ("REMOTE_READ_FIELDS", result)):
         if rows:
