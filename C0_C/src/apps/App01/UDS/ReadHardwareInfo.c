@@ -185,12 +185,13 @@ EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
     }
 #endif
     // Report the PN from the list selected by the PDT mapping after both owners are ready.
+    // Report the PN from the list selected by the PDT mapping after both owners are ready.
     if (u16Did == 0xF182U)
     {
-        const TUint16 u16PartNumberSize = (TUint16)sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn);
+        const TUint16 u16PartNumberSize = g_ctDatasetCfg.u16PartNumberSize;
 
         // A missing PN mapping cannot report an applied calibration.
-        if (boDatasetAppReady() != TRUE)
+        if ((boDatasetAppReady() != TRUE) || (g_ctDatasetCfg.pcu8PartNumber == NULL) || (u16PartNumberSize == 0U))
         {
             return UDS_COM_CNC;
         }
@@ -200,11 +201,10 @@ EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
         {
             return UDS_COM_RTL;
         }
-        (TVoid)memcpy(au8Data, gDb_tNvParamGeneral_1.au8DST_Arquus_Pn, u16PartNumberSize);
+        (TVoid)memcpy(au8Data, g_ctDatasetCfg.pcu8PartNumber, u16PartNumberSize);
         *pu16DataSize = u16PartNumberSize;
         return UDS_COM_PR;
     }
-    // Remote Dataset calibration reads only; unknown/local DIDs keep native MATCH handling.
     return eReadRemoteDatasetDid(cu8Instance, u16Did, u16MaxLen, au8Data, pu16DataSize);
 }
 

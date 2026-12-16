@@ -304,7 +304,10 @@ TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision
 }
 
 /** @details NONE rearme la detection ; les valeurs inconnues et la retrogradation sont ignorees. */
-static TBoolean boDatasetLifecycleAccept(EDatasetLifecycle *pePeerHandled, TUint8 u8Request)
+#if defined(COMPILER_SWITCH_TAR_HW)
+static
+#endif
+TBoolean boDatasetLifecycleAccept(EDatasetLifecycle *pePeerHandled, TUint8 u8Request)
 {
     // Sans marqueur, aucune annonce ne peut declencher d'arret.
     if (pePeerHandled == NULL)
@@ -442,7 +445,7 @@ TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8PeerRequest
     return boNew;
 }
 
-/** @details Le TON SigDelay et la butee d'appels bornent independamment l'attente. */
+/** @details Round up to full task cycles and saturate the independent timeout budget. */
 TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs)
 {
     const TUint16 u16Cycle = u16CoreGetCycleTime();
@@ -456,6 +459,7 @@ TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs)
     return (u32Calls > 65535UL) ? 65535U : (TUint16)u32Calls;
 }
 
+/** @details Le TON et la butee d'appels bornent independamment l'attente. */
 ERetVal eDatasetLifecycleWait(TDatasetLifecycle *ptLife)
 {
     const TUint16 u16MaxCalls = u16DatasetCallsForMs(DATASET_LIFECYCLE_FALLBACK_MS);

@@ -12,6 +12,7 @@
 
 /* INCLUDES ======================================================================================== */
 #include "Dataset.h"
+#include "DatasetProject.h"
 #include <App_Db.h>
 #include <App_Db_Acc.h>
 #include <ItfCore.h>
@@ -177,9 +178,10 @@ static TVoid vDatasetReceive(TBoolean boShutdown)
     }
     if (m_boRevoked == TRUE)
     {
-        // Le verrou interdit toujours d'exploiter la publication.
-        // Preserve the initiating timeout or identity mismatch for diagnosis.
+        // The authorization stays revoked. The project selects its existing DTC policy.
+#if DATASET_RETAIN_PEER_SYNC_CAUSE
         if ((m_eSyncState != DATASET_SYNC_TIMEOUT) && (m_eSyncState != DATASET_SYNC_VERSION))
+#endif
         {
             m_eSyncState = DATASET_SYNC_INVALID;
         }
@@ -261,7 +263,10 @@ TVoid vDatasetAppRun(TVoid)
     {
         // Ne pas reprendre le traitement a la suite d'un simple retour de publication.
         m_boRevoked = TRUE;
+        // Preserve the native project reporting of the cycle that revoked authorization.
+#if DATASET_RETAIN_PEER_SYNC_CAUSE
         if ((m_eSyncState != DATASET_SYNC_TIMEOUT) && (m_eSyncState != DATASET_SYNC_VERSION))
+#endif
         {
             m_eSyncState = DATASET_SYNC_INVALID;
         }

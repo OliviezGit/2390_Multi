@@ -46,7 +46,7 @@ ROLLBACK_CASES = (
     "typed_deferred_ambiguous_store",
 )
 OWNER_ROLLBACK_CASES = {
-    "App01": ("remote_write_readback", "remote_write_readback_timeout"),
+    "App01": ("remote_write_readback", "remote_write_readback_timeout", "trap_peer_partition"),
 }
 EXPECTED_TESTS = {
     "AppStartUp": {"TransportCreate", "AppLinCreate"},

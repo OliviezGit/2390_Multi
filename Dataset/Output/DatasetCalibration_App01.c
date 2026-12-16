@@ -132,5 +132,8 @@ const TDatasetCfg g_ctDatasetCfg =
     0x802FC000UL,
     m_catLists,
     (TUint16)(sizeof(m_catLists) / sizeof(m_catLists[0])),
-    m_capvParameters
+    m_capvParameters,
+    gDb_tNvParamGeneral_1.au8DST_Arquus_Pn,
+    (TUint16)sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn),
+    2U
 };

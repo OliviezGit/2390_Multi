@@ -1,11 +1,15 @@
-/* App01 diagnostic-only view of the native MATCH DB synchronization copies.
- * Included once by ReadHardwareInfo.c; no new native build rule or cross-core
- * pointer. Neither the snapshots nor their validity feed the Dataset safety gate.
+/**
+ * @file RemoteDatasetRead.inc
+ * @brief Read App02 calibration through native MATCH DB synchronization copies.
+ * @details Included by ReadHardwareInfo.c in App01. The generated map contains only
+ *          lists visible to App01 through PDT and does not publish Dataset authorization.
  */
 #include <App_Db_Acc.h>
 #include "UdsDatasetWrite.h"
 
-#define REMOTE_READ_LISTS 2U
+#include "RemoteDatasetReadMap.inc"
+
+#if REMOTE_READ_LISTS > 0U
 /* 10 ms App01 period: try a refresh after 50 ms, expire after 200 ms.
  * These are diagnostic freshness bounds, not safety timing requirements.
  */
@@ -25,10 +29,17 @@ typedef struct
     { (did), (access), (list), (TUint16)sizeof(value), &(value) }
 static const TRemoteDatasetRead m_catRemoteRead[] =
 {
-#include "RemoteDatasetReadMap.inc"
+    REMOTE_READ_FIELDS
 };
 #undef REMOTE_READ
 #define REMOTE_READ_COUNT (sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0]))
+
+#define REMOTE_LIST(list) &(list)
+static TVoid * const m_capvRemoteReadLists[REMOTE_READ_LISTS] =
+{
+    REMOTE_READ_ROOTS
+};
+#undef REMOTE_LIST
 
 static TDatasetSync m_atRemoteReadSync[REMOTE_READ_LISTS];
 static TUint8 m_au8RemoteReadAge[REMOTE_READ_LISTS];
@@ -40,10 +51,10 @@ static TUint8 m_u8RemoteReadNext;
 TVoid vUdsDatasetReadReset(TVoid)
 {
     TUint8 u8List;
-    m_atRemoteReadSync[0].pvList = &gDbSync_tNvParamGeneral_2;
-    m_atRemoteReadSync[1].pvList = &gDbSync_tNvParamGeneral_2_2;
     for (u8List = 0U; u8List < REMOTE_READ_LISTS; ++u8List)
     {
+        // Each list root points to the native local synchronization copy.
+        m_atRemoteReadSync[u8List].pvList = m_capvRemoteReadLists[u8List];
         m_atRemoteReadSync[u8List].boRequested = FALSE;
         m_atRemoteReadSync[u8List].u8UpdateCount = 0U;
         m_au8RemoteReadAge[u8List] = REMOTE_READ_EXPIRE;
@@ -222,3 +233,42 @@ static EUdsResponseCode eReadRemoteDatasetDid(TUint8 cu8Instance, TUint16 u16Did
     *pu16DataSize = pctItem->u16Size;
     return UDS_COM_PR;
 }
+
+#else
+/** @details There are no PDT App02 calibration copies to invalidate. */
+TVoid vUdsDatasetReadReset(TVoid)
+{
+}
+
+/** @details There are no PDT App02 calibration copies to refresh. */
+TVoid vUdsDatasetReadRun(TVoid)
+{
+}
+
+/** @details No DID is served by an App02 diagnostic snapshot in this configuration. */
+TBoolean boUdsDatasetReadPending(TUint16 u16Did)
+{
+    (TVoid)u16Did;
+    return FALSE;
+}
+
+/**
+ * @brief Delegate unhandled DIDs to the native UDS callback chain.
+ * @param[in] cu8Instance UDS instance, unused with an empty map.
+ * @param[in] u16Did Requested DID.
+ * @param[in] u16MaxLen Response capacity in bytes.
+ * @param[out] au8Data Response buffer, untouched.
+ * @param[out] pu16DataSize Response size, untouched.
+ * @retval UDS_COM_SFNS The project has no remote reads.
+ */
+static EUdsResponseCode eReadRemoteDatasetDid(TUint8 cu8Instance, TUint16 u16Did,
+    TUint16 u16MaxLen, TUint8 au8Data[], TUint16 *pu16DataSize)
+{
+    (TVoid)cu8Instance;
+    (TVoid)u16Did;
+    (TVoid)u16MaxLen;
+    (TVoid)au8Data;
+    (TVoid)pu16DataSize;
+    return UDS_COM_SFNS;
+}
+#endif /* REMOTE_READ_LISTS > 0U */

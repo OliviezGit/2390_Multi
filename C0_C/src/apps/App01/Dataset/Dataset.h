@@ -22,15 +22,22 @@
 //! 200 appels, soit 2 s a 10 ms. Garantit qu'aucune attente de Shutdown n'est infinie.
 #define DATASET_LIFECYCLE_FALLBACK_MS (2000UL)
 
-//! Verrou de trap : lecture du bloc App01 inhibee jusqu'au prochain demarrage C.
+//! Verrou de trap : lecture de FDS0 (bloc App01) inhibee jusqu'au prochain demarrage C.
 #define DATASET_TRAP_LOCK_FDS0 (0x01U)
-//! Verrou de trap : lecture du bloc App02 inhibee jusqu'au prochain demarrage C.
+//! Verrou de trap : lecture de FDS1 (bloc App02) inhibee jusqu'au prochain demarrage C.
 #define DATASET_TRAP_LOCK_FDS1 (0x02U)
+//! Taille en octets du DID 0xFD10 au8EcuTrapInfo (C0.dbmx, liste RamEcuDiagnostic).
+#define DATASET_TRAP_INFO_SIZE (20U)
 #if defined(COMPILER_SWITCH_TAR_HW)
 //! En HW, valeurs prises directement dans EMatchTrapType et ETtcTrapType (ItfBoardCenTtc2xxxAll.h).
 #define DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)             //!< Aucun trap enregistre.
 #define DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)       //!< Trap sans information detaillee.
 #define DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)E_TTC_TRAP_C4_T6_DIE)   //!< Data Memory Integrity Error.
+#else
+//! Sur PC, l'API de trap n'existe pas : copies des valeurs MATCH V_01_04 pour les tests CUnit.
+#define DATASET_TRAP_TYPE_NONE ((TUint8)0U)         //!< TRAP_TYPE_NONE.
+#define DATASET_TRAP_TYPE_UNKNOWN ((TUint8)13U)     //!< TRAP_TYPE_UNKNOWN.
+#define DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)27U)    //!< E_TTC_TRAP_C4_T6_DIE.
 #endif
 
 /* MODULE ENUMS ==================================================================================== */
@@ -73,6 +80,15 @@ typedef enum
     DATASET_EXCHANGE_CLOSING        //!< Annonce retiree, retour de l'acquittement a NONE attendu.
 } EDatasetExchangeStep;
 
+//! Resultat de la lecture du trap record MATCH, publie dans l'octet 1 du DID 0xFD10.
+typedef enum
+{
+    DATASET_TRAP_NOT_READ = 0,      //!< Record pas encore lu depuis le demarrage C.
+    DATASET_TRAP_EMPTY = 1,         //!< R_EMPTY : aucun trap enregistre.
+    DATASET_TRAP_RECORD = 2,        //!< R_OKAY : record lu et efface par MATCH.
+    DATASET_TRAP_READ_FAILED = 3    //!< Autre code de retour : record inexploitable.
+} EDatasetTrapRead;
+
 /* MODULE STRUCTURES ============================================================================== */
 typedef struct
 {
@@ -89,6 +105,9 @@ typedef struct
     const TDatasetListCfg *pctLists; //!< Lists in block order, with persistent identity fields.
     TUint16 u16ListCount;           //!< Number of owner lists in pctLists.
     TVoid * const *cppvParameters;  //!< Native parameter addresses in block order.
+    const TUint8 *pcu8PartNumber;    //!< App01 F182 field, NULL when absent.
+    TUint16 u16PartNumberSize;      //!< Size of F182 field in bytes.
+    TUint8 u8PeerPartition;         //!< MATCH partition from the peer task configuration.
 } TDatasetCfg;
 
 typedef struct
@@ -129,6 +148,21 @@ typedef struct
     TBoolean boWaitDone;            //!< Attente du Shutdown courant terminee.
 } TDatasetLifecycle;
 
+//! Copie portable du trap record MATCH (TTrapStatus et TTrapInfoType n'existent qu'en HW).
+//! Les champs U8 reprennent les valeurs numeriques des enumerations MATCH sans conversion.
+typedef struct
+{
+    TUint32 u32Deadd;               //!< TTrapInfoType.u32AddrOfAccess (registre DEADD).
+    TUint32 u32Dstr;                //!< TTrapInfoType.uDstr.u32UnsignedAccess (registre DSTR).
+    TUint32 u32Datr;                //!< TTrapInfoType.uDatr.u32UnsignedAccess (registre DATR).
+    TUint8 u8Type;                  //!< TTrapStatus.eTrapType (EMatchTrapType).
+    TUint8 u8Origin;                //!< TTrapStatus.eTrapOrigin (EMatchTrapOrigin).
+    TUint8 u8Core;                  //!< TTrapStatus.u8Core : coeur ayant subi le trap.
+    TUint8 u8Tcn;                   //!< TTrapInfoType.u8Tcn : classe materielle du trap.
+    TUint8 u8Tin;                   //!< TTrapInfoType.u8Tin : identifiant materiel du trap.
+    TUint8 u8TtcTrap;               //!< TTrapInfoType.eTtcTrap (ETtcTrapType).
+} TDatasetTrapRecord;
+
 /* GLOBAL VARIABLES DECLARATIONS ================================================================== */
 extern const TDatasetCfg g_ctDatasetCfg;  //!< Mapping genere a partir de C0.dbmx, dans chaque App.
 
@@ -166,6 +200,18 @@ extern ERetVal eDatasetSync(TDatasetSync *ptSync);
 //! @pre La copie distante a termine sa synchronisation MATCH.
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
+
+#if defined(COMPILER_SWITCH_TAR_PC)
+//! @brief Prend en compte une annonce de cycle de vie lue chez le pair.
+//! @param[in,out] pePeerHandled Derniere annonce prise en compte, conservee en RAM.
+//! @param[in] u8Request Annonce brute lue dans une copie MATCH fraiche.
+//! @retval TRUE Nouvelle annonce SHUTDOWN ou WARM_RESET a traiter une seule fois.
+//! @retval FALSE Aucune annonce, annonce deja traitee, valeur hors plage ou pointeur NULL.
+//! @pre Appele uniquement apres un retour R_OKAY de eDatasetSync.
+//! @note NONE rearme la detection. Une valeur hors plage ne modifie rien. WARM_RESET n'est
+//!       jamais retrograde en SHUTDOWN : un redemarrage deja traite ne peut pas etre perdu.
+extern TBoolean boDatasetLifecycleAccept(EDatasetLifecycle *pePeerHandled, TUint8 u8Request);
+#endif
 
 //! @brief Indique si la perte d'autorisation doit armer le verrou Dataset.
 //! @param[in] boWasReady Autorisation du cycle precedent.
@@ -224,6 +270,17 @@ extern ERetVal eDatasetLifecycleWait(TDatasetLifecycle *ptLife);
 //! @brief Convert a timeout to a bounded number of native application cycles.
 extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
 
+#if defined(COMPILER_SWITCH_TAR_PC)
+//! @brief Classe le resultat d'une lecture du trap record et pose au besoin le verrou FDS.
+//! @param[in] eResult Code retourne par eCoreGetEcuTrapInfo (R_OKAY, R_EMPTY ou autre).
+//! @param[in] pctRecord Record converti, lu seulement si eResult vaut R_OKAY ; NULL accepte.
+//! @details Seul un trap C4/T6 DIE detaille (type ni NONE ni UNKNOWN) sur le coeur d'App01 ou d'App02
+//!          pose DATASET_TRAP_LOCK_FDS0 ou DATASET_TRAP_LOCK_FDS1. Le verrou n'est jamais
+//!          efface : seul un demarrage C (RAM effacee) le remet a zero. Le dernier resultat
+//!          et le dernier record R_OKAY alimentent le DID 0xFD10.
+//! @pre App01 uniquement, avant AppInit (eAppPreStart) ; non reentrante.
+extern TVoid vDatasetAppTrapApply(ERetVal eResult, const TDatasetTrapRecord *pctRecord);
+#endif
 //! @brief Lit une fois par demarrage C le trap record MATCH (App01).
 //! @details En HW, appelle eCoreGetEcuTrapInfo, qui efface le record. Sur PC, l'API
 //!          n'existe pas : le resultat R_EMPTY est applique.

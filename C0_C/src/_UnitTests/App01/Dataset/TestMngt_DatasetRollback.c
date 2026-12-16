@@ -21,7 +21,32 @@ TBoolean boUdsMngtWarmResetRequested(TVoid) { return FALSE; }
 TBoolean boUdsMngtBrblReady(TVoid) { return TRUE; }
 EAccLevel ePtcUdsGetAccessLevel(TUint8 u8Instance) { (void)u8Instance; return ACC_DEVELOPMENT; }
 TVoid vPrint(const TChar *pcchText, ...) { (void)pcchText; }
+TAppCfg gApp_tCfg; //!< The App01 fixture executes on the native App01 partition, CPU0.
 TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
+
+/**
+ * @brief Verify that only the configured TTC2390 application CPUs lock a Dataset block.
+ * @pre Runs in the standalone App01 PC fixture with no retained trap.
+ */
+static TVoid vTestTrapPeerPartition(TVoid)
+{
+    TDatasetTrapRecord tRecord = {0};
+
+    // The same C4/T6 DIE on the unused CPU1 must not block App02 on TTC2390.
+    tRecord.u8Type = 4U;
+    tRecord.u8TtcTrap = DATASET_TRAP_TTC_C4_T6_DIE;
+    tRecord.u8Core = 1U;
+    vDatasetAppTrapApply(R_OKAY, &tRecord);
+    CU_ASSERT_EQUAL(m_u8TrapLock, 0U);
+
+    // CPU2 owns App02 and must inhibit the peer block only.
+    tRecord.u8Core = 2U;
+    vDatasetAppTrapApply(R_OKAY, &tRecord);
+    CU_ASSERT_EQUAL(m_u8TrapLock, DATASET_TRAP_LOCK_FDS1);
+    vDatasetTrapPublish();
+    CU_ASSERT_EQUAL(gDb_tRamEcuDiagnostic.au8EcuTrapInfo[4], 2U);
+}
+
 TDbNvParamGeneral_2 gDbSync_tNvParamGeneral_2;
 TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2;
 static TBoolean aboRemoteCopyReady[REMOTE_READ_LISTS];
@@ -1027,6 +1052,7 @@ CU_ErrorCode eTestMngtAddDatasetRollback(CU_pSuite pSuite)
         || (CU_add_test(pSuite, "typed_enum_domain", vTestTypedEnumDomain) == NULL)
         || (CU_add_test(pSuite, "typed_deferred_ambiguous_store", vTestTypedDeferredAmbiguousStore) == NULL)
 #if defined(OWNER_APP01)
+        || (CU_add_test(pSuite, "trap_peer_partition", vTestTrapPeerPartition) == NULL)
         || (CU_add_test(pSuite, "remote_write_readback", vTestRemoteWriteReadback) == NULL)
         || (CU_add_test(pSuite, "remote_write_readback_timeout", vTestRemoteWriteReadbackTimeout) == NULL)
 #endif

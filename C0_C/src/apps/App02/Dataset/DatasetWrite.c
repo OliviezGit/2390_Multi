@@ -14,11 +14,6 @@
 #include <string.h>
 
 /* LOCAL VARIABLE DEFINITIONS ===================================================================== */
-#if defined(COMPILER_SWITCH_TAR_HW) && defined(TTC2390_TEST_NVM_REFUSAL)
-//! One-shot TRACE32 request for this DID. Zero means no injected failure.
-volatile TUint16 g_u16TestNvRefusalDidApp02;
-#endif
-
 static TMessageHandle m_tMessage;
 static TUint64 m_u64Request;
 static TBoolean m_boQueued;
@@ -314,17 +309,7 @@ static EUdsResponseCode eDatasetWriteStart(TVoid)
     }
 
     // Save the complete addressed list, retaining the native CRC and Dataset identity.
-#if defined(COMPILER_SWITCH_TAR_HW) && defined(TTC2390_TEST_NVM_REFUSAL)
-    if ((u16Did != 0U) && (g_u16TestNvRefusalDidApp02 == u16Did))
-    {
-        g_u16TestNvRefusalDidApp02 = 0U;
-        eResult = R_NV_STORE;
-    }
-    else
-#endif
-    {
-        eResult = eCoreDbStoreList(pctList->ptListRoot);
-    }
+    eResult = eCoreDbStoreList(pctList->ptListRoot);
     if (eResult != R_OKAY)
     {
         return eDatasetWriteAbort(u8Dim, (eResult == R_BUSY) ? UDS_COM_BRR : UDS_COM_GPF);

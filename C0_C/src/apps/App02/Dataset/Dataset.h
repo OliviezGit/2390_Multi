@@ -153,6 +153,18 @@ extern ERetVal eDatasetSync(TDatasetSync *ptSync);
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
 
+#if defined(COMPILER_SWITCH_TAR_PC)
+//! @brief Prend en compte une annonce de cycle de vie lue chez le pair.
+//! @param[in,out] pePeerHandled Derniere annonce prise en compte, conservee en RAM.
+//! @param[in] u8Request Annonce brute lue dans une copie MATCH fraiche.
+//! @retval TRUE Nouvelle annonce SHUTDOWN ou WARM_RESET a traiter une seule fois.
+//! @retval FALSE Aucune annonce, annonce deja traitee, valeur hors plage ou pointeur NULL.
+//! @pre Appele uniquement apres un retour R_OKAY de eDatasetSync.
+//! @note NONE rearme la detection. Une valeur hors plage ne modifie rien. WARM_RESET n'est
+//!       jamais retrograde en SHUTDOWN : un redemarrage deja traite ne peut pas etre perdu.
+extern TBoolean boDatasetLifecycleAccept(EDatasetLifecycle *pePeerHandled, TUint8 u8Request);
+#endif
+
 //! @brief Indique si la perte d'autorisation doit armer le verrou Dataset.
 //! @param[in] boWasReady Autorisation du cycle precedent.
 //! @param[in] boReady Autorisation du cycle courant.

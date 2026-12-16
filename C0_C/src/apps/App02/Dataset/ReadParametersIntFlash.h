@@ -70,18 +70,27 @@ typedef struct
 //! @retval R_RANGE Une valeur est hors de sa plage PDT ou de son domaine enum.
 //! @pre Les buffers d'entree et de sortie ne se chevauchent pas.
 //! @note Appele pendant l'initialisation locale. Les sorties sont propres a la tache.
-
-//! @brief As above, additionally return the first invalid Excel row (zero on other errors).
+//! @param[out] pu16InvalidRow Optional Excel row 2..1001 on R_RANGE, zero otherwise.
 extern ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
     const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values,
     TUint16 *pu16InvalidRow);
 
+#if defined(COMPILER_SWITCH_TAR_PC)
+//! @brief Validate a local Dataset block using the same contract as eReadParametersIntFlashDetailed.
+//! @see eReadParametersIntFlashDetailed
+extern ERetVal eReadParametersIntFlash(const TDatasetBlockCfg *pctCfg,
+    const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values);
+#endif
+
+#if defined(COMPILER_SWITCH_TAR_PC)
 //! @brief Write one validated slot word using the destination's native storage width.
 //! @param[out] pvDestination Pointer to the mapped PDT scalar or array element.
 //! @param[in] eType Native MATCH type checked during block validation.
 //! @param[in] u32Value Validated encoded word, with IEEE 754 bits for F32.
 //! @pre The mapped object has the declared native MATCH type and the word already passed validation.
-//! @warning Do not use this byte-copy function for a generated C enum. Use a typed mapping assignment after validating its ABI.
+//! @warning Use vDatasetWriteConfiguredValue for generated C enums.
+extern TVoid vDatasetWriteValue(TVoid *pvDestination, EVarTyp eType, TUint32 u32Value);
+#endif
 
 //! @brief Write a validated slot using the generated enum writer or native byte-copy path.
 //! @pre pctValue and destination are valid and the complete block passed validation.

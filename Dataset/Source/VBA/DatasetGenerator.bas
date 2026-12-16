@@ -230,7 +230,14 @@ Private Function RenderMapping(ByRef apps() As CalibrationApp, ByVal owner As Lo
     lines.Add "    0x" & HexAddress(apps(owner).fdsAddress) & "UL,"
     lines.Add "    m_catLists,"
     lines.Add "    (TUint16)(sizeof(m_catLists) / sizeof(m_catLists[0])),"
-    lines.Add "    m_capvParameters"
+    If owner = 0 Then
+        lines.Add "    m_capvParameters,"
+        lines.Add "    " & apps(owner).PartNumber & ","
+        lines.Add "    (TUint16)sizeof(" & apps(owner).PartNumber & "),"
+        lines.Add "    " & apps(1 - owner).cpu & "U"
+    Else
+        lines.Add "    m_capvParameters"
+    End If
     lines.Add "};"
     RenderMapping = JoinLines(lines)
 End Function
