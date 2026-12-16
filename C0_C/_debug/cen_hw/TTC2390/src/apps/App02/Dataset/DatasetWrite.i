@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 9
-#define _TTC_BUILD_DATE_HOUR_ 8
-#define _TTC_BUILD_DATE_MINUTE_ 25
+#define _TTC_BUILD_DATE_DAY_ 16
+#define _TTC_BUILD_DATE_HOUR_ 15
+#define _TTC_BUILD_DATE_MINUTE_ 19
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5979,11 +5979,11 @@ typedef struct
     TUint32 u32Revision;
     TUint8 au8Pair[(32U)];
 } TDatasetBlockInfo;
-# 75 "./src/apps/App02/Dataset/ReadParametersIntFlash.h"
+# 74 "./src/apps/App02/Dataset/ReadParametersIntFlash.h"
 extern ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
     const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values,
     TUint16 *pu16InvalidRow);
-# 88 "./src/apps/App02/Dataset/ReadParametersIntFlash.h"
+# 97 "./src/apps/App02/Dataset/ReadParametersIntFlash.h"
 extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value);
 # 13 "./src/apps/App02/Dataset/Dataset.h" 2
 
@@ -6114,12 +6114,7 @@ extern ERetVal eDatasetSync(TDatasetSync *ptSync);
 # 153 "./src/apps/App02/Dataset/Dataset.h"
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
-
-
-
-
-
-
+# 173 "./src/apps/App02/Dataset/Dataset.h"
 extern TBoolean boDatasetLossLatched(TBoolean boWasReady, TBoolean boReady, TBoolean boAnnounced);
 
 
@@ -6138,10 +6133,10 @@ extern void vDatasetLifecycleInit(TDatasetLifecycle *ptLife);
 
 
 extern EDatasetLifecycle eDatasetLifecyclePublished(const TDatasetLifecycle *pctLife);
-# 188 "./src/apps/App02/Dataset/Dataset.h"
+# 200 "./src/apps/App02/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleOpen(TDatasetLifecycle *ptLife, EDatasetLifecycle eRequest,
     TBoolean boPublishedValid);
-# 201 "./src/apps/App02/Dataset/Dataset.h"
+# 213 "./src/apps/App02/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8PeerRequest,
     TUint8 u8PeerAck, TBoolean boShutdown);
 
@@ -7302,11 +7297,6 @@ size_t strnlen_s(const char *, size_t);
 # 15 "src/apps/App02/Dataset/DatasetWrite.c" 2
 
 
-
-
-
-
-
 static TMessageHandle m_tMessage;
 static TUint64 m_u64Request;
 static TBoolean m_boQueued;
@@ -7322,7 +7312,7 @@ static TUint8 m_u8ElementBytes;
 static TBoolean m_boRollbackOnly;
 static EUdsResponseCode m_eDeferredFailure;
 static TUint16 m_u16NvRequest;
-# 45 "src/apps/App02/Dataset/DatasetWrite.c"
+# 40 "src/apps/App02/Dataset/DatasetWrite.c"
 static void vDatasetWriteReply(void)
 {
     const TUint64 u64Reply = ((TUint64)DATASET_WRITE_REPLY << DATASET_WRITE_TAG_SHIFT) | (TUint64)m_eReply;
@@ -7562,7 +7552,7 @@ static ERetVal eDatasetWriteCheckDomains(const TDatasetCfg *pctCfg, const void *
     }
     return R_OKAY;
 }
-# 212 "src/apps/App02/Dataset/DatasetWrite.c" 2
+# 207 "src/apps/App02/Dataset/DatasetWrite.c" 2
 
 
 
@@ -7666,10 +7656,9 @@ static EUdsResponseCode eDatasetWriteStart(void)
                 (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF);
         }
     }
-# 325 "src/apps/App02/Dataset/DatasetWrite.c"
-    {
-        eResult = eCoreDbStoreList(pctList->ptListRoot);
-    }
+
+
+    eResult = eCoreDbStoreList(pctList->ptListRoot);
     if (eResult != R_OKAY)
     {
         return eDatasetWriteAbort(u8Dim, (eResult == R_BUSY) ? UDS_COM_BRR : UDS_COM_GPF);

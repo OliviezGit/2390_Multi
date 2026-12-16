@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 9
-#define _TTC_BUILD_DATE_HOUR_ 8
-#define _TTC_BUILD_DATE_MINUTE_ 25
+#define _TTC_BUILD_DATE_DAY_ 16
+#define _TTC_BUILD_DATE_HOUR_ 15
+#define _TTC_BUILD_DATE_MINUTE_ 19
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -5320,11 +5320,11 @@ typedef struct
     TUint32 u32Revision;
     TUint8 au8Pair[(32U)];
 } TDatasetBlockInfo;
-# 75 "src/apps/App01/Dataset/ReadParametersIntFlash.h"
+# 74 "src/apps/App01/Dataset/ReadParametersIntFlash.h"
 extern ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
     const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values,
     TUint16 *pu16InvalidRow);
-# 88 "src/apps/App01/Dataset/ReadParametersIntFlash.h"
+# 97 "src/apps/App01/Dataset/ReadParametersIntFlash.h"
 extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value);
 # 9 "src/apps/App01/Dataset/ReadParametersIntFlash.c" 2
 # 1 "c:\\hightec\\toolchains\\tricore\\v4.9.4.1\\tricore\\include\\string.h" 1 3
@@ -5942,7 +5942,10 @@ static TUint8 u8DatasetValueSize(EVarTyp eType)
 }
 
 
-static void vDatasetWriteValue(void *pvDestination, EVarTyp eType, TUint32 u32Value)
+
+static
+
+void vDatasetWriteValue(void *pvDestination, EVarTyp eType, TUint32 u32Value)
 {
 
     switch (u8DatasetValueSize(eType))
@@ -5985,7 +5988,7 @@ static TUint32 u32DatasetFloatOrder(TUint32 u32Word)
     }
     return ((u32Word & u32SignMask) != 0U) ? ~u32Word : (u32Word ^ u32SignMask);
 }
-# 174 "src/apps/App01/Dataset/ReadParametersIntFlash.c"
+# 177 "src/apps/App01/Dataset/ReadParametersIntFlash.c"
 static ERetVal eDatasetCheckFloat(const TDatasetValueCfg *pctValue, TUint32 u32Value)
 {
     const TUint32 u32ExponentMask = 0x7F800000UL;
@@ -6014,7 +6017,7 @@ static ERetVal eDatasetCheckFloat(const TDatasetValueCfg *pctValue, TUint32 u32V
     u32Key = u32DatasetFloatOrder(u32Value);
     return ((u32Key >= u32Min) && (u32Key <= u32Max)) ? R_OKAY : R_RANGE;
 }
-# 211 "src/apps/App01/Dataset/ReadParametersIntFlash.c"
+# 214 "src/apps/App01/Dataset/ReadParametersIntFlash.c"
 static ERetVal eDatasetCheckValue(const TDatasetValueCfg *pctValue, TUint32 u32Value)
 {
     TUint32 u32TypeMin = 0U;
@@ -6179,9 +6182,7 @@ ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
     }
     return R_OKAY;
 }
-
-
-
+# 390 "src/apps/App01/Dataset/ReadParametersIntFlash.c"
 void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value)
 {
     if (pctValue->pfWrite != ((void *)0))

@@ -1332,7 +1332,7 @@ m_aau32Keys:
 	.file 28 "src/apps/App01/UDS/ReadHardwareInfo.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x3e9e
+	.uaword	0x3e9f
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -4657,7 +4657,7 @@ m_aau32Keys:
 	.uaword	.LLST33
 	.uleb128 0x1d
 	.uaword	.LVL81
-	.uaword	0x3b2a
+	.uaword	0x3b2b
 	.uaword	0x3486
 	.uleb128 0x1e
 	.byte	0x1
@@ -4667,7 +4667,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1f
 	.uaword	.LVL83
-	.uaword	0x3b5e
+	.uaword	0x3b5f
 	.uleb128 0x1e
 	.byte	0x1
 	.byte	0x64
@@ -4733,7 +4733,7 @@ m_aau32Keys:
 	.uaword	.LLST39
 	.uleb128 0x1d
 	.uaword	.LVL86
-	.uaword	0x3b93
+	.uaword	0x3b94
 	.uaword	0x355f
 	.uleb128 0x1e
 	.byte	0x1
@@ -4768,7 +4768,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1f
 	.uaword	.LVL87
-	.uaword	0x3bcc
+	.uaword	0x3bcd
 	.uleb128 0x1e
 	.byte	0x1
 	.byte	0x65
@@ -4838,7 +4838,7 @@ m_aau32Keys:
 	.uaword	0x2e4e
 	.uleb128 0x1d
 	.uaword	.LVL89
-	.uaword	0x3c08
+	.uaword	0x3c09
 	.uaword	0x360f
 	.uleb128 0x1e
 	.byte	0x1
@@ -4854,7 +4854,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL91
-	.uaword	0x3c3e
+	.uaword	0x3c3f
 	.uaword	0x362c
 	.uleb128 0x1e
 	.byte	0x1
@@ -4874,16 +4874,16 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1c
 	.uaword	.LVL92
-	.uaword	0x3c7e
+	.uaword	0x3c7f
 	.uleb128 0x1c
 	.uaword	.LVL93
-	.uaword	0x3c9c
+	.uaword	0x3c9d
 	.uleb128 0x1c
 	.uaword	.LVL94
-	.uaword	0x3cbb
+	.uaword	0x3cbc
 	.uleb128 0x1d
 	.uaword	.LVL95
-	.uaword	0x3cd6
+	.uaword	0x3cd7
 	.uaword	0x365a
 	.uleb128 0x1e
 	.byte	0x1
@@ -4893,7 +4893,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL96
-	.uaword	0x3d00
+	.uaword	0x3d01
 	.uaword	0x366d
 	.uleb128 0x1e
 	.byte	0x1
@@ -4903,7 +4903,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL97
-	.uaword	0x3d2a
+	.uaword	0x3d2b
 	.uaword	0x3680
 	.uleb128 0x1e
 	.byte	0x1
@@ -4913,7 +4913,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL98
-	.uaword	0x3d55
+	.uaword	0x3d56
 	.uaword	0x369a
 	.uleb128 0x1e
 	.byte	0x1
@@ -4930,7 +4930,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL100
-	.uaword	0x3d8e
+	.uaword	0x3d8f
 	.uaword	0x36b6
 	.uleb128 0x1e
 	.byte	0x1
@@ -4946,7 +4946,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL103
-	.uaword	0x3dbf
+	.uaword	0x3dc0
 	.uaword	0x36d2
 	.uleb128 0x1e
 	.byte	0x1
@@ -4965,7 +4965,7 @@ m_aau32Keys:
 	.uaword	0x341c
 	.uleb128 0x1d
 	.uaword	.LVL110
-	.uaword	0x3def
+	.uaword	0x3df0
 	.uaword	0x36ff
 	.uleb128 0x1e
 	.byte	0x1
@@ -4992,7 +4992,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL114
-	.uaword	0x3c3e
+	.uaword	0x3c3f
 	.uaword	0x371c
 	.uleb128 0x1e
 	.byte	0x1
@@ -5037,7 +5037,7 @@ m_aau32Keys:
 	.uaword	.LLST43
 	.uleb128 0x1d
 	.uaword	.LVL121
-	.uaword	0x3e22
+	.uaword	0x3e23
 	.uaword	0x377b
 	.uleb128 0x1e
 	.byte	0x1
@@ -5057,7 +5057,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL123
-	.uaword	0x3e58
+	.uaword	0x3e59
 	.uaword	0x37af
 	.uleb128 0x1e
 	.byte	0x1
@@ -5081,7 +5081,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL127
-	.uaword	0x3e58
+	.uaword	0x3e59
 	.uaword	0x37c8
 	.uleb128 0x1e
 	.byte	0x1
@@ -5097,7 +5097,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1d
 	.uaword	.LVL128
-	.uaword	0x3e58
+	.uaword	0x3e59
 	.uaword	0x37e1
 	.uleb128 0x1e
 	.byte	0x1
@@ -5113,7 +5113,7 @@ m_aau32Keys:
 	.byte	0
 	.uleb128 0x1f
 	.uaword	.LVL129
-	.uaword	0x3e89
+	.uaword	0x3e8a
 	.uleb128 0x1e
 	.byte	0x1
 	.byte	0x64
@@ -5355,11 +5355,11 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x5c8
 	.byte	0x1
-	.uleb128 0x2f
+	.uleb128 0x2e
 	.byte	0x1
 	.string	"boDatasetAppWarmResetAllowed"
 	.byte	0x1b
-	.byte	0xfc
+	.uahalf	0x135
 	.byte	0x1
 	.uaword	0x5c8
 	.byte	0x1
@@ -5371,7 +5371,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x593
 	.byte	0x1
-	.uaword	0x3b5e
+	.uaword	0x3b5f
 	.uleb128 0x11
 	.uaword	0x19db
 	.uleb128 0x11
@@ -5385,7 +5385,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x593
 	.byte	0x1
-	.uaword	0x3b93
+	.uaword	0x3b94
 	.uleb128 0x11
 	.uaword	0x19db
 	.uleb128 0x11
@@ -5399,7 +5399,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x21e1
 	.byte	0x1
-	.uaword	0x3bcc
+	.uaword	0x3bcd
 	.uleb128 0x11
 	.uaword	0x5d8
 	.uleb128 0x11
@@ -5419,7 +5419,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x21e1
 	.byte	0x1
-	.uaword	0x3c08
+	.uaword	0x3c09
 	.uleb128 0x11
 	.uaword	0x5d8
 	.uleb128 0x11
@@ -5439,7 +5439,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x593
 	.byte	0x1
-	.uaword	0x3c3e
+	.uaword	0x3c3f
 	.uleb128 0x11
 	.uaword	0x19db
 	.uleb128 0x11
@@ -5453,7 +5453,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x593
 	.byte	0x1
-	.uaword	0x3c7e
+	.uaword	0x3c7f
 	.uleb128 0x11
 	.uaword	0x2248
 	.uleb128 0x11
@@ -5491,7 +5491,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x635
 	.byte	0x1
-	.uaword	0x3d00
+	.uaword	0x3d01
 	.uleb128 0x11
 	.uaword	0x19db
 	.byte	0
@@ -5503,7 +5503,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x635
 	.byte	0x1
-	.uaword	0x3d2a
+	.uaword	0x3d2b
 	.uleb128 0x11
 	.uaword	0x19db
 	.byte	0
@@ -5515,7 +5515,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x635
 	.byte	0x1
-	.uaword	0x3d55
+	.uaword	0x3d56
 	.uleb128 0x11
 	.uaword	0x19db
 	.byte	0
@@ -5527,7 +5527,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x593
 	.byte	0x1
-	.uaword	0x3d8e
+	.uaword	0x3d8f
 	.uleb128 0x11
 	.uaword	0x635
 	.uleb128 0x11
@@ -5543,7 +5543,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x593
 	.byte	0x1
-	.uaword	0x3dbf
+	.uaword	0x3dc0
 	.uleb128 0x11
 	.uaword	0x19db
 	.uleb128 0x11
@@ -5557,7 +5557,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x593
 	.byte	0x1
-	.uaword	0x3def
+	.uaword	0x3df0
 	.uleb128 0x11
 	.uaword	0x19db
 	.uleb128 0x11
@@ -5571,7 +5571,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x593
 	.byte	0x1
-	.uaword	0x3e22
+	.uaword	0x3e23
 	.uleb128 0x11
 	.uaword	0x5d8
 	.uleb128 0x11
@@ -5587,7 +5587,7 @@ m_aau32Keys:
 	.byte	0x1
 	.uaword	0x5d8
 	.byte	0x1
-	.uaword	0x3e58
+	.uaword	0x3e59
 	.uleb128 0x11
 	.uaword	0x19db
 	.byte	0
@@ -5598,9 +5598,9 @@ m_aau32Keys:
 	.byte	0x76
 	.byte	0x1
 	.byte	0x1
-	.uaword	0x3e83
+	.uaword	0x3e84
 	.uleb128 0x11
-	.uaword	0x3e83
+	.uaword	0x3e84
 	.uleb128 0x11
 	.uaword	0x5d8
 	.uleb128 0x11
@@ -5618,7 +5618,7 @@ m_aau32Keys:
 	.uaword	0x593
 	.byte	0x1
 	.uleb128 0x11
-	.uaword	0x3e83
+	.uaword	0x3e84
 	.byte	0
 	.byte	0
 .section .debug_abbrev,"",@progbits
@@ -8034,13 +8034,13 @@ m_aau32Keys:
 	.string	"_TTC_BUILD_DATE_MONTH_ 12"
 	.byte	0x1
 	.uleb128 0x3
-	.string	"_TTC_BUILD_DATE_DAY_ 9"
+	.string	"_TTC_BUILD_DATE_DAY_ 16"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 8"
+	.string	"_TTC_BUILD_DATE_HOUR_ 15"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 25"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 19"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -10742,7 +10742,7 @@ m_aau32Keys:
 	.uleb128 0x18
 	.string	"DATASET_PAIR_SIZE (32U)"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.Dataset.h.20.cade11f66830ebaddd582bc8b60cf1d5,comdat
+.section .debug_macro,"G",@progbits,wm4.Dataset.h.20.4b0e40e4fdbe3513f86dcab34104a60c,comdat
 .Ldebug_macro39:
 	.uahalf	0x4
 	.byte	0
@@ -10759,13 +10759,16 @@ m_aau32Keys:
 	.uleb128 0x1c
 	.string	"DATASET_TRAP_LOCK_FDS1 (0x02U)"
 	.byte	0x1
-	.uleb128 0x1f
-	.string	"DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)"
-	.byte	0x1
-	.uleb128 0x20
-	.string	"DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)"
+	.uleb128 0x1e
+	.string	"DATASET_TRAP_INFO_SIZE (20U)"
 	.byte	0x1
 	.uleb128 0x21
+	.string	"DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)"
+	.byte	0x1
+	.uleb128 0x22
+	.string	"DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)"
+	.byte	0x1
+	.uleb128 0x23
 	.string	"DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)E_TTC_TRAP_C4_T6_DIE)"
 	.byte	0
 .section .debug_line,"",@progbits

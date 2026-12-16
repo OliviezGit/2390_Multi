@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 9
-#define _TTC_BUILD_DATE_HOUR_ 8
-#define _TTC_BUILD_DATE_MINUTE_ 25
+#define _TTC_BUILD_DATE_DAY_ 16
+#define _TTC_BUILD_DATE_HOUR_ 15
+#define _TTC_BUILD_DATE_MINUTE_ 19
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6835,11 +6835,11 @@ typedef struct
     TUint32 u32Revision;
     TUint8 au8Pair[(32U)];
 } TDatasetBlockInfo;
-# 75 "./src/apps/App01/Dataset/ReadParametersIntFlash.h"
+# 74 "./src/apps/App01/Dataset/ReadParametersIntFlash.h"
 extern ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
     const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values,
     TUint16 *pu16InvalidRow);
-# 88 "./src/apps/App01/Dataset/ReadParametersIntFlash.h"
+# 97 "./src/apps/App01/Dataset/ReadParametersIntFlash.h"
 extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value);
 # 13 "./src/apps/App01/Dataset/Dataset.h" 2
 
@@ -6859,13 +6859,13 @@ extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValu
 
 #define DATASET_TRAP_LOCK_FDS1 (0x02U)
 
+#define DATASET_TRAP_INFO_SIZE (20U)
+
 
 #define DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)
 #define DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)
 #define DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)E_TTC_TRAP_C4_T6_DIE)
-
-
-
+# 44 "./src/apps/App01/Dataset/Dataset.h"
 typedef enum
 {
     DATASET_UNCHECKED = 0,
@@ -6906,6 +6906,15 @@ typedef enum
 } EDatasetExchangeStep;
 
 
+typedef enum
+{
+    DATASET_TRAP_NOT_READ = 0,
+    DATASET_TRAP_EMPTY = 1,
+    DATASET_TRAP_RECORD = 2,
+    DATASET_TRAP_READ_FAILED = 3
+} EDatasetTrapRead;
+
+
 typedef struct
 {
     TDbListRoot *ptList;
@@ -6921,6 +6930,9 @@ typedef struct
     const TDatasetListCfg *pctLists;
     TUint16 u16ListCount;
     void * const *cppvParameters;
+    const TUint8 *pcu8PartNumber;
+    TUint16 u16PartNumberSize;
+    TUint8 u8PeerPartition;
 } TDatasetCfg;
 
 typedef struct
@@ -6962,6 +6974,21 @@ typedef struct
 } TDatasetLifecycle;
 
 
+
+typedef struct
+{
+    TUint32 u32Deadd;
+    TUint32 u32Dstr;
+    TUint32 u32Datr;
+    TUint8 u8Type;
+    TUint8 u8Origin;
+    TUint8 u8Core;
+    TUint8 u8Tcn;
+    TUint8 u8Tin;
+    TUint8 u8TtcTrap;
+} TDatasetTrapRecord;
+
+
 extern const TDatasetCfg g_ctDatasetCfg;
 
 
@@ -6971,7 +6998,7 @@ extern const TDatasetCfg g_ctDatasetCfg;
 
 
 extern void vDatasetInit(TDataset *ptDataset, const TDatasetCfg *pctCfg);
-# 150 "./src/apps/App01/Dataset/Dataset.h"
+# 184 "./src/apps/App01/Dataset/Dataset.h"
 extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
@@ -6981,15 +7008,10 @@ extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
 extern ERetVal eDatasetSync(TDatasetSync *ptSync);
-# 167 "./src/apps/App01/Dataset/Dataset.h"
+# 201 "./src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
-
-
-
-
-
-
+# 221 "./src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLossLatched(TBoolean boWasReady, TBoolean boReady, TBoolean boAnnounced);
 
 
@@ -7008,10 +7030,10 @@ extern void vDatasetLifecycleInit(TDatasetLifecycle *ptLife);
 
 
 extern EDatasetLifecycle eDatasetLifecyclePublished(const TDatasetLifecycle *pctLife);
-# 202 "./src/apps/App01/Dataset/Dataset.h"
+# 248 "./src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleOpen(TDatasetLifecycle *ptLife, EDatasetLifecycle eRequest,
     TBoolean boPublishedValid);
-# 215 "./src/apps/App01/Dataset/Dataset.h"
+# 261 "./src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8PeerRequest,
     TUint8 u8PeerAck, TBoolean boShutdown);
 
@@ -7023,11 +7045,7 @@ extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8Peer
 extern ERetVal eDatasetLifecycleWait(TDatasetLifecycle *ptLife);
 
 extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
-
-
-
-
-
+# 288 "./src/apps/App01/Dataset/Dataset.h"
 extern void vDatasetAppTrapCheck(void);
 
 
@@ -7569,6 +7587,8 @@ size_t strnlen_s(const char *, size_t);
 
 
 
+
+
 # 1 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.h" 1
 # 16 "./src/apps/App01/AUTO_CEN_TTC2390/App_Db_Acc.h"
 #define __APP_DB_ACC_H__ 
@@ -7618,7 +7638,7 @@ typedef struct
 extern TDbNvParamGeneral_2 gDbSync_tNvParamGeneral_2;
 extern TDbNvParamGeneral_2_2 gDbSync_tNvParamGeneral_2_2;
 extern TDbRamDatasetStatusApp02 gDbSync_tRamDatasetStatusApp02;
-# 6 "src/apps/App01/UDS/RemoteDatasetRead.inc" 2
+# 8 "src/apps/App01/UDS/RemoteDatasetRead.inc" 2
 # 1 "src/apps/App01/UDS/UdsDatasetWrite.h" 1
 
 
@@ -7650,9 +7670,20 @@ extern ERetVal eUdsDatasetWriteShutdown(void);
 
 
 extern TBoolean boUdsDatasetWriteBusy(void);
-# 7 "src/apps/App01/UDS/RemoteDatasetRead.inc" 2
+# 9 "src/apps/App01/UDS/RemoteDatasetRead.inc" 2
 
+# 1 "src/apps/App01/UDS/RemoteDatasetReadMap.inc" 1
+
+
+#define REMOTE_DATASET_READ_MAP_INC 
 #define REMOTE_READ_LISTS 2U
+#define REMOTE_READ_ROOTS REMOTE_LIST(gDbSync_tNvParamGeneral_2), REMOTE_LIST(gDbSync_tNvParamGeneral_2_2),
+
+
+#define REMOTE_READ_FIELDS REMOTE_READ(0x000CU, 0x5555U, 0U, gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored), REMOTE_READ(0x000DU, 0x5555U, 0U, gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored), REMOTE_READ(0x000EU, 0xFFFFU, 0U, gDbSync_tNvParamGeneral_2.u8NewVariable_2), REMOTE_READ(0x000FU, 0xFFFFU, 0U, gDbSync_tNvParamGeneral_2.u8NewVariable_3), REMOTE_READ(0x0010U, 0xFFFFU, 0U, gDbSync_tNvParamGeneral_2.u8NewVariable_4), REMOTE_READ(0x0011U, 0xFFFFU, 0U, gDbSync_tNvParamGeneral_2.u8NewVariable_5), REMOTE_READ(0x0012U, 0xFFFFU, 0U, gDbSync_tNvParamGeneral_2.u8NewVariable_6), REMOTE_READ(0x002DU, 0x5555U, 1U, gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored), REMOTE_READ(0x002EU, 0x5555U, 1U, gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored), REMOTE_READ(0x0013U, 0xFFFFU, 1U, gDbSync_tNvParamGeneral_2_2.u8NewVariable), REMOTE_READ(0x0014U, 0xFFFFU, 1U, gDbSync_tNvParamGeneral_2_2.u8NewVariable_1), REMOTE_READ(0x0015U, 0xFFFFU, 1U, gDbSync_tNvParamGeneral_2_2.u8NewVariable_2), REMOTE_READ(0x0016U, 0xFFFFU, 1U, gDbSync_tNvParamGeneral_2_2.u8NewVariable_3), REMOTE_READ(0x0017U, 0xFFFFU, 1U, gDbSync_tNvParamGeneral_2_2.eNewVariable_4), REMOTE_READ(0x0018U, 0xFFFFU, 1U, gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5), REMOTE_READ(0x0019U, 0xFFFFU, 1U, gDbSync_tNvParamGeneral_2_2.u8NewVariable_6), REMOTE_READ(0x001AU, 0xFFFFU, 1U, gDbSync_tNvParamGeneral_2_2.eNewVariable_7),
+# 11 "src/apps/App01/UDS/RemoteDatasetRead.inc" 2
+
+
 
 
 
@@ -7672,29 +7703,17 @@ typedef struct
 
 static const TRemoteDatasetRead m_catRemoteRead[] =
 {
-# 1 "src/apps/App01/UDS/RemoteDatasetReadMap.inc" 1
-
-    { (0x000CU), (0x5555U), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored) },
-    { (0x000DU), (0x5555U), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored) },
-    { (0x000EU), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_2), &(gDbSync_tNvParamGeneral_2.u8NewVariable_2) },
-    { (0x000FU), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_3), &(gDbSync_tNvParamGeneral_2.u8NewVariable_3) },
-    { (0x0010U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_4), &(gDbSync_tNvParamGeneral_2.u8NewVariable_4) },
-    { (0x0011U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_5), &(gDbSync_tNvParamGeneral_2.u8NewVariable_5) },
-    { (0x0012U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_6), &(gDbSync_tNvParamGeneral_2.u8NewVariable_6) },
-    { (0x002DU), (0x5555U), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored) },
-    { (0x002EU), (0x5555U), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored) },
-    { (0x0013U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable) },
-    { (0x0014U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1) },
-    { (0x0015U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2) },
-    { (0x0016U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3) },
-    { (0x0017U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_4), &(gDbSync_tNvParamGeneral_2_2.eNewVariable_4) },
-    { (0x0018U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5), &(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5) },
-    { (0x0019U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6) },
-    { (0x001AU), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_7), &(gDbSync_tNvParamGeneral_2_2.eNewVariable_7) },
-# 29 "src/apps/App01/UDS/RemoteDatasetRead.inc" 2
+    { (0x000CU), (0x5555U), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2.u32CrcLastIntFlashParamStored) }, { (0x000DU), (0x5555U), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2.u32RevisionLastIntFlashParamStored) }, { (0x000EU), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_2), &(gDbSync_tNvParamGeneral_2.u8NewVariable_2) }, { (0x000FU), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_3), &(gDbSync_tNvParamGeneral_2.u8NewVariable_3) }, { (0x0010U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_4), &(gDbSync_tNvParamGeneral_2.u8NewVariable_4) }, { (0x0011U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_5), &(gDbSync_tNvParamGeneral_2.u8NewVariable_5) }, { (0x0012U), (0xFFFFU), (0U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2.u8NewVariable_6), &(gDbSync_tNvParamGeneral_2.u8NewVariable_6) }, { (0x002DU), (0x5555U), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2_2.u32CrcLastIntFlashParamStored) }, { (0x002EU), (0x5555U), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored), &(gDbSync_tNvParamGeneral_2_2.u32RevisionLastIntFlashParamStored) }, { (0x0013U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable) }, { (0x0014U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_1) }, { (0x0015U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_2) }, { (0x0016U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_3) }, { (0x0017U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_4), &(gDbSync_tNvParamGeneral_2_2.eNewVariable_4) }, { (0x0018U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5), &(gDbSync_tNvParamGeneral_2_2.bi2NewVariable_5) }, { (0x0019U), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6), &(gDbSync_tNvParamGeneral_2_2.u8NewVariable_6) }, { (0x001AU), (0xFFFFU), (1U), (TUint16)sizeof(gDbSync_tNvParamGeneral_2_2.eNewVariable_7), &(gDbSync_tNvParamGeneral_2_2.eNewVariable_7) },
 };
 #undef REMOTE_READ
 #define REMOTE_READ_COUNT (sizeof(m_catRemoteRead) / sizeof(m_catRemoteRead[0]))
+
+#define REMOTE_LIST(list) &(list)
+static void * const m_capvRemoteReadLists[2U] =
+{
+    &(gDbSync_tNvParamGeneral_2), &(gDbSync_tNvParamGeneral_2_2),
+};
+#undef REMOTE_LIST
 
 static TDatasetSync m_atRemoteReadSync[2U];
 static TUint8 m_au8RemoteReadAge[2U];
@@ -7706,10 +7725,10 @@ static TUint8 m_u8RemoteReadNext;
 void vUdsDatasetReadReset(void)
 {
     TUint8 u8List;
-    m_atRemoteReadSync[0].pvList = &gDbSync_tNvParamGeneral_2;
-    m_atRemoteReadSync[1].pvList = &gDbSync_tNvParamGeneral_2_2;
     for (u8List = 0U; u8List < 2U; ++u8List)
     {
+
+        m_atRemoteReadSync[u8List].pvList = m_capvRemoteReadLists[u8List];
         m_atRemoteReadSync[u8List].boRequested = ((TBoolean)0);
         m_atRemoteReadSync[u8List].u8UpdateCount = 0U;
         m_au8RemoteReadAge[u8List] = 20U;
@@ -8649,13 +8668,13 @@ EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
         *pu16DataSize = u16Length;
         return UDS_COM_PR;
     }
-# 188 "src/apps/App01/UDS/ReadHardwareInfo.c"
+# 189 "src/apps/App01/UDS/ReadHardwareInfo.c"
     if (u16Did == 0xF182U)
     {
-        const TUint16 u16PartNumberSize = (TUint16)sizeof(gDb_tNvParamGeneral_1.au8DST_Arquus_Pn);
+        const TUint16 u16PartNumberSize = g_ctDatasetCfg.u16PartNumberSize;
 
 
-        if (boDatasetAppReady() != ((TBoolean)1))
+        if ((boDatasetAppReady() != ((TBoolean)1)) || (g_ctDatasetCfg.pcu8PartNumber == ((void *)0)) || (u16PartNumberSize == 0U))
         {
             return UDS_COM_CNC;
         }
@@ -8665,11 +8684,10 @@ EUdsResponseCode eReadReleaseDid(TUint8 cu8Instance, TUint16 u16Did,
         {
             return UDS_COM_RTL;
         }
-        (void)memcpy(au8Data, gDb_tNvParamGeneral_1.au8DST_Arquus_Pn, u16PartNumberSize);
+        (void)memcpy(au8Data, g_ctDatasetCfg.pcu8PartNumber, u16PartNumberSize);
         *pu16DataSize = u16PartNumberSize;
         return UDS_COM_PR;
     }
-
     return eReadRemoteDatasetDid(cu8Instance, u16Did, u16MaxLen, au8Data, pu16DataSize);
 }
 # 219 "src/apps/App01/UDS/ReadHardwareInfo.c"

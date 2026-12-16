@@ -36,7 +36,7 @@ vDatasetWriteEnum35:
 .section .rodata.a4,"a",@progbits
 	.align 2
 	.type	g_ctDatasetCfg, @object
-	.size	g_ctDatasetCfg, 32
+	.size	g_ctDatasetCfg, 40
 g_ctDatasetCfg:
 	.word	51
 	.byte	0
@@ -49,6 +49,10 @@ g_ctDatasetCfg:
 	.short	2
 	.zero	2
 	.word	m_capvParameters
+	.word	gDb_tNvParamGeneral_1+68
+	.short	16
+	.byte	2
+	.zero	1
 	.align 2
 	.type	m_catLists, @object
 	.size	m_catLists, 32
@@ -550,7 +554,7 @@ m_cau8Schema:
 	.file 12 "src/apps/App01/Dataset/Dataset.h"
 .section .debug_info,"",@progbits
 .Ldebug_info0:
-	.uaword	0x23ba
+	.uaword	0x2403
 	.uahalf	0x3
 	.uaword	.Ldebug_abbrev0
 	.byte	0x4
@@ -2388,30 +2392,30 @@ m_cau8Schema:
 	.uleb128 0x6
 	.byte	0x10
 	.byte	0xc
-	.byte	0x4d
+	.byte	0x5d
 	.uaword	0x20fa
 	.uleb128 0x7
 	.string	"ptList"
 	.byte	0xc
-	.byte	0x4f
+	.byte	0x5f
 	.uaword	0x1c18
 	.byte	0
 	.uleb128 0x7
 	.string	"pu32StoredCrc"
 	.byte	0xc
-	.byte	0x50
+	.byte	0x60
 	.uaword	0x20fa
 	.byte	0x4
 	.uleb128 0x7
 	.string	"pu32StoredRevision"
 	.byte	0xc
-	.byte	0x51
+	.byte	0x61
 	.uaword	0x20fa
 	.byte	0x8
 	.uleb128 0x8
 	.uaword	.LASF5
 	.byte	0xc
-	.byte	0x52
+	.byte	0x62
 	.uaword	0x2cd
 	.byte	0xc
 	.byte	0
@@ -2421,47 +2425,65 @@ m_cau8Schema:
 	.uleb128 0x3
 	.string	"TDatasetListCfg"
 	.byte	0xc
-	.byte	0x53
+	.byte	0x63
 	.uaword	0x20a5
 	.uleb128 0x6
-	.byte	0x20
+	.byte	0x28
 	.byte	0xc
-	.byte	0x55
-	.uaword	0x2185
+	.byte	0x65
+	.uaword	0x21ce
 	.uleb128 0x7
 	.string	"tFormat"
 	.byte	0xc
-	.byte	0x57
+	.byte	0x67
 	.uaword	0x207d
 	.byte	0
 	.uleb128 0x7
 	.string	"u32FlashAddress"
 	.byte	0xc
-	.byte	0x58
+	.byte	0x68
 	.uaword	0x30d
 	.byte	0x10
 	.uleb128 0x7
 	.string	"pctLists"
 	.byte	0xc
-	.byte	0x59
-	.uaword	0x2185
+	.byte	0x69
+	.uaword	0x21ce
 	.byte	0x14
 	.uleb128 0x7
 	.string	"u16ListCount"
 	.byte	0xc
-	.byte	0x5a
+	.byte	0x6a
 	.uaword	0x2cd
 	.byte	0x18
 	.uleb128 0x7
 	.string	"cppvParameters"
 	.byte	0xc
-	.byte	0x5b
-	.uaword	0x2190
+	.byte	0x6b
+	.uaword	0x21d9
 	.byte	0x1c
+	.uleb128 0x7
+	.string	"pcu8PartNumber"
+	.byte	0xc
+	.byte	0x6c
+	.uaword	0x206c
+	.byte	0x20
+	.uleb128 0x7
+	.string	"u16PartNumberSize"
+	.byte	0xc
+	.byte	0x6d
+	.uaword	0x2cd
+	.byte	0x24
+	.uleb128 0x7
+	.string	"u8PeerPartition"
+	.byte	0xc
+	.byte	0x6e
+	.uaword	0x2b0
+	.byte	0x26
 	.byte	0
 	.uleb128 0xc
 	.byte	0x4
-	.uaword	0x218b
+	.uaword	0x21d4
 	.uleb128 0xb
 	.uaword	0x2100
 	.uleb128 0xc
@@ -2470,10 +2492,10 @@ m_cau8Schema:
 	.uleb128 0x3
 	.string	"TDatasetCfg"
 	.byte	0xc
-	.byte	0x5c
+	.byte	0x6f
 	.uaword	0x2117
 	.uleb128 0xb
-	.uaword	0x2196
+	.uaword	0x21df
 	.uleb128 0x11
 	.string	"vDatasetWriteEnum19"
 	.byte	0x1
@@ -2484,7 +2506,7 @@ m_cau8Schema:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x21fd
+	.uaword	0x2246
 	.uleb128 0x12
 	.uaword	.LASF6
 	.byte	0x1
@@ -2503,7 +2525,7 @@ m_cau8Schema:
 	.uaword	.LASF8
 	.byte	0x1
 	.byte	0x12
-	.uaword	0x21fd
+	.uaword	0x2246
 	.byte	0x1
 	.byte	0x54
 	.byte	0
@@ -2519,7 +2541,7 @@ m_cau8Schema:
 	.byte	0x1
 	.byte	0x9c
 	.byte	0x1
-	.uaword	0x2251
+	.uaword	0x229a
 	.uleb128 0x12
 	.uaword	.LASF6
 	.byte	0x1
@@ -2538,7 +2560,7 @@ m_cau8Schema:
 	.uaword	.LASF8
 	.byte	0x1
 	.byte	0x18
-	.uaword	0x21fd
+	.uaword	0x2246
 	.byte	0x1
 	.byte	0x54
 	.byte	0
@@ -2546,7 +2568,7 @@ m_cau8Schema:
 	.string	"m_cau8Schema"
 	.byte	0x1
 	.byte	0xc
-	.uaword	0x226b
+	.uaword	0x22b4
 	.byte	0x5
 	.byte	0x3
 	.uaword	m_cau8Schema
@@ -2554,7 +2576,7 @@ m_cau8Schema:
 	.uaword	0x2095
 	.uleb128 0xd
 	.uaword	0x30d
-	.uaword	0x2280
+	.uaword	0x22c9
 	.uleb128 0xe
 	.uaword	0x3b0
 	.byte	0x3
@@ -2563,15 +2585,15 @@ m_cau8Schema:
 	.string	"m_cau32Enum19"
 	.byte	0x1
 	.byte	0xf
-	.uaword	0x229b
+	.uaword	0x22e4
 	.byte	0x5
 	.byte	0x3
 	.uaword	m_cau32Enum19
 	.uleb128 0xb
-	.uaword	0x2270
+	.uaword	0x22b9
 	.uleb128 0xd
 	.uaword	0x30d
-	.uaword	0x22b0
+	.uaword	0x22f9
 	.uleb128 0xe
 	.uaword	0x3b0
 	.byte	0x6
@@ -2580,15 +2602,15 @@ m_cau8Schema:
 	.string	"m_cau32Enum35"
 	.byte	0x1
 	.byte	0x15
-	.uaword	0x22cb
+	.uaword	0x2314
 	.byte	0x5
 	.byte	0x3
 	.uaword	m_cau32Enum35
 	.uleb128 0xb
-	.uaword	0x22a0
+	.uaword	0x22e9
 	.uleb128 0xd
 	.uaword	0x1ff1
-	.uaword	0x22e0
+	.uaword	0x2329
 	.uleb128 0xe
 	.uaword	0x3b0
 	.byte	0x24
@@ -2597,15 +2619,15 @@ m_cau8Schema:
 	.string	"m_catValues"
 	.byte	0x1
 	.byte	0x1d
-	.uaword	0x22f9
+	.uaword	0x2342
 	.byte	0x5
 	.byte	0x3
 	.uaword	m_catValues
 	.uleb128 0xb
-	.uaword	0x22d0
+	.uaword	0x2319
 	.uleb128 0xd
 	.uaword	0x450
-	.uaword	0x230e
+	.uaword	0x2357
 	.uleb128 0xe
 	.uaword	0x3b0
 	.byte	0x24
@@ -2614,15 +2636,15 @@ m_cau8Schema:
 	.string	"m_capvParameters"
 	.byte	0x1
 	.byte	0x46
-	.uaword	0x232c
+	.uaword	0x2375
 	.byte	0x5
 	.byte	0x3
 	.uaword	m_capvParameters
 	.uleb128 0xb
-	.uaword	0x22fe
+	.uaword	0x2347
 	.uleb128 0xd
 	.uaword	0x2100
-	.uaword	0x2341
+	.uaword	0x238a
 	.uleb128 0xe
 	.uaword	0x3b0
 	.byte	0x1
@@ -2631,12 +2653,12 @@ m_cau8Schema:
 	.string	"m_catLists"
 	.byte	0x1
 	.byte	0x70
-	.uaword	0x2359
+	.uaword	0x23a2
 	.byte	0x5
 	.byte	0x3
 	.uaword	m_catLists
 	.uleb128 0xb
-	.uaword	0x2331
+	.uaword	0x237a
 	.uleb128 0x15
 	.string	"gDb_tNvParamGeneral_1"
 	.byte	0xa
@@ -2655,7 +2677,7 @@ m_cau8Schema:
 	.string	"g_ctDatasetCfg"
 	.byte	0x1
 	.byte	0x81
-	.uaword	0x21a9
+	.uaword	0x21f2
 	.byte	0x1
 	.byte	0x5
 	.byte	0x3
@@ -3712,13 +3734,13 @@ m_cau8Schema:
 	.string	"_TTC_BUILD_DATE_MONTH_ 12"
 	.byte	0x1
 	.uleb128 0x3
-	.string	"_TTC_BUILD_DATE_DAY_ 9"
+	.string	"_TTC_BUILD_DATE_DAY_ 16"
 	.byte	0x1
 	.uleb128 0x4
-	.string	"_TTC_BUILD_DATE_HOUR_ 8"
+	.string	"_TTC_BUILD_DATE_HOUR_ 15"
 	.byte	0x1
 	.uleb128 0x5
-	.string	"_TTC_BUILD_DATE_MINUTE_ 25"
+	.string	"_TTC_BUILD_DATE_MINUTE_ 19"
 	.byte	0x1
 	.uleb128 0x6
 	.string	"_MAKE_CORE_COUNT_ 6"
@@ -5109,7 +5131,7 @@ m_cau8Schema:
 	.uleb128 0x18
 	.string	"DATASET_PAIR_SIZE (32U)"
 	.byte	0
-.section .debug_macro,"G",@progbits,wm4.Dataset.h.20.cade11f66830ebaddd582bc8b60cf1d5,comdat
+.section .debug_macro,"G",@progbits,wm4.Dataset.h.20.4b0e40e4fdbe3513f86dcab34104a60c,comdat
 .Ldebug_macro21:
 	.uahalf	0x4
 	.byte	0
@@ -5126,13 +5148,16 @@ m_cau8Schema:
 	.uleb128 0x1c
 	.string	"DATASET_TRAP_LOCK_FDS1 (0x02U)"
 	.byte	0x1
-	.uleb128 0x1f
-	.string	"DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)"
-	.byte	0x1
-	.uleb128 0x20
-	.string	"DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)"
+	.uleb128 0x1e
+	.string	"DATASET_TRAP_INFO_SIZE (20U)"
 	.byte	0x1
 	.uleb128 0x21
+	.string	"DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)"
+	.byte	0x1
+	.uleb128 0x22
+	.string	"DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)"
+	.byte	0x1
+	.uleb128 0x23
 	.string	"DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)E_TTC_TRAP_C4_T6_DIE)"
 	.byte	0
 .section .debug_line,"",@progbits

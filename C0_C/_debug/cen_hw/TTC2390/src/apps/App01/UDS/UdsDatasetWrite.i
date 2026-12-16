@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 9
-#define _TTC_BUILD_DATE_HOUR_ 8
-#define _TTC_BUILD_DATE_MINUTE_ 25
+#define _TTC_BUILD_DATE_DAY_ 16
+#define _TTC_BUILD_DATE_HOUR_ 15
+#define _TTC_BUILD_DATE_MINUTE_ 19
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -6554,11 +6554,11 @@ typedef struct
     TUint32 u32Revision;
     TUint8 au8Pair[(32U)];
 } TDatasetBlockInfo;
-# 75 "./src/apps/App01/Dataset/ReadParametersIntFlash.h"
+# 74 "./src/apps/App01/Dataset/ReadParametersIntFlash.h"
 extern ERetVal eReadParametersIntFlashDetailed(const TDatasetBlockCfg *pctCfg,
     const TUint8 *pcu8Block, TUint32 u32Length, TDatasetBlockInfo *ptInfo, TUint32 *pu32Values,
     TUint16 *pu16InvalidRow);
-# 88 "./src/apps/App01/Dataset/ReadParametersIntFlash.h"
+# 97 "./src/apps/App01/Dataset/ReadParametersIntFlash.h"
 extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValueCfg *pctValue, TUint32 u32Value);
 # 13 "./src/apps/App01/Dataset/Dataset.h" 2
 
@@ -6578,13 +6578,13 @@ extern void vDatasetWriteConfiguredValue(void *pvDestination, const TDatasetValu
 
 #define DATASET_TRAP_LOCK_FDS1 (0x02U)
 
+#define DATASET_TRAP_INFO_SIZE (20U)
+
 
 #define DATASET_TRAP_TYPE_NONE ((TUint8)TRAP_TYPE_NONE)
 #define DATASET_TRAP_TYPE_UNKNOWN ((TUint8)TRAP_TYPE_UNKNOWN)
 #define DATASET_TRAP_TTC_C4_T6_DIE ((TUint8)E_TTC_TRAP_C4_T6_DIE)
-
-
-
+# 44 "./src/apps/App01/Dataset/Dataset.h"
 typedef enum
 {
     DATASET_UNCHECKED = 0,
@@ -6625,6 +6625,15 @@ typedef enum
 } EDatasetExchangeStep;
 
 
+typedef enum
+{
+    DATASET_TRAP_NOT_READ = 0,
+    DATASET_TRAP_EMPTY = 1,
+    DATASET_TRAP_RECORD = 2,
+    DATASET_TRAP_READ_FAILED = 3
+} EDatasetTrapRead;
+
+
 typedef struct
 {
     TDbListRoot *ptList;
@@ -6640,6 +6649,9 @@ typedef struct
     const TDatasetListCfg *pctLists;
     TUint16 u16ListCount;
     void * const *cppvParameters;
+    const TUint8 *pcu8PartNumber;
+    TUint16 u16PartNumberSize;
+    TUint8 u8PeerPartition;
 } TDatasetCfg;
 
 typedef struct
@@ -6681,6 +6693,21 @@ typedef struct
 } TDatasetLifecycle;
 
 
+
+typedef struct
+{
+    TUint32 u32Deadd;
+    TUint32 u32Dstr;
+    TUint32 u32Datr;
+    TUint8 u8Type;
+    TUint8 u8Origin;
+    TUint8 u8Core;
+    TUint8 u8Tcn;
+    TUint8 u8Tin;
+    TUint8 u8TtcTrap;
+} TDatasetTrapRecord;
+
+
 extern const TDatasetCfg g_ctDatasetCfg;
 
 
@@ -6690,7 +6717,7 @@ extern const TDatasetCfg g_ctDatasetCfg;
 
 
 extern void vDatasetInit(TDataset *ptDataset, const TDatasetCfg *pctCfg);
-# 150 "./src/apps/App01/Dataset/Dataset.h"
+# 184 "./src/apps/App01/Dataset/Dataset.h"
 extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
@@ -6700,15 +6727,10 @@ extern ERetVal eDatasetLoadParameters(TDataset *ptDataset);
 
 
 extern ERetVal eDatasetSync(TDatasetSync *ptSync);
-# 167 "./src/apps/App01/Dataset/Dataset.h"
+# 201 "./src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetMatches(const TDatasetBlockInfo *pctLocal, TUint32 u32Revision,
     const TUint8 *pcu8Part1, const TUint8 *pcu8Part2);
-
-
-
-
-
-
+# 221 "./src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLossLatched(TBoolean boWasReady, TBoolean boReady, TBoolean boAnnounced);
 
 
@@ -6727,10 +6749,10 @@ extern void vDatasetLifecycleInit(TDatasetLifecycle *ptLife);
 
 
 extern EDatasetLifecycle eDatasetLifecyclePublished(const TDatasetLifecycle *pctLife);
-# 202 "./src/apps/App01/Dataset/Dataset.h"
+# 248 "./src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleOpen(TDatasetLifecycle *ptLife, EDatasetLifecycle eRequest,
     TBoolean boPublishedValid);
-# 215 "./src/apps/App01/Dataset/Dataset.h"
+# 261 "./src/apps/App01/Dataset/Dataset.h"
 extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8PeerRequest,
     TUint8 u8PeerAck, TBoolean boShutdown);
 
@@ -6742,11 +6764,7 @@ extern TBoolean boDatasetLifecycleTrack(TDatasetLifecycle *ptLife, TUint8 u8Peer
 extern ERetVal eDatasetLifecycleWait(TDatasetLifecycle *ptLife);
 
 extern TUint16 u16DatasetCallsForMs(TUint32 u32TimeoutMs);
-
-
-
-
-
+# 288 "./src/apps/App01/Dataset/Dataset.h"
 extern void vDatasetAppTrapCheck(void);
 
 
@@ -7595,7 +7613,7 @@ static TDbLink m_tLocalLink;
 static TUint8 m_u8LocalDimension;
 static TUint8 m_au8LocalPrevious[DATASET_WRITE_MAX_ELEMENTS][DATASET_WRITE_ELEMENT_BYTES];
 static TUint16 m_u16LocalRequest;
-# 60 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 55 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static TBoolean boUdsDatasetOwnsList(const TDbListRoot *ptListRoot)
 {
     TUint16 u16Index;
@@ -7642,7 +7660,7 @@ static ERetVal eUdsDatasetRestoreLocal(TUint16 u16Count)
     }
     return eFirst;
 }
-# 115 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 110 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetAbortLocal(TUint16 u16Did, TUint16 u16Count,
     EUdsResponseCode eFailure)
 {
@@ -7671,7 +7689,7 @@ static EUdsResponseCode eUdsDatasetAbortLocal(TUint16 u16Did, TUint16 u16Count,
     }
     return eFailure;
 }
-# 157 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 152 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen,
     const TUint8 au8Data[], TDbLink tLink, TUint8 u8Dimension, TUint8 u8Bytes, TUint16 u16AccessCode)
 {
@@ -7747,10 +7765,9 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
                 (eResult == R_RANGE) ? UDS_COM_ROOR : UDS_COM_GPF);
         }
     }
-# 242 "src/apps/App01/UDS/UdsDatasetWrite.c"
-    {
-        eResult = eCoreDbStoreList(pctList->ptListRoot);
-    }
+
+
+    eResult = eCoreDbStoreList(pctList->ptListRoot);
     if (eResult != R_OKAY)
     {
         return eUdsDatasetAbortLocal(u16Did, u8Dimension,
@@ -7766,7 +7783,7 @@ static EUdsResponseCode eUdsDatasetWriteLocal(TUint16 u16Did, TUint16 u16DataLen
     m_boReplyReady = ((TBoolean)0);
     return UDS_COM_RCRRP;
 }
-# 269 "src/apps/App01/UDS/UdsDatasetWrite.c"
+# 254 "src/apps/App01/UDS/UdsDatasetWrite.c"
 static EUdsResponseCode eUdsDatasetSend(TUint16 u16Did, TUint16 u16DataLen,
     const TUint8 au8Data[], EAccLevel eAccess)
 {

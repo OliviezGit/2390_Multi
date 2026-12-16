@@ -1316,12 +1316,15 @@ End Function
 
 ' Use only the native MAP Memory Configuration table, not text or symbols elsewhere.
 Private Function ReadFlashRegions(ByVal mapText As String) As Object
+    Const UnusedAppLength As String = "0xffffffffffff8000"
+    Dim pending As Object, key As Variant, bankName As String, bank As Variant
     Dim regions As Object, pattern As Object, hit As Object, raw As Variant
     Dim line As String, inside As Boolean, tableCount As Long, closedCount As Long
     Dim name As String, first As Double, size As Double
     Set regions = CreateObject("Scripting.Dictionary")
+    Set pending = CreateObject("Scripting.Dictionary")
     Set pattern = CreateObject("VBScript.RegExp")
-    pattern.pattern = "^(pflash[0-9]+|pflash_[A-Za-z0-9_]+)[ \t]+(0x[0-9A-Fa-f]+)[ \t]+(0x[0-9A-Fa-f]+)[ \t]+0x[0-9A-Fa-f]+[ \t]+0x[0-9A-Fa-f]+([ \t]+.*)?$"
+    pattern.pattern = "^(pflash[0-9]+|pflash_[A-Za-z0-9_]+)[ \t]+(0x[0-9A-Fa-f]+)[ \t]+(0x[0-9A-Fa-f]+)[ \t]+(0x[0-9A-Fa-f]+)[ \t]+(0x[0-9A-Fa-f]+)([ \t]+.*)?$"
     pattern.IgnoreCase = True
     For Each raw In Split(Replace(mapText, vbCr, ""), vbLf)
         line = Trim$(CStr(raw))
@@ -1338,14 +1341,33 @@ Private Function ReadFlashRegions(ByVal mapText As String) As Object
             If Not pattern.Test(line) Then Fail "Invalid PFLASH MAP row: " & line
             Set hit = pattern.Execute(line)(0)
             name = LCase$(hit.SubMatches(0))
-            If regions.Exists(name) Then Fail "Duplicate MAP region: " & name
+            If regions.Exists(name) Or pending.Exists(name) Then Fail "Duplicate MAP region: " & name
             first = HexUnsigned(hit.SubMatches(1))
-            size = HexUnsigned(hit.SubMatches(2))
-            If first + size > 4294967296# Then Fail "MAP region overflows address space: " & name
-            regions.Add name, Array(first, first + size)
+            ' MATCH subtracts FDS and taskcfg (2 x 0x4000) even for an empty bank.
+            ' Defer only an unused application row. Never truncate a 64-bit length.
+            If (name Like "pflash_app[1-9]") And LCase$(hit.SubMatches(2)) = UnusedAppLength Then
+                If HexUnsigned(hit.SubMatches(3)) <> 0# Or LCase$(hit.SubMatches(4)) <> UnusedAppLength Then
+                    Fail "Inconsistent unused MAP region: " & name
+                End If
+                pending.Add name, first
+            Else
+                size = HexUnsigned(hit.SubMatches(2))
+                If first + size > 4294967296# Then Fail "MAP region overflows address space: " & name
+                regions.Add name, Array(first, first + size)
+            End If
         End If
     Next raw
     If inside Or tableCount <> 1 Or closedCount <> 1 Or regions.count = 0 Then Fail "Missing or ambiguous MAP memory table."
+    ' Check the physical bank after collecting the entire table, in any row order.
+    ' Omitted slots cannot satisfy the linked application checks in DiscoverDatasetLayout.
+    For Each key In pending.Keys
+        bankName = "pflash" & Mid$(CStr(key), Len("pflash_app") + 1)
+        If Not regions.Exists(bankName) Then Fail "Missing MAP bank for " & key
+        bank = regions(bankName)
+        If bank(0) <> bank(1) Or bank(0) <> pending(key) Then
+            Fail "Invalid MAP length for " & key & " in " & bankName
+        End If
+    Next key
     Set ReadFlashRegions = regions
 End Function
 
