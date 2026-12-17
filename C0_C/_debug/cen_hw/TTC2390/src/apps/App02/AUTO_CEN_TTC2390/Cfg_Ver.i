@@ -1,5 +1,5 @@
 # 1 "src/apps/App02/AUTO_CEN_TTC2390/Cfg_Ver.c"
-# 1 "C:\\MATCH\\Projects\\2390_Multi\\C0_C//"
+# 1 "C:\\Match\\Projects\\2390_Multi\\C0_C//"
 # 1 "<built-in>"
 #define __STDC__ 1
 #define __STDC_VERSION__ 199901L
@@ -246,9 +246,9 @@
 # 1 "<command-line>"
 #define _TTC_BUILD_DATE_YEAR_ 2026
 #define _TTC_BUILD_DATE_MONTH_ 12
-#define _TTC_BUILD_DATE_DAY_ 16
-#define _TTC_BUILD_DATE_HOUR_ 19
-#define _TTC_BUILD_DATE_MINUTE_ 6
+#define _TTC_BUILD_DATE_DAY_ 17
+#define _TTC_BUILD_DATE_HOUR_ 8
+#define _TTC_BUILD_DATE_MINUTE_ 31
 #define _MAKE_CORE_COUNT_ 6
 #define LFS_NO_MALLOC 1
 #define LFS_NO_DEBUG 1
@@ -2111,8 +2111,8 @@ TVerInf gVer_tInf =
     "SAP 001",
     "Demo Machine",
     "0",
-    "09.12.2026",
-    "08:25:00",
+    "17.12.2026",
+    "08:30:47",
     "20 km/h",
     "Production Code",
     "425-01",
@@ -2144,9 +2144,9 @@ TVerInf gVer_tInf =
         0,
         0,
         0,
-        41,
-        "09.12.2026",
-        "08:25:00"
+        42,
+        "17.12.2026",
+        "08:30:47"
     },
     {
         0xFF,
