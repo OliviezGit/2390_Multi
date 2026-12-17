@@ -1,4 +1,4 @@
-{
+﻿{
     "schema_version":  1,
     "trace32_port":  20000,
     "trace32_protocol":  "TCP",
@@ -11,18 +11,18 @@
     "shutdown_timeout_s":  120,
     "ecu_source_address":  "0x11",
     "uds_tester_address":  "0xF4",
-    "expected_ecu_serial_hex":  null,
     "settle_seconds":  5,
     "trace32_debug_port":  "DAP2",
     "enable_hardware_commissioning":  true,
-    "run_pc_cunit": true,
-    "uds_load_sweep": true,
-    "vehicle_mode_required": true,
-    "vehicle_can_id": "0x18FF0111",
-    "vehicle_can_period_s": 0.05,
-    "uds_security_policy": {
-        "s3_seconds": 5
-    },
-    "uds_level": 13,
-    "uds_key_json": "Brbl/Output/customjson/Test_CCU_Multi.json"
+    "run_pc_cunit":  true,
+    "uds_load_sweep":  true,
+    "vehicle_mode_required":  true,
+    "vehicle_can_id":  "0x18FF0111",
+    "vehicle_can_period_s":  0.05,
+    "uds_security_policy":  {
+                                "s3_seconds":  5
+                            },
+    "uds_level":  13,
+    "uds_key_json":  "Brbl/Output/customjson/Test_CCU_Multi.json",
+    "expected_ecu_serial_hex":  "3036323233353230303030313034"
 }
